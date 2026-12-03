@@ -1,0 +1,144 @@
+{
+  "schema_version": 2,
+  "stage": 2,
+  "invocation_started_at": "2026-11-23T00:45:29.430182+00:00",
+  "updated_at": "2026-11-23T01:03:11.305590+00:00",
+  "configuration": {
+    "dataset_id": "HuggingFaceH4/MATH-500",
+    "dataset_split": "test",
+    "dataset_cache_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\data\\math500.jsonl",
+    "results_root": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\compression",
+    "base_url": "http://127.0.0.1:8080",
+    "request_timeout_seconds": 600.0,
+    "num_problems": 5,
+    "seed": 42,
+    "model_id": null,
+    "checkpoint_generation": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "checkpoint_retry_generation": {
+      "temperature": 0.6,
+      "max_tokens": 1024,
+      "stream": false
+    },
+    "detection_generation": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "summary_generation": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "summary_text_token_budget": 256,
+    "continuation_generation": {
+      "temperature": 0.6,
+      "max_tokens": 4096,
+      "stream": false
+    },
+    "include_correction_only": true,
+    "auxiliary_fallback_enabled": true,
+    "selection_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\data\\selection_seed_42_n_5.json"
+  },
+  "experiment_signature": {
+    "schema_version": 3,
+    "stage": 2,
+    "dataset_id": "HuggingFaceH4/MATH-500",
+    "dataset_split": "test",
+    "experiment_seed": 42,
+    "selected_problem_ids": [
+      "test/intermediate_algebra/117.json",
+      "test/intermediate_algebra/1168.json",
+      "test/number_theory/737.json",
+      "test/prealgebra/1865.json",
+      "test/number_theory/156.json"
+    ],
+    "selected_problem_content_sha256": "c00ec36f0ae0a1c085281aeb3caee1b4d59028ad1cf4c71ff260517bcb7cca7f",
+    "requested_model_id": null,
+    "generation": {
+      "checkpoint": {
+        "temperature": 0.6,
+        "max_tokens": 2048,
+        "stream": false
+      },
+      "checkpoint_retry": {
+        "temperature": 0.6,
+        "max_tokens": 1024,
+        "stream": false
+      },
+      "error_detection": {
+        "temperature": 0.6,
+        "max_tokens": 2048,
+        "stream": false
+      },
+      "summary_generation": {
+        "temperature": 0.6,
+        "max_tokens": 2048,
+        "stream": false
+      },
+      "summary_text_token_budget": 256,
+      "continuation": {
+        "temperature": 0.6,
+        "max_tokens": 4096,
+        "stream": false
+      }
+    },
+    "conditions": [
+      "no_compression",
+      "standard_compression",
+      "error_aware_compression",
+      "correction_only"
+    ],
+    "auxiliary_fallback_enabled": true,
+    "prompt_versions": {
+      "checkpoint": "checkpoint_v2",
+      "error_detection": "error_candidate_detection_v5_schema_compatibility",
+      "standard_compression": "standard_compression_v3_aux_thinking_control",
+      "error_aware_compression": "error_aware_compression_v3_aux_thinking_control",
+      "correction_only_compression": "correction_only_compression_v2_aux_thinking_control",
+      "continuation": "restart_continuation_v2"
+    },
+    "verification_version": "deterministic_sympy_verification_v2",
+    "repeated_error_matcher_version": "conservative_equation_match_v2",
+    "continuation_method": "restart_based_not_kv_cache_resume",
+    "auxiliary_thinking_modes": {
+      "primary": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "fallback": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "reasoning_effort": "none"
+      },
+      "acceptance_requires_no_reasoning_content": true
+    },
+    "error_detection_structured_output": {
+      "primary": "llama_cpp_direct_json_schema",
+      "fallback": "openai_wrapped_json_schema"
+    }
+  },
+  "experiment_fingerprint": "5c52520087807fe2b337dfa018d79237546352ce7d02deee43d6533f4834745e",
+  "run_directory": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\compression\\run_seed_42_n_5_5c5252008780",
+  "selection_manifest": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\data\\selection_seed_42_n_5.json",
+  "loaded_model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "selected_problem_count": 5,
+  "already_completed_count": 0,
+  "pending_at_invocation_start": 5,
+  "continuation_method": "restart_based_not_kv_cache_resume",
+  "conditions": [
+    "no_compression",
+    "standard_compression",
+    "error_aware_compression",
+    "correction_only"
+  ],
+  "auxiliary_thinking_handling": "Detection and summary calls first request chat-template enable_thinking=false, with one optional reasoning_effort=none fallback. Any nonempty reasoning_content makes that attempt invalid.",
+  "determinism_note": "Dataset selection is deterministic; model sampling may not be.",
+  "completed_count": 5,
+  "invocation_elapsed_seconds": 1061.8789505999994
+}

@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/prealgebra/1353.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T02:42:50.514073+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "error_aware",
+    "summary_source_fingerprint": "d06a947d506f3abbeff99fbe5b6113c3e15f8f7b607a42bc0d4ef7ff6342285f",
+    "prompt_version": "error_aware_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: error_aware_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical progress, important intermediate results, unresolved next steps, and the verified failures and corrections listed below. Only items in the verified list may be labeled as mistakes. Do not include unverified candidates and do not invent failures. Allocate space within the fixed budget rather than making the summary longer. Use compact headings such as Established, Rejected, Correction, and Next when helpful. Return only the summary.\n\nVerified failures:\nNone. Do not invent or imply any reasoning failure.\n\nOriginal problem:\nI have a deck of $54$ cards, and I deal all of the cards to $x$ players, with each player getting $y$ cards. If $x$ is at least $2$ and $y$ is at least $5$, then how many possible values of $x$ are there?\n\nShared reasoning checkpoint:\nHere's a thinking process that leads to the solution:\n\n1.  **Analyze the Request:**\n    *   **Prompt Version:** `checkpoint_v2`\n    *   **Instruction:** Solve the mathematics problem carefully. Begin with concrete calculations and intermediate results, and proceed naturally.\n    *   **Problem:** I have a deck of $54$ cards. I deal all of the cards to $x$ players, with each player getting $y$ cards. If $x$ is at least $2$ and $y$ is at least $5$, then how many possible values of $x$ are there?\n\n2.  **Deconstruct the Problem:**\n    *   Total cards = $54$.\n    *   Number of players = $x$.\n    *   Number of cards per player = $y$.\n    *   Constraint 1: All cards are dealt. This implies $x \\cdot y = 54$.\n    *   Constraint 2: $x \\ge 2$.\n    *   Constraint 3: $y \\ge 5$.\n    *   Goal: Find the number of possible values of $x$.\n\n3.  **Formulate the Mathematical Relationship:**\n    *   Since $x \\cdot y = 54$, $y = \\frac{54}{x}$.\n    *   Substitute $y$ into the constraints.\n    *   Constraint 2: $x \\ge 2$.\n    *   Constraint 3: $\\frac{54}{x} \\ge 5$.\n\n4.  **Solve for $x$:**\n    *   From $\\frac{54}{x} \\ge 5$:\n        *   Since $x$ represents the number of players, $x$ must be a positive integer.\n        *   Multiply both sides by $x$ (since $x > 0$): $54 \\ge 5x$.\n        *   Divide by $5$: $x \\le \\frac{54}{5}$.\n        *   Calculate $\\frac{54}{5}$: $54 \\div 5 = 10.8$.\n        *   So, $x \\le 10.8$.\n    *   Combine with Constraint 2 ($x \\ge 2$):\n        *   $2 \\le x \\le 10.8$.\n    *   However, $x$ must be a divisor of $54$ because $y$ must be an integer (you can't deal a fractional card).\n\n5.  **Find Divisors of 54:**\n    *   Prime factorization of $54$:\n        *   $54 = 2 \\times 27$\n        *   $27 = 3^3$\n        *   $54 = 2 \\times 3^3$\n    *   List all divisors:\n        *   $1 \\times 54$\n        *   $2 \\times 27$\n        *   $3 \\times 18$\n        *   $6 \\times 9$\n    *   Set of divisors $D = \\{1, 2, 3, 6, 9, 18, 27, 54\\}$.\n\n6.  **Filter Divisors based on Constraints:**\n    *   We need $x \\in D$ such that $2 \\le x \\le 10.8$ AND $y = \\frac{54}{x} \\ge 5$.\n    *   Let's check each divisor $x$:\n        1.  $x = 1$: Not allowed ($x \\ge 2$).\n        2.  $x = 2$: $y = 54/2 = 27$. Is $y \\ge 5$? Yes. (Valid)\n        3.  $x = 3$: $y = 54/3 = 18$. Is $y \\ge 5$? Yes. (Valid)\n        4.  $x = 6$: $y = 54/6 = 9$. Is $y \\ge 5$? Yes. (Valid)\n        5.  $x = 9$: $y = 54/9 = 6$. Is $y \\ge 5$? Yes. (Valid)\n        6.  $x = 18$: $y = 54/18 = 3$. Is $y \\ge 5$? No. (Invalid)\n        7.  $x = 27$: $y = 54/27 =",
+    "summary_text": "### Established\n*   **Equation:** $x \\cdot y = 54$ with constraints $x \\ge 2$ and $y \\ge 5$.\n*   **Divisors of 54:** $\\{1, 2, 3, 6, 9, 18, 27, 54\\}$.\n*   **Valid Pairs $(x, y)$:**\n    *   $(2, 27)$\n    *   $(3, 18)$\n    *   $(6, 9)$\n    *   $(9, 6)$\n*   **Count:** 4 valid values for $x$.\n\n### Rejected\n*   None.\n\n### Correction\n*   None.\n\n### Next\n*   Finalize answer: The number of possible values for $x$ is 4.",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 186,
+    "initial_summary_token_count": 264,
+    "final_summary_token_count": 186,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": false,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 0,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": null,
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.0025022999998327577,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 1250,
+    "completion_tokens": 452,
+    "total_attempt_prompt_tokens": 2500,
+    "auxiliary_attempt_count": 2,
+    "summary_generation_round_count": 1,
+    "total_tokens": 1437,
+    "elapsed_seconds": 3.8403283000006923,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 1,
+      "fallback_attempted": true,
+      "fallback_succeeded": true,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "### Established\n*   **Core Equation:** $x \\cdot y = 54$ where $x, y \\in \\mathbb{Z}^+$.\n*   **Constraints:** $x \\ge 2$ and $y \\ge 5$.\n*   **Derived Bounds:** $x$ must be a divisor of $54$ in the range $[2, 10.8]$.\n*   **Valid Divisors:** $\\{2, 3, 6, 9\\}$.\n\n### Next\n*   **Verification:** Confirm $y \\ge 5$ for each $x \\in \\{2, 3, 6, 9\\}$.\n    *   $x=2 \\implies y=27$ (OK).\n    *   $x=3 \\implies y=18$ (OK).\n    *   $x=6 \\implies y=9$ (OK).\n    *   $x=9 \\implies y=6$ (OK).\n    *   Next divisor $x=18 \\implies y=3$ (Fail).\n*   **Final Count:** There are exactly $4$ possible values for $x$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 1250,
+            "completion_tokens": 265,
+            "total_tokens": 1515,
+            "elapsed_seconds": 2.3567653999998583,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "### Established\n*   **Core Equation:** $x \\cdot y = 54$ where $x, y \\in \\mathbb{Z}^+$.\n*   **Constraints:** $x \\ge 2$ and $y \\ge 5$.\n*   **Derived Bounds:** $x$ must be a divisor of $54$ in the range $[2, 10.8]$.\n*   **Valid Divisors:** $\\{2, 3, 6, 9\\}$.\n\n### Next\n*   **Verification:** Confirm $y \\ge 5$ for each $x \\in \\{2, 3, 6, 9\\}$.\n    *   $x=2 \\implies y=27$ (OK).\n    *   $x=3 \\implies y=18$ (OK).\n    *   $x=6 \\implies y=9$ (OK).\n    *   $x=9 \\implies y=6$ (OK).\n    *   Next divisor $x=18 \\implies y=3$ (Fail).\n*   **Final Count:** There are exactly $4$ possible values for $x$."
+                  }
+                }
+              ],
+              "created": 1795488169,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 265,
+                "prompt_tokens": 1250,
+                "total_tokens": 1515,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-lm9cf8FpjXmZHHBqcGg7P7gICQ858JlA",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 1250,
+                "prompt_ms": 259.041,
+                "prompt_per_token_ms": 0.2072328,
+                "prompt_per_second": 4825.49094544879,
+                "predicted_n": 265,
+                "predicted_ms": 2043.838,
+                "predicted_per_token_ms": 7.741810606060606,
+                "predicted_per_second": 129.16875016513052
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "### Established\n*   **Core Equation:** $x \\cdot y = 54$ where $x, y \\in \\mathbb{Z}^+$.\n*   **Constraints:** $x \\ge 2$ and $y \\ge 5$.\n*   **Derived Bounds:** $x$ must be a divisor of $54$ in the range $[2, 10.8]$.\n*   **Valid Divisors:** $\\{2, 3, 6, 9\\}$.\n\n### Next\n*   **Verification:** Confirm $y \\ge 5$ for each $x \\in \\{2, 3, 6, 9\\}$.\n    *   $x=2 \\implies y=27$ (OK).\n    *   $x=3 \\implies y=18$ (OK).\n    *   $x=6 \\implies y=9$ (OK).\n    *   $x=9 \\implies y=6$ (OK).\n    *   Next divisor $x=18 \\implies y=3$ (Fail).\n*   **Final Count:** There are exactly $4$ possible values for $x$.",
+            "summary_token_count": 264,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0013515999999071937
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        },
+        {
+          "attempt_index": 1,
+          "thinking_mode": {
+            "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "reasoning_effort": "none"
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "### Established\n*   **Equation:** $x \\cdot y = 54$ with constraints $x \\ge 2$ and $y \\ge 5$.\n*   **Divisors of 54:** $\\{1, 2, 3, 6, 9, 18, 27, 54\\}$.\n*   **Valid Pairs $(x, y)$:**\n    *   $(2, 27)$\n    *   $(3, 18)$\n    *   $(6, 9)$\n    *   $(9, 6)$\n*   **Count:** 4 valid values for $x$.\n\n### Rejected\n*   None.\n\n### Correction\n*   None.\n\n### Next\n*   Finalize answer: The number of possible values for $x$ is 4.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 1250,
+            "completion_tokens": 187,
+            "total_tokens": 1437,
+            "elapsed_seconds": 1.483562900000834,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "### Established\n*   **Equation:** $x \\cdot y = 54$ with constraints $x \\ge 2$ and $y \\ge 5$.\n*   **Divisors of 54:** $\\{1, 2, 3, 6, 9, 18, 27, 54\\}$.\n*   **Valid Pairs $(x, y)$:**\n    *   $(2, 27)$\n    *   $(3, 18)$\n    *   $(6, 9)$\n    *   $(9, 6)$\n*   **Count:** 4 valid values for $x$.\n\n### Rejected\n*   None.\n\n### Correction\n*   None.\n\n### Next\n*   Finalize answer: The number of possible values for $x$ is 4."
+                  }
+                }
+              ],
+              "created": 1795488170,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 187,
+                "prompt_tokens": 1250,
+                "total_tokens": 1437,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1246
+                }
+              },
+              "id": "chatcmpl-C7BqCsHWxsAdVmAF355D77XuRic2lMfH",
+              "timings": {
+                "cache_n": 1246,
+                "prompt_n": 4,
+                "prompt_ms": 33.337,
+                "prompt_per_token_ms": 8.33425,
+                "prompt_per_second": 119.98680145184028,
+                "predicted_n": 187,
+                "predicted_ms": 1446.618,
+                "predicted_per_token_ms": 7.777516129032258,
+                "predicted_per_second": 128.57575393089263
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "### Established\n*   **Equation:** $x \\cdot y = 54$ with constraints $x \\ge 2$ and $y \\ge 5$.\n*   **Divisors of 54:** $\\{1, 2, 3, 6, 9, 18, 27, 54\\}$.\n*   **Valid Pairs $(x, y)$:**\n    *   $(2, 27)$\n    *   $(3, 18)$\n    *   $(6, 9)$\n    *   $(9, 6)$\n*   **Count:** 4 valid values for $x$.\n\n### Rejected\n*   None.\n\n### Correction\n*   None.\n\n### Next\n*   Finalize answer: The number of possible values for $x$ is 4.",
+            "summary_token_count": 186,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.001150699999925564
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": true,
+        "selected_attempt_index": 1,
+        "fallback_attempted": true,
+        "fallback_succeeded": true,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "### Established\n*   **Core Equation:** $x \\cdot y = 54$ where $x, y \\in \\mathbb{Z}^+$.\n*   **Constraints:** $x \\ge 2$ and $y \\ge 5$.\n*   **Derived Bounds:** $x$ must be a divisor of $54$ in the range $[2, 10.8]$.\n*   **Valid Divisors:** $\\{2, 3, 6, 9\\}$.\n\n### Next\n*   **Verification:** Confirm $y \\ge 5$ for each $x \\in \\{2, 3, 6, 9\\}$.\n    *   $x=2 \\implies y=27$ (OK).\n    *   $x=3 \\implies y=18$ (OK).\n    *   $x=6 \\implies y=9$ (OK).\n    *   $x=9 \\implies y=6$ (OK).\n    *   Next divisor $x=18 \\implies y=3$ (Fail).\n*   **Final Count:** There are exactly $4$ possible values for $x$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 1250,
+              "completion_tokens": 265,
+              "total_tokens": 1515,
+              "elapsed_seconds": 2.3567653999998583,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "### Established\n*   **Core Equation:** $x \\cdot y = 54$ where $x, y \\in \\mathbb{Z}^+$.\n*   **Constraints:** $x \\ge 2$ and $y \\ge 5$.\n*   **Derived Bounds:** $x$ must be a divisor of $54$ in the range $[2, 10.8]$.\n*   **Valid Divisors:** $\\{2, 3, 6, 9\\}$.\n\n### Next\n*   **Verification:** Confirm $y \\ge 5$ for each $x \\in \\{2, 3, 6, 9\\}$.\n    *   $x=2 \\implies y=27$ (OK).\n    *   $x=3 \\implies y=18$ (OK).\n    *   $x=6 \\implies y=9$ (OK).\n    *   $x=9 \\implies y=6$ (OK).\n    *   Next divisor $x=18 \\implies y=3$ (Fail).\n*   **Final Count:** There are exactly $4$ possible values for $x$."
+                    }
+                  }
+                ],
+                "created": 1795488169,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 265,
+                  "prompt_tokens": 1250,
+                  "total_tokens": 1515,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-lm9cf8FpjXmZHHBqcGg7P7gICQ858JlA",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 1250,
+                  "prompt_ms": 259.041,
+                  "prompt_per_token_ms": 0.2072328,
+                  "prompt_per_second": 4825.49094544879,
+                  "predicted_n": 265,
+                  "predicted_ms": 2043.838,
+                  "predicted_per_token_ms": 7.741810606060606,
+                  "predicted_per_second": 129.16875016513052
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "### Established\n*   **Core Equation:** $x \\cdot y = 54$ where $x, y \\in \\mathbb{Z}^+$.\n*   **Constraints:** $x \\ge 2$ and $y \\ge 5$.\n*   **Derived Bounds:** $x$ must be a divisor of $54$ in the range $[2, 10.8]$.\n*   **Valid Divisors:** $\\{2, 3, 6, 9\\}$.\n\n### Next\n*   **Verification:** Confirm $y \\ge 5$ for each $x \\in \\{2, 3, 6, 9\\}$.\n    *   $x=2 \\implies y=27$ (OK).\n    *   $x=3 \\implies y=18$ (OK).\n    *   $x=6 \\implies y=9$ (OK).\n    *   $x=9 \\implies y=6$ (OK).\n    *   Next divisor $x=18 \\implies y=3$ (Fail).\n*   **Final Count:** There are exactly $4$ possible values for $x$.",
+              "summary_token_count": 264,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0013515999999071937
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "### Established\n*   **Equation:** $x \\cdot y = 54$ with constraints $x \\ge 2$ and $y \\ge 5$.\n*   **Divisors of 54:** $\\{1, 2, 3, 6, 9, 18, 27, 54\\}$.\n*   **Valid Pairs $(x, y)$:**\n    *   $(2, 27)$\n    *   $(3, 18)$\n    *   $(6, 9)$\n    *   $(9, 6)$\n*   **Count:** 4 valid values for $x$.\n\n### Rejected\n*   None.\n\n### Correction\n*   None.\n\n### Next\n*   Finalize answer: The number of possible values for $x$ is 4.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 1250,
+              "completion_tokens": 187,
+              "total_tokens": 1437,
+              "elapsed_seconds": 1.483562900000834,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "### Established\n*   **Equation:** $x \\cdot y = 54$ with constraints $x \\ge 2$ and $y \\ge 5$.\n*   **Divisors of 54:** $\\{1, 2, 3, 6, 9, 18, 27, 54\\}$.\n*   **Valid Pairs $(x, y)$:**\n    *   $(2, 27)$\n    *   $(3, 18)$\n    *   $(6, 9)$\n    *   $(9, 6)$\n*   **Count:** 4 valid values for $x$.\n\n### Rejected\n*   None.\n\n### Correction\n*   None.\n\n### Next\n*   Finalize answer: The number of possible values for $x$ is 4."
+                    }
+                  }
+                ],
+                "created": 1795488170,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 187,
+                  "prompt_tokens": 1250,
+                  "total_tokens": 1437,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 1246
+                  }
+                },
+                "id": "chatcmpl-C7BqCsHWxsAdVmAF355D77XuRic2lMfH",
+                "timings": {
+                  "cache_n": 1246,
+                  "prompt_n": 4,
+                  "prompt_ms": 33.337,
+                  "prompt_per_token_ms": 8.33425,
+                  "prompt_per_second": 119.98680145184028,
+                  "predicted_n": 187,
+                  "predicted_ms": 1446.618,
+                  "predicted_per_token_ms": 7.777516129032258,
+                  "predicted_per_second": 128.57575393089263
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "### Established\n*   **Equation:** $x \\cdot y = 54$ with constraints $x \\ge 2$ and $y \\ge 5$.\n*   **Divisors of 54:** $\\{1, 2, 3, 6, 9, 18, 27, 54\\}$.\n*   **Valid Pairs $(x, y)$:**\n    *   $(2, 27)$\n    *   $(3, 18)$\n    *   $(6, 9)$\n    *   $(9, 6)$\n*   **Count:** 4 valid values for $x$.\n\n### Rejected\n*   None.\n\n### Correction\n*   None.\n\n### Next\n*   Finalize answer: The number of possible values for $x$ is 4.",
+              "summary_token_count": 186,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.001150699999925564
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 187,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "### Established\n*   **Equation:** $x \\cdot y = 54$ with constraints $x \\ge 2$ and $y \\ge 5$.\n*   **Divisors of 54:** $\\{1, 2, 3, 6, 9, 18, 27, 54\\}$.\n*   **Valid Pairs $(x, y)$:**\n    *   $(2, 27)$\n    *   $(3, 18)$\n    *   $(6, 9)$\n    *   $(9, 6)$\n*   **Count:** 4 valid values for $x$.\n\n### Rejected\n*   None.\n\n### Correction\n*   None.\n\n### Next\n*   Finalize answer: The number of possible values for $x$ is 4."
+          }
+        }
+      ],
+      "created": 1795488170,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 187,
+        "prompt_tokens": 1250,
+        "total_tokens": 1437,
+        "prompt_tokens_details": {
+          "cached_tokens": 1246
+        }
+      },
+      "id": "chatcmpl-C7BqCsHWxsAdVmAF355D77XuRic2lMfH",
+      "timings": {
+        "cache_n": 1246,
+        "prompt_n": 4,
+        "prompt_ms": 33.337,
+        "prompt_per_token_ms": 8.33425,
+        "prompt_per_second": 119.98680145184028,
+        "predicted_n": 187,
+        "predicted_ms": 1446.618,
+        "predicted_per_token_ms": 7.777516129032258,
+        "predicted_per_second": 128.57575393089263
+      }
+    }
+  }
+}

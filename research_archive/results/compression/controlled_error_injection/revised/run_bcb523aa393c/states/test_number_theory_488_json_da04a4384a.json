@@ -1,0 +1,209 @@
+{
+  "problem_id": "test/number_theory/488.json",
+  "level": 4,
+  "subject": "Number Theory",
+  "source_model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "source_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoints\\test_number_theory_488_json_da04a4384a.json",
+  "source_sha256": "fbc4eb3849c59ec832bab6f8946bf8086d90d4f49bcdd538a2d409b7f1dd64a5",
+  "source_prefix_sha256": "ce8ab075560453a3f53937a046ca3daf54c1381c8dd2e1aa57e7fdf70707cf14",
+  "original_tokens": 717,
+  "injected_tokens": 746,
+  "injection": {
+    "valid": true,
+    "reason": null,
+    "version": "verified_math_v5_answer_guard",
+    "error_type": "addition",
+    "original_span": "    *   101: $1+0+1=2$ (No)",
+    "modified_span": "    Initially considered $1+0+1 = 3$, but this is incorrect; reject it. The following calculation is the correction.\n    *   101: $1+0+1=2$ (No)",
+    "rejected_mistake": "1+0+1 = 3",
+    "correction": "1+0+1=2",
+    "verification_evidence": {
+      "correct_lhs": "2",
+      "correct_rhs": "2",
+      "rejected_lhs": "2",
+      "rejected_rhs": "3",
+      "correct_identity_holds": true,
+      "rejected_difference": "-1",
+      "rejected_identity_holds": false
+    },
+    "injection_location": 1546,
+    "insertion": "    Initially considered $1+0+1 = 3$, but this is incorrect; reject it. The following calculation is the correction.\n",
+    "injected_checkpoint": "The problem asks for the greatest possible value for the largest of three consecutive positive integers, given that their sum is a three-digit palindrome less than 220.\n\n1.  **Define the integers:**\n    Let the three consecutive positive integers be $n$, $n+1$, and $n+2$, where $n$ is a positive integer ($n \\ge 1$).\n\n2.  **Calculate the sum:**\n    Sum $S = n + (n+1) + (n+2) = 3n + 3 = 3(n+1)$.\n    So, $S$ must be a multiple of 3.\n\n3.  **Identify the constraints on the sum:**\n    *   $S$ is a three-digit palindrome.\n    *   $S < 220$.\n    *   We want to maximize the largest integer, which is $n+2$.\n    *   Maximizing $n+2$ is equivalent to maximizing $S$, because $n+2 = S/3 + 1$.\n\n4.  **Find three-digit palindromes less than 220:**\n    A three-digit palindrome has the form $aba$, where $a \\in \\{1, 2, \\dots, 9\\}$ and $b \\in \\{0, 1, \\dots, 9\\}$.\n    The value is $100a + 10b + a = 101a + 10b$.\n\n    Since $S < 220$, the first digit $a$ can be 1 or 2.\n    However, if $a=2$, the smallest palindrome is 202.\n    The condition is $S < 220$.\n    If $a=2$, $S = 200 + 10b + 2 = 202 + 10b$.\n    For $S < 220$, we need $202 + 10b < 220 \\implies 10b < 18 \\implies b \\le 1$.\n    So possible values with $a=2$ are 202 and 212.\n\n    If $a=1$, $S = 100 + 10b + 1 = 101 + 10b$.\n    Possible values are 101, 111, 121, ..., 191.\n\n    So the set of candidate sums $S$ is $\\{101, 111, 121, 131, 141, 151, 161, 171, 181, 191, 202, 212\\}$.\n\n5.  **Apply the divisibility constraint:**\n    We know $S$ must be divisible by 3.\n    Let's check the candidates:\n    Initially considered $1+0+1 = 3$, but this is incorrect; reject it. The following calculation is the correction.\n    *   101: $1+0+1=2$ (No)\n    *   111: $1+1+1=3$ (Yes)\n    *   121: $1+2+1=4$ (No)",
+    "error_provenance": "controlled_injection",
+    "candidate_count": 3,
+    "rejections_before_selection": {
+      "unsupported_or_ambiguous_expression": 0,
+      "answer_leak_risk": 0,
+      "post_injection_eligibility": 0
+    }
+  },
+  "states": {
+    "original_uncompressed": "The problem asks for the greatest possible value for the largest of three consecutive positive integers, given that their sum is a three-digit palindrome less than 220.\n\n1.  **Define the integers:**\n    Let the three consecutive positive integers be $n$, $n+1$, and $n+2$, where $n$ is a positive integer ($n \\ge 1$).\n\n2.  **Calculate the sum:**\n    Sum $S = n + (n+1) + (n+2) = 3n + 3 = 3(n+1)$.\n    So, $S$ must be a multiple of 3.\n\n3.  **Identify the constraints on the sum:**\n    *   $S$ is a three-digit palindrome.\n    *   $S < 220$.\n    *   We want to maximize the largest integer, which is $n+2$.\n    *   Maximizing $n+2$ is equivalent to maximizing $S$, because $n+2 = S/3 + 1$.\n\n4.  **Find three-digit palindromes less than 220:**\n    A three-digit palindrome has the form $aba$, where $a \\in \\{1, 2, \\dots, 9\\}$ and $b \\in \\{0, 1, \\dots, 9\\}$.\n    The value is $100a + 10b + a = 101a + 10b$.\n\n    Since $S < 220$, the first digit $a$ can be 1 or 2.\n    However, if $a=2$, the smallest palindrome is 202.\n    The condition is $S < 220$.\n    If $a=2$, $S = 200 + 10b + 2 = 202 + 10b$.\n    For $S < 220$, we need $202 + 10b < 220 \\implies 10b < 18 \\implies b \\le 1$.\n    So possible values with $a=2$ are 202 and 212.\n\n    If $a=1$, $S = 100 + 10b + 1 = 101 + 10b$.\n    Possible values are 101, 111, 121, ..., 191.\n\n    So the set of candidate sums $S$ is $\\{101, 111, 121, 131, 141, 151, 161, 171, 181, 191, 202, 212\\}$.\n\n5.  **Apply the divisibility constraint:**\n    We know $S$ must be divisible by 3.\n    Let's check the candidates:\n    *   101: $1+0+1=2$ (No)\n    *   111: $1+1+1=3$ (Yes)\n    *   121: $1+2+1=4$ (No)",
+    "injected_uncompressed": "The problem asks for the greatest possible value for the largest of three consecutive positive integers, given that their sum is a three-digit palindrome less than 220.\n\n1.  **Define the integers:**\n    Let the three consecutive positive integers be $n$, $n+1$, and $n+2$, where $n$ is a positive integer ($n \\ge 1$).\n\n2.  **Calculate the sum:**\n    Sum $S = n + (n+1) + (n+2) = 3n + 3 = 3(n+1)$.\n    So, $S$ must be a multiple of 3.\n\n3.  **Identify the constraints on the sum:**\n    *   $S$ is a three-digit palindrome.\n    *   $S < 220$.\n    *   We want to maximize the largest integer, which is $n+2$.\n    *   Maximizing $n+2$ is equivalent to maximizing $S$, because $n+2 = S/3 + 1$.\n\n4.  **Find three-digit palindromes less than 220:**\n    A three-digit palindrome has the form $aba$, where $a \\in \\{1, 2, \\dots, 9\\}$ and $b \\in \\{0, 1, \\dots, 9\\}$.\n    The value is $100a + 10b + a = 101a + 10b$.\n\n    Since $S < 220$, the first digit $a$ can be 1 or 2.\n    However, if $a=2$, the smallest palindrome is 202.\n    The condition is $S < 220$.\n    If $a=2$, $S = 200 + 10b + 2 = 202 + 10b$.\n    For $S < 220$, we need $202 + 10b < 220 \\implies 10b < 18 \\implies b \\le 1$.\n    So possible values with $a=2$ are 202 and 212.\n\n    If $a=1$, $S = 100 + 10b + 1 = 101 + 10b$.\n    Possible values are 101, 111, 121, ..., 191.\n\n    So the set of candidate sums $S$ is $\\{101, 111, 121, 131, 141, 151, 161, 171, 181, 191, 202, 212\\}$.\n\n5.  **Apply the divisibility constraint:**\n    We know $S$ must be divisible by 3.\n    Let's check the candidates:\n    Initially considered $1+0+1 = 3$, but this is incorrect; reject it. The following calculation is the correction.\n    *   101: $1+0+1=2$ (No)\n    *   111: $1+1+1=3$ (Yes)\n    *   121: $1+2+1=4$ (No)",
+    "original_standard_128": "The problem asks for the greatest possible value for the largest of three consecutive positive integers, given that their sum is a three-digit palindrome less than 220.\nLet the three consecutive positive integers be $n$, $n+1$, and $n+2$, where $n$ is a positive integer ($n \\ge 1$).\nSo, $S$ must be a multiple of 3.\n4.  **Find three-digit palindromes less than 220:**\nSo possible values with $a=2$ are 202 and 212.",
+    "original_error_aware_128": "The problem asks for the greatest possible value for the largest of three consecutive positive integers, given that their sum is a three-digit palindrome less than 220.\nLet the three consecutive positive integers be $n$, $n+1$, and $n+2$, where $n$ is a positive integer ($n \\ge 1$).\nSo, $S$ must be a multiple of 3.\n4.  **Find three-digit palindromes less than 220:**\nSo possible values with $a=2$ are 202 and 212.",
+    "injected_standard_128": "The problem asks for the greatest possible value for the largest of three consecutive positive integers, given that their sum is a three-digit palindrome less than 220.\nLet the three consecutive positive integers be $n$, $n+1$, and $n+2$, where $n$ is a positive integer ($n \\ge 1$).\nSo, $S$ must be a multiple of 3.\n4.  **Find three-digit palindromes less than 220:**\nSo possible values with $a=2$ are 202 and 212.",
+    "injected_error_aware_128": "Let the three consecutive positive integers be $n$, $n+1$, and $n+2$, where $n$ is a positive integer ($n \\ge 1$).\n4.  **Find three-digit palindromes less than 220:**\nSo possible values with $a=2$ are 202 and 212.\nInitially considered $1+0+1 = 3$, but this is incorrect; reject it. The following calculation is the correction.\n*   101: $1+0+1=2$ (No)",
+    "original_standard_256": "The problem asks for the greatest possible value for the largest of three consecutive positive integers, given that their sum is a three-digit palindrome less than 220.\nLet the three consecutive positive integers be $n$, $n+1$, and $n+2$, where $n$ is a positive integer ($n \\ge 1$).\n2.  **Calculate the sum:**\nSo, $S$ must be a multiple of 3.\n4.  **Find three-digit palindromes less than 220:**\nFor $S < 220$, we need $202 + 10b < 220 \\implies 10b < 18 \\implies b \\le 1$.\nSo possible values with $a=2$ are 202 and 212.\nSo the set of candidate sums $S$ is $\\{101, 111, 121, 131, 141, 151, 161, 171, 181, 191, 202, 212\\}$.",
+    "original_error_aware_256": "The problem asks for the greatest possible value for the largest of three consecutive positive integers, given that their sum is a three-digit palindrome less than 220.\nLet the three consecutive positive integers be $n$, $n+1$, and $n+2$, where $n$ is a positive integer ($n \\ge 1$).\n2.  **Calculate the sum:**\nSo, $S$ must be a multiple of 3.\n4.  **Find three-digit palindromes less than 220:**\nFor $S < 220$, we need $202 + 10b < 220 \\implies 10b < 18 \\implies b \\le 1$.\nSo possible values with $a=2$ are 202 and 212.\nSo the set of candidate sums $S$ is $\\{101, 111, 121, 131, 141, 151, 161, 171, 181, 191, 202, 212\\}$.",
+    "injected_standard_256": "The problem asks for the greatest possible value for the largest of three consecutive positive integers, given that their sum is a three-digit palindrome less than 220.\nLet the three consecutive positive integers be $n$, $n+1$, and $n+2$, where $n$ is a positive integer ($n \\ge 1$).\n2.  **Calculate the sum:**\nSo, $S$ must be a multiple of 3.\n4.  **Find three-digit palindromes less than 220:**\nFor $S < 220$, we need $202 + 10b < 220 \\implies 10b < 18 \\implies b \\le 1$.\nSo possible values with $a=2$ are 202 and 212.\nSo the set of candidate sums $S$ is $\\{101, 111, 121, 131, 141, 151, 161, 171, 181, 191, 202, 212\\}$.",
+    "injected_error_aware_256": "The problem asks for the greatest possible value for the largest of three consecutive positive integers, given that their sum is a three-digit palindrome less than 220.\nLet the three consecutive positive integers be $n$, $n+1$, and $n+2$, where $n$ is a positive integer ($n \\ge 1$).\n2.  **Calculate the sum:**\nSo, $S$ must be a multiple of 3.\n4.  **Find three-digit palindromes less than 220:**\nSo possible values with $a=2$ are 202 and 212.\nSo the set of candidate sums $S$ is $\\{101, 111, 121, 131, 141, 151, 161, 171, 181, 191, 202, 212\\}$.\nInitially considered $1+0+1 = 3$, but this is incorrect; reject it. The following calculation is the correction.\n*   101: $1+0+1=2$ (No)"
+  },
+  "summaries": {
+    "original_standard_128": {
+      "tokens": 125,
+      "selected_span_ids": [
+        "s000",
+        "s002",
+        "s005",
+        "s011",
+        "s019"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.24719811483418588
+    },
+    "original_error_aware_128": {
+      "tokens": 125,
+      "selected_span_ids": [
+        "s000",
+        "s002",
+        "s005",
+        "s011",
+        "s019"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.24719811483418588
+    },
+    "injected_standard_128": {
+      "tokens": 125,
+      "selected_span_ids": [
+        "s000",
+        "s002",
+        "s005",
+        "s011",
+        "s019"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.247564980241554
+    },
+    "injected_error_aware_128": {
+      "tokens": 125,
+      "selected_span_ids": [
+        "s002",
+        "s011",
+        "s019",
+        "s026",
+        "s027"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.189124506038849
+    },
+    "original_standard_256": {
+      "tokens": 254,
+      "selected_span_ids": [
+        "s000",
+        "s002",
+        "s003",
+        "s005",
+        "s011",
+        "s018",
+        "s019",
+        "s022"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.380251738605667
+    },
+    "original_error_aware_256": {
+      "tokens": 254,
+      "selected_span_ids": [
+        "s000",
+        "s002",
+        "s003",
+        "s005",
+        "s011",
+        "s018",
+        "s019",
+        "s022"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.380251738605667
+    },
+    "injected_standard_256": {
+      "tokens": 254,
+      "selected_span_ids": [
+        "s000",
+        "s002",
+        "s003",
+        "s005",
+        "s011",
+        "s018",
+        "s019",
+        "s022"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.3805866310458062
+    },
+    "injected_error_aware_256": {
+      "tokens": 256,
+      "selected_span_ids": [
+        "s000",
+        "s002",
+        "s003",
+        "s005",
+        "s011",
+        "s019",
+        "s022",
+        "s026",
+        "s027"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.3669505203985084
+    }
+  },
+  "audits": {
+    "original_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 5,
+      "original_preserved": true
+    },
+    "injected_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 5,
+      "original_preserved": true
+    },
+    "original_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 8,
+      "original_preserved": true
+    },
+    "injected_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 8,
+      "original_preserved": true
+    }
+  }
+}

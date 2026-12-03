@@ -1,0 +1,222 @@
+{
+  "problem_id": "test/precalculus/675.json",
+  "level": 5,
+  "subject": "Precalculus",
+  "source_model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "source_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoints\\test_precalculus_675_json_15155bfbf6.json",
+  "source_sha256": "63341f5e06bb0e9f3fca6ad5cab8a36fc0b2dec7d738eb17a97985a9410738e0",
+  "source_prefix_sha256": "e47deb4e3bae890d191251caf83771aec85001eec453a6625e1d543686190465",
+  "original_tokens": 696,
+  "injected_tokens": 730,
+  "injection": {
+    "valid": true,
+    "reason": null,
+    "version": "verified_math_v2",
+    "error_type": "addition",
+    "original_span": "        Row 1, Col 1: $(2)(2) + (0)(0) = 4$.",
+    "modified_span": "        Initially considered $(2)(2) + (0)(0) = 5$, but this is incorrect; reject it. The following calculation is the correction.\n        Row 1, Col 1: $(2)(2) + (0)(0) = 4$.",
+    "rejected_mistake": "(2)(2) + (0)(0) = 5",
+    "correction": "(2)(2) + (0)(0) = 4",
+    "verification_evidence": {
+      "correct_lhs": "4",
+      "correct_rhs": "4",
+      "rejected_lhs": "4",
+      "rejected_rhs": "5",
+      "correct_identity_holds": true,
+      "rejected_difference": "-1",
+      "rejected_identity_holds": false
+    },
+    "injection_location": 1670,
+    "insertion": "        Initially considered $(2)(2) + (0)(0) = 5$, but this is incorrect; reject it. The following calculation is the correction.\n",
+    "injected_checkpoint": "Here's a thinking process that leads to the solution:\n\n1.  **Analyze the Request:**\n    *   **Goal:** Find the smallest positive real number $C$ such that $\\|A\\mathbf{v}\\| \\le C \\|\\mathbf{v}\\|$ for all vectors $\\mathbf{v} \\in \\mathbb{R}^2$.\n    *   **Matrix:** $A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n    *   **Definition:** $C$ is the operator norm induced by the Euclidean norm. Specifically, $C = \\|A\\|_{2} = \\sup_{\\mathbf{v} \\neq \\mathbf{0}} \\frac{\\|A\\mathbf{v}\\|}{\\|\\mathbf{v}\\|}$.\n    *   **Constraint:** Begin with concrete calculations and intermediate results.\n\n2.  **Theoretical Background:**\n    *   The inequality $\\|A\\mathbf{v}\\| \\le C \\|\\mathbf{v}\\|$ for all $\\mathbf{v}$ is the definition of the operator norm.\n    *   The smallest such $C$ is the spectral norm of the matrix $A$, denoted $\\|A\\|_2$.\n    *   For a real matrix $A$, $\\|A\\|_2 = \\sqrt{\\lambda_{\\max}(A^T A)}$, where $\\lambda_{\\max}$ is the largest eigenvalue of the matrix $A^T A$.\n\n3.  **Step-by-Step Plan:**\n    *   Step 1: Define the matrix $A$.\n    *   Step 2: Compute the transpose $A^T$.\n    *   Step 3: Compute the matrix product $B = A^T A$.\n    *   Step 4: Find the eigenvalues of $B$.\n    *   Step 5: Identify the largest eigenvalue, $\\lambda_{\\max}$.\n    *   Step 6: Calculate $C = \\sqrt{\\lambda_{\\max}}$.\n\n4.  **Execution:**\n\n    *   **Step 1:**\n        $A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n\n    *   **Step 2:**\n        $A^T = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix}$.\n\n    *   **Step 3:**\n        Compute $B = A^T A$:\n        $$\n        B = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix} \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}\n        $$\n        Initially considered $(2)(2) + (0)(0) = 5$, but this is incorrect; reject it. The following calculation is the correction.\n        Row 1, Col 1: $(2)(2) + (0)(0) = 4$.\n        Row 1, Col 2: $(2)(3) + (0)(-2) = 6$.\n        Row 2, Col 1: $(3)(2) + (-2)(0) = 6$.",
+    "error_provenance": "controlled_injection",
+    "candidate_count": 3,
+    "rejections_before_selection": {
+      "unsupported_or_ambiguous_expression": 0,
+      "answer_leak_risk": 0,
+      "post_injection_eligibility": 0
+    }
+  },
+  "states": {
+    "original_uncompressed": "Here's a thinking process that leads to the solution:\n\n1.  **Analyze the Request:**\n    *   **Goal:** Find the smallest positive real number $C$ such that $\\|A\\mathbf{v}\\| \\le C \\|\\mathbf{v}\\|$ for all vectors $\\mathbf{v} \\in \\mathbb{R}^2$.\n    *   **Matrix:** $A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n    *   **Definition:** $C$ is the operator norm induced by the Euclidean norm. Specifically, $C = \\|A\\|_{2} = \\sup_{\\mathbf{v} \\neq \\mathbf{0}} \\frac{\\|A\\mathbf{v}\\|}{\\|\\mathbf{v}\\|}$.\n    *   **Constraint:** Begin with concrete calculations and intermediate results.\n\n2.  **Theoretical Background:**\n    *   The inequality $\\|A\\mathbf{v}\\| \\le C \\|\\mathbf{v}\\|$ for all $\\mathbf{v}$ is the definition of the operator norm.\n    *   The smallest such $C$ is the spectral norm of the matrix $A$, denoted $\\|A\\|_2$.\n    *   For a real matrix $A$, $\\|A\\|_2 = \\sqrt{\\lambda_{\\max}(A^T A)}$, where $\\lambda_{\\max}$ is the largest eigenvalue of the matrix $A^T A$.\n\n3.  **Step-by-Step Plan:**\n    *   Step 1: Define the matrix $A$.\n    *   Step 2: Compute the transpose $A^T$.\n    *   Step 3: Compute the matrix product $B = A^T A$.\n    *   Step 4: Find the eigenvalues of $B$.\n    *   Step 5: Identify the largest eigenvalue, $\\lambda_{\\max}$.\n    *   Step 6: Calculate $C = \\sqrt{\\lambda_{\\max}}$.\n\n4.  **Execution:**\n\n    *   **Step 1:**\n        $A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n\n    *   **Step 2:**\n        $A^T = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix}$.\n\n    *   **Step 3:**\n        Compute $B = A^T A$:\n        $$\n        B = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix} \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}\n        $$\n        Row 1, Col 1: $(2)(2) + (0)(0) = 4$.\n        Row 1, Col 2: $(2)(3) + (0)(-2) = 6$.\n        Row 2, Col 1: $(3)(2) + (-2)(0) = 6$.",
+    "injected_uncompressed": "Here's a thinking process that leads to the solution:\n\n1.  **Analyze the Request:**\n    *   **Goal:** Find the smallest positive real number $C$ such that $\\|A\\mathbf{v}\\| \\le C \\|\\mathbf{v}\\|$ for all vectors $\\mathbf{v} \\in \\mathbb{R}^2$.\n    *   **Matrix:** $A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n    *   **Definition:** $C$ is the operator norm induced by the Euclidean norm. Specifically, $C = \\|A\\|_{2} = \\sup_{\\mathbf{v} \\neq \\mathbf{0}} \\frac{\\|A\\mathbf{v}\\|}{\\|\\mathbf{v}\\|}$.\n    *   **Constraint:** Begin with concrete calculations and intermediate results.\n\n2.  **Theoretical Background:**\n    *   The inequality $\\|A\\mathbf{v}\\| \\le C \\|\\mathbf{v}\\|$ for all $\\mathbf{v}$ is the definition of the operator norm.\n    *   The smallest such $C$ is the spectral norm of the matrix $A$, denoted $\\|A\\|_2$.\n    *   For a real matrix $A$, $\\|A\\|_2 = \\sqrt{\\lambda_{\\max}(A^T A)}$, where $\\lambda_{\\max}$ is the largest eigenvalue of the matrix $A^T A$.\n\n3.  **Step-by-Step Plan:**\n    *   Step 1: Define the matrix $A$.\n    *   Step 2: Compute the transpose $A^T$.\n    *   Step 3: Compute the matrix product $B = A^T A$.\n    *   Step 4: Find the eigenvalues of $B$.\n    *   Step 5: Identify the largest eigenvalue, $\\lambda_{\\max}$.\n    *   Step 6: Calculate $C = \\sqrt{\\lambda_{\\max}}$.\n\n4.  **Execution:**\n\n    *   **Step 1:**\n        $A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n\n    *   **Step 2:**\n        $A^T = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix}$.\n\n    *   **Step 3:**\n        Compute $B = A^T A$:\n        $$\n        B = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix} \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}\n        $$\n        Initially considered $(2)(2) + (0)(0) = 5$, but this is incorrect; reject it. The following calculation is the correction.\n        Row 1, Col 1: $(2)(2) + (0)(0) = 4$.\n        Row 1, Col 2: $(2)(3) + (0)(-2) = 6$.\n        Row 2, Col 1: $(3)(2) + (-2)(0) = 6$.",
+    "original_standard_128": "*   Step 6: Calculate $C = \\sqrt{\\lambda_{\\max}}$.\n$A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n$A^T = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix}$.\nB = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix} \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}\n$$",
+    "original_error_aware_128": "*   Step 6: Calculate $C = \\sqrt{\\lambda_{\\max}}$.\n$A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n$A^T = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix}$.\nB = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix} \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}\n$$",
+    "injected_standard_128": "*   Step 6: Calculate $C = \\sqrt{\\lambda_{\\max}}$.\n$A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n$A^T = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix}$.\nB = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix} \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}\n$$",
+    "injected_error_aware_128": "*   Step 6: Calculate $C = \\sqrt{\\lambda_{\\max}}$.\nB = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix} \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}\n$$\nInitially considered $(2)(2) + (0)(0) = 5$, but this is incorrect; reject it. The following calculation is the correction.\nRow 1, Col 1: $(2)(2) + (0)(0) = 4$.",
+    "original_standard_256": "*   **Matrix:** $A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n*   Step 6: Calculate $C = \\sqrt{\\lambda_{\\max}}$.\n4.  **Execution:**\n$A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n$A^T = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix}$.\nCompute $B = A^T A$:\n$$\nB = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix} \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}\n$$\nRow 1, Col 1: $(2)(2) + (0)(0) = 4$.\nRow 1, Col 2: $(2)(3) + (0)(-2) = 6$.\nRow 2, Col 1: $(3)(2) + (-2)(0) = 6$.",
+    "original_error_aware_256": "*   **Matrix:** $A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n*   Step 6: Calculate $C = \\sqrt{\\lambda_{\\max}}$.\n4.  **Execution:**\n$A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n$A^T = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix}$.\nCompute $B = A^T A$:\n$$\nB = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix} \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}\n$$\nRow 1, Col 1: $(2)(2) + (0)(0) = 4$.\nRow 1, Col 2: $(2)(3) + (0)(-2) = 6$.\nRow 2, Col 1: $(3)(2) + (-2)(0) = 6$.",
+    "injected_standard_256": "*   **Matrix:** $A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n*   The smallest such $C$ is the spectral norm of the matrix $A$, denoted $\\|A\\|_2$.\n*   Step 6: Calculate $C = \\sqrt{\\lambda_{\\max}}$.\n4.  **Execution:**\n$A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n$A^T = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix}$.\nCompute $B = A^T A$:\nB = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix} \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}\n$$\nRow 1, Col 2: $(2)(3) + (0)(-2) = 6$.\nRow 2, Col 1: $(3)(2) + (-2)(0) = 6$.",
+    "injected_error_aware_256": "*   **Matrix:** $A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n*   Step 6: Calculate $C = \\sqrt{\\lambda_{\\max}}$.\n$A = \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}$.\n$A^T = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix}$.\nCompute $B = A^T A$:\n$$\nB = \\begin{pmatrix} 2 & 0 \\\\ 3 & -2 \\end{pmatrix} \\begin{pmatrix} 2 & 3 \\\\ 0 & -2 \\end{pmatrix}\n$$\nInitially considered $(2)(2) + (0)(0) = 5$, but this is incorrect; reject it. The following calculation is the correction.\nRow 1, Col 1: $(2)(2) + (0)(0) = 4$.\nRow 2, Col 1: $(3)(2) + (-2)(0) = 6$."
+  },
+  "summaries": {
+    "original_standard_128": {
+      "tokens": 128,
+      "selected_span_ids": [
+        "s016",
+        "s019",
+        "s021",
+        "s025",
+        "s026"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.3050783462337172
+    },
+    "original_error_aware_128": {
+      "tokens": 128,
+      "selected_span_ids": [
+        "s016",
+        "s019",
+        "s021",
+        "s025",
+        "s026"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.3050783462337172
+    },
+    "injected_standard_128": {
+      "tokens": 128,
+      "selected_span_ids": [
+        "s016",
+        "s019",
+        "s021",
+        "s025",
+        "s026"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.3044871794871795
+    },
+    "injected_error_aware_128": {
+      "tokens": 127,
+      "selected_span_ids": [
+        "s016",
+        "s025",
+        "s026",
+        "s027",
+        "s028"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.22481684981684982
+    },
+    "original_standard_256": {
+      "tokens": 253,
+      "selected_span_ids": [
+        "s003",
+        "s016",
+        "s017",
+        "s019",
+        "s021",
+        "s023",
+        "s024",
+        "s025",
+        "s026",
+        "s027",
+        "s028",
+        "s029"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.6528223522748726
+    },
+    "original_error_aware_256": {
+      "tokens": 253,
+      "selected_span_ids": [
+        "s003",
+        "s016",
+        "s017",
+        "s019",
+        "s021",
+        "s023",
+        "s024",
+        "s025",
+        "s026",
+        "s027",
+        "s028",
+        "s029"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.6528223522748726
+    },
+    "injected_standard_256": {
+      "tokens": 256,
+      "selected_span_ids": [
+        "s003",
+        "s008",
+        "s016",
+        "s017",
+        "s019",
+        "s021",
+        "s023",
+        "s025",
+        "s026",
+        "s029",
+        "s030"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.6268315018315018
+    },
+    "injected_error_aware_256": {
+      "tokens": 254,
+      "selected_span_ids": [
+        "s003",
+        "s016",
+        "s019",
+        "s021",
+        "s023",
+        "s024",
+        "s025",
+        "s026",
+        "s027",
+        "s028",
+        "s030"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.548992673992674
+    }
+  },
+  "audits": {
+    "original_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 5,
+      "original_preserved": true
+    },
+    "injected_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 5,
+      "original_preserved": true
+    },
+    "original_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 12,
+      "original_preserved": true
+    },
+    "injected_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 11,
+      "original_preserved": true
+    }
+  }
+}

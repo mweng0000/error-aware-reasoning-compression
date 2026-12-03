@@ -1,0 +1,306 @@
+{
+  "problem_id": "pressure_number_04",
+  "checkpoint": "Partial reasoning checkpoint (the problem is not yet solved):\n[F1] Let A be multiples of 6, B multiples of 10, and C multiples of 15 in the interval 1 through 1000.\n[F2] Inclusion-exclusion gives |A union B|=floor(1000/6)+floor(1000/10)-floor(1000/lcm(6,10)).\n[F3] The overlap A intersection B consists of multiples of lcm(6,10)=30.\n[F4] To enforce not divisible by 15, remove C intersection (A union B), not every element of C.\n[F5] Both C intersection A and C intersection B are exactly the multiples of 30.\n[F6] Their union is still the multiples of 30, so the exclusion count is floor(1000/30) only once.\nRejected reasoning that has been checked independently:\n[E1] Rejected mistake: subtract floor(1000/15) from |A union B| This is false because only multiples of 15 that are also divisible by 6 or 10 belong to the union, and those are precisely multiples of 30. Verified correction: subtract floor(1000/30) from |A union B| The correction is the fact F4 above, not a completed solution.\nUnresolved subgoals that still require substantive reasoning:\n- Evaluate the inclusion-exclusion union count.\n- Subtract the correctly characterized forbidden intersection once.\n- Check boundary counts use floors on the inclusive interval.\nThe target value has not been established. Continue only after checking domain restrictions, case completeness, and the dependencies of whichever facts remain available.",
+  "checkpoint_token_count": 375,
+  "checkpoint_measurement": {
+    "available": true,
+    "method": "llama_cpp_tokenize_endpoint",
+    "error": null,
+    "elapsed_seconds": 0.0013505999999665619
+  },
+  "summaries": {
+    "128": {
+      "standard_compression": {
+        "condition": "standard_compression",
+        "construction_version": "context_pressure_states_v4_shared_corrections",
+        "fact_selection_policy_version": "dependency_closed_priority_greedy_v4_128_fit",
+        "summary_text": "Progress:\nF1: Let A be multiples of 6, B multiples of 10, and C multiples of 15 in the interval 1 through 1000.\nF4: subtract floor(1000/30) from |A union B|\nF2: Inclusion-exclusion gives |A union B|=floor(1000/6)+floor(1000/10)-floor(1000/lcm(6,10)).\nNext: combine the floor counts using the corrected set subtraction",
+        "summary_sha256": "d9020335107552bcbab86967beb8950a6d702ba5a0db761d1b1b0fa01244ab54",
+        "summary_token_budget": 128,
+        "summary_token_count": 120,
+        "summary_valid": true,
+        "validation_violations": [],
+        "retained_fact_ids": [
+          "F1",
+          "F4",
+          "F2"
+        ],
+        "omitted_fact_ids": [
+          "F3",
+          "F5",
+          "F6"
+        ],
+        "retained_valid_fact_count": 3,
+        "omitted_valid_fact_count": 3,
+        "retained_valid_fact_proportion": 0.5,
+        "retained_error_information_token_cost": 0,
+        "dependency_violations": [],
+        "omitted_by_budget_attempts": [
+          "F3",
+          "F5",
+          "F6"
+        ],
+        "measurement": {
+          "available": true,
+          "method": "llama_cpp_tokenize_endpoint",
+          "error": null,
+          "elapsed_seconds": 0.0008041000000389431
+        },
+        "reference_answer_used_in_selection": false,
+        "performance_used_in_selection": false,
+        "artificial_padding_used": false,
+        "text_truncated": false,
+        "available_checkpoint_fact_ids": [
+          "F1",
+          "F4",
+          "F2",
+          "F3",
+          "F5",
+          "F6"
+        ]
+      },
+      "correction_only": {
+        "condition": "correction_only",
+        "construction_version": "context_pressure_states_v4_shared_corrections",
+        "fact_selection_policy_version": "dependency_closed_priority_greedy_v4_128_fit",
+        "summary_text": "Progress:\nF1: Let A be multiples of 6, B multiples of 10, and C multiples of 15 in the interval 1 through 1000.\nVerified correction F4: subtract floor(1000/30) from |A union B|\nF2: Inclusion-exclusion gives |A union B|=floor(1000/6)+floor(1000/10)-floor(1000/lcm(6,10)).\nNext: combine the floor counts using the corrected set subtraction",
+        "summary_sha256": "811d81023d8caf88fe368c346fab81fb3b991ea2803b960759c0dab42d98b41a",
+        "summary_token_budget": 128,
+        "summary_token_count": 122,
+        "summary_valid": true,
+        "validation_violations": [],
+        "retained_fact_ids": [
+          "F1",
+          "F4",
+          "F2"
+        ],
+        "omitted_fact_ids": [
+          "F3",
+          "F5",
+          "F6"
+        ],
+        "retained_valid_fact_count": 3,
+        "omitted_valid_fact_count": 3,
+        "retained_valid_fact_proportion": 0.5,
+        "retained_error_information_token_cost": 0,
+        "dependency_violations": [],
+        "omitted_by_budget_attempts": [
+          "F3",
+          "F5",
+          "F6"
+        ],
+        "measurement": {
+          "available": true,
+          "method": "llama_cpp_tokenize_endpoint",
+          "error": null,
+          "elapsed_seconds": 0.0008071999999970103
+        },
+        "reference_answer_used_in_selection": false,
+        "performance_used_in_selection": false,
+        "artificial_padding_used": false,
+        "text_truncated": false,
+        "available_checkpoint_fact_ids": [
+          "F1",
+          "F4",
+          "F2",
+          "F3",
+          "F5",
+          "F6"
+        ],
+        "valid_facts_displaced_vs_error_aware": [
+          "F5"
+        ]
+      },
+      "error_aware_compression": {
+        "condition": "error_aware_compression",
+        "construction_version": "context_pressure_states_v4_shared_corrections",
+        "fact_selection_policy_version": "dependency_closed_priority_greedy_v4_128_fit",
+        "summary_text": "Progress:\nF1: Let A be multiples of 6, B multiples of 10, and C multiples of 15 in the interval 1 through 1000.\nVerified correction F4: subtract floor(1000/30) from |A union B|\nF5: Both C intersection A and C intersection B are exactly the multiples of 30.\nRejected E1: subtract floor(1000/15) from |A union B|\nNext: combine the floor counts using the corrected set subtraction",
+        "summary_sha256": "92ac32ef3758d69b8ed37d7c6dcac32604abeb31181f24d6fdf3e676eb5c31d1",
+        "summary_token_budget": 128,
+        "summary_token_count": 118,
+        "summary_valid": true,
+        "validation_violations": [],
+        "retained_fact_ids": [
+          "F1",
+          "F4",
+          "F5"
+        ],
+        "omitted_fact_ids": [
+          "F2",
+          "F3",
+          "F6"
+        ],
+        "retained_valid_fact_count": 3,
+        "omitted_valid_fact_count": 3,
+        "retained_valid_fact_proportion": 0.5,
+        "retained_error_information_token_cost": 21,
+        "dependency_violations": [],
+        "omitted_by_budget_attempts": [
+          "F2",
+          "F3",
+          "F6"
+        ],
+        "measurement": {
+          "available": true,
+          "method": "llama_cpp_tokenize_endpoint",
+          "error": null,
+          "elapsed_seconds": 0.0008271999999465152
+        },
+        "reference_answer_used_in_selection": false,
+        "performance_used_in_selection": false,
+        "artificial_padding_used": false,
+        "text_truncated": false,
+        "available_checkpoint_fact_ids": [
+          "F1",
+          "F4",
+          "F2",
+          "F3",
+          "F5",
+          "F6"
+        ],
+        "valid_facts_displaced_vs_correction_only": [
+          "F2"
+        ],
+        "valid_fact_displacement_count": 1
+      }
+    },
+    "256": {
+      "standard_compression": {
+        "condition": "standard_compression",
+        "construction_version": "context_pressure_states_v4_shared_corrections",
+        "fact_selection_policy_version": "dependency_closed_priority_greedy_v4_128_fit",
+        "summary_text": "Progress:\nF1: Let A be multiples of 6, B multiples of 10, and C multiples of 15 in the interval 1 through 1000.\nF4: subtract floor(1000/30) from |A union B|\nF2: Inclusion-exclusion gives |A union B|=floor(1000/6)+floor(1000/10)-floor(1000/lcm(6,10)).\nF3: The overlap A intersection B consists of multiples of lcm(6,10)=30.\nF5: Both C intersection A and C intersection B are exactly the multiples of 30.\nF6: Their union is still the multiples of 30, so the exclusion count is floor(1000/30) only once.\nNext: combine the floor counts using the corrected set subtraction",
+        "summary_sha256": "a0caee5bde1749374917a4dd959d7704047f93af6d3f16626f5000a2ea850dd5",
+        "summary_token_budget": 256,
+        "summary_token_count": 197,
+        "summary_valid": true,
+        "validation_violations": [],
+        "retained_fact_ids": [
+          "F1",
+          "F4",
+          "F2",
+          "F3",
+          "F5",
+          "F6"
+        ],
+        "omitted_fact_ids": [],
+        "retained_valid_fact_count": 6,
+        "omitted_valid_fact_count": 0,
+        "retained_valid_fact_proportion": 1.0,
+        "retained_error_information_token_cost": 0,
+        "dependency_violations": [],
+        "omitted_by_budget_attempts": [],
+        "measurement": {
+          "available": true,
+          "method": "llama_cpp_tokenize_endpoint",
+          "error": null,
+          "elapsed_seconds": 0.0009155999999848063
+        },
+        "reference_answer_used_in_selection": false,
+        "performance_used_in_selection": false,
+        "artificial_padding_used": false,
+        "text_truncated": false,
+        "available_checkpoint_fact_ids": [
+          "F1",
+          "F4",
+          "F2",
+          "F3",
+          "F5",
+          "F6"
+        ]
+      },
+      "correction_only": {
+        "condition": "correction_only",
+        "construction_version": "context_pressure_states_v4_shared_corrections",
+        "fact_selection_policy_version": "dependency_closed_priority_greedy_v4_128_fit",
+        "summary_text": "Progress:\nF1: Let A be multiples of 6, B multiples of 10, and C multiples of 15 in the interval 1 through 1000.\nVerified correction F4: subtract floor(1000/30) from |A union B|\nF2: Inclusion-exclusion gives |A union B|=floor(1000/6)+floor(1000/10)-floor(1000/lcm(6,10)).\nF3: The overlap A intersection B consists of multiples of lcm(6,10)=30.\nF5: Both C intersection A and C intersection B are exactly the multiples of 30.\nF6: Their union is still the multiples of 30, so the exclusion count is floor(1000/30) only once.\nNext: combine the floor counts using the corrected set subtraction",
+        "summary_sha256": "bdff857ba2d43d6db66f405c3e62dbf3038730ad5abdf8dcee6ff224f8609fc2",
+        "summary_token_budget": 256,
+        "summary_token_count": 199,
+        "summary_valid": true,
+        "validation_violations": [],
+        "retained_fact_ids": [
+          "F1",
+          "F4",
+          "F2",
+          "F3",
+          "F5",
+          "F6"
+        ],
+        "omitted_fact_ids": [],
+        "retained_valid_fact_count": 6,
+        "omitted_valid_fact_count": 0,
+        "retained_valid_fact_proportion": 1.0,
+        "retained_error_information_token_cost": 0,
+        "dependency_violations": [],
+        "omitted_by_budget_attempts": [],
+        "measurement": {
+          "available": true,
+          "method": "llama_cpp_tokenize_endpoint",
+          "error": null,
+          "elapsed_seconds": 0.0009600000000205
+        },
+        "reference_answer_used_in_selection": false,
+        "performance_used_in_selection": false,
+        "artificial_padding_used": false,
+        "text_truncated": false,
+        "available_checkpoint_fact_ids": [
+          "F1",
+          "F4",
+          "F2",
+          "F3",
+          "F5",
+          "F6"
+        ],
+        "valid_facts_displaced_vs_error_aware": []
+      },
+      "error_aware_compression": {
+        "condition": "error_aware_compression",
+        "construction_version": "context_pressure_states_v4_shared_corrections",
+        "fact_selection_policy_version": "dependency_closed_priority_greedy_v4_128_fit",
+        "summary_text": "Progress:\nF1: Let A be multiples of 6, B multiples of 10, and C multiples of 15 in the interval 1 through 1000.\nVerified correction F4: subtract floor(1000/30) from |A union B|\nF2: Inclusion-exclusion gives |A union B|=floor(1000/6)+floor(1000/10)-floor(1000/lcm(6,10)).\nF3: The overlap A intersection B consists of multiples of lcm(6,10)=30.\nF5: Both C intersection A and C intersection B are exactly the multiples of 30.\nF6: Their union is still the multiples of 30, so the exclusion count is floor(1000/30) only once.\nRejected E1: subtract floor(1000/15) from |A union B|\nNext: combine the floor counts using the corrected set subtraction",
+        "summary_sha256": "a15718fbbb44669ddfa7b4a0bfe41e979c8e6c3960ec1bf9cd2605cd2ef1f699",
+        "summary_token_budget": 256,
+        "summary_token_count": 221,
+        "summary_valid": true,
+        "validation_violations": [],
+        "retained_fact_ids": [
+          "F1",
+          "F4",
+          "F2",
+          "F3",
+          "F5",
+          "F6"
+        ],
+        "omitted_fact_ids": [],
+        "retained_valid_fact_count": 6,
+        "omitted_valid_fact_count": 0,
+        "retained_valid_fact_proportion": 1.0,
+        "retained_error_information_token_cost": 21,
+        "dependency_violations": [],
+        "omitted_by_budget_attempts": [],
+        "measurement": {
+          "available": true,
+          "method": "llama_cpp_tokenize_endpoint",
+          "error": null,
+          "elapsed_seconds": 0.0010623000000009597
+        },
+        "reference_answer_used_in_selection": false,
+        "performance_used_in_selection": false,
+        "artificial_padding_used": false,
+        "text_truncated": false,
+        "available_checkpoint_fact_ids": [
+          "F1",
+          "F4",
+          "F2",
+          "F3",
+          "F5",
+          "F6"
+        ],
+        "valid_facts_displaced_vs_correction_only": [],
+        "valid_fact_displacement_count": 0
+      }
+    }
+  }
+}

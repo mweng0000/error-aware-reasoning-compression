@@ -1,0 +1,662 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/intermediate_algebra/1279.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T04:25:23.492875+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "standard",
+    "summary_source_fingerprint": "d524d4d6a81fca756e84efaecbcee937a5cb9799143ac1488da5fb7958bd1ab5",
+    "prompt_version": "standard_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: standard_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical results, important intermediate calculations, useful conclusions, the current approach, and unresolved next steps. Do not deliberately preserve rejected approaches, false starts, or mistakes. Return only the summary, with no commentary about the summarization task.\n\nOriginal problem:\nFind the sum of all complex solutions of the equation\n\\[\\frac{1}{x^2 - 1} + \\frac{2}{x^2 - 2} + \\frac{3}{x^2 - 3} + \\frac{4}{x^2 - 4} = 2010x - 4.\\]\n\nShared reasoning checkpoint:\nThe user wants me to solve a specific mathematics problem.\n\n**Problem Statement:**\nFind the sum of all complex solutions of the equation\n\\[\\frac{1}{x^2 - 1} + \\frac{2}{x^2 - 2} + \\frac{3}{x^2 - 3} + \\frac{4}{x^2 - 4} = 2010x - 4.\\]\n\n**Plan:**\n1.  **Analyze the structure of the equation:**\n    The equation involves terms of the form $\\frac{k}{x^2 - k}$ for $k=1, 2, 3, 4$.\n    The right hand side is a linear polynomial $2010x - 4$.\n    The domain excludes $x^2 = k$, so $x \\neq \\pm 1, \\pm \\sqrt{2}, \\pm \\sqrt{3}, \\pm 2$.\n\n2.  **Simplify the left hand side (LHS):**\n    Let's define $f(x) = \\sum_{k=1}^4 \\frac{k}{x^2 - k}$.\n    We want to solve $f(x) = 2010x - 4$.\n\n    Let's try to rewrite the terms.\n    $\\frac{k}{x^2 - k} = \\frac{k - (x^2 - k) + x^2}{x^2 - k}$? No.\n    $\\frac{k}{x^2 - k} = \\frac{k - x^2 + x^2}{x^2 - k} = \\frac{-(x^2 - k) + x^2}{x^2 - k} = -1 + \\frac{x^2}{x^2 - k}$.\n    So, $f(x) = \\sum_{k=1}^4 \\left( -1 + \\frac{x^2}{x^2 - k} \\right) = -4 + x^2 \\sum_{k=1}^4 \\frac{1}{x^2 - k}$.\n\n    This looks promising. Let $y = x^2$.\n    The equation becomes:\n    $-4 + y \\sum_{k=1}^4 \\frac{1}{y - k} = 2010x - 4$.\n    $y \\sum_{k=1}^4 \\frac{1}{y - k} = 2010x$.\n    Substitute back $y = x^2$:\n    $x^2 \\sum_{k=1}^4 \\frac{1}{x^2 - k} = 2010x$.\n\n3.  **Analyze the equation:**\n    $x^2 \\left( \\frac{1}{x^2 - 1} + \\frac{1}{x^2 - 2} + \\frac{1}{x^2 - 3} + \\frac{1}{x^2 - 4} \\right) = 2010x$.\n\n    We can rearrange this.\n    If $x = 0$, LHS = 0, RHS = 0. So $x=0$ is a solution.\n    Check domain: $x^2 - k \\neq 0$. For $x=0$, denominators are $-1, -2, -3, -4$, all non-zero.\n    So $x=0$ is a valid solution.\n\n    Divide by $x$ (assuming $x \\neq 0$):\n    $x \\left( \\frac{1}{x^2 - 1} + \\frac{1}{x^2 - 2} + \\frac{1}{x^2 - 3} + \\frac{1}{x^2 - 4} \\right) = 2010$.\n\n    Let $P(x) = \\frac{1}{x^2 - 1} + \\frac{1}{x^2 - 2} + \\frac{1}{x^2 - 3} + \\frac{1}{x^2 - 4}$.\n    We are looking for roots of $x P(x) = 2010$.\n\n    Let's combine the fractions on the left.\n    $P(x) = \\frac{1}{x^2 - 1} + \\frac{1}{x^2 - 2} + \\frac{1}{x^2 - 3} + \\frac{1}{x^2 - 4}$.\n    Common denominator is $(x^2-1)(x^2-2)(x^2-3)(x^2-4)$.\n    Let $u = x^2$.\n    $P(x) = \\frac{1}{u-1} + \\frac{1}{u-2} + \\frac{1}{u-3} + \\frac{1}{u-4}$.\n    $P(x) = \\frac{1}{u-1} + \\frac{1}{u-2} + \\frac{1}{u-3} + \\frac{1}{u-4}$.\n    Note that $\\frac{1}{u-k} = \\frac{1}{u-k}$.\n    Let's find a common denominator for $P(x)$:\n    $D(u) = (u-1)(u-2)(u-3)(u-4) = (u^2 - 5u + 4)(u^2 - 6u + 12)$? No.\n    Roots are $1, 2, 3, 4$.\n    $D(u) = (u-1)(u-4)(u-2)(u-3) = ((u-2.5)^2 - 2.25)((u-2.5)^2 - 1.25)$?\n    Let's just write it as a polynomial in $u$.\n    $D(u) = u^4 - (1+2+3+4)u^3 + \\dots$\n    Sum of roots = 10.\n    Product of roots = $1 \\cdot 2 \\cdot 3 \\cdot 4 = 24$.\n    $D(u) = u^4 - 10u^3 + (1\\cdot2 + 1\\cdot3 + 1\\cdot4 + 2\\cdot3 + 2\\cdot4 + 3\\cdot4)u^2 - (1\\cdot2\\cdot3 + 1\\cdot2\\cdot4 + 1\\cdot3\\cdot4 + 2\\cdot3\\cdot4)u + 24$.\n    $1\\cdot2 + 1\\cdot3 + 1\\cdot4 = 2+3+4=9$.\n    $2\\cdot3 + 2\\cdot4 + 3\\cdot4 = 6+8+12=26$.\n    $9+26 = 35$.\n    $1\\cdot2\\cdot3 + 1\\cdot2\\cdot4 + 1\\cdot3\\cdot4 + 2\\cdot3\\cdot4 = 6 + 8 + 12 + 24 = 50$.\n    So $D(u) = u^4 - 10u^3 + 35u^2 - 50u + 24$.\n\n    The numerator of $P(x)$ is the sum of products of three roots (omitting one).\n    Let $N(u)$ be the numerator.\n    $N(u) = \\sum_{k=1}^4 \\prod_{j \\neq k} (u-j)$.\n    This is equal to $D'(u)$.\n    Let's verify. $\\frac{d}{du} \\prod (u-j) = \\sum \\prod_{j \\neq k} (u-j)$. Yes.\n    $D'(u) = 4u^3 - 30u^2 + 70u - 50$.\n    So $P(x) = \\frac{D'(u)}{D(u)}$.\n    The equation is $x P(x) = 2010$.\n    $x \\frac{D'(x^2)}{D(x^2)} = 2010$.\n    $x D'(x^2) = 2010 D(x^2)$.\n\n    Wait, $x$ is a variable. $x^2 = u$.\n    $x D'(u) = 2010 D(u)$.\n    This links $x$ and $u$.\n    However, $u$ is $x^2$.\n    So $x D'(x^2) = 2010 D(x^2)$.\n    Squaring both sides:\n    $x^2 (D'(x^2))^2 = 2010^2 (D(x^2))^2$.\n    $u (D'(u))^2 = 2010^2 (D(u))^2$.\n    This seems complicated.\n\n    Let's look at the original equation again.\n    $\\frac{1}{x^2 - 1} + \\frac{2}{x^2 - 2} +",
+    "summary_text": "The equation simplifies to $x P(x^2) = 2010$ where $P(u) = \\frac{D'(u)}{D(u)}$ and $D(u) = \\prod_{k=1}^4 (u-k)$. This leads to the polynomial equation $x D'(x^2) - 2010 D(x^2) = 0$. Expanding the leading terms: $D(u) \\sim u^4$ and $D'(u) \\sim 4u^3$. The term $2010 D(x^2)$ yields $-2010 x^8$. The term $x D'(x^2)$ yields $4 x^7$. Thus, the polynomial is $-2010 x^8 + 4 x^7 + \\dots = 0$. Since $x=0$ is clearly a solution (verified by substitution), we divide by $x$ to get $-2010 x^7 + 4 x^6 + \\dots = 0$. By Vieta's formulas, the sum of the remaining 7 roots is $-\\frac{4}{-2010} = \\frac{2}{1005}$. Including $x=0$, the total sum of all complex solutions is $\\frac{2}{1005}$.",
+    "summary_valid": false,
+    "invalid_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+    "summary_failure_category": "summary_validation_failure",
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 292,
+    "initial_summary_token_count": 2048,
+    "final_summary_token_count": 292,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": true,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": true,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 1,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": "Prompt version: summary_regeneration_v2_budget_and_policy\nRegenerate the draft below at no more than 256 model tokens. Correct every listed validation issue while following the original information policy. Do not add new error history. Return only the regenerated summary.\n\nValidation issues:\n- The draft exceeds the 256-token limit.\n\nOriginal summary instructions and source:\nPrompt version: standard_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical results, important intermediate calculations, useful conclusions, the current approach, and unresolved next steps. Do not deliberately preserve rejected approaches, false starts, or mistakes. Return only the summary, with no commentary about the summarization task.\n\nOriginal problem:\nFind the sum of all complex solutions of the equation\n\\[\\frac{1}{x^2 - 1} + \\frac{2}{x^2 - 2} + \\frac{3}{x^2 - 3} + \\frac{4}{x^2 - 4} = 2010x - 4.\\]\n\nShared reasoning checkpoint:\nThe user wants me to solve a specific mathematics problem.\n\n**Problem Statement:**\nFind the sum of all complex solutions of the equation\n\\[\\frac{1}{x^2 - 1} + \\frac{2}{x^2 - 2} + \\frac{3}{x^2 - 3} + \\frac{4}{x^2 - 4} = 2010x - 4.\\]\n\n**Plan:**\n1.  **Analyze the structure of the equation:**\n    The equation involves terms of the form $\\frac{k}{x^2 - k}$ for $k=1, 2, 3, 4$.\n    The right hand side is a linear polynomial $2010x - 4$.\n    The domain excludes $x^2 = k$, so $x \\neq \\pm 1, \\pm \\sqrt{2}, \\pm \\sqrt{3}, \\pm 2$.\n\n2.  **Simplify the left hand side (LHS):**\n    Let's define $f(x) = \\sum_{k=1}^4 \\frac{k}{x^2 - k}$.\n    We want to solve $f(x) = 2010x - 4$.\n\n    Let's try to rewrite the terms.\n    $\\frac{k}{x^2 - k} = \\frac{k - (x^2 - k) + x^2}{x^2 - k}$? No.\n    $\\frac{k}{x^2 - k} = \\frac{k - x^2 + x^2}{x^2 - k} = \\frac{-(x^2 - k) + x^2}{x^2 - k} = -1 + \\frac{x^2}{x^2 - k}$.\n    So, $f(x) = \\sum_{k=1}^4 \\left( -1 + \\frac{x^2}{x^2 - k} \\right) = -4 + x^2 \\sum_{k=1}^4 \\frac{1}{x^2 - k}$.\n\n    This looks promising. Let $y = x^2$.\n    The equation becomes:\n    $-4 + y \\sum_{k=1}^4 \\frac{1}{y - k} = 2010x - 4$.\n    $y \\sum_{k=1}^4 \\frac{1}{y - k} = 2010x$.\n    Substitute back $y = x^2$:\n    $x^2 \\sum_{k=1}^4 \\frac{1}{x^2 - k} = 2010x$.\n\n3.  **Analyze the equation:**\n    $x^2 \\left( \\frac{1}{x^2 - 1} + \\frac{1}{x^2 - 2} + \\frac{1}{x^2 - 3} + \\frac{1}{x^2 - 4} \\right) = 2010x$.\n\n    We can rearrange this.\n    If $x = 0$, LHS = 0, RHS = 0. So $x=0$ is a solution.\n    Check domain: $x^2 - k \\neq 0$. For $x=0$, denominators are $-1, -2, -3, -4$, all non-zero.\n    So $x=0$ is a valid solution.\n\n    Divide by $x$ (assuming $x \\neq 0$):\n    $x \\left( \\frac{1}{x^2 - 1} + \\frac{1}{x^2 - 2} + \\frac{1}{x^2 - 3} + \\frac{1}{x^2 - 4} \\right) = 2010$.\n\n    Let $P(x) = \\frac{1}{x^2 - 1} + \\frac{1}{x^2 - 2} + \\frac{1}{x^2 - 3} + \\frac{1}{x^2 - 4}$.\n    We are looking for roots of $x P(x) = 2010$.\n\n    Let's combine the fractions on the left.\n    $P(x) = \\frac{1}{x^2 - 1} + \\frac{1}{x^2 - 2} + \\frac{1}{x^2 - 3} + \\frac{1}{x^2 - 4}$.\n    Common denominator is $(x^2-1)(x^2-2)(x^2-3)(x^2-4)$.\n    Let $u = x^2$.\n    $P(x) = \\frac{1}{u-1} + \\frac{1}{u-2} + \\frac{1}{u-3} + \\frac{1}{u-4}$.\n    $P(x) = \\frac{1}{u-1} + \\frac{1}{u-2} + \\frac{1}{u-3} + \\frac{1}{u-4}$.\n    Note that $\\frac{1}{u-k} = \\frac{1}{u-k}$.\n    Let's find a common denominator for $P(x)$:\n    $D(u) = (u-1)(u-2)(u-3)(u-4) = (u^2 - 5u + 4)(u^2 - 6u + 12)$? No.\n    Roots are $1, 2, 3, 4$.\n    $D(u) = (u-1)(u-4)(u-2)(u-3) = ((u-2.5)^2 - 2.25)((u-2.5)^2 - 1.25)$?\n    Let's just write it as a polynomial in $u$.\n    $D(u) = u^4 - (1+2+3+4)u^3 + \\dots$\n    Sum of roots = 10.\n    Product of roots = $1 \\cdot 2 \\cdot 3 \\cdot 4 = 24$.\n    $D(u) = u^4 - 10u^3 + (1\\cdot2 + 1\\cdot3 + 1\\cdot4 + 2\\cdot3 + 2\\cdot4 + 3\\cdot4)u^2 - (1\\cdot2\\cdot3 + 1\\cdot2\\cdot4 + 1\\cdot3\\cdot4 + 2\\cdot3\\cdot4)u + 24$.\n    $1\\cdot2 + 1\\cdot3 + 1\\cdot4 = 2+3+4=9$.\n    $2\\cdot3 + 2\\cdot4 + 3\\cdot4 = 6+8+12=26$.\n    $9+26 = 35$.\n    $1\\cdot2\\cdot3 + 1\\cdot2\\cdot4 + 1\\cdot3\\cdot4 + 2\\cdot3\\cdot4 = 6 + 8 + 12 + 24 = 50$.\n    So $D(u) = u^4 - 10u^3 + 35u^2 - 50u + 24$.\n\n    The numerator of $P(x)$ is the sum of products of three roots (omitting one).\n    Let $N(u)$ be the numerator.\n    $N(u) = \\sum_{k=1}^4 \\prod_{j \\neq k} (u-j)$.\n    This is equal to $D'(u)$.\n    Let's verify. $\\frac{d}{du} \\prod (u-j) = \\sum \\prod_{j \\neq k} (u-j)$. Yes.\n    $D'(u) = 4u^3 - 30u^2 + 70u - 50$.\n    So $P(x) = \\frac{D'(u)}{D(u)}$.\n    The equation is $x P(x) = 2010$.\n    $x \\frac{D'(x^2)}{D(x^2)} = 2010$.\n    $x D'(x^2) = 2010 D(x^2)$.\n\n    Wait, $x$ is a variable. $x^2 = u$.\n    $x D'(u) = 2010 D(u)$.\n    This links $x$ and $u$.\n    However, $u$ is $x^2$.\n    So $x D'(x^2) = 2010 D(x^2)$.\n    Squaring both sides:\n    $x^2 (D'(x^2))^2 = 2010^2 (D(x^2))^2$.\n    $u (D'(u))^2 = 2010^2 (D(u))^2$.\n    This seems complicated.\n\n    Let's look at the original equation again.\n    $\\frac{1}{x^2 - 1} + \\frac{2}{x^2 - 2} +\n\nRejected draft (preserved for audit):\nx=0 is a solution. For x≠0, dividing by x yields x(∑1/(x²-k)) = 2010. Let u=x². The equation becomes √u · D'(u)/D(u) = 2010, where D(u) = ∏(u-k). This implies √u = 2010 D(u)/D'(u). Squaring gives u = 2010² (D(u)/D'(u))². Since D(u) is degree 4 and D'(u) is degree 3, the ratio D(u)/D'(u) behaves like u for large u, making the RHS degree 6 while LHS is degree 2. This suggests no solutions for large |x|. However, we must check specific roots. The function g(u) = u(D'(u))² - 2010²(D(u))² must have roots. D(u) has roots at 1,2,3,4. D'(u) has roots between them. At u=k, RHS is undefined (division by zero in original sum form), so no solution there. The equation x D'(x²) = 2010 D(x²) is a polynomial equation in x of degree 2*4 + 1 = 9? No, D'(u) is deg 3, so x D'(x²) is deg 7. D(x²) is deg 8. So x D'(x²) - 2010 D(x²) = 0 is degree 8. One root is x=0. The remaining 7 roots come in conjugate pairs or complex pairs. The sum of roots of a polynomial aₙxⁿ + ... + a₀ = 0 is -aₙ₋₁/aₙ.\nLet's expand the highest degree terms.\nD(u) = u⁴ - 10u³ + 35u² - 50u + 24.\nD'(u) = 4u³ - 30u² + 70u - 50.\nEquation: x(4x⁶ - 30x⁴ + 70x² - 50) - 2010(x⁸ - 10x⁶ + 35x⁴ - 50x² + 24) = 0.\n-2010x⁸ + (4x⁷) - 2010(-10x⁶) + ...\nWait, x * 4x⁶ = 4x⁷.\n-2010 * x⁸ = -2010x⁸.\nx * (-30x⁴) = -30x⁵.\n-2010 * (-10x⁶) = +20100x⁶.\nSo the polynomial is -2010x⁸ + 4x⁷ + 20100x⁶ - 30x⁵ + ... = 0.\nDivide by -2010: x⁸ - (4/2010)x⁷ - 10x⁶ + ... = 0.\nThe sum of all roots is the coefficient of x⁷ divided by the coefficient of x⁸ (with sign change).\nSum = -(-4/2010) / 1 = 4/2010 = 2/1005.\nSince x=0 is a root, we remove it. The equation becomes x(x⁷ - ...) = 0.\nThe sum of the remaining 7 roots is 2/1005.\nThus, the sum of all non-zero complex solutions is 2/1005. Adding x=0 gives 2/1005.\nFinal Answer: 2/1005.",
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.007880699999077478,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 3183,
+    "completion_tokens": 3640,
+    "total_attempt_prompt_tokens": 10832,
+    "auxiliary_attempt_count": 4,
+    "summary_generation_round_count": 2,
+    "total_tokens": 3476,
+    "elapsed_seconds": 40.86489749999964,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": false,
+      "selected_attempt_index": null,
+      "fallback_attempted": true,
+      "fallback_succeeded": false,
+      "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "x=0 is a solution. For x≠0, the equation simplifies to $x \\sum_{k=1}^4 \\frac{1}{x^2-k} = 2010$. Letting $u=x^2$, this becomes $x \\frac{D'(u)}{D(u)} = 2010$, or $x D'(x^2) - 2010 D(x^2) = 0$, where $D(u) = (u-1)(u-2)(u-3)(u-4)$ and $D'(u) = 4u^3 - 30u^2 + 70u - 50$. Substituting $D(u) = u^4 - 10u^3 + 35u^2 - 50u + 24$ and $D'(x^2)$ into the equation yields a polynomial of degree 8: $-2010x^8 + 4x^7 + 20100x^6 - 30x^5 + \\dots = 0$. Dividing by $-2010x$ (excluding the x=0 root) leaves a degree 7 polynomial. By Vieta's formulas, the sum of all roots of the original degree 8 polynomial is $-(-4/2010)/(-2010) = -4/2010^2$. However, the standard form $ax^8 + bx^7 + \\dots = 0$ has sum $-b/a$. Here $a = -2010$, $b = 4$. Sum = $-4/(-2010) = 4/2010 = 2/1005$. Since $x=0$ is a root, the sum of the remaining 7 roots is also $2/1005$. Thus, the sum of all complex solutions is $2/1005$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 3183,
+            "completion_tokens": 435,
+            "total_tokens": 3618,
+            "elapsed_seconds": 5.953440200000841,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "x=0 is a solution. For x≠0, the equation simplifies to $x \\sum_{k=1}^4 \\frac{1}{x^2-k} = 2010$. Letting $u=x^2$, this becomes $x \\frac{D'(u)}{D(u)} = 2010$, or $x D'(x^2) - 2010 D(x^2) = 0$, where $D(u) = (u-1)(u-2)(u-3)(u-4)$ and $D'(u) = 4u^3 - 30u^2 + 70u - 50$. Substituting $D(u) = u^4 - 10u^3 + 35u^2 - 50u + 24$ and $D'(x^2)$ into the equation yields a polynomial of degree 8: $-2010x^8 + 4x^7 + 20100x^6 - 30x^5 + \\dots = 0$. Dividing by $-2010x$ (excluding the x=0 root) leaves a degree 7 polynomial. By Vieta's formulas, the sum of all roots of the original degree 8 polynomial is $-(-4/2010)/(-2010) = -4/2010^2$. However, the standard form $ax^8 + bx^7 + \\dots = 0$ has sum $-b/a$. Here $a = -2010$, $b = 4$. Sum = $-4/(-2010) = 4/2010 = 2/1005$. Since $x=0$ is a root, the sum of the remaining 7 roots is also $2/1005$. Thus, the sum of all complex solutions is $2/1005$."
+                  }
+                }
+              ],
+              "created": 1795494320,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 435,
+                "prompt_tokens": 3183,
+                "total_tokens": 3618,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-F3cDtMIFJzzvr6LTdYOz4Dt6GyyE1LDb",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 3183,
+                "prompt_ms": 825.2,
+                "prompt_per_token_ms": 0.2592522777254163,
+                "prompt_per_second": 3857.246728065923,
+                "predicted_n": 435,
+                "predicted_ms": 5060.826,
+                "predicted_per_token_ms": 11.66088940092166,
+                "predicted_per_second": 85.7567519610435
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "x=0 is a solution. For x≠0, the equation simplifies to $x \\sum_{k=1}^4 \\frac{1}{x^2-k} = 2010$. Letting $u=x^2$, this becomes $x \\frac{D'(u)}{D(u)} = 2010$, or $x D'(x^2) - 2010 D(x^2) = 0$, where $D(u) = (u-1)(u-2)(u-3)(u-4)$ and $D'(u) = 4u^3 - 30u^2 + 70u - 50$. Substituting $D(u) = u^4 - 10u^3 + 35u^2 - 50u + 24$ and $D'(x^2)$ into the equation yields a polynomial of degree 8: $-2010x^8 + 4x^7 + 20100x^6 - 30x^5 + \\dots = 0$. Dividing by $-2010x$ (excluding the x=0 root) leaves a degree 7 polynomial. By Vieta's formulas, the sum of all roots of the original degree 8 polynomial is $-(-4/2010)/(-2010) = -4/2010^2$. However, the standard form $ax^8 + bx^7 + \\dots = 0$ has sum $-b/a$. Here $a = -2010$, $b = 4$. Sum = $-4/(-2010) = 4/2010 = 2/1005$. Since $x=0$ is a root, the sum of the remaining 7 roots is also $2/1005$. Thus, the sum of all complex solutions is $2/1005$.",
+            "summary_token_count": 434,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0014870999984850641
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        },
+        {
+          "attempt_index": 1,
+          "thinking_mode": {
+            "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "reasoning_effort": "none"
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "The equation simplifies to $x P(x^2) = 2010$ where $P(u) = \\frac{D'(u)}{D(u)}$ and $D(u) = \\prod_{k=1}^4 (u-k)$. This leads to the polynomial equation $x D'(x^2) - 2010 D(x^2) = 0$. Expanding the leading terms: $D(u) \\sim u^4$ and $D'(u) \\sim 4u^3$. The term $2010 D(x^2)$ yields $-2010 x^8$. The term $x D'(x^2)$ yields $4 x^7$. Thus, the polynomial is $-2010 x^8 + 4 x^7 + \\dots = 0$. Since $x=0$ is clearly a solution (verified by substitution), we divide by $x$ to get $-2010 x^7 + 4 x^6 + \\dots = 0$. By Vieta's formulas, the sum of the remaining 7 roots is $-\\frac{4}{-2010} = \\frac{2}{1005}$. Including $x=0$, the total sum of all complex solutions is $\\frac{2}{1005}$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 3183,
+            "completion_tokens": 293,
+            "total_tokens": 3476,
+            "elapsed_seconds": 3.15294829999948,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "The equation simplifies to $x P(x^2) = 2010$ where $P(u) = \\frac{D'(u)}{D(u)}$ and $D(u) = \\prod_{k=1}^4 (u-k)$. This leads to the polynomial equation $x D'(x^2) - 2010 D(x^2) = 0$. Expanding the leading terms: $D(u) \\sim u^4$ and $D'(u) \\sim 4u^3$. The term $2010 D(x^2)$ yields $-2010 x^8$. The term $x D'(x^2)$ yields $4 x^7$. Thus, the polynomial is $-2010 x^8 + 4 x^7 + \\dots = 0$. Since $x=0$ is clearly a solution (verified by substitution), we divide by $x$ to get $-2010 x^7 + 4 x^6 + \\dots = 0$. By Vieta's formulas, the sum of the remaining 7 roots is $-\\frac{4}{-2010} = \\frac{2}{1005}$. Including $x=0$, the total sum of all complex solutions is $\\frac{2}{1005}$."
+                  }
+                }
+              ],
+              "created": 1795494323,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 293,
+                "prompt_tokens": 3183,
+                "total_tokens": 3476,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3179
+                }
+              },
+              "id": "chatcmpl-zoyD6qJ7coHASAfVLxWZinqQEJm6rdvU",
+              "timings": {
+                "cache_n": 3179,
+                "prompt_n": 4,
+                "prompt_ms": 39.964,
+                "prompt_per_token_ms": 9.991,
+                "prompt_per_second": 100.09008107296567,
+                "predicted_n": 293,
+                "predicted_ms": 3106.971,
+                "predicted_per_token_ms": 10.640311643835616,
+                "predicted_per_second": 93.98220968267809
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "The equation simplifies to $x P(x^2) = 2010$ where $P(u) = \\frac{D'(u)}{D(u)}$ and $D(u) = \\prod_{k=1}^4 (u-k)$. This leads to the polynomial equation $x D'(x^2) - 2010 D(x^2) = 0$. Expanding the leading terms: $D(u) \\sim u^4$ and $D'(u) \\sim 4u^3$. The term $2010 D(x^2)$ yields $-2010 x^8$. The term $x D'(x^2)$ yields $4 x^7$. Thus, the polynomial is $-2010 x^8 + 4 x^7 + \\dots = 0$. Since $x=0$ is clearly a solution (verified by substitution), we divide by $x$ to get $-2010 x^7 + 4 x^6 + \\dots = 0$. By Vieta's formulas, the sum of the remaining 7 roots is $-\\frac{4}{-2010} = \\frac{2}{1005}$. Including $x=0$, the total sum of all complex solutions is $\\frac{2}{1005}$.",
+            "summary_token_count": 292,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0015101000008144183
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Auxiliary response was truncated; Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The sum of all complex solutions is found by analyzing the derived polynomial equation.\n\n**Derivation:**\n1.  **Simplification**: The equation $\\sum_{k=1}^4 \\frac{k}{x^2-k} = 2010x - 4$ simplifies to $x \\sum_{k=1}^4 \\frac{1}{x^2-k} = 2010$ for $x \\neq 0$.\n2.  **Polynomial Form**: Let $u = x^2$. Define $D(u) = \\prod_{k=1}^4 (u-k) = u^4 - 10u^3 + 35u^2 - 50u + 24$. The sum term is $D'(u)/D(u)$.\n    The equation becomes $x \\frac{D'(x^2)}{D(x^2)} = 2010$.\n3.  **Degree Analysis**:\n    $D'(u) = 4u^3 - 30u^2 + 70u - 50$.\n    The equation is $x \\frac{4x^6 - 30x^4 + 70x^2 - 50}{D(x^2)} = 2010$.\n    Cross-multiplying gives $x D'(x^2) = 2010 D(x^2)$.\n    The LHS has degree $1 + 3(2) = 7$ in $x$. The RHS has degree $4(2) = 8$ in $x$.\n    Since the degree of the RHS (8) is greater than the LHS (7), there must be roots at infinity or the leading terms cancel differently?\n    Wait, $x D'(x^2)$ is degree 7. $2010 D(x^2)$ is degree 8.\n    Rearranging: $2010 D(x^2) - x D'(x^2) = 0$.\n    The highest degree term on RHS is $2010 x^8$. On LHS, $x D'(x^2) = x(4x^6...) = 4x^7$.\n    So the equation is $2010 x^8 + \\dots = 0$.\n    This is a polynomial of degree 8.\n    However, we must check for extraneous roots introduced by the original domain restrictions ($x^2 \\neq k$) and the division by $x$.\n    \n    Let's re-evaluate the structure.\n    Original: $\\sum \\frac{k}{x^2-k} = 2010x - 4$.\n    LHS is an even function of $x$ (depends on $x^2$).\n    RHS is $2010x - 4$, which is neither even nor odd.\n    If $x_0$ is a solution, then $-x_0$ gives LHS same, RHS $-2010x_0 - 4$.\n    So $2010x_0 - 4 = 2010x_{sol} - 4$.\n    This implies solutions do not come in $\\pm$ pairs unless $2010x = -2010x \\implies x=0$.\n    We know $x=0$ is a solution.\n    \n    Let $f(u) = \\sum_{k=1}^4 \\frac{k}{u-k} = 2010x - 4$ where $u=x^2$.\n    $f(u) = -4 + u \\sum \\frac{1}{u-k} = -4 + u \\frac{D'(u)}{D(u)}$.\n    Equation: $-4 + \\frac{u D'(u)}{D(u)} = 2010x - 4$.\n    $\\frac{u D'(u)}{D(u)} = 2010x$.\n    Square both sides: $\\frac{u^2 (D'(u))^2}{D(u)^2} = 2010^2 x^2 = 2010^2 u$.\n    $u^2 (D'(u))^2 = 2010^2 u D(u)^2$.\n    Divide by $u$ (since $u=0 \\implies x=0$ is a solution):\n    $u (D'(u))^2 = 2010^2 D(u)^2$.\n    \n    Degrees in $u$:\n    $D(u)$ is deg 4. $D(u)^2$ is deg 8.\n    $D'(u)$ is deg 3. $(D'(u))^2$ is deg 6.\n    LHS: $u \\cdot u^6 = u^7$.\n    RHS: $u^8$.\n    Equation: $2010^2 D(u)^2 - u (D'(u))^2 = 0$.\n    This is a polynomial of degree 8 in $u$.\n    Since $u = x^2$, the original equation in $x$ corresponds to these $u$ roots (with multiplicity considerations).\n    The degree 8 polynomial in $u$ yields 8 values for $u$.\n    Each $u$ gives two $x$ values ($\\pm \\sqrt{u}$), except $u=0$.\n    We divided by $u$ earlier, so $u=0$ is excluded from this specific polynomial but was a solution to the original.\n    The polynomial $2010^2 D(u)^2 - u (D'(u))^2 = 0$ has degree 8.\n    Let the roots be $u_1, \\dots, u_8$.\n    For each $u_i \\neq 0$, we get $x = \\pm \\sqrt{u_i}$.\n    For $u=0$, $x=0$.\n    \n    Wait, let's check the degrees again.\n    $D(u) = u^4 - \\dots$. $D(u)^2 \\approx u^8$.\n    $D'(u) \\approx 4u^3$. $(D')^2 \\approx 16u^6$.\n    $u(D')^2 \\approx 16u^7$.\n    The equation is $2010^2 u^8 - 16 u^7 + \\dots = 0$.\n    Leading term $2010^2 u^8$.\n    So there are 8 roots for $u$.\n    Since $x^2 = u$, there are $2 \\times 8 = 16$ roots for $x$?\n    But the original equation has degree:\n    LHS: $\\sum \\frac{k}{x^2-k} = \\frac{\\text{numerator degree } 12?}{\\text{denom degree } 8}$.\n    LHS is rational function. Common denom degree 8. Numerator degree $4+4=8$?\n    Let's check numerator degree of $\\sum \\frac{k}{x^2-k}$.\n    Common denom $D(x^2) = x^8 - 10x^6 + \\dots$.\n    Numerator: $\\sum k \\prod_{j \\neq k} (x^2-j)$. Each term is deg 6. Sum is deg 6.\n    So LHS = (deg 6) / (deg 8).\n    RHS = $2010x - 4$.\n    Equation: $\\frac{N(x^2)}{D(x^2)} = 2010x - 4$.\n    $N(x^2) = (2010x - 4) D(x^2)$.\n    LHS deg 6. RHS deg $1 + 8 = 9$.\n    Wait, this implies no solution?\n    Ah, $x$ is not $x^2$ in the RHS.\n    The equation is $N(x^2) = (2010x - 4) D(x^2)$.\n    LHS is even in $x$. RHS is neither.\n    Let $x^2 = u$. $N(u) = (2010\\sqrt{u} - 4) D(u)$.\n    This is not a polynomial equation in $u$ alone unless we square.\n    Squaring: $N(u)^2 = (2010x - 4)^2 D(u)^2 = (2010^2 u + 16 - 16200x) D(u)^2$.\n    This still has $x$.\n    \n    Let's go back to $x \\frac{D'(u)}{D(u)} = 2010$.\n    $x D'(u) = 2010 D(u)$.\n    Square: $x^2 (D'(u))^2 = 2010^2 D(u)^2$.\n    $u (D'(u))^2 = 2010^2 D(u)^2$.\n    This is a polynomial in $u$ of degree 8.\n    Let the roots be",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2233,
+              "completion_tokens": 2048,
+              "total_tokens": 4281,
+              "elapsed_seconds": 22.57721010000023,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "length",
+              "truncated": true,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "length",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The sum of all complex solutions is found by analyzing the derived polynomial equation.\n\n**Derivation:**\n1.  **Simplification**: The equation $\\sum_{k=1}^4 \\frac{k}{x^2-k} = 2010x - 4$ simplifies to $x \\sum_{k=1}^4 \\frac{1}{x^2-k} = 2010$ for $x \\neq 0$.\n2.  **Polynomial Form**: Let $u = x^2$. Define $D(u) = \\prod_{k=1}^4 (u-k) = u^4 - 10u^3 + 35u^2 - 50u + 24$. The sum term is $D'(u)/D(u)$.\n    The equation becomes $x \\frac{D'(x^2)}{D(x^2)} = 2010$.\n3.  **Degree Analysis**:\n    $D'(u) = 4u^3 - 30u^2 + 70u - 50$.\n    The equation is $x \\frac{4x^6 - 30x^4 + 70x^2 - 50}{D(x^2)} = 2010$.\n    Cross-multiplying gives $x D'(x^2) = 2010 D(x^2)$.\n    The LHS has degree $1 + 3(2) = 7$ in $x$. The RHS has degree $4(2) = 8$ in $x$.\n    Since the degree of the RHS (8) is greater than the LHS (7), there must be roots at infinity or the leading terms cancel differently?\n    Wait, $x D'(x^2)$ is degree 7. $2010 D(x^2)$ is degree 8.\n    Rearranging: $2010 D(x^2) - x D'(x^2) = 0$.\n    The highest degree term on RHS is $2010 x^8$. On LHS, $x D'(x^2) = x(4x^6...) = 4x^7$.\n    So the equation is $2010 x^8 + \\dots = 0$.\n    This is a polynomial of degree 8.\n    However, we must check for extraneous roots introduced by the original domain restrictions ($x^2 \\neq k$) and the division by $x$.\n    \n    Let's re-evaluate the structure.\n    Original: $\\sum \\frac{k}{x^2-k} = 2010x - 4$.\n    LHS is an even function of $x$ (depends on $x^2$).\n    RHS is $2010x - 4$, which is neither even nor odd.\n    If $x_0$ is a solution, then $-x_0$ gives LHS same, RHS $-2010x_0 - 4$.\n    So $2010x_0 - 4 = 2010x_{sol} - 4$.\n    This implies solutions do not come in $\\pm$ pairs unless $2010x = -2010x \\implies x=0$.\n    We know $x=0$ is a solution.\n    \n    Let $f(u) = \\sum_{k=1}^4 \\frac{k}{u-k} = 2010x - 4$ where $u=x^2$.\n    $f(u) = -4 + u \\sum \\frac{1}{u-k} = -4 + u \\frac{D'(u)}{D(u)}$.\n    Equation: $-4 + \\frac{u D'(u)}{D(u)} = 2010x - 4$.\n    $\\frac{u D'(u)}{D(u)} = 2010x$.\n    Square both sides: $\\frac{u^2 (D'(u))^2}{D(u)^2} = 2010^2 x^2 = 2010^2 u$.\n    $u^2 (D'(u))^2 = 2010^2 u D(u)^2$.\n    Divide by $u$ (since $u=0 \\implies x=0$ is a solution):\n    $u (D'(u))^2 = 2010^2 D(u)^2$.\n    \n    Degrees in $u$:\n    $D(u)$ is deg 4. $D(u)^2$ is deg 8.\n    $D'(u)$ is deg 3. $(D'(u))^2$ is deg 6.\n    LHS: $u \\cdot u^6 = u^7$.\n    RHS: $u^8$.\n    Equation: $2010^2 D(u)^2 - u (D'(u))^2 = 0$.\n    This is a polynomial of degree 8 in $u$.\n    Since $u = x^2$, the original equation in $x$ corresponds to these $u$ roots (with multiplicity considerations).\n    The degree 8 polynomial in $u$ yields 8 values for $u$.\n    Each $u$ gives two $x$ values ($\\pm \\sqrt{u}$), except $u=0$.\n    We divided by $u$ earlier, so $u=0$ is excluded from this specific polynomial but was a solution to the original.\n    The polynomial $2010^2 D(u)^2 - u (D'(u))^2 = 0$ has degree 8.\n    Let the roots be $u_1, \\dots, u_8$.\n    For each $u_i \\neq 0$, we get $x = \\pm \\sqrt{u_i}$.\n    For $u=0$, $x=0$.\n    \n    Wait, let's check the degrees again.\n    $D(u) = u^4 - \\dots$. $D(u)^2 \\approx u^8$.\n    $D'(u) \\approx 4u^3$. $(D')^2 \\approx 16u^6$.\n    $u(D')^2 \\approx 16u^7$.\n    The equation is $2010^2 u^8 - 16 u^7 + \\dots = 0$.\n    Leading term $2010^2 u^8$.\n    So there are 8 roots for $u$.\n    Since $x^2 = u$, there are $2 \\times 8 = 16$ roots for $x$?\n    But the original equation has degree:\n    LHS: $\\sum \\frac{k}{x^2-k} = \\frac{\\text{numerator degree } 12?}{\\text{denom degree } 8}$.\n    LHS is rational function. Common denom degree 8. Numerator degree $4+4=8$?\n    Let's check numerator degree of $\\sum \\frac{k}{x^2-k}$.\n    Common denom $D(x^2) = x^8 - 10x^6 + \\dots$.\n    Numerator: $\\sum k \\prod_{j \\neq k} (x^2-j)$. Each term is deg 6. Sum is deg 6.\n    So LHS = (deg 6) / (deg 8).\n    RHS = $2010x - 4$.\n    Equation: $\\frac{N(x^2)}{D(x^2)} = 2010x - 4$.\n    $N(x^2) = (2010x - 4) D(x^2)$.\n    LHS deg 6. RHS deg $1 + 8 = 9$.\n    Wait, this implies no solution?\n    Ah, $x$ is not $x^2$ in the RHS.\n    The equation is $N(x^2) = (2010x - 4) D(x^2)$.\n    LHS is even in $x$. RHS is neither.\n    Let $x^2 = u$. $N(u) = (2010\\sqrt{u} - 4) D(u)$.\n    This is not a polynomial equation in $u$ alone unless we square.\n    Squaring: $N(u)^2 = (2010x - 4)^2 D(u)^2 = (2010^2 u + 16 - 16200x) D(u)^2$.\n    This still has $x$.\n    \n    Let's go back to $x \\frac{D'(u)}{D(u)} = 2010$.\n    $x D'(u) = 2010 D(u)$.\n    Square: $x^2 (D'(u))^2 = 2010^2 D(u)^2$.\n    $u (D'(u))^2 = 2010^2 D(u)^2$.\n    This is a polynomial in $u$ of degree 8.\n    Let the roots be"
+                    }
+                  }
+                ],
+                "created": 1795494305,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 2048,
+                  "prompt_tokens": 2233,
+                  "total_tokens": 4281,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-kGs6ZBdC6RMmN8K5rABuko0TxGUlhAO2",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2233,
+                  "prompt_ms": 590.846,
+                  "prompt_per_token_ms": 0.2645974025974026,
+                  "prompt_per_second": 3779.326592716207,
+                  "predicted_n": 2048,
+                  "predicted_ms": 21918.491,
+                  "predicted_per_token_ms": 10.707616511968736,
+                  "predicted_per_second": 93.39146568073504
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Auxiliary response was truncated; Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "The sum of all complex solutions is found by analyzing the derived polynomial equation.\n\n**Derivation:**\n1.  **Simplification**: The equation $\\sum_{k=1}^4 \\frac{k}{x^2-k} = 2010x - 4$ simplifies to $x \\sum_{k=1}^4 \\frac{1}{x^2-k} = 2010$ for $x \\neq 0$.\n2.  **Polynomial Form**: Let $u = x^2$. Define $D(u) = \\prod_{k=1}^4 (u-k) = u^4 - 10u^3 + 35u^2 - 50u + 24$. The sum term is $D'(u)/D(u)$.\n    The equation becomes $x \\frac{D'(x^2)}{D(x^2)} = 2010$.\n3.  **Degree Analysis**:\n    $D'(u) = 4u^3 - 30u^2 + 70u - 50$.\n    The equation is $x \\frac{4x^6 - 30x^4 + 70x^2 - 50}{D(x^2)} = 2010$.\n    Cross-multiplying gives $x D'(x^2) = 2010 D(x^2)$.\n    The LHS has degree $1 + 3(2) = 7$ in $x$. The RHS has degree $4(2) = 8$ in $x$.\n    Since the degree of the RHS (8) is greater than the LHS (7), there must be roots at infinity or the leading terms cancel differently?\n    Wait, $x D'(x^2)$ is degree 7. $2010 D(x^2)$ is degree 8.\n    Rearranging: $2010 D(x^2) - x D'(x^2) = 0$.\n    The highest degree term on RHS is $2010 x^8$. On LHS, $x D'(x^2) = x(4x^6...) = 4x^7$.\n    So the equation is $2010 x^8 + \\dots = 0$.\n    This is a polynomial of degree 8.\n    However, we must check for extraneous roots introduced by the original domain restrictions ($x^2 \\neq k$) and the division by $x$.\n    \n    Let's re-evaluate the structure.\n    Original: $\\sum \\frac{k}{x^2-k} = 2010x - 4$.\n    LHS is an even function of $x$ (depends on $x^2$).\n    RHS is $2010x - 4$, which is neither even nor odd.\n    If $x_0$ is a solution, then $-x_0$ gives LHS same, RHS $-2010x_0 - 4$.\n    So $2010x_0 - 4 = 2010x_{sol} - 4$.\n    This implies solutions do not come in $\\pm$ pairs unless $2010x = -2010x \\implies x=0$.\n    We know $x=0$ is a solution.\n    \n    Let $f(u) = \\sum_{k=1}^4 \\frac{k}{u-k} = 2010x - 4$ where $u=x^2$.\n    $f(u) = -4 + u \\sum \\frac{1}{u-k} = -4 + u \\frac{D'(u)}{D(u)}$.\n    Equation: $-4 + \\frac{u D'(u)}{D(u)} = 2010x - 4$.\n    $\\frac{u D'(u)}{D(u)} = 2010x$.\n    Square both sides: $\\frac{u^2 (D'(u))^2}{D(u)^2} = 2010^2 x^2 = 2010^2 u$.\n    $u^2 (D'(u))^2 = 2010^2 u D(u)^2$.\n    Divide by $u$ (since $u=0 \\implies x=0$ is a solution):\n    $u (D'(u))^2 = 2010^2 D(u)^2$.\n    \n    Degrees in $u$:\n    $D(u)$ is deg 4. $D(u)^2$ is deg 8.\n    $D'(u)$ is deg 3. $(D'(u))^2$ is deg 6.\n    LHS: $u \\cdot u^6 = u^7$.\n    RHS: $u^8$.\n    Equation: $2010^2 D(u)^2 - u (D'(u))^2 = 0$.\n    This is a polynomial of degree 8 in $u$.\n    Since $u = x^2$, the original equation in $x$ corresponds to these $u$ roots (with multiplicity considerations).\n    The degree 8 polynomial in $u$ yields 8 values for $u$.\n    Each $u$ gives two $x$ values ($\\pm \\sqrt{u}$), except $u=0$.\n    We divided by $u$ earlier, so $u=0$ is excluded from this specific polynomial but was a solution to the original.\n    The polynomial $2010^2 D(u)^2 - u (D'(u))^2 = 0$ has degree 8.\n    Let the roots be $u_1, \\dots, u_8$.\n    For each $u_i \\neq 0$, we get $x = \\pm \\sqrt{u_i}$.\n    For $u=0$, $x=0$.\n    \n    Wait, let's check the degrees again.\n    $D(u) = u^4 - \\dots$. $D(u)^2 \\approx u^8$.\n    $D'(u) \\approx 4u^3$. $(D')^2 \\approx 16u^6$.\n    $u(D')^2 \\approx 16u^7$.\n    The equation is $2010^2 u^8 - 16 u^7 + \\dots = 0$.\n    Leading term $2010^2 u^8$.\n    So there are 8 roots for $u$.\n    Since $x^2 = u$, there are $2 \\times 8 = 16$ roots for $x$?\n    But the original equation has degree:\n    LHS: $\\sum \\frac{k}{x^2-k} = \\frac{\\text{numerator degree } 12?}{\\text{denom degree } 8}$.\n    LHS is rational function. Common denom degree 8. Numerator degree $4+4=8$?\n    Let's check numerator degree of $\\sum \\frac{k}{x^2-k}$.\n    Common denom $D(x^2) = x^8 - 10x^6 + \\dots$.\n    Numerator: $\\sum k \\prod_{j \\neq k} (x^2-j)$. Each term is deg 6. Sum is deg 6.\n    So LHS = (deg 6) / (deg 8).\n    RHS = $2010x - 4$.\n    Equation: $\\frac{N(x^2)}{D(x^2)} = 2010x - 4$.\n    $N(x^2) = (2010x - 4) D(x^2)$.\n    LHS deg 6. RHS deg $1 + 8 = 9$.\n    Wait, this implies no solution?\n    Ah, $x$ is not $x^2$ in the RHS.\n    The equation is $N(x^2) = (2010x - 4) D(x^2)$.\n    LHS is even in $x$. RHS is neither.\n    Let $x^2 = u$. $N(u) = (2010\\sqrt{u} - 4) D(u)$.\n    This is not a polynomial equation in $u$ alone unless we square.\n    Squaring: $N(u)^2 = (2010x - 4)^2 D(u)^2 = (2010^2 u + 16 - 16200x) D(u)^2$.\n    This still has $x$.\n    \n    Let's go back to $x \\frac{D'(u)}{D(u)} = 2010$.\n    $x D'(u) = 2010 D(u)$.\n    Square: $x^2 (D'(u))^2 = 2010^2 D(u)^2$.\n    $u (D'(u))^2 = 2010^2 D(u)^2$.\n    This is a polynomial in $u$ of degree 8.\n    Let the roots be",
+              "summary_token_count": 2048,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0028994999993301462
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "x=0 is a solution. For x≠0, dividing by x yields x(∑1/(x²-k)) = 2010. Let u=x². The equation becomes √u · D'(u)/D(u) = 2010, where D(u) = ∏(u-k). This implies √u = 2010 D(u)/D'(u). Squaring gives u = 2010² (D(u)/D'(u))². Since D(u) is degree 4 and D'(u) is degree 3, the ratio D(u)/D'(u) behaves like u for large u, making the RHS degree 6 while LHS is degree 2. This suggests no solutions for large |x|. However, we must check specific roots. The function g(u) = u(D'(u))² - 2010²(D(u))² must have roots. D(u) has roots at 1,2,3,4. D'(u) has roots between them. At u=k, RHS is undefined (division by zero in original sum form), so no solution there. The equation x D'(x²) = 2010 D(x²) is a polynomial equation in x of degree 2*4 + 1 = 9? No, D'(u) is deg 3, so x D'(x²) is deg 7. D(x²) is deg 8. So x D'(x²) - 2010 D(x²) = 0 is degree 8. One root is x=0. The remaining 7 roots come in conjugate pairs or complex pairs. The sum of roots of a polynomial aₙxⁿ + ... + a₀ = 0 is -aₙ₋₁/aₙ.\nLet's expand the highest degree terms.\nD(u) = u⁴ - 10u³ + 35u² - 50u + 24.\nD'(u) = 4u³ - 30u² + 70u - 50.\nEquation: x(4x⁶ - 30x⁴ + 70x² - 50) - 2010(x⁸ - 10x⁶ + 35x⁴ - 50x² + 24) = 0.\n-2010x⁸ + (4x⁷) - 2010(-10x⁶) + ...\nWait, x * 4x⁶ = 4x⁷.\n-2010 * x⁸ = -2010x⁸.\nx * (-30x⁴) = -30x⁵.\n-2010 * (-10x⁶) = +20100x⁶.\nSo the polynomial is -2010x⁸ + 4x⁷ + 20100x⁶ - 30x⁵ + ... = 0.\nDivide by -2010: x⁸ - (4/2010)x⁷ - 10x⁶ + ... = 0.\nThe sum of all roots is the coefficient of x⁷ divided by the coefficient of x⁸ (with sign change).\nSum = -(-4/2010) / 1 = 4/2010 = 2/1005.\nSince x=0 is a root, we remove it. The equation becomes x(x⁷ - ...) = 0.\nThe sum of the remaining 7 roots is 2/1005.\nThus, the sum of all non-zero complex solutions is 2/1005. Adding x=0 gives 2/1005.\nFinal Answer: 2/1005.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2233,
+              "completion_tokens": 864,
+              "total_tokens": 3097,
+              "elapsed_seconds": 9.181298899999092,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "x=0 is a solution. For x≠0, dividing by x yields x(∑1/(x²-k)) = 2010. Let u=x². The equation becomes √u · D'(u)/D(u) = 2010, where D(u) = ∏(u-k). This implies √u = 2010 D(u)/D'(u). Squaring gives u = 2010² (D(u)/D'(u))². Since D(u) is degree 4 and D'(u) is degree 3, the ratio D(u)/D'(u) behaves like u for large u, making the RHS degree 6 while LHS is degree 2. This suggests no solutions for large |x|. However, we must check specific roots. The function g(u) = u(D'(u))² - 2010²(D(u))² must have roots. D(u) has roots at 1,2,3,4. D'(u) has roots between them. At u=k, RHS is undefined (division by zero in original sum form), so no solution there. The equation x D'(x²) = 2010 D(x²) is a polynomial equation in x of degree 2*4 + 1 = 9? No, D'(u) is deg 3, so x D'(x²) is deg 7. D(x²) is deg 8. So x D'(x²) - 2010 D(x²) = 0 is degree 8. One root is x=0. The remaining 7 roots come in conjugate pairs or complex pairs. The sum of roots of a polynomial aₙxⁿ + ... + a₀ = 0 is -aₙ₋₁/aₙ.\nLet's expand the highest degree terms.\nD(u) = u⁴ - 10u³ + 35u² - 50u + 24.\nD'(u) = 4u³ - 30u² + 70u - 50.\nEquation: x(4x⁶ - 30x⁴ + 70x² - 50) - 2010(x⁸ - 10x⁶ + 35x⁴ - 50x² + 24) = 0.\n-2010x⁸ + (4x⁷) - 2010(-10x⁶) + ...\nWait, x * 4x⁶ = 4x⁷.\n-2010 * x⁸ = -2010x⁸.\nx * (-30x⁴) = -30x⁵.\n-2010 * (-10x⁶) = +20100x⁶.\nSo the polynomial is -2010x⁸ + 4x⁷ + 20100x⁶ - 30x⁵ + ... = 0.\nDivide by -2010: x⁸ - (4/2010)x⁷ - 10x⁶ + ... = 0.\nThe sum of all roots is the coefficient of x⁷ divided by the coefficient of x⁸ (with sign change).\nSum = -(-4/2010) / 1 = 4/2010 = 2/1005.\nSince x=0 is a root, we remove it. The equation becomes x(x⁷ - ...) = 0.\nThe sum of the remaining 7 roots is 2/1005.\nThus, the sum of all non-zero complex solutions is 2/1005. Adding x=0 gives 2/1005.\nFinal Answer: 2/1005."
+                    }
+                  }
+                ],
+                "created": 1795494314,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 864,
+                  "prompt_tokens": 2233,
+                  "total_tokens": 3097,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2229
+                  }
+                },
+                "id": "chatcmpl-xUzDuvHLXdKsYELdVGm2PJu9eJh53flB",
+                "timings": {
+                  "cache_n": 2229,
+                  "prompt_n": 4,
+                  "prompt_ms": 41.72,
+                  "prompt_per_token_ms": 10.43,
+                  "prompt_per_second": 95.87727708533077,
+                  "predicted_n": 864,
+                  "predicted_ms": 9135.601,
+                  "predicted_per_token_ms": 10.585864426419468,
+                  "predicted_per_second": 94.46559673523394
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "x=0 is a solution. For x≠0, dividing by x yields x(∑1/(x²-k)) = 2010. Let u=x². The equation becomes √u · D'(u)/D(u) = 2010, where D(u) = ∏(u-k). This implies √u = 2010 D(u)/D'(u). Squaring gives u = 2010² (D(u)/D'(u))². Since D(u) is degree 4 and D'(u) is degree 3, the ratio D(u)/D'(u) behaves like u for large u, making the RHS degree 6 while LHS is degree 2. This suggests no solutions for large |x|. However, we must check specific roots. The function g(u) = u(D'(u))² - 2010²(D(u))² must have roots. D(u) has roots at 1,2,3,4. D'(u) has roots between them. At u=k, RHS is undefined (division by zero in original sum form), so no solution there. The equation x D'(x²) = 2010 D(x²) is a polynomial equation in x of degree 2*4 + 1 = 9? No, D'(u) is deg 3, so x D'(x²) is deg 7. D(x²) is deg 8. So x D'(x²) - 2010 D(x²) = 0 is degree 8. One root is x=0. The remaining 7 roots come in conjugate pairs or complex pairs. The sum of roots of a polynomial aₙxⁿ + ... + a₀ = 0 is -aₙ₋₁/aₙ.\nLet's expand the highest degree terms.\nD(u) = u⁴ - 10u³ + 35u² - 50u + 24.\nD'(u) = 4u³ - 30u² + 70u - 50.\nEquation: x(4x⁶ - 30x⁴ + 70x² - 50) - 2010(x⁸ - 10x⁶ + 35x⁴ - 50x² + 24) = 0.\n-2010x⁸ + (4x⁷) - 2010(-10x⁶) + ...\nWait, x * 4x⁶ = 4x⁷.\n-2010 * x⁸ = -2010x⁸.\nx * (-30x⁴) = -30x⁵.\n-2010 * (-10x⁶) = +20100x⁶.\nSo the polynomial is -2010x⁸ + 4x⁷ + 20100x⁶ - 30x⁵ + ... = 0.\nDivide by -2010: x⁸ - (4/2010)x⁷ - 10x⁶ + ... = 0.\nThe sum of all roots is the coefficient of x⁷ divided by the coefficient of x⁸ (with sign change).\nSum = -(-4/2010) / 1 = 4/2010 = 2/1005.\nSince x=0 is a root, we remove it. The equation becomes x(x⁷ - ...) = 0.\nThe sum of the remaining 7 roots is 2/1005.\nThus, the sum of all non-zero complex solutions is 2/1005. Adding x=0 gives 2/1005.\nFinal Answer: 2/1005.",
+              "summary_token_count": 863,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0019840000004478497
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      },
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "x=0 is a solution. For x≠0, the equation simplifies to $x \\sum_{k=1}^4 \\frac{1}{x^2-k} = 2010$. Letting $u=x^2$, this becomes $x \\frac{D'(u)}{D(u)} = 2010$, or $x D'(x^2) - 2010 D(x^2) = 0$, where $D(u) = (u-1)(u-2)(u-3)(u-4)$ and $D'(u) = 4u^3 - 30u^2 + 70u - 50$. Substituting $D(u) = u^4 - 10u^3 + 35u^2 - 50u + 24$ and $D'(x^2)$ into the equation yields a polynomial of degree 8: $-2010x^8 + 4x^7 + 20100x^6 - 30x^5 + \\dots = 0$. Dividing by $-2010x$ (excluding the x=0 root) leaves a degree 7 polynomial. By Vieta's formulas, the sum of all roots of the original degree 8 polynomial is $-(-4/2010)/(-2010) = -4/2010^2$. However, the standard form $ax^8 + bx^7 + \\dots = 0$ has sum $-b/a$. Here $a = -2010$, $b = 4$. Sum = $-4/(-2010) = 4/2010 = 2/1005$. Since $x=0$ is a root, the sum of the remaining 7 roots is also $2/1005$. Thus, the sum of all complex solutions is $2/1005$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 3183,
+              "completion_tokens": 435,
+              "total_tokens": 3618,
+              "elapsed_seconds": 5.953440200000841,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "x=0 is a solution. For x≠0, the equation simplifies to $x \\sum_{k=1}^4 \\frac{1}{x^2-k} = 2010$. Letting $u=x^2$, this becomes $x \\frac{D'(u)}{D(u)} = 2010$, or $x D'(x^2) - 2010 D(x^2) = 0$, where $D(u) = (u-1)(u-2)(u-3)(u-4)$ and $D'(u) = 4u^3 - 30u^2 + 70u - 50$. Substituting $D(u) = u^4 - 10u^3 + 35u^2 - 50u + 24$ and $D'(x^2)$ into the equation yields a polynomial of degree 8: $-2010x^8 + 4x^7 + 20100x^6 - 30x^5 + \\dots = 0$. Dividing by $-2010x$ (excluding the x=0 root) leaves a degree 7 polynomial. By Vieta's formulas, the sum of all roots of the original degree 8 polynomial is $-(-4/2010)/(-2010) = -4/2010^2$. However, the standard form $ax^8 + bx^7 + \\dots = 0$ has sum $-b/a$. Here $a = -2010$, $b = 4$. Sum = $-4/(-2010) = 4/2010 = 2/1005$. Since $x=0$ is a root, the sum of the remaining 7 roots is also $2/1005$. Thus, the sum of all complex solutions is $2/1005$."
+                    }
+                  }
+                ],
+                "created": 1795494320,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 435,
+                  "prompt_tokens": 3183,
+                  "total_tokens": 3618,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-F3cDtMIFJzzvr6LTdYOz4Dt6GyyE1LDb",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 3183,
+                  "prompt_ms": 825.2,
+                  "prompt_per_token_ms": 0.2592522777254163,
+                  "prompt_per_second": 3857.246728065923,
+                  "predicted_n": 435,
+                  "predicted_ms": 5060.826,
+                  "predicted_per_token_ms": 11.66088940092166,
+                  "predicted_per_second": 85.7567519610435
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "x=0 is a solution. For x≠0, the equation simplifies to $x \\sum_{k=1}^4 \\frac{1}{x^2-k} = 2010$. Letting $u=x^2$, this becomes $x \\frac{D'(u)}{D(u)} = 2010$, or $x D'(x^2) - 2010 D(x^2) = 0$, where $D(u) = (u-1)(u-2)(u-3)(u-4)$ and $D'(u) = 4u^3 - 30u^2 + 70u - 50$. Substituting $D(u) = u^4 - 10u^3 + 35u^2 - 50u + 24$ and $D'(x^2)$ into the equation yields a polynomial of degree 8: $-2010x^8 + 4x^7 + 20100x^6 - 30x^5 + \\dots = 0$. Dividing by $-2010x$ (excluding the x=0 root) leaves a degree 7 polynomial. By Vieta's formulas, the sum of all roots of the original degree 8 polynomial is $-(-4/2010)/(-2010) = -4/2010^2$. However, the standard form $ax^8 + bx^7 + \\dots = 0$ has sum $-b/a$. Here $a = -2010$, $b = 4$. Sum = $-4/(-2010) = 4/2010 = 2/1005$. Since $x=0$ is a root, the sum of the remaining 7 roots is also $2/1005$. Thus, the sum of all complex solutions is $2/1005$.",
+              "summary_token_count": 434,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0014870999984850641
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The equation simplifies to $x P(x^2) = 2010$ where $P(u) = \\frac{D'(u)}{D(u)}$ and $D(u) = \\prod_{k=1}^4 (u-k)$. This leads to the polynomial equation $x D'(x^2) - 2010 D(x^2) = 0$. Expanding the leading terms: $D(u) \\sim u^4$ and $D'(u) \\sim 4u^3$. The term $2010 D(x^2)$ yields $-2010 x^8$. The term $x D'(x^2)$ yields $4 x^7$. Thus, the polynomial is $-2010 x^8 + 4 x^7 + \\dots = 0$. Since $x=0$ is clearly a solution (verified by substitution), we divide by $x$ to get $-2010 x^7 + 4 x^6 + \\dots = 0$. By Vieta's formulas, the sum of the remaining 7 roots is $-\\frac{4}{-2010} = \\frac{2}{1005}$. Including $x=0$, the total sum of all complex solutions is $\\frac{2}{1005}$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 3183,
+              "completion_tokens": 293,
+              "total_tokens": 3476,
+              "elapsed_seconds": 3.15294829999948,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The equation simplifies to $x P(x^2) = 2010$ where $P(u) = \\frac{D'(u)}{D(u)}$ and $D(u) = \\prod_{k=1}^4 (u-k)$. This leads to the polynomial equation $x D'(x^2) - 2010 D(x^2) = 0$. Expanding the leading terms: $D(u) \\sim u^4$ and $D'(u) \\sim 4u^3$. The term $2010 D(x^2)$ yields $-2010 x^8$. The term $x D'(x^2)$ yields $4 x^7$. Thus, the polynomial is $-2010 x^8 + 4 x^7 + \\dots = 0$. Since $x=0$ is clearly a solution (verified by substitution), we divide by $x$ to get $-2010 x^7 + 4 x^6 + \\dots = 0$. By Vieta's formulas, the sum of the remaining 7 roots is $-\\frac{4}{-2010} = \\frac{2}{1005}$. Including $x=0$, the total sum of all complex solutions is $\\frac{2}{1005}$."
+                    }
+                  }
+                ],
+                "created": 1795494323,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 293,
+                  "prompt_tokens": 3183,
+                  "total_tokens": 3476,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 3179
+                  }
+                },
+                "id": "chatcmpl-zoyD6qJ7coHASAfVLxWZinqQEJm6rdvU",
+                "timings": {
+                  "cache_n": 3179,
+                  "prompt_n": 4,
+                  "prompt_ms": 39.964,
+                  "prompt_per_token_ms": 9.991,
+                  "prompt_per_second": 100.09008107296567,
+                  "predicted_n": 293,
+                  "predicted_ms": 3106.971,
+                  "predicted_per_token_ms": 10.640311643835616,
+                  "predicted_per_second": 93.98220968267809
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "The equation simplifies to $x P(x^2) = 2010$ where $P(u) = \\frac{D'(u)}{D(u)}$ and $D(u) = \\prod_{k=1}^4 (u-k)$. This leads to the polynomial equation $x D'(x^2) - 2010 D(x^2) = 0$. Expanding the leading terms: $D(u) \\sim u^4$ and $D'(u) \\sim 4u^3$. The term $2010 D(x^2)$ yields $-2010 x^8$. The term $x D'(x^2)$ yields $4 x^7$. Thus, the polynomial is $-2010 x^8 + 4 x^7 + \\dots = 0$. Since $x=0$ is clearly a solution (verified by substitution), we divide by $x$ to get $-2010 x^7 + 4 x^6 + \\dots = 0$. By Vieta's formulas, the sum of the remaining 7 roots is $-\\frac{4}{-2010} = \\frac{2}{1005}$. Including $x=0$, the total sum of all complex solutions is $\\frac{2}{1005}$.",
+              "summary_token_count": 292,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0015101000008144183
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 293,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The equation simplifies to $x P(x^2) = 2010$ where $P(u) = \\frac{D'(u)}{D(u)}$ and $D(u) = \\prod_{k=1}^4 (u-k)$. This leads to the polynomial equation $x D'(x^2) - 2010 D(x^2) = 0$. Expanding the leading terms: $D(u) \\sim u^4$ and $D'(u) \\sim 4u^3$. The term $2010 D(x^2)$ yields $-2010 x^8$. The term $x D'(x^2)$ yields $4 x^7$. Thus, the polynomial is $-2010 x^8 + 4 x^7 + \\dots = 0$. Since $x=0$ is clearly a solution (verified by substitution), we divide by $x$ to get $-2010 x^7 + 4 x^6 + \\dots = 0$. By Vieta's formulas, the sum of the remaining 7 roots is $-\\frac{4}{-2010} = \\frac{2}{1005}$. Including $x=0$, the total sum of all complex solutions is $\\frac{2}{1005}$."
+          }
+        }
+      ],
+      "created": 1795494323,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 293,
+        "prompt_tokens": 3183,
+        "total_tokens": 3476,
+        "prompt_tokens_details": {
+          "cached_tokens": 3179
+        }
+      },
+      "id": "chatcmpl-zoyD6qJ7coHASAfVLxWZinqQEJm6rdvU",
+      "timings": {
+        "cache_n": 3179,
+        "prompt_n": 4,
+        "prompt_ms": 39.964,
+        "prompt_per_token_ms": 9.991,
+        "prompt_per_second": 100.09008107296567,
+        "predicted_n": 293,
+        "predicted_ms": 3106.971,
+        "predicted_per_token_ms": 10.640311643835616,
+        "predicted_per_second": 93.98220968267809
+      }
+    }
+  }
+}

@@ -1,0 +1,662 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/intermediate_algebra/582.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T02:05:57.226616+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "standard",
+    "summary_source_fingerprint": "0c13676aa09e2a7c4f20fb3f1475822e2acabf57e40e2a9eb6edb0ca342bbda7",
+    "prompt_version": "standard_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: standard_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical results, important intermediate calculations, useful conclusions, the current approach, and unresolved next steps. Do not deliberately preserve rejected approaches, false starts, or mistakes. Return only the summary, with no commentary about the summarization task.\n\nOriginal problem:\nThe equation\n\\[x^{10}+(13x-1)^{10}=0\\,\\]has 10 complex roots $r_1,$ $\\overline{r}_1,$ $r_2,$ $\\overline{r}_2,$ $r_3,$ $\\overline{r}_3,$ $r_4,$ $\\overline{r}_4,$ $r_5,$ $\\overline{r}_5,$ where the bar denotes complex conjugation. Find the value of\n\\[\\frac 1{r_1\\overline{r}_1}+\\frac 1{r_2\\overline{r}_2}+\\frac 1{r_3\\overline{r}_3}+\\frac 1{r_4\\overline{r}_4}+\\frac 1{r_5\\overline{r}_5}.\\]\n\nShared reasoning checkpoint:\nThe user wants me to solve a specific mathematics problem involving a polynomial equation and the sum of reciprocals of the product of conjugate pairs of its roots.\n\n**1. Analyze the given equation:**\nThe equation is $x^{10} + (13x-1)^{10} = 0$.\nLet $P(x) = x^{10} + (13x-1)^{10}$.\nThe roots are $r_1, \\overline{r}_1, r_2, \\overline{r}_2, \\dots, r_5, \\overline{r}_5$.\nWait, the problem statement says \"10 complex roots $r_1, \\overline{r}_1, \\dots$\". Since the coefficients are real ($1$ and $-1$), the non-real roots must come in conjugate pairs. If $r$ is a root, then $\\overline{r}$ is a root.\nThe set of roots is $\\{r_1, \\overline{r}_1, \\dots, r_5, \\overline{r}_5\\}$.\nThis implies there are 10 roots in total.\nThe question asks for the value of $\\sum_{k=1}^5 \\frac{1}{r_k \\overline{r_k}}$.\nNote that $r_k \\overline{r_k} = |r_k|^2$.\nSo we are looking for $\\sum_{k=1}^5 \\frac{1}{|r_k|^2}$.\n\n**2. Explore the structure of the equation:**\nLet $y = 13x - 1$. Then $x = \\frac{y+1}{13}$.\nSubstituting into the equation:\n$\\left(\\frac{y+1}{13}\\right)^{10} + y^{10} = 0$.\n$y^{10} + \\frac{(y+1)^{10}}{13^{10}} = 0$.\n$13^{10} y^{10} + (y+1)^{10} = 0$.\nLet's analyze the roots of this transformed equation. Let the roots be $y_1, \\dots, y_{10}$.\nThen $x_k = \\frac{y_k+1}{13}$.\nThe roots $r_k$ are related to $y_k$.\nHowever, the sum is over $r_k \\overline{r_k}$.\n$r_k \\overline{r_k} = \\left| \\frac{y_k+1}{13} \\right|^2 = \\frac{|y_k+1|^2}{169}$.\nSo we need to calculate $\\sum \\frac{169}{|y_k+1|^2}$. This looks complicated.\n\nLet's go back to the original equation.\n$x^{10} = -(13x-1)^{10}$.\nTaking the 10th root:\n$x = -(13x-1) \\omega$, where $\\omega^{10} = 1$.\nSo $x = -13\\omega x + \\omega$.\n$x(1 + 13\\omega) = \\omega$.\n$x = \\frac{\\omega}{1 + 13\\omega}$.\nHere $\\omega$ ranges over the 10th roots of unity, i.e., $\\omega = e^{i 2\\pi k / 10}$ for $k = 0, 1, \\dots, 9$.\nLet's check if this covers all roots.\nIf $x = \\frac{\\omega}{1+13\\omega}$, then $13x-1 = 13\\frac{\\omega}{1+13\\omega} - 1 = \\frac{13\\omega - (1+13\\omega)}{1+13\\omega} = \\frac{-1}{1+13\\omega}$.\nThen $(13x-1)^{10} = \\frac{(-1)^{10}}{(1+13\\omega)^{10}} = \\frac{1}{(1+13\\omega)^{10}}$.\nAnd $x^{10} = \\frac{\\omega^{10}}{(1+13\\omega)^{10}} = \\frac{1}{(1+13\\omega)^{10}}$.\nSo $x^{10} + (13x-1)^{10} = \\frac{1}{(1+13\\omega)^{10}} + \\frac{1}{(1+13\\omega)^{10}} = \\frac{2}{(1+13\\omega)^{10}} \\neq 0$.\nWait, the equation is $x^{10} + (13x-1)^{10} = 0$.\nSo $x^{10} = -(13x-1)^{10}$.\nTaking 10th root: $x = \\omega \\sqrt[10]{-(13x-1)^{10}} = \\omega (-1)^{1/10} (13x-1)$.\nLet's be more precise.\n$x^{10} = - (13x-1)^{10}$.\n$(x / (13x-1))^{10} = -1$.\nLet $\\lambda = \\frac{x}{13x-1}$. Then $\\lambda^{10} = -1$.\nThe values of $\\lambda$ are the 10th roots of $-1$.\nLet $\\lambda_k = e^{i \\frac{(2k+1)\\pi}{10}}$ for $k = 0, \\dots, 9$.\nThen $x_k = \\lambda_k (13x_k - 1)$.\n$x_k = 13 \\lambda_k x_k - \\lambda_k$.\n$x_k (1 - 13 \\lambda_k) = -\\lambda_k$.\n$x_k = \\frac{\\lambda_k}{13 \\lambda_k - 1}$.\nLet's check this.\n$x_k^{10} = \\frac{\\lambda_k^{10}}{(13 \\lambda_k - 1)^{10}} = \\frac{-1}{(13 \\lambda_k - 1)^{10}}$.\n$(13x_k - 1)^{10} = \\left( 13 \\frac{\\lambda_k}{13 \\lambda_k - 1} - 1 \\right)^{10} = \\left( \\frac{13 \\lambda_k - (13 \\lambda_k - 1)}{13 \\lambda_k - 1} \\right)^{10} = \\frac{1}{(13 \\lambda_k - 1)^{10}}$.\nSo $x_k^{10} + (13x_k - 1)^{10} = \\frac{-1 + 1}{(13 \\lambda_k - 1)^{10}} = 0$.\nSo the roots are $r_k = \\frac{\\lambda_k}{13 \\lambda_k - 1}$ where $\\lambda_k^{10} = -1$.\nWait, the problem states there are roots $r_1, \\dots, r_5$ and their conjugates.\nSince the polynomial has real coefficients, roots come in conjugate pairs.\nIf $r$ is a root, $\\overline{r}$ is a root.\nLet's check if $\\lambda$ and $\\overline{\\lambda}$ are related.\nIf $\\lambda^{10} = -1$, then $\\overline{\\lambda}^{10} = \\overline{\\lambda^{10}} = \\overline{-1} = -1$.\nSo if $\\lambda$ is a root for $\\lambda^{10}=-1$, then $\\overline{\\lambda}$ is also a root.\nLet's see the mapping $f(\\lambda) = \\frac{\\lambda}{13\\lambda - 1}$.\nIs $f(\\overline{\\lambda}) = \\overline{f(\\lambda)}$?\n$f(\\overline{\\lambda}) = \\frac{\\overline{\\lambda}}{13\\overline{\\lambda} - 1} = \\overline{\\left( \\frac{\\lambda}{13\\lambda - 1} \\right)} = \\overline{f(\\lambda)}$.\nYes, the map preserves conjugation.\nSo the set of roots $\\{r_k\\}$ is closed under conjugation.\nThe set of $\\lambda_k$ is $\\{e^{i \\frac{(2k+1)\\pi}{10}}\\}_{k=0}^9$.\nThis set contains 10 values.\nAre any of them equal? No.\nSo there are 10 distinct roots for $x$.\nLet's denote the roots as $r_1, \\dots, r_{10}$.\nThe problem groups them as $\\{r_1, \\overline{r}_1, \\dots, r_5, \\overline{r}_5\\}$.\nThis implies we can pair them up.\nThe sum requested is $\\sum_{k=1}",
+    "summary_text": "The roots of $x^{10} + (13x-1)^{10} = 0$ satisfy $x = \\frac{\\lambda}{13\\lambda-1}$ where $\\lambda^{10} = -1$. Thus $|x|^2 = \\frac{|\\lambda|^2}{|13\\lambda-1|^2} = \\frac{1}{169|\\lambda-1/13|^2}$. The sum required is $\\sum_{k=1}^5 \\frac{1}{|r_k|^2} = \\sum_{k=1}^5 169|\\lambda_k - 1/13|^2$. Since $\\lambda_k$ are roots of $z^{10}+1=0$, let $P(z)=z^{10}+1$. The sum of squared distances from $1/13$ to the roots is $\\sum |\\lambda_k - 1/13|^2 = \\sum \\lambda_k^2 - \\frac{2}{13}\\sum \\lambda_k + \\frac{10}{169}$. Using Newton sums for $z^{10}+1=0$: $\\sum \\lambda_k = 0$ and $\\sum \\lambda_k^2 = (\\sum \\lambda_k)^2 - 2\\sum_{i<j}\\lambda_i\\lambda_j = -2(-1) = 2$ (since coeff of $z^8$ is $-1$). Thus sum $= 2 + 0 + 10/169 = 348/169$. The final answer is $169 \\times (348/169) = 348$.",
+    "summary_valid": false,
+    "invalid_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+    "summary_failure_category": "summary_validation_failure",
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 372,
+    "initial_summary_token_count": 892,
+    "final_summary_token_count": 372,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": true,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": true,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 1,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": "Prompt version: summary_regeneration_v2_budget_and_policy\nRegenerate the draft below at no more than 256 model tokens. Correct every listed validation issue while following the original information policy. Do not add new error history. Return only the regenerated summary.\n\nValidation issues:\n- The draft exceeds the 256-token limit.\n\nOriginal summary instructions and source:\nPrompt version: standard_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical results, important intermediate calculations, useful conclusions, the current approach, and unresolved next steps. Do not deliberately preserve rejected approaches, false starts, or mistakes. Return only the summary, with no commentary about the summarization task.\n\nOriginal problem:\nThe equation\n\\[x^{10}+(13x-1)^{10}=0\\,\\]has 10 complex roots $r_1,$ $\\overline{r}_1,$ $r_2,$ $\\overline{r}_2,$ $r_3,$ $\\overline{r}_3,$ $r_4,$ $\\overline{r}_4,$ $r_5,$ $\\overline{r}_5,$ where the bar denotes complex conjugation. Find the value of\n\\[\\frac 1{r_1\\overline{r}_1}+\\frac 1{r_2\\overline{r}_2}+\\frac 1{r_3\\overline{r}_3}+\\frac 1{r_4\\overline{r}_4}+\\frac 1{r_5\\overline{r}_5}.\\]\n\nShared reasoning checkpoint:\nThe user wants me to solve a specific mathematics problem involving a polynomial equation and the sum of reciprocals of the product of conjugate pairs of its roots.\n\n**1. Analyze the given equation:**\nThe equation is $x^{10} + (13x-1)^{10} = 0$.\nLet $P(x) = x^{10} + (13x-1)^{10}$.\nThe roots are $r_1, \\overline{r}_1, r_2, \\overline{r}_2, \\dots, r_5, \\overline{r}_5$.\nWait, the problem statement says \"10 complex roots $r_1, \\overline{r}_1, \\dots$\". Since the coefficients are real ($1$ and $-1$), the non-real roots must come in conjugate pairs. If $r$ is a root, then $\\overline{r}$ is a root.\nThe set of roots is $\\{r_1, \\overline{r}_1, \\dots, r_5, \\overline{r}_5\\}$.\nThis implies there are 10 roots in total.\nThe question asks for the value of $\\sum_{k=1}^5 \\frac{1}{r_k \\overline{r_k}}$.\nNote that $r_k \\overline{r_k} = |r_k|^2$.\nSo we are looking for $\\sum_{k=1}^5 \\frac{1}{|r_k|^2}$.\n\n**2. Explore the structure of the equation:**\nLet $y = 13x - 1$. Then $x = \\frac{y+1}{13}$.\nSubstituting into the equation:\n$\\left(\\frac{y+1}{13}\\right)^{10} + y^{10} = 0$.\n$y^{10} + \\frac{(y+1)^{10}}{13^{10}} = 0$.\n$13^{10} y^{10} + (y+1)^{10} = 0$.\nLet's analyze the roots of this transformed equation. Let the roots be $y_1, \\dots, y_{10}$.\nThen $x_k = \\frac{y_k+1}{13}$.\nThe roots $r_k$ are related to $y_k$.\nHowever, the sum is over $r_k \\overline{r_k}$.\n$r_k \\overline{r_k} = \\left| \\frac{y_k+1}{13} \\right|^2 = \\frac{|y_k+1|^2}{169}$.\nSo we need to calculate $\\sum \\frac{169}{|y_k+1|^2}$. This looks complicated.\n\nLet's go back to the original equation.\n$x^{10} = -(13x-1)^{10}$.\nTaking the 10th root:\n$x = -(13x-1) \\omega$, where $\\omega^{10} = 1$.\nSo $x = -13\\omega x + \\omega$.\n$x(1 + 13\\omega) = \\omega$.\n$x = \\frac{\\omega}{1 + 13\\omega}$.\nHere $\\omega$ ranges over the 10th roots of unity, i.e., $\\omega = e^{i 2\\pi k / 10}$ for $k = 0, 1, \\dots, 9$.\nLet's check if this covers all roots.\nIf $x = \\frac{\\omega}{1+13\\omega}$, then $13x-1 = 13\\frac{\\omega}{1+13\\omega} - 1 = \\frac{13\\omega - (1+13\\omega)}{1+13\\omega} = \\frac{-1}{1+13\\omega}$.\nThen $(13x-1)^{10} = \\frac{(-1)^{10}}{(1+13\\omega)^{10}} = \\frac{1}{(1+13\\omega)^{10}}$.\nAnd $x^{10} = \\frac{\\omega^{10}}{(1+13\\omega)^{10}} = \\frac{1}{(1+13\\omega)^{10}}$.\nSo $x^{10} + (13x-1)^{10} = \\frac{1}{(1+13\\omega)^{10}} + \\frac{1}{(1+13\\omega)^{10}} = \\frac{2}{(1+13\\omega)^{10}} \\neq 0$.\nWait, the equation is $x^{10} + (13x-1)^{10} = 0$.\nSo $x^{10} = -(13x-1)^{10}$.\nTaking 10th root: $x = \\omega \\sqrt[10]{-(13x-1)^{10}} = \\omega (-1)^{1/10} (13x-1)$.\nLet's be more precise.\n$x^{10} = - (13x-1)^{10}$.\n$(x / (13x-1))^{10} = -1$.\nLet $\\lambda = \\frac{x}{13x-1}$. Then $\\lambda^{10} = -1$.\nThe values of $\\lambda$ are the 10th roots of $-1$.\nLet $\\lambda_k = e^{i \\frac{(2k+1)\\pi}{10}}$ for $k = 0, \\dots, 9$.\nThen $x_k = \\lambda_k (13x_k - 1)$.\n$x_k = 13 \\lambda_k x_k - \\lambda_k$.\n$x_k (1 - 13 \\lambda_k) = -\\lambda_k$.\n$x_k = \\frac{\\lambda_k}{13 \\lambda_k - 1}$.\nLet's check this.\n$x_k^{10} = \\frac{\\lambda_k^{10}}{(13 \\lambda_k - 1)^{10}} = \\frac{-1}{(13 \\lambda_k - 1)^{10}}$.\n$(13x_k - 1)^{10} = \\left( 13 \\frac{\\lambda_k}{13 \\lambda_k - 1} - 1 \\right)^{10} = \\left( \\frac{13 \\lambda_k - (13 \\lambda_k - 1)}{13 \\lambda_k - 1} \\right)^{10} = \\frac{1}{(13 \\lambda_k - 1)^{10}}$.\nSo $x_k^{10} + (13x_k - 1)^{10} = \\frac{-1 + 1}{(13 \\lambda_k - 1)^{10}} = 0$.\nSo the roots are $r_k = \\frac{\\lambda_k}{13 \\lambda_k - 1}$ where $\\lambda_k^{10} = -1$.\nWait, the problem states there are roots $r_1, \\dots, r_5$ and their conjugates.\nSince the polynomial has real coefficients, roots come in conjugate pairs.\nIf $r$ is a root, $\\overline{r}$ is a root.\nLet's check if $\\lambda$ and $\\overline{\\lambda}$ are related.\nIf $\\lambda^{10} = -1$, then $\\overline{\\lambda}^{10} = \\overline{\\lambda^{10}} = \\overline{-1} = -1$.\nSo if $\\lambda$ is a root for $\\lambda^{10}=-1$, then $\\overline{\\lambda}$ is also a root.\nLet's see the mapping $f(\\lambda) = \\frac{\\lambda}{13\\lambda - 1}$.\nIs $f(\\overline{\\lambda}) = \\overline{f(\\lambda)}$?\n$f(\\overline{\\lambda}) = \\frac{\\overline{\\lambda}}{13\\overline{\\lambda} - 1} = \\overline{\\left( \\frac{\\lambda}{13\\lambda - 1} \\right)} = \\overline{f(\\lambda)}$.\nYes, the map preserves conjugation.\nSo the set of roots $\\{r_k\\}$ is closed under conjugation.\nThe set of $\\lambda_k$ is $\\{e^{i \\frac{(2k+1)\\pi}{10}}\\}_{k=0}^9$.\nThis set contains 10 values.\nAre any of them equal? No.\nSo there are 10 distinct roots for $x$.\nLet's denote the roots as $r_1, \\dots, r_{10}$.\nThe problem groups them as $\\{r_1, \\overline{r}_1, \\dots, r_5, \\overline{r}_5\\}$.\nThis implies we can pair them up.\nThe sum requested is $\\sum_{k=1}\n\nRejected draft (preserved for audit):\nTo solve for the sum of reciprocals of squared moduli of the roots of $x^{10}+(13x-1)^{10}=0$, we parameterize the roots using the condition $x^{10} = -(13x-1)^{10}$. This implies $\\left(\\frac{x}{13x-1}\\right)^{10} = -1$. Let $\\lambda_k = e^{i(2k+1)\\pi/10}$ for $k=0,\\dots,9$. Solving for $x$, we obtain the roots $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$.\n\nThe target sum is $S = \\sum_{k=1}^5 \\frac{1}{|r_k|^2}$. Since the roots come in conjugate pairs, the set of squared moduli $\\{|r_k|^2\\}$ for $k=1,\\dots,5$ corresponds to the first five distinct magnitudes. However, due to the symmetry of $\\lambda_k$ and the real coefficients, we can relate this to the polynomial properties.\n\nLet $y = \\frac{x}{13x-1}$. Then $x = \\frac{y}{1-13y}$? No, rearranging $y = \\frac{x}{13x-1}$ gives $13xy - y = x \\implies x(13y-1) = y \\implies x = \\frac{y}{13y-1}$.\nThe condition is $y^{10} = -1$.\nWe need $\\sum \\frac{1}{|r_k|^2}$. Note that $|r_k|^2 = r_k \\overline{r_k}$.\nConsider the product $P(x) = x^{10} + (13x-1)^{10}$. The roots are $r_1, \\dots, r_{10}$.\nThe sum is over pairs $(r_k, \\overline{r}_k)$.\nLet's analyze the term $\\frac{1}{r_k \\overline{r}_k}$.\nFrom $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$, we have $13r_k - 1 = \\frac{13\\lambda_k - (13\\lambda_k-1)}{13\\lambda_k-1} = \\frac{1}{13\\lambda_k-1}$.\nThus, $r_k(13r_k-1) = \\frac{\\lambda_k}{13\\lambda_k-1} \\cdot \\frac{1}{13\\lambda_k-1} = \\frac{\\lambda_k}{(13\\lambda_k-1)^2}$. This doesn't simplify directly to a constant.\n\nAlternative approach:\nThe roots satisfy $x^{10} = -(13x-1)^{10}$.\nSo $|x|^{10} = |13x-1|^{10}$.\n$|x| = |13x-1|$.\nThis describes points on the perpendicular bisector of the segment connecting $0$ and $1/13$ in the complex plane?\n$|x|^2 = |13x-1|^2 = 169x\\overline{x} - 13x - 13\\overline{x} + 1$.\n$|x|^2 = 169|x|^2 - 13(x+\\overline{x}) + 1$.\n$168|x|^2 - 13(x+\\overline{x}) + 1 = 0$.\nFor each root $r_k$, let $S_k = r_k \\overline{r}_k = |r_k|^2$.\nThen $168 S_k - 13(2\\text{Re}(r_k)) + 1 = 0$.\nWe need $\\sum_{k=1}^5 \\frac{1}{S_k}$.\nFrom the equation, $13(2\\text{Re}(r_k)) = 168 S_k + 1$.\nSo $2\\text{Re}(r_k) = \\frac{168 S_k + 1}{13}$.\nWe also know that for the polynomial $x^{10} + (13x-1)^{10} = 0$, the sum of roots is 0 (coefficient of $x^9$ is 0).\n$\\sum_{j=1}^{10} r_j = 0$.\nGrouping conjugates: $\\sum_{k=1}^5 (r_k + \\overline{r}_k) = 0 \\implies \\sum_{k=1}^5 2\\text{Re}(r_k) = 0$.\nSubstituting the expression for $2\\text{Re}(r_k)$:\n$\\sum_{k=1}^5 \\frac{168 S_k + 1}{13} = 0$.\n$168 \\sum S_k + 5 = 0 \\implies \\sum S_k = -5/168$. This implies $S_k$ are negative, which is impossible for squared moduli.\nError in derivation: $|x|^{10} = |13x-1|^{10}$ implies $|x| = |13x-1|$.\n$|x|^2 = |13x-1|^2 = 169|x|^2 - 13(x+\\overline{x}) + 1$.\n$168|x|^2 - 13(x+\\overline{x}) + 1 = 0$.\nWait, if $x=0$, LHS=1. If $x=1/13$, LHS=168/169 - 13/13 + 1 > 0.\nThe roots lie on the locus where $|x|=|13x-1|$.\nLet's re-evaluate the sum condition.\n$\\sum r_j = 0$ is correct.\n$\\sum (r_k + \\overline{r}_k) = 0$.\n$2 \\sum \\text{Re}(r_k) = 0$.\nFrom $168 |r_k|^2 - 13(r_k + \\overline{r}_k) + 1 = 0$, we have $13(r_k+\\overline{r}_k) = 168 |r_k|^2 + 1$.\nSumming over $k=1$ to 5:\n$13 \\sum (r_k+\\overline{r}_k) = 168 \\sum |r_k|^2 + 5$.\n$0 = 168 \\sum |r_k|^2 + 5$.\n$\\sum |r_k|^2 = -5/168$. Impossible.\nWhere is the mistake?\nAh, $x^{10} = -(13x-1)^{10}$.\nTaking modulus: $|x|^{10} = |-(13x-1)|^{10} = |13x-1|^{10}$.\nSo $|x| = |13x-1|$.\n$|x|^2 = |13x-1|^2$.\n$x\\overline{x} = (13x-1)(13\\overline{x}-1) = 169x\\overline{x} - 13x - 13\\overline{x} + 1$.\n$0 = 168x\\overline{x} - 13(x+\\overline{x}) + 1$.\n$13(x+\\overline{x}) = 168|x|^2 + 1$.\nSum over 5 pairs:\n$13 \\sum (r_k + \\overline{r}_k) = 168 \\sum |r_k|^2 + 5$.\nSince $\\sum r_j = 0$, $\\sum (r_k + \\overline{r}_k) = 0$.\nSo $0 = 168 \\sum |r_k|^2 + 5$.\nThis still yields a negative sum of squares.\nIs it possible the roots are not all satisfying $|x|=|13x-1|$?\nYes, $x^{10} = -(13x-1)^{10}$.\n$|x^{10}| = |-(13x-1)^{10}| \\implies |x|^{10} = |13x-1|^{10} \\implies |x| = |13x-1|$.\nThis must hold for all roots.\nPerhaps the coefficient of $x^9$ is not 0?\n$P(x) = x^{10} + (13x-1)^{10} = x^{10} + \\sum \\binom{10}{k} (13x)^k (-1)^{10-k}$.\nTerm $x^9$: $\\binom{10}{9} (13x)^9 (-1)^1 = -10 \\cdot 13^9 x^9$.\nSo",
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.008800599999631231,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 4484,
+    "completion_tokens": 4841,
+    "total_attempt_prompt_tokens": 13666,
+    "auxiliary_attempt_count": 4,
+    "summary_generation_round_count": 2,
+    "total_tokens": 4857,
+    "elapsed_seconds": 39.80218650000006,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": false,
+      "selected_attempt_index": null,
+      "fallback_attempted": true,
+      "fallback_succeeded": false,
+      "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "The equation $x^{10}+(13x-1)^{10}=0$ implies $x^{10}=-(13x-1)^{10}$, so $\\left(\\frac{x}{13x-1}\\right)^{10}=-1$. Let $\\lambda_k = e^{i(2k+1)\\pi/10}$ for $k=0,\\dots,9$. The roots are $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$. We need $S = \\sum_{k=1}^5 \\frac{1}{|r_k|^2}$.\nNote $|r_k|^2 = r_k \\overline{r_k}$. From $r_k(13r_k-1) = \\lambda_k/(13\\lambda_k-1)$, this path is complex.\nInstead, consider the polynomial $P(x) = x^{10} + (13x-1)^{10}$.\n$P(x) = x^{10} + \\sum_{j=0}^{10} \\binom{10}{j} (13x)^j (-1)^{10-j}$.\nThe roots are $r_1, \\dots, r_{10}$.\nWe know $|r_k| = |13r_k-1|$.\n$|r_k|^2 = |13r_k-1|^2 = 169|r_k|^2 - 13(r_k+\\overline{r}_k) + 1$.\n$168|r_k|^2 - 13(r_k+\\overline{r}_k) + 1 = 0 \\implies r_k+\\overline{r}_k = \\frac{168|r_k|^2+1}{13}$.\nSumming over $k=1$ to 5: $\\sum (r_k+\\overline{r}_k) = \\frac{168}{13}\\sum |r_k|^2 + \\frac{5}{13}$.\nSince $\\sum_{j=1}^{10} r_j = 0$ (coeff of $x^9$ is 0), $\\sum (r_k+\\overline{r}_k) = 0$.\nThus $168 \\sum |r_k|^2 = -5$, which is impossible.\nRe-evaluating the coefficient of $x^9$:\n$(13x-1)^{10} = (13x)^{10} - 10(13x)^9 + \\dots$.\n$P(x) = x^{10} + 13^{10}x^{10} - 10 \\cdot 13^9 x^9 + \\dots = (1+13^{10})x^{10} - 10 \\cdot 13^9 x^9 + \\dots$.\nSum of roots $\\sum r_j = \\frac{10 \\cdot 13^9}{1+13^{10}}$.\nSo $\\sum_{k=1}^5 (r_k+\\overline{r}_k) = \\frac{10 \\cdot 13^9}{1+13^{10}}$.\nThen $\\frac{10 \\cdot 13^9}{1+13^{10}} = \\frac{168}{13}\\sum |r_k|^2 + \\frac{5}{13}$.\n$130 \\cdot 13^9 = 168(1+13^{10})\\sum |r_k|^2 + 5(1+13^{10})$.\n$130 \\cdot 13^9 - 5(1+13^{10}) = 168(1+13^{10})\\sum |r_k|^2$.\nThis gives $\\sum |r_k|^2$. But we need $\\sum \\frac{1}{|r_k|^2}$.\nAlternative: Use $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$.\n$\\frac{1}{|r_k|^2} = \\left| \\frac{13\\lambda_k-1}{\\lambda_k} \\right|^2 = |13 - \\frac{1}{\\lambda_k}|^2 = 169 - 13(\\lambda_k^{-1} + \\lambda_k) + |\\lambda_k|^{-2}$.\nSince $\\lambda_k^{10}=-1$, $|\\lambda_k|=1$, so $|\\lambda_k|^{-2}=1$.\n$\\frac{1}{|r_k|^2} = 170 - 13(\\lambda_k + \\lambda_k^{-1})$.\nSum over $k=1$ to 5. Note that the set of $\\lambda_k$ includes pairs $\\lambda$ and $\\lambda^{-1}$?\n$\\lambda_k = e^{i(2k+1)\\pi/10}$. $\\lambda_k^{-1} = e^{-i(2k+1)\\pi/10} = e^{i(2(10-k-1)+1)\\pi/10} = \\lambda_{10-k-1}$.\nThe indices $k=0..9$ pair up as $(k, 9-k)$.\n$k=0 \\leftrightarrow 9$, $k=1 \\leftrightarrow 8$, ..., $k=4 \\leftrightarrow 5$.\nSo the set $\\{\\lambda_1, \\dots, \\lambda_5\\}$ is not closed under inversion?\nThe roots $r_k$ come in conjugate pairs. $r_k = \\overline{r}_{10-k}$.\n$|r_k|^2 = |r_{10-k}|^2$.\nSo we sum over 5 distinct values.\nThe sum $\\sum_{k=1}^{10} \\frac{1}{|r_k|^2} = \\sum_{k=0}^9 (170 - 13(\\lambda_k + \\lambda_k^{-1})) = 1700 - 13 \\sum_{k=0}^9 (\\lambda_k + \\lambda_k^{-1})$.\n$\\sum_{k=0}^9 \\lambda_k = 0$ (sum of roots of $z^{10}+1=0$).\n$\\sum_{k=0}^9 \\lambda_k^{-1} = \\sum \\overline{\\lambda_k} = 0$.\nSo $\\sum_{k=1}^{10} \\frac{1}{|r_k|^2} = 1700$.\nSince the terms are paired equally ($|r_k|^2 = |r_{10-k}|^2$), the sum over 5 distinct pairs is half.\n$S = 1700 / 2 = 850$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 4484,
+            "completion_tokens": 1527,
+            "total_tokens": 6011,
+            "elapsed_seconds": 13.116593100000046,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "The equation $x^{10}+(13x-1)^{10}=0$ implies $x^{10}=-(13x-1)^{10}$, so $\\left(\\frac{x}{13x-1}\\right)^{10}=-1$. Let $\\lambda_k = e^{i(2k+1)\\pi/10}$ for $k=0,\\dots,9$. The roots are $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$. We need $S = \\sum_{k=1}^5 \\frac{1}{|r_k|^2}$.\nNote $|r_k|^2 = r_k \\overline{r_k}$. From $r_k(13r_k-1) = \\lambda_k/(13\\lambda_k-1)$, this path is complex.\nInstead, consider the polynomial $P(x) = x^{10} + (13x-1)^{10}$.\n$P(x) = x^{10} + \\sum_{j=0}^{10} \\binom{10}{j} (13x)^j (-1)^{10-j}$.\nThe roots are $r_1, \\dots, r_{10}$.\nWe know $|r_k| = |13r_k-1|$.\n$|r_k|^2 = |13r_k-1|^2 = 169|r_k|^2 - 13(r_k+\\overline{r}_k) + 1$.\n$168|r_k|^2 - 13(r_k+\\overline{r}_k) + 1 = 0 \\implies r_k+\\overline{r}_k = \\frac{168|r_k|^2+1}{13}$.\nSumming over $k=1$ to 5: $\\sum (r_k+\\overline{r}_k) = \\frac{168}{13}\\sum |r_k|^2 + \\frac{5}{13}$.\nSince $\\sum_{j=1}^{10} r_j = 0$ (coeff of $x^9$ is 0), $\\sum (r_k+\\overline{r}_k) = 0$.\nThus $168 \\sum |r_k|^2 = -5$, which is impossible.\nRe-evaluating the coefficient of $x^9$:\n$(13x-1)^{10} = (13x)^{10} - 10(13x)^9 + \\dots$.\n$P(x) = x^{10} + 13^{10}x^{10} - 10 \\cdot 13^9 x^9 + \\dots = (1+13^{10})x^{10} - 10 \\cdot 13^9 x^9 + \\dots$.\nSum of roots $\\sum r_j = \\frac{10 \\cdot 13^9}{1+13^{10}}$.\nSo $\\sum_{k=1}^5 (r_k+\\overline{r}_k) = \\frac{10 \\cdot 13^9}{1+13^{10}}$.\nThen $\\frac{10 \\cdot 13^9}{1+13^{10}} = \\frac{168}{13}\\sum |r_k|^2 + \\frac{5}{13}$.\n$130 \\cdot 13^9 = 168(1+13^{10})\\sum |r_k|^2 + 5(1+13^{10})$.\n$130 \\cdot 13^9 - 5(1+13^{10}) = 168(1+13^{10})\\sum |r_k|^2$.\nThis gives $\\sum |r_k|^2$. But we need $\\sum \\frac{1}{|r_k|^2}$.\nAlternative: Use $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$.\n$\\frac{1}{|r_k|^2} = \\left| \\frac{13\\lambda_k-1}{\\lambda_k} \\right|^2 = |13 - \\frac{1}{\\lambda_k}|^2 = 169 - 13(\\lambda_k^{-1} + \\lambda_k) + |\\lambda_k|^{-2}$.\nSince $\\lambda_k^{10}=-1$, $|\\lambda_k|=1$, so $|\\lambda_k|^{-2}=1$.\n$\\frac{1}{|r_k|^2} = 170 - 13(\\lambda_k + \\lambda_k^{-1})$.\nSum over $k=1$ to 5. Note that the set of $\\lambda_k$ includes pairs $\\lambda$ and $\\lambda^{-1}$?\n$\\lambda_k = e^{i(2k+1)\\pi/10}$. $\\lambda_k^{-1} = e^{-i(2k+1)\\pi/10} = e^{i(2(10-k-1)+1)\\pi/10} = \\lambda_{10-k-1}$.\nThe indices $k=0..9$ pair up as $(k, 9-k)$.\n$k=0 \\leftrightarrow 9$, $k=1 \\leftrightarrow 8$, ..., $k=4 \\leftrightarrow 5$.\nSo the set $\\{\\lambda_1, \\dots, \\lambda_5\\}$ is not closed under inversion?\nThe roots $r_k$ come in conjugate pairs. $r_k = \\overline{r}_{10-k}$.\n$|r_k|^2 = |r_{10-k}|^2$.\nSo we sum over 5 distinct values.\nThe sum $\\sum_{k=1}^{10} \\frac{1}{|r_k|^2} = \\sum_{k=0}^9 (170 - 13(\\lambda_k + \\lambda_k^{-1})) = 1700 - 13 \\sum_{k=0}^9 (\\lambda_k + \\lambda_k^{-1})$.\n$\\sum_{k=0}^9 \\lambda_k = 0$ (sum of roots of $z^{10}+1=0$).\n$\\sum_{k=0}^9 \\lambda_k^{-1} = \\sum \\overline{\\lambda_k} = 0$.\nSo $\\sum_{k=1}^{10} \\frac{1}{|r_k|^2} = 1700$.\nSince the terms are paired equally ($|r_k|^2 = |r_{10-k}|^2$), the sum over 5 distinct pairs is half.\n$S = 1700 / 2 = 850$."
+                  }
+                }
+              ],
+              "created": 1795485954,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 1527,
+                "prompt_tokens": 4484,
+                "total_tokens": 6011,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-9Akwj6ghtvpfgzVYezVAijJ4HNnJkPhD",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 4484,
+                "prompt_ms": 817.334,
+                "prompt_per_token_ms": 0.18227787689562888,
+                "prompt_per_second": 5486.129293532387,
+                "predicted_n": 1527,
+                "predicted_ms": 12221.094,
+                "predicted_per_token_ms": 8.008580602883354,
+                "predicted_per_second": 124.86607172811208
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "The equation $x^{10}+(13x-1)^{10}=0$ implies $x^{10}=-(13x-1)^{10}$, so $\\left(\\frac{x}{13x-1}\\right)^{10}=-1$. Let $\\lambda_k = e^{i(2k+1)\\pi/10}$ for $k=0,\\dots,9$. The roots are $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$. We need $S = \\sum_{k=1}^5 \\frac{1}{|r_k|^2}$.\nNote $|r_k|^2 = r_k \\overline{r_k}$. From $r_k(13r_k-1) = \\lambda_k/(13\\lambda_k-1)$, this path is complex.\nInstead, consider the polynomial $P(x) = x^{10} + (13x-1)^{10}$.\n$P(x) = x^{10} + \\sum_{j=0}^{10} \\binom{10}{j} (13x)^j (-1)^{10-j}$.\nThe roots are $r_1, \\dots, r_{10}$.\nWe know $|r_k| = |13r_k-1|$.\n$|r_k|^2 = |13r_k-1|^2 = 169|r_k|^2 - 13(r_k+\\overline{r}_k) + 1$.\n$168|r_k|^2 - 13(r_k+\\overline{r}_k) + 1 = 0 \\implies r_k+\\overline{r}_k = \\frac{168|r_k|^2+1}{13}$.\nSumming over $k=1$ to 5: $\\sum (r_k+\\overline{r}_k) = \\frac{168}{13}\\sum |r_k|^2 + \\frac{5}{13}$.\nSince $\\sum_{j=1}^{10} r_j = 0$ (coeff of $x^9$ is 0), $\\sum (r_k+\\overline{r}_k) = 0$.\nThus $168 \\sum |r_k|^2 = -5$, which is impossible.\nRe-evaluating the coefficient of $x^9$:\n$(13x-1)^{10} = (13x)^{10} - 10(13x)^9 + \\dots$.\n$P(x) = x^{10} + 13^{10}x^{10} - 10 \\cdot 13^9 x^9 + \\dots = (1+13^{10})x^{10} - 10 \\cdot 13^9 x^9 + \\dots$.\nSum of roots $\\sum r_j = \\frac{10 \\cdot 13^9}{1+13^{10}}$.\nSo $\\sum_{k=1}^5 (r_k+\\overline{r}_k) = \\frac{10 \\cdot 13^9}{1+13^{10}}$.\nThen $\\frac{10 \\cdot 13^9}{1+13^{10}} = \\frac{168}{13}\\sum |r_k|^2 + \\frac{5}{13}$.\n$130 \\cdot 13^9 = 168(1+13^{10})\\sum |r_k|^2 + 5(1+13^{10})$.\n$130 \\cdot 13^9 - 5(1+13^{10}) = 168(1+13^{10})\\sum |r_k|^2$.\nThis gives $\\sum |r_k|^2$. But we need $\\sum \\frac{1}{|r_k|^2}$.\nAlternative: Use $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$.\n$\\frac{1}{|r_k|^2} = \\left| \\frac{13\\lambda_k-1}{\\lambda_k} \\right|^2 = |13 - \\frac{1}{\\lambda_k}|^2 = 169 - 13(\\lambda_k^{-1} + \\lambda_k) + |\\lambda_k|^{-2}$.\nSince $\\lambda_k^{10}=-1$, $|\\lambda_k|=1$, so $|\\lambda_k|^{-2}=1$.\n$\\frac{1}{|r_k|^2} = 170 - 13(\\lambda_k + \\lambda_k^{-1})$.\nSum over $k=1$ to 5. Note that the set of $\\lambda_k$ includes pairs $\\lambda$ and $\\lambda^{-1}$?\n$\\lambda_k = e^{i(2k+1)\\pi/10}$. $\\lambda_k^{-1} = e^{-i(2k+1)\\pi/10} = e^{i(2(10-k-1)+1)\\pi/10} = \\lambda_{10-k-1}$.\nThe indices $k=0..9$ pair up as $(k, 9-k)$.\n$k=0 \\leftrightarrow 9$, $k=1 \\leftrightarrow 8$, ..., $k=4 \\leftrightarrow 5$.\nSo the set $\\{\\lambda_1, \\dots, \\lambda_5\\}$ is not closed under inversion?\nThe roots $r_k$ come in conjugate pairs. $r_k = \\overline{r}_{10-k}$.\n$|r_k|^2 = |r_{10-k}|^2$.\nSo we sum over 5 distinct values.\nThe sum $\\sum_{k=1}^{10} \\frac{1}{|r_k|^2} = \\sum_{k=0}^9 (170 - 13(\\lambda_k + \\lambda_k^{-1})) = 1700 - 13 \\sum_{k=0}^9 (\\lambda_k + \\lambda_k^{-1})$.\n$\\sum_{k=0}^9 \\lambda_k = 0$ (sum of roots of $z^{10}+1=0$).\n$\\sum_{k=0}^9 \\lambda_k^{-1} = \\sum \\overline{\\lambda_k} = 0$.\nSo $\\sum_{k=1}^{10} \\frac{1}{|r_k|^2} = 1700$.\nSince the terms are paired equally ($|r_k|^2 = |r_{10-k}|^2$), the sum over 5 distinct pairs is half.\n$S = 1700 / 2 = 850$.",
+            "summary_token_count": 1526,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.002542300000186515
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        },
+        {
+          "attempt_index": 1,
+          "thinking_mode": {
+            "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "reasoning_effort": "none"
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "The roots of $x^{10} + (13x-1)^{10} = 0$ satisfy $x = \\frac{\\lambda}{13\\lambda-1}$ where $\\lambda^{10} = -1$. Thus $|x|^2 = \\frac{|\\lambda|^2}{|13\\lambda-1|^2} = \\frac{1}{169|\\lambda-1/13|^2}$. The sum required is $\\sum_{k=1}^5 \\frac{1}{|r_k|^2} = \\sum_{k=1}^5 169|\\lambda_k - 1/13|^2$. Since $\\lambda_k$ are roots of $z^{10}+1=0$, let $P(z)=z^{10}+1$. The sum of squared distances from $1/13$ to the roots is $\\sum |\\lambda_k - 1/13|^2 = \\sum \\lambda_k^2 - \\frac{2}{13}\\sum \\lambda_k + \\frac{10}{169}$. Using Newton sums for $z^{10}+1=0$: $\\sum \\lambda_k = 0$ and $\\sum \\lambda_k^2 = (\\sum \\lambda_k)^2 - 2\\sum_{i<j}\\lambda_i\\lambda_j = -2(-1) = 2$ (since coeff of $z^8$ is $-1$). Thus sum $= 2 + 0 + 10/169 = 348/169$. The final answer is $169 \\times (348/169) = 348$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 4484,
+            "completion_tokens": 373,
+            "total_tokens": 4857,
+            "elapsed_seconds": 3.0079729999997653,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "The roots of $x^{10} + (13x-1)^{10} = 0$ satisfy $x = \\frac{\\lambda}{13\\lambda-1}$ where $\\lambda^{10} = -1$. Thus $|x|^2 = \\frac{|\\lambda|^2}{|13\\lambda-1|^2} = \\frac{1}{169|\\lambda-1/13|^2}$. The sum required is $\\sum_{k=1}^5 \\frac{1}{|r_k|^2} = \\sum_{k=1}^5 169|\\lambda_k - 1/13|^2$. Since $\\lambda_k$ are roots of $z^{10}+1=0$, let $P(z)=z^{10}+1$. The sum of squared distances from $1/13$ to the roots is $\\sum |\\lambda_k - 1/13|^2 = \\sum \\lambda_k^2 - \\frac{2}{13}\\sum \\lambda_k + \\frac{10}{169}$. Using Newton sums for $z^{10}+1=0$: $\\sum \\lambda_k = 0$ and $\\sum \\lambda_k^2 = (\\sum \\lambda_k)^2 - 2\\sum_{i<j}\\lambda_i\\lambda_j = -2(-1) = 2$ (since coeff of $z^8$ is $-1$). Thus sum $= 2 + 0 + 10/169 = 348/169$. The final answer is $169 \\times (348/169) = 348$."
+                  }
+                }
+              ],
+              "created": 1795485957,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 373,
+                "prompt_tokens": 4484,
+                "total_tokens": 4857,
+                "prompt_tokens_details": {
+                  "cached_tokens": 4480
+                }
+              },
+              "id": "chatcmpl-lBMLLTahJfcrP1bZvlZygEXjhWu7SQk9",
+              "timings": {
+                "cache_n": 4480,
+                "prompt_n": 4,
+                "prompt_ms": 35.962,
+                "prompt_per_token_ms": 8.9905,
+                "prompt_per_second": 111.22851899226961,
+                "predicted_n": 373,
+                "predicted_ms": 2966.65,
+                "predicted_per_token_ms": 7.97486559139785,
+                "predicted_per_second": 125.39396288743194
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "The roots of $x^{10} + (13x-1)^{10} = 0$ satisfy $x = \\frac{\\lambda}{13\\lambda-1}$ where $\\lambda^{10} = -1$. Thus $|x|^2 = \\frac{|\\lambda|^2}{|13\\lambda-1|^2} = \\frac{1}{169|\\lambda-1/13|^2}$. The sum required is $\\sum_{k=1}^5 \\frac{1}{|r_k|^2} = \\sum_{k=1}^5 169|\\lambda_k - 1/13|^2$. Since $\\lambda_k$ are roots of $z^{10}+1=0$, let $P(z)=z^{10}+1$. The sum of squared distances from $1/13$ to the roots is $\\sum |\\lambda_k - 1/13|^2 = \\sum \\lambda_k^2 - \\frac{2}{13}\\sum \\lambda_k + \\frac{10}{169}$. Using Newton sums for $z^{10}+1=0$: $\\sum \\lambda_k = 0$ and $\\sum \\lambda_k^2 = (\\sum \\lambda_k)^2 - 2\\sum_{i<j}\\lambda_i\\lambda_j = -2(-1) = 2$ (since coeff of $z^8$ is $-1$). Thus sum $= 2 + 0 + 10/169 = 348/169$. The final answer is $169 \\times (348/169) = 348$.",
+            "summary_token_count": 372,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0012700999996013707
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Auxiliary response was truncated; Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The roots of $x^{10}+(13x-1)^{10}=0$ are given by $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$, where $\\lambda_k$ are the 10 distinct solutions to $\\lambda^{10}=-1$. Since the coefficients are real, roots occur in conjugate pairs. For each pair $(r, \\overline{r})$, the product $r\\overline{r} = |r|^2$. We have $|r|^2 = \\left| \\frac{\\lambda}{13\\lambda-1} \\right|^2 = \\frac{|\\lambda|^2}{|13\\lambda-1|^2}$. Since $|\\lambda|=1$ for all 10th roots of $-1$, $|\\lambda|^2=1$, so $r\\overline{r} = \\frac{1}{|13\\lambda-1|^2}$.\nThe required sum is $\\sum_{\\text{5 pairs}} \\frac{1}{r\\overline{r}} = \\sum_{k=1}^5 |13\\lambda_{k}-1|^2$.\nThe set of all $\\lambda$ values is $\\{\\lambda_1, \\dots, \\lambda_{10}\\}$. The set of conjugate pairs corresponds to pairing $\\lambda$ with $\\overline{\\lambda}$. Since $\\lambda^{10}=-1$, the values are $e^{i\\frac{(2k+1)\\pi}{10}}$.\nLet $S = \\sum_{k=1}^{10} |13\\lambda_k-1|^2$. This sum includes both $r$ and $\\overline{r}$ terms. Specifically, if $\\lambda$ generates a root $r$, then $\\overline{\\lambda}$ generates $\\overline{r}$. Note that $|13\\lambda-1|^2 = (13\\lambda-1)(13\\overline{\\lambda}-1) = 169\\lambda\\overline{\\lambda} - 13\\lambda - 13\\overline{\\lambda} + 1 = 169 - 13(\\lambda+\\overline{\\lambda}) + 1 = 170 - 13(\\lambda+\\overline{\\lambda})$.\nThus, $S = \\sum_{k=1}^{10} [170 - 13(\\lambda_k + \\overline{\\lambda}_k)] = 1700 - 13 \\sum_{k=1}^{10} (\\lambda_k + \\overline{\\lambda}_k)$.\nThe sum of all 10 roots of $\\lambda^{10}+1=0$ is the coefficient of $\\lambda^9$, which is 0. So $\\sum \\lambda_k = 0$. Consequently, $\\sum (\\lambda_k + \\overline{\\lambda}_k) = 0$.\nTherefore, $S = 1700$.\nThe sum $S$ represents $\\sum_{k=1}^{10} \\frac{1}{r_k \\overline{r_k}}$? No, $S = \\sum_{k=1}^{10} |13\\lambda_k-1|^2 = \\sum_{k=1}^{10} \\frac{1}{|r_k|^2} = \\sum_{k=1}^{10} \\frac{1}{r_k \\overline{r_k}}$.\nThe problem asks for the sum over the 5 unique pairs: $\\sum_{j=1}^5 \\frac{1}{r_j \\overline{r_j}}$.\nSince the set of roots is closed under conjugation, the set of values $\\{ \\frac{1}{r\\overline{r}} \\}$ contains each value twice (once for $r$, once for $\\overline{r}$). Thus, the total sum $S$ is exactly twice the desired sum.\nDesired Sum $= S / 2 = 1700 / 2 = 850$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2349,
+              "completion_tokens": 893,
+              "total_tokens": 3242,
+              "elapsed_seconds": 7.506314000000202,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The roots of $x^{10}+(13x-1)^{10}=0$ are given by $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$, where $\\lambda_k$ are the 10 distinct solutions to $\\lambda^{10}=-1$. Since the coefficients are real, roots occur in conjugate pairs. For each pair $(r, \\overline{r})$, the product $r\\overline{r} = |r|^2$. We have $|r|^2 = \\left| \\frac{\\lambda}{13\\lambda-1} \\right|^2 = \\frac{|\\lambda|^2}{|13\\lambda-1|^2}$. Since $|\\lambda|=1$ for all 10th roots of $-1$, $|\\lambda|^2=1$, so $r\\overline{r} = \\frac{1}{|13\\lambda-1|^2}$.\nThe required sum is $\\sum_{\\text{5 pairs}} \\frac{1}{r\\overline{r}} = \\sum_{k=1}^5 |13\\lambda_{k}-1|^2$.\nThe set of all $\\lambda$ values is $\\{\\lambda_1, \\dots, \\lambda_{10}\\}$. The set of conjugate pairs corresponds to pairing $\\lambda$ with $\\overline{\\lambda}$. Since $\\lambda^{10}=-1$, the values are $e^{i\\frac{(2k+1)\\pi}{10}}$.\nLet $S = \\sum_{k=1}^{10} |13\\lambda_k-1|^2$. This sum includes both $r$ and $\\overline{r}$ terms. Specifically, if $\\lambda$ generates a root $r$, then $\\overline{\\lambda}$ generates $\\overline{r}$. Note that $|13\\lambda-1|^2 = (13\\lambda-1)(13\\overline{\\lambda}-1) = 169\\lambda\\overline{\\lambda} - 13\\lambda - 13\\overline{\\lambda} + 1 = 169 - 13(\\lambda+\\overline{\\lambda}) + 1 = 170 - 13(\\lambda+\\overline{\\lambda})$.\nThus, $S = \\sum_{k=1}^{10} [170 - 13(\\lambda_k + \\overline{\\lambda}_k)] = 1700 - 13 \\sum_{k=1}^{10} (\\lambda_k + \\overline{\\lambda}_k)$.\nThe sum of all 10 roots of $\\lambda^{10}+1=0$ is the coefficient of $\\lambda^9$, which is 0. So $\\sum \\lambda_k = 0$. Consequently, $\\sum (\\lambda_k + \\overline{\\lambda}_k) = 0$.\nTherefore, $S = 1700$.\nThe sum $S$ represents $\\sum_{k=1}^{10} \\frac{1}{r_k \\overline{r_k}}$? No, $S = \\sum_{k=1}^{10} |13\\lambda_k-1|^2 = \\sum_{k=1}^{10} \\frac{1}{|r_k|^2} = \\sum_{k=1}^{10} \\frac{1}{r_k \\overline{r_k}}$.\nThe problem asks for the sum over the 5 unique pairs: $\\sum_{j=1}^5 \\frac{1}{r_j \\overline{r_j}}$.\nSince the set of roots is closed under conjugation, the set of values $\\{ \\frac{1}{r\\overline{r}} \\}$ contains each value twice (once for $r$, once for $\\overline{r}$). Thus, the total sum $S$ is exactly twice the desired sum.\nDesired Sum $= S / 2 = 1700 / 2 = 850$."
+                    }
+                  }
+                ],
+                "created": 1795485924,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 893,
+                  "prompt_tokens": 2349,
+                  "total_tokens": 3242,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-8K4R5EsdDP84AMwLVGOgTIfNnDXrwoop",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2349,
+                  "prompt_ms": 449.161,
+                  "prompt_per_token_ms": 0.1912137079608344,
+                  "prompt_per_second": 5229.750579413619,
+                  "predicted_n": 893,
+                  "predicted_ms": 6990.902,
+                  "predicted_per_token_ms": 7.837334080717489,
+                  "predicted_per_second": 127.59440770304033
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "The roots of $x^{10}+(13x-1)^{10}=0$ are given by $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$, where $\\lambda_k$ are the 10 distinct solutions to $\\lambda^{10}=-1$. Since the coefficients are real, roots occur in conjugate pairs. For each pair $(r, \\overline{r})$, the product $r\\overline{r} = |r|^2$. We have $|r|^2 = \\left| \\frac{\\lambda}{13\\lambda-1} \\right|^2 = \\frac{|\\lambda|^2}{|13\\lambda-1|^2}$. Since $|\\lambda|=1$ for all 10th roots of $-1$, $|\\lambda|^2=1$, so $r\\overline{r} = \\frac{1}{|13\\lambda-1|^2}$.\nThe required sum is $\\sum_{\\text{5 pairs}} \\frac{1}{r\\overline{r}} = \\sum_{k=1}^5 |13\\lambda_{k}-1|^2$.\nThe set of all $\\lambda$ values is $\\{\\lambda_1, \\dots, \\lambda_{10}\\}$. The set of conjugate pairs corresponds to pairing $\\lambda$ with $\\overline{\\lambda}$. Since $\\lambda^{10}=-1$, the values are $e^{i\\frac{(2k+1)\\pi}{10}}$.\nLet $S = \\sum_{k=1}^{10} |13\\lambda_k-1|^2$. This sum includes both $r$ and $\\overline{r}$ terms. Specifically, if $\\lambda$ generates a root $r$, then $\\overline{\\lambda}$ generates $\\overline{r}$. Note that $|13\\lambda-1|^2 = (13\\lambda-1)(13\\overline{\\lambda}-1) = 169\\lambda\\overline{\\lambda} - 13\\lambda - 13\\overline{\\lambda} + 1 = 169 - 13(\\lambda+\\overline{\\lambda}) + 1 = 170 - 13(\\lambda+\\overline{\\lambda})$.\nThus, $S = \\sum_{k=1}^{10} [170 - 13(\\lambda_k + \\overline{\\lambda}_k)] = 1700 - 13 \\sum_{k=1}^{10} (\\lambda_k + \\overline{\\lambda}_k)$.\nThe sum of all 10 roots of $\\lambda^{10}+1=0$ is the coefficient of $\\lambda^9$, which is 0. So $\\sum \\lambda_k = 0$. Consequently, $\\sum (\\lambda_k + \\overline{\\lambda}_k) = 0$.\nTherefore, $S = 1700$.\nThe sum $S$ represents $\\sum_{k=1}^{10} \\frac{1}{r_k \\overline{r_k}}$? No, $S = \\sum_{k=1}^{10} |13\\lambda_k-1|^2 = \\sum_{k=1}^{10} \\frac{1}{|r_k|^2} = \\sum_{k=1}^{10} \\frac{1}{r_k \\overline{r_k}}$.\nThe problem asks for the sum over the 5 unique pairs: $\\sum_{j=1}^5 \\frac{1}{r_j \\overline{r_j}}$.\nSince the set of roots is closed under conjugation, the set of values $\\{ \\frac{1}{r\\overline{r}} \\}$ contains each value twice (once for $r$, once for $\\overline{r}$). Thus, the total sum $S$ is exactly twice the desired sum.\nDesired Sum $= S / 2 = 1700 / 2 = 850$.",
+              "summary_token_count": 892,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0022768999997424544
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "To solve for the sum of reciprocals of squared moduli of the roots of $x^{10}+(13x-1)^{10}=0$, we parameterize the roots using the condition $x^{10} = -(13x-1)^{10}$. This implies $\\left(\\frac{x}{13x-1}\\right)^{10} = -1$. Let $\\lambda_k = e^{i(2k+1)\\pi/10}$ for $k=0,\\dots,9$. Solving for $x$, we obtain the roots $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$.\n\nThe target sum is $S = \\sum_{k=1}^5 \\frac{1}{|r_k|^2}$. Since the roots come in conjugate pairs, the set of squared moduli $\\{|r_k|^2\\}$ for $k=1,\\dots,5$ corresponds to the first five distinct magnitudes. However, due to the symmetry of $\\lambda_k$ and the real coefficients, we can relate this to the polynomial properties.\n\nLet $y = \\frac{x}{13x-1}$. Then $x = \\frac{y}{1-13y}$? No, rearranging $y = \\frac{x}{13x-1}$ gives $13xy - y = x \\implies x(13y-1) = y \\implies x = \\frac{y}{13y-1}$.\nThe condition is $y^{10} = -1$.\nWe need $\\sum \\frac{1}{|r_k|^2}$. Note that $|r_k|^2 = r_k \\overline{r_k}$.\nConsider the product $P(x) = x^{10} + (13x-1)^{10}$. The roots are $r_1, \\dots, r_{10}$.\nThe sum is over pairs $(r_k, \\overline{r}_k)$.\nLet's analyze the term $\\frac{1}{r_k \\overline{r}_k}$.\nFrom $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$, we have $13r_k - 1 = \\frac{13\\lambda_k - (13\\lambda_k-1)}{13\\lambda_k-1} = \\frac{1}{13\\lambda_k-1}$.\nThus, $r_k(13r_k-1) = \\frac{\\lambda_k}{13\\lambda_k-1} \\cdot \\frac{1}{13\\lambda_k-1} = \\frac{\\lambda_k}{(13\\lambda_k-1)^2}$. This doesn't simplify directly to a constant.\n\nAlternative approach:\nThe roots satisfy $x^{10} = -(13x-1)^{10}$.\nSo $|x|^{10} = |13x-1|^{10}$.\n$|x| = |13x-1|$.\nThis describes points on the perpendicular bisector of the segment connecting $0$ and $1/13$ in the complex plane?\n$|x|^2 = |13x-1|^2 = 169x\\overline{x} - 13x - 13\\overline{x} + 1$.\n$|x|^2 = 169|x|^2 - 13(x+\\overline{x}) + 1$.\n$168|x|^2 - 13(x+\\overline{x}) + 1 = 0$.\nFor each root $r_k$, let $S_k = r_k \\overline{r}_k = |r_k|^2$.\nThen $168 S_k - 13(2\\text{Re}(r_k)) + 1 = 0$.\nWe need $\\sum_{k=1}^5 \\frac{1}{S_k}$.\nFrom the equation, $13(2\\text{Re}(r_k)) = 168 S_k + 1$.\nSo $2\\text{Re}(r_k) = \\frac{168 S_k + 1}{13}$.\nWe also know that for the polynomial $x^{10} + (13x-1)^{10} = 0$, the sum of roots is 0 (coefficient of $x^9$ is 0).\n$\\sum_{j=1}^{10} r_j = 0$.\nGrouping conjugates: $\\sum_{k=1}^5 (r_k + \\overline{r}_k) = 0 \\implies \\sum_{k=1}^5 2\\text{Re}(r_k) = 0$.\nSubstituting the expression for $2\\text{Re}(r_k)$:\n$\\sum_{k=1}^5 \\frac{168 S_k + 1}{13} = 0$.\n$168 \\sum S_k + 5 = 0 \\implies \\sum S_k = -5/168$. This implies $S_k$ are negative, which is impossible for squared moduli.\nError in derivation: $|x|^{10} = |13x-1|^{10}$ implies $|x| = |13x-1|$.\n$|x|^2 = |13x-1|^2 = 169|x|^2 - 13(x+\\overline{x}) + 1$.\n$168|x|^2 - 13(x+\\overline{x}) + 1 = 0$.\nWait, if $x=0$, LHS=1. If $x=1/13$, LHS=168/169 - 13/13 + 1 > 0.\nThe roots lie on the locus where $|x|=|13x-1|$.\nLet's re-evaluate the sum condition.\n$\\sum r_j = 0$ is correct.\n$\\sum (r_k + \\overline{r}_k) = 0$.\n$2 \\sum \\text{Re}(r_k) = 0$.\nFrom $168 |r_k|^2 - 13(r_k + \\overline{r}_k) + 1 = 0$, we have $13(r_k+\\overline{r}_k) = 168 |r_k|^2 + 1$.\nSumming over $k=1$ to 5:\n$13 \\sum (r_k+\\overline{r}_k) = 168 \\sum |r_k|^2 + 5$.\n$0 = 168 \\sum |r_k|^2 + 5$.\n$\\sum |r_k|^2 = -5/168$. Impossible.\nWhere is the mistake?\nAh, $x^{10} = -(13x-1)^{10}$.\nTaking modulus: $|x|^{10} = |-(13x-1)|^{10} = |13x-1|^{10}$.\nSo $|x| = |13x-1|$.\n$|x|^2 = |13x-1|^2$.\n$x\\overline{x} = (13x-1)(13\\overline{x}-1) = 169x\\overline{x} - 13x - 13\\overline{x} + 1$.\n$0 = 168x\\overline{x} - 13(x+\\overline{x}) + 1$.\n$13(x+\\overline{x}) = 168|x|^2 + 1$.\nSum over 5 pairs:\n$13 \\sum (r_k + \\overline{r}_k) = 168 \\sum |r_k|^2 + 5$.\nSince $\\sum r_j = 0$, $\\sum (r_k + \\overline{r}_k) = 0$.\nSo $0 = 168 \\sum |r_k|^2 + 5$.\nThis still yields a negative sum of squares.\nIs it possible the roots are not all satisfying $|x|=|13x-1|$?\nYes, $x^{10} = -(13x-1)^{10}$.\n$|x^{10}| = |-(13x-1)^{10}| \\implies |x|^{10} = |13x-1|^{10} \\implies |x| = |13x-1|$.\nThis must hold for all roots.\nPerhaps the coefficient of $x^9$ is not 0?\n$P(x) = x^{10} + (13x-1)^{10} = x^{10} + \\sum \\binom{10}{k} (13x)^k (-1)^{10-k}$.\nTerm $x^9$: $\\binom{10}{9} (13x)^9 (-1)^1 = -10 \\cdot 13^9 x^9$.\nSo",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2349,
+              "completion_tokens": 2048,
+              "total_tokens": 4397,
+              "elapsed_seconds": 16.17130640000005,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "length",
+              "truncated": true,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "length",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "To solve for the sum of reciprocals of squared moduli of the roots of $x^{10}+(13x-1)^{10}=0$, we parameterize the roots using the condition $x^{10} = -(13x-1)^{10}$. This implies $\\left(\\frac{x}{13x-1}\\right)^{10} = -1$. Let $\\lambda_k = e^{i(2k+1)\\pi/10}$ for $k=0,\\dots,9$. Solving for $x$, we obtain the roots $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$.\n\nThe target sum is $S = \\sum_{k=1}^5 \\frac{1}{|r_k|^2}$. Since the roots come in conjugate pairs, the set of squared moduli $\\{|r_k|^2\\}$ for $k=1,\\dots,5$ corresponds to the first five distinct magnitudes. However, due to the symmetry of $\\lambda_k$ and the real coefficients, we can relate this to the polynomial properties.\n\nLet $y = \\frac{x}{13x-1}$. Then $x = \\frac{y}{1-13y}$? No, rearranging $y = \\frac{x}{13x-1}$ gives $13xy - y = x \\implies x(13y-1) = y \\implies x = \\frac{y}{13y-1}$.\nThe condition is $y^{10} = -1$.\nWe need $\\sum \\frac{1}{|r_k|^2}$. Note that $|r_k|^2 = r_k \\overline{r_k}$.\nConsider the product $P(x) = x^{10} + (13x-1)^{10}$. The roots are $r_1, \\dots, r_{10}$.\nThe sum is over pairs $(r_k, \\overline{r}_k)$.\nLet's analyze the term $\\frac{1}{r_k \\overline{r}_k}$.\nFrom $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$, we have $13r_k - 1 = \\frac{13\\lambda_k - (13\\lambda_k-1)}{13\\lambda_k-1} = \\frac{1}{13\\lambda_k-1}$.\nThus, $r_k(13r_k-1) = \\frac{\\lambda_k}{13\\lambda_k-1} \\cdot \\frac{1}{13\\lambda_k-1} = \\frac{\\lambda_k}{(13\\lambda_k-1)^2}$. This doesn't simplify directly to a constant.\n\nAlternative approach:\nThe roots satisfy $x^{10} = -(13x-1)^{10}$.\nSo $|x|^{10} = |13x-1|^{10}$.\n$|x| = |13x-1|$.\nThis describes points on the perpendicular bisector of the segment connecting $0$ and $1/13$ in the complex plane?\n$|x|^2 = |13x-1|^2 = 169x\\overline{x} - 13x - 13\\overline{x} + 1$.\n$|x|^2 = 169|x|^2 - 13(x+\\overline{x}) + 1$.\n$168|x|^2 - 13(x+\\overline{x}) + 1 = 0$.\nFor each root $r_k$, let $S_k = r_k \\overline{r}_k = |r_k|^2$.\nThen $168 S_k - 13(2\\text{Re}(r_k)) + 1 = 0$.\nWe need $\\sum_{k=1}^5 \\frac{1}{S_k}$.\nFrom the equation, $13(2\\text{Re}(r_k)) = 168 S_k + 1$.\nSo $2\\text{Re}(r_k) = \\frac{168 S_k + 1}{13}$.\nWe also know that for the polynomial $x^{10} + (13x-1)^{10} = 0$, the sum of roots is 0 (coefficient of $x^9$ is 0).\n$\\sum_{j=1}^{10} r_j = 0$.\nGrouping conjugates: $\\sum_{k=1}^5 (r_k + \\overline{r}_k) = 0 \\implies \\sum_{k=1}^5 2\\text{Re}(r_k) = 0$.\nSubstituting the expression for $2\\text{Re}(r_k)$:\n$\\sum_{k=1}^5 \\frac{168 S_k + 1}{13} = 0$.\n$168 \\sum S_k + 5 = 0 \\implies \\sum S_k = -5/168$. This implies $S_k$ are negative, which is impossible for squared moduli.\nError in derivation: $|x|^{10} = |13x-1|^{10}$ implies $|x| = |13x-1|$.\n$|x|^2 = |13x-1|^2 = 169|x|^2 - 13(x+\\overline{x}) + 1$.\n$168|x|^2 - 13(x+\\overline{x}) + 1 = 0$.\nWait, if $x=0$, LHS=1. If $x=1/13$, LHS=168/169 - 13/13 + 1 > 0.\nThe roots lie on the locus where $|x|=|13x-1|$.\nLet's re-evaluate the sum condition.\n$\\sum r_j = 0$ is correct.\n$\\sum (r_k + \\overline{r}_k) = 0$.\n$2 \\sum \\text{Re}(r_k) = 0$.\nFrom $168 |r_k|^2 - 13(r_k + \\overline{r}_k) + 1 = 0$, we have $13(r_k+\\overline{r}_k) = 168 |r_k|^2 + 1$.\nSumming over $k=1$ to 5:\n$13 \\sum (r_k+\\overline{r}_k) = 168 \\sum |r_k|^2 + 5$.\n$0 = 168 \\sum |r_k|^2 + 5$.\n$\\sum |r_k|^2 = -5/168$. Impossible.\nWhere is the mistake?\nAh, $x^{10} = -(13x-1)^{10}$.\nTaking modulus: $|x|^{10} = |-(13x-1)|^{10} = |13x-1|^{10}$.\nSo $|x| = |13x-1|$.\n$|x|^2 = |13x-1|^2$.\n$x\\overline{x} = (13x-1)(13\\overline{x}-1) = 169x\\overline{x} - 13x - 13\\overline{x} + 1$.\n$0 = 168x\\overline{x} - 13(x+\\overline{x}) + 1$.\n$13(x+\\overline{x}) = 168|x|^2 + 1$.\nSum over 5 pairs:\n$13 \\sum (r_k + \\overline{r}_k) = 168 \\sum |r_k|^2 + 5$.\nSince $\\sum r_j = 0$, $\\sum (r_k + \\overline{r}_k) = 0$.\nSo $0 = 168 \\sum |r_k|^2 + 5$.\nThis still yields a negative sum of squares.\nIs it possible the roots are not all satisfying $|x|=|13x-1|$?\nYes, $x^{10} = -(13x-1)^{10}$.\n$|x^{10}| = |-(13x-1)^{10}| \\implies |x|^{10} = |13x-1|^{10} \\implies |x| = |13x-1|$.\nThis must hold for all roots.\nPerhaps the coefficient of $x^9$ is not 0?\n$P(x) = x^{10} + (13x-1)^{10} = x^{10} + \\sum \\binom{10}{k} (13x)^k (-1)^{10-k}$.\nTerm $x^9$: $\\binom{10}{9} (13x)^9 (-1)^1 = -10 \\cdot 13^9 x^9$.\nSo"
+                    }
+                  }
+                ],
+                "created": 1795485941,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 2048,
+                  "prompt_tokens": 2349,
+                  "total_tokens": 4397,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2345
+                  }
+                },
+                "id": "chatcmpl-ujXDdKLoUcP3hqDa6uwdsMxUY3yOituV",
+                "timings": {
+                  "cache_n": 2345,
+                  "prompt_n": 4,
+                  "prompt_ms": 33.318,
+                  "prompt_per_token_ms": 8.3295,
+                  "prompt_per_second": 120.0552254036857,
+                  "predicted_n": 2048,
+                  "predicted_ms": 16133.791,
+                  "predicted_per_token_ms": 7.881676111382511,
+                  "predicted_per_second": 126.87656608418939
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Auxiliary response was truncated; Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "To solve for the sum of reciprocals of squared moduli of the roots of $x^{10}+(13x-1)^{10}=0$, we parameterize the roots using the condition $x^{10} = -(13x-1)^{10}$. This implies $\\left(\\frac{x}{13x-1}\\right)^{10} = -1$. Let $\\lambda_k = e^{i(2k+1)\\pi/10}$ for $k=0,\\dots,9$. Solving for $x$, we obtain the roots $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$.\n\nThe target sum is $S = \\sum_{k=1}^5 \\frac{1}{|r_k|^2}$. Since the roots come in conjugate pairs, the set of squared moduli $\\{|r_k|^2\\}$ for $k=1,\\dots,5$ corresponds to the first five distinct magnitudes. However, due to the symmetry of $\\lambda_k$ and the real coefficients, we can relate this to the polynomial properties.\n\nLet $y = \\frac{x}{13x-1}$. Then $x = \\frac{y}{1-13y}$? No, rearranging $y = \\frac{x}{13x-1}$ gives $13xy - y = x \\implies x(13y-1) = y \\implies x = \\frac{y}{13y-1}$.\nThe condition is $y^{10} = -1$.\nWe need $\\sum \\frac{1}{|r_k|^2}$. Note that $|r_k|^2 = r_k \\overline{r_k}$.\nConsider the product $P(x) = x^{10} + (13x-1)^{10}$. The roots are $r_1, \\dots, r_{10}$.\nThe sum is over pairs $(r_k, \\overline{r}_k)$.\nLet's analyze the term $\\frac{1}{r_k \\overline{r}_k}$.\nFrom $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$, we have $13r_k - 1 = \\frac{13\\lambda_k - (13\\lambda_k-1)}{13\\lambda_k-1} = \\frac{1}{13\\lambda_k-1}$.\nThus, $r_k(13r_k-1) = \\frac{\\lambda_k}{13\\lambda_k-1} \\cdot \\frac{1}{13\\lambda_k-1} = \\frac{\\lambda_k}{(13\\lambda_k-1)^2}$. This doesn't simplify directly to a constant.\n\nAlternative approach:\nThe roots satisfy $x^{10} = -(13x-1)^{10}$.\nSo $|x|^{10} = |13x-1|^{10}$.\n$|x| = |13x-1|$.\nThis describes points on the perpendicular bisector of the segment connecting $0$ and $1/13$ in the complex plane?\n$|x|^2 = |13x-1|^2 = 169x\\overline{x} - 13x - 13\\overline{x} + 1$.\n$|x|^2 = 169|x|^2 - 13(x+\\overline{x}) + 1$.\n$168|x|^2 - 13(x+\\overline{x}) + 1 = 0$.\nFor each root $r_k$, let $S_k = r_k \\overline{r}_k = |r_k|^2$.\nThen $168 S_k - 13(2\\text{Re}(r_k)) + 1 = 0$.\nWe need $\\sum_{k=1}^5 \\frac{1}{S_k}$.\nFrom the equation, $13(2\\text{Re}(r_k)) = 168 S_k + 1$.\nSo $2\\text{Re}(r_k) = \\frac{168 S_k + 1}{13}$.\nWe also know that for the polynomial $x^{10} + (13x-1)^{10} = 0$, the sum of roots is 0 (coefficient of $x^9$ is 0).\n$\\sum_{j=1}^{10} r_j = 0$.\nGrouping conjugates: $\\sum_{k=1}^5 (r_k + \\overline{r}_k) = 0 \\implies \\sum_{k=1}^5 2\\text{Re}(r_k) = 0$.\nSubstituting the expression for $2\\text{Re}(r_k)$:\n$\\sum_{k=1}^5 \\frac{168 S_k + 1}{13} = 0$.\n$168 \\sum S_k + 5 = 0 \\implies \\sum S_k = -5/168$. This implies $S_k$ are negative, which is impossible for squared moduli.\nError in derivation: $|x|^{10} = |13x-1|^{10}$ implies $|x| = |13x-1|$.\n$|x|^2 = |13x-1|^2 = 169|x|^2 - 13(x+\\overline{x}) + 1$.\n$168|x|^2 - 13(x+\\overline{x}) + 1 = 0$.\nWait, if $x=0$, LHS=1. If $x=1/13$, LHS=168/169 - 13/13 + 1 > 0.\nThe roots lie on the locus where $|x|=|13x-1|$.\nLet's re-evaluate the sum condition.\n$\\sum r_j = 0$ is correct.\n$\\sum (r_k + \\overline{r}_k) = 0$.\n$2 \\sum \\text{Re}(r_k) = 0$.\nFrom $168 |r_k|^2 - 13(r_k + \\overline{r}_k) + 1 = 0$, we have $13(r_k+\\overline{r}_k) = 168 |r_k|^2 + 1$.\nSumming over $k=1$ to 5:\n$13 \\sum (r_k+\\overline{r}_k) = 168 \\sum |r_k|^2 + 5$.\n$0 = 168 \\sum |r_k|^2 + 5$.\n$\\sum |r_k|^2 = -5/168$. Impossible.\nWhere is the mistake?\nAh, $x^{10} = -(13x-1)^{10}$.\nTaking modulus: $|x|^{10} = |-(13x-1)|^{10} = |13x-1|^{10}$.\nSo $|x| = |13x-1|$.\n$|x|^2 = |13x-1|^2$.\n$x\\overline{x} = (13x-1)(13\\overline{x}-1) = 169x\\overline{x} - 13x - 13\\overline{x} + 1$.\n$0 = 168x\\overline{x} - 13(x+\\overline{x}) + 1$.\n$13(x+\\overline{x}) = 168|x|^2 + 1$.\nSum over 5 pairs:\n$13 \\sum (r_k + \\overline{r}_k) = 168 \\sum |r_k|^2 + 5$.\nSince $\\sum r_j = 0$, $\\sum (r_k + \\overline{r}_k) = 0$.\nSo $0 = 168 \\sum |r_k|^2 + 5$.\nThis still yields a negative sum of squares.\nIs it possible the roots are not all satisfying $|x|=|13x-1|$?\nYes, $x^{10} = -(13x-1)^{10}$.\n$|x^{10}| = |-(13x-1)^{10}| \\implies |x|^{10} = |13x-1|^{10} \\implies |x| = |13x-1|$.\nThis must hold for all roots.\nPerhaps the coefficient of $x^9$ is not 0?\n$P(x) = x^{10} + (13x-1)^{10} = x^{10} + \\sum \\binom{10}{k} (13x)^k (-1)^{10-k}$.\nTerm $x^9$: $\\binom{10}{9} (13x)^9 (-1)^1 = -10 \\cdot 13^9 x^9$.\nSo",
+              "summary_token_count": 2048,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0027113000001008913
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      },
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The equation $x^{10}+(13x-1)^{10}=0$ implies $x^{10}=-(13x-1)^{10}$, so $\\left(\\frac{x}{13x-1}\\right)^{10}=-1$. Let $\\lambda_k = e^{i(2k+1)\\pi/10}$ for $k=0,\\dots,9$. The roots are $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$. We need $S = \\sum_{k=1}^5 \\frac{1}{|r_k|^2}$.\nNote $|r_k|^2 = r_k \\overline{r_k}$. From $r_k(13r_k-1) = \\lambda_k/(13\\lambda_k-1)$, this path is complex.\nInstead, consider the polynomial $P(x) = x^{10} + (13x-1)^{10}$.\n$P(x) = x^{10} + \\sum_{j=0}^{10} \\binom{10}{j} (13x)^j (-1)^{10-j}$.\nThe roots are $r_1, \\dots, r_{10}$.\nWe know $|r_k| = |13r_k-1|$.\n$|r_k|^2 = |13r_k-1|^2 = 169|r_k|^2 - 13(r_k+\\overline{r}_k) + 1$.\n$168|r_k|^2 - 13(r_k+\\overline{r}_k) + 1 = 0 \\implies r_k+\\overline{r}_k = \\frac{168|r_k|^2+1}{13}$.\nSumming over $k=1$ to 5: $\\sum (r_k+\\overline{r}_k) = \\frac{168}{13}\\sum |r_k|^2 + \\frac{5}{13}$.\nSince $\\sum_{j=1}^{10} r_j = 0$ (coeff of $x^9$ is 0), $\\sum (r_k+\\overline{r}_k) = 0$.\nThus $168 \\sum |r_k|^2 = -5$, which is impossible.\nRe-evaluating the coefficient of $x^9$:\n$(13x-1)^{10} = (13x)^{10} - 10(13x)^9 + \\dots$.\n$P(x) = x^{10} + 13^{10}x^{10} - 10 \\cdot 13^9 x^9 + \\dots = (1+13^{10})x^{10} - 10 \\cdot 13^9 x^9 + \\dots$.\nSum of roots $\\sum r_j = \\frac{10 \\cdot 13^9}{1+13^{10}}$.\nSo $\\sum_{k=1}^5 (r_k+\\overline{r}_k) = \\frac{10 \\cdot 13^9}{1+13^{10}}$.\nThen $\\frac{10 \\cdot 13^9}{1+13^{10}} = \\frac{168}{13}\\sum |r_k|^2 + \\frac{5}{13}$.\n$130 \\cdot 13^9 = 168(1+13^{10})\\sum |r_k|^2 + 5(1+13^{10})$.\n$130 \\cdot 13^9 - 5(1+13^{10}) = 168(1+13^{10})\\sum |r_k|^2$.\nThis gives $\\sum |r_k|^2$. But we need $\\sum \\frac{1}{|r_k|^2}$.\nAlternative: Use $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$.\n$\\frac{1}{|r_k|^2} = \\left| \\frac{13\\lambda_k-1}{\\lambda_k} \\right|^2 = |13 - \\frac{1}{\\lambda_k}|^2 = 169 - 13(\\lambda_k^{-1} + \\lambda_k) + |\\lambda_k|^{-2}$.\nSince $\\lambda_k^{10}=-1$, $|\\lambda_k|=1$, so $|\\lambda_k|^{-2}=1$.\n$\\frac{1}{|r_k|^2} = 170 - 13(\\lambda_k + \\lambda_k^{-1})$.\nSum over $k=1$ to 5. Note that the set of $\\lambda_k$ includes pairs $\\lambda$ and $\\lambda^{-1}$?\n$\\lambda_k = e^{i(2k+1)\\pi/10}$. $\\lambda_k^{-1} = e^{-i(2k+1)\\pi/10} = e^{i(2(10-k-1)+1)\\pi/10} = \\lambda_{10-k-1}$.\nThe indices $k=0..9$ pair up as $(k, 9-k)$.\n$k=0 \\leftrightarrow 9$, $k=1 \\leftrightarrow 8$, ..., $k=4 \\leftrightarrow 5$.\nSo the set $\\{\\lambda_1, \\dots, \\lambda_5\\}$ is not closed under inversion?\nThe roots $r_k$ come in conjugate pairs. $r_k = \\overline{r}_{10-k}$.\n$|r_k|^2 = |r_{10-k}|^2$.\nSo we sum over 5 distinct values.\nThe sum $\\sum_{k=1}^{10} \\frac{1}{|r_k|^2} = \\sum_{k=0}^9 (170 - 13(\\lambda_k + \\lambda_k^{-1})) = 1700 - 13 \\sum_{k=0}^9 (\\lambda_k + \\lambda_k^{-1})$.\n$\\sum_{k=0}^9 \\lambda_k = 0$ (sum of roots of $z^{10}+1=0$).\n$\\sum_{k=0}^9 \\lambda_k^{-1} = \\sum \\overline{\\lambda_k} = 0$.\nSo $\\sum_{k=1}^{10} \\frac{1}{|r_k|^2} = 1700$.\nSince the terms are paired equally ($|r_k|^2 = |r_{10-k}|^2$), the sum over 5 distinct pairs is half.\n$S = 1700 / 2 = 850$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 4484,
+              "completion_tokens": 1527,
+              "total_tokens": 6011,
+              "elapsed_seconds": 13.116593100000046,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The equation $x^{10}+(13x-1)^{10}=0$ implies $x^{10}=-(13x-1)^{10}$, so $\\left(\\frac{x}{13x-1}\\right)^{10}=-1$. Let $\\lambda_k = e^{i(2k+1)\\pi/10}$ for $k=0,\\dots,9$. The roots are $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$. We need $S = \\sum_{k=1}^5 \\frac{1}{|r_k|^2}$.\nNote $|r_k|^2 = r_k \\overline{r_k}$. From $r_k(13r_k-1) = \\lambda_k/(13\\lambda_k-1)$, this path is complex.\nInstead, consider the polynomial $P(x) = x^{10} + (13x-1)^{10}$.\n$P(x) = x^{10} + \\sum_{j=0}^{10} \\binom{10}{j} (13x)^j (-1)^{10-j}$.\nThe roots are $r_1, \\dots, r_{10}$.\nWe know $|r_k| = |13r_k-1|$.\n$|r_k|^2 = |13r_k-1|^2 = 169|r_k|^2 - 13(r_k+\\overline{r}_k) + 1$.\n$168|r_k|^2 - 13(r_k+\\overline{r}_k) + 1 = 0 \\implies r_k+\\overline{r}_k = \\frac{168|r_k|^2+1}{13}$.\nSumming over $k=1$ to 5: $\\sum (r_k+\\overline{r}_k) = \\frac{168}{13}\\sum |r_k|^2 + \\frac{5}{13}$.\nSince $\\sum_{j=1}^{10} r_j = 0$ (coeff of $x^9$ is 0), $\\sum (r_k+\\overline{r}_k) = 0$.\nThus $168 \\sum |r_k|^2 = -5$, which is impossible.\nRe-evaluating the coefficient of $x^9$:\n$(13x-1)^{10} = (13x)^{10} - 10(13x)^9 + \\dots$.\n$P(x) = x^{10} + 13^{10}x^{10} - 10 \\cdot 13^9 x^9 + \\dots = (1+13^{10})x^{10} - 10 \\cdot 13^9 x^9 + \\dots$.\nSum of roots $\\sum r_j = \\frac{10 \\cdot 13^9}{1+13^{10}}$.\nSo $\\sum_{k=1}^5 (r_k+\\overline{r}_k) = \\frac{10 \\cdot 13^9}{1+13^{10}}$.\nThen $\\frac{10 \\cdot 13^9}{1+13^{10}} = \\frac{168}{13}\\sum |r_k|^2 + \\frac{5}{13}$.\n$130 \\cdot 13^9 = 168(1+13^{10})\\sum |r_k|^2 + 5(1+13^{10})$.\n$130 \\cdot 13^9 - 5(1+13^{10}) = 168(1+13^{10})\\sum |r_k|^2$.\nThis gives $\\sum |r_k|^2$. But we need $\\sum \\frac{1}{|r_k|^2}$.\nAlternative: Use $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$.\n$\\frac{1}{|r_k|^2} = \\left| \\frac{13\\lambda_k-1}{\\lambda_k} \\right|^2 = |13 - \\frac{1}{\\lambda_k}|^2 = 169 - 13(\\lambda_k^{-1} + \\lambda_k) + |\\lambda_k|^{-2}$.\nSince $\\lambda_k^{10}=-1$, $|\\lambda_k|=1$, so $|\\lambda_k|^{-2}=1$.\n$\\frac{1}{|r_k|^2} = 170 - 13(\\lambda_k + \\lambda_k^{-1})$.\nSum over $k=1$ to 5. Note that the set of $\\lambda_k$ includes pairs $\\lambda$ and $\\lambda^{-1}$?\n$\\lambda_k = e^{i(2k+1)\\pi/10}$. $\\lambda_k^{-1} = e^{-i(2k+1)\\pi/10} = e^{i(2(10-k-1)+1)\\pi/10} = \\lambda_{10-k-1}$.\nThe indices $k=0..9$ pair up as $(k, 9-k)$.\n$k=0 \\leftrightarrow 9$, $k=1 \\leftrightarrow 8$, ..., $k=4 \\leftrightarrow 5$.\nSo the set $\\{\\lambda_1, \\dots, \\lambda_5\\}$ is not closed under inversion?\nThe roots $r_k$ come in conjugate pairs. $r_k = \\overline{r}_{10-k}$.\n$|r_k|^2 = |r_{10-k}|^2$.\nSo we sum over 5 distinct values.\nThe sum $\\sum_{k=1}^{10} \\frac{1}{|r_k|^2} = \\sum_{k=0}^9 (170 - 13(\\lambda_k + \\lambda_k^{-1})) = 1700 - 13 \\sum_{k=0}^9 (\\lambda_k + \\lambda_k^{-1})$.\n$\\sum_{k=0}^9 \\lambda_k = 0$ (sum of roots of $z^{10}+1=0$).\n$\\sum_{k=0}^9 \\lambda_k^{-1} = \\sum \\overline{\\lambda_k} = 0$.\nSo $\\sum_{k=1}^{10} \\frac{1}{|r_k|^2} = 1700$.\nSince the terms are paired equally ($|r_k|^2 = |r_{10-k}|^2$), the sum over 5 distinct pairs is half.\n$S = 1700 / 2 = 850$."
+                    }
+                  }
+                ],
+                "created": 1795485954,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 1527,
+                  "prompt_tokens": 4484,
+                  "total_tokens": 6011,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-9Akwj6ghtvpfgzVYezVAijJ4HNnJkPhD",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 4484,
+                  "prompt_ms": 817.334,
+                  "prompt_per_token_ms": 0.18227787689562888,
+                  "prompt_per_second": 5486.129293532387,
+                  "predicted_n": 1527,
+                  "predicted_ms": 12221.094,
+                  "predicted_per_token_ms": 8.008580602883354,
+                  "predicted_per_second": 124.86607172811208
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "The equation $x^{10}+(13x-1)^{10}=0$ implies $x^{10}=-(13x-1)^{10}$, so $\\left(\\frac{x}{13x-1}\\right)^{10}=-1$. Let $\\lambda_k = e^{i(2k+1)\\pi/10}$ for $k=0,\\dots,9$. The roots are $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$. We need $S = \\sum_{k=1}^5 \\frac{1}{|r_k|^2}$.\nNote $|r_k|^2 = r_k \\overline{r_k}$. From $r_k(13r_k-1) = \\lambda_k/(13\\lambda_k-1)$, this path is complex.\nInstead, consider the polynomial $P(x) = x^{10} + (13x-1)^{10}$.\n$P(x) = x^{10} + \\sum_{j=0}^{10} \\binom{10}{j} (13x)^j (-1)^{10-j}$.\nThe roots are $r_1, \\dots, r_{10}$.\nWe know $|r_k| = |13r_k-1|$.\n$|r_k|^2 = |13r_k-1|^2 = 169|r_k|^2 - 13(r_k+\\overline{r}_k) + 1$.\n$168|r_k|^2 - 13(r_k+\\overline{r}_k) + 1 = 0 \\implies r_k+\\overline{r}_k = \\frac{168|r_k|^2+1}{13}$.\nSumming over $k=1$ to 5: $\\sum (r_k+\\overline{r}_k) = \\frac{168}{13}\\sum |r_k|^2 + \\frac{5}{13}$.\nSince $\\sum_{j=1}^{10} r_j = 0$ (coeff of $x^9$ is 0), $\\sum (r_k+\\overline{r}_k) = 0$.\nThus $168 \\sum |r_k|^2 = -5$, which is impossible.\nRe-evaluating the coefficient of $x^9$:\n$(13x-1)^{10} = (13x)^{10} - 10(13x)^9 + \\dots$.\n$P(x) = x^{10} + 13^{10}x^{10} - 10 \\cdot 13^9 x^9 + \\dots = (1+13^{10})x^{10} - 10 \\cdot 13^9 x^9 + \\dots$.\nSum of roots $\\sum r_j = \\frac{10 \\cdot 13^9}{1+13^{10}}$.\nSo $\\sum_{k=1}^5 (r_k+\\overline{r}_k) = \\frac{10 \\cdot 13^9}{1+13^{10}}$.\nThen $\\frac{10 \\cdot 13^9}{1+13^{10}} = \\frac{168}{13}\\sum |r_k|^2 + \\frac{5}{13}$.\n$130 \\cdot 13^9 = 168(1+13^{10})\\sum |r_k|^2 + 5(1+13^{10})$.\n$130 \\cdot 13^9 - 5(1+13^{10}) = 168(1+13^{10})\\sum |r_k|^2$.\nThis gives $\\sum |r_k|^2$. But we need $\\sum \\frac{1}{|r_k|^2}$.\nAlternative: Use $r_k = \\frac{\\lambda_k}{13\\lambda_k-1}$.\n$\\frac{1}{|r_k|^2} = \\left| \\frac{13\\lambda_k-1}{\\lambda_k} \\right|^2 = |13 - \\frac{1}{\\lambda_k}|^2 = 169 - 13(\\lambda_k^{-1} + \\lambda_k) + |\\lambda_k|^{-2}$.\nSince $\\lambda_k^{10}=-1$, $|\\lambda_k|=1$, so $|\\lambda_k|^{-2}=1$.\n$\\frac{1}{|r_k|^2} = 170 - 13(\\lambda_k + \\lambda_k^{-1})$.\nSum over $k=1$ to 5. Note that the set of $\\lambda_k$ includes pairs $\\lambda$ and $\\lambda^{-1}$?\n$\\lambda_k = e^{i(2k+1)\\pi/10}$. $\\lambda_k^{-1} = e^{-i(2k+1)\\pi/10} = e^{i(2(10-k-1)+1)\\pi/10} = \\lambda_{10-k-1}$.\nThe indices $k=0..9$ pair up as $(k, 9-k)$.\n$k=0 \\leftrightarrow 9$, $k=1 \\leftrightarrow 8$, ..., $k=4 \\leftrightarrow 5$.\nSo the set $\\{\\lambda_1, \\dots, \\lambda_5\\}$ is not closed under inversion?\nThe roots $r_k$ come in conjugate pairs. $r_k = \\overline{r}_{10-k}$.\n$|r_k|^2 = |r_{10-k}|^2$.\nSo we sum over 5 distinct values.\nThe sum $\\sum_{k=1}^{10} \\frac{1}{|r_k|^2} = \\sum_{k=0}^9 (170 - 13(\\lambda_k + \\lambda_k^{-1})) = 1700 - 13 \\sum_{k=0}^9 (\\lambda_k + \\lambda_k^{-1})$.\n$\\sum_{k=0}^9 \\lambda_k = 0$ (sum of roots of $z^{10}+1=0$).\n$\\sum_{k=0}^9 \\lambda_k^{-1} = \\sum \\overline{\\lambda_k} = 0$.\nSo $\\sum_{k=1}^{10} \\frac{1}{|r_k|^2} = 1700$.\nSince the terms are paired equally ($|r_k|^2 = |r_{10-k}|^2$), the sum over 5 distinct pairs is half.\n$S = 1700 / 2 = 850$.",
+              "summary_token_count": 1526,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.002542300000186515
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The roots of $x^{10} + (13x-1)^{10} = 0$ satisfy $x = \\frac{\\lambda}{13\\lambda-1}$ where $\\lambda^{10} = -1$. Thus $|x|^2 = \\frac{|\\lambda|^2}{|13\\lambda-1|^2} = \\frac{1}{169|\\lambda-1/13|^2}$. The sum required is $\\sum_{k=1}^5 \\frac{1}{|r_k|^2} = \\sum_{k=1}^5 169|\\lambda_k - 1/13|^2$. Since $\\lambda_k$ are roots of $z^{10}+1=0$, let $P(z)=z^{10}+1$. The sum of squared distances from $1/13$ to the roots is $\\sum |\\lambda_k - 1/13|^2 = \\sum \\lambda_k^2 - \\frac{2}{13}\\sum \\lambda_k + \\frac{10}{169}$. Using Newton sums for $z^{10}+1=0$: $\\sum \\lambda_k = 0$ and $\\sum \\lambda_k^2 = (\\sum \\lambda_k)^2 - 2\\sum_{i<j}\\lambda_i\\lambda_j = -2(-1) = 2$ (since coeff of $z^8$ is $-1$). Thus sum $= 2 + 0 + 10/169 = 348/169$. The final answer is $169 \\times (348/169) = 348$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 4484,
+              "completion_tokens": 373,
+              "total_tokens": 4857,
+              "elapsed_seconds": 3.0079729999997653,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The roots of $x^{10} + (13x-1)^{10} = 0$ satisfy $x = \\frac{\\lambda}{13\\lambda-1}$ where $\\lambda^{10} = -1$. Thus $|x|^2 = \\frac{|\\lambda|^2}{|13\\lambda-1|^2} = \\frac{1}{169|\\lambda-1/13|^2}$. The sum required is $\\sum_{k=1}^5 \\frac{1}{|r_k|^2} = \\sum_{k=1}^5 169|\\lambda_k - 1/13|^2$. Since $\\lambda_k$ are roots of $z^{10}+1=0$, let $P(z)=z^{10}+1$. The sum of squared distances from $1/13$ to the roots is $\\sum |\\lambda_k - 1/13|^2 = \\sum \\lambda_k^2 - \\frac{2}{13}\\sum \\lambda_k + \\frac{10}{169}$. Using Newton sums for $z^{10}+1=0$: $\\sum \\lambda_k = 0$ and $\\sum \\lambda_k^2 = (\\sum \\lambda_k)^2 - 2\\sum_{i<j}\\lambda_i\\lambda_j = -2(-1) = 2$ (since coeff of $z^8$ is $-1$). Thus sum $= 2 + 0 + 10/169 = 348/169$. The final answer is $169 \\times (348/169) = 348$."
+                    }
+                  }
+                ],
+                "created": 1795485957,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 373,
+                  "prompt_tokens": 4484,
+                  "total_tokens": 4857,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 4480
+                  }
+                },
+                "id": "chatcmpl-lBMLLTahJfcrP1bZvlZygEXjhWu7SQk9",
+                "timings": {
+                  "cache_n": 4480,
+                  "prompt_n": 4,
+                  "prompt_ms": 35.962,
+                  "prompt_per_token_ms": 8.9905,
+                  "prompt_per_second": 111.22851899226961,
+                  "predicted_n": 373,
+                  "predicted_ms": 2966.65,
+                  "predicted_per_token_ms": 7.97486559139785,
+                  "predicted_per_second": 125.39396288743194
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "The roots of $x^{10} + (13x-1)^{10} = 0$ satisfy $x = \\frac{\\lambda}{13\\lambda-1}$ where $\\lambda^{10} = -1$. Thus $|x|^2 = \\frac{|\\lambda|^2}{|13\\lambda-1|^2} = \\frac{1}{169|\\lambda-1/13|^2}$. The sum required is $\\sum_{k=1}^5 \\frac{1}{|r_k|^2} = \\sum_{k=1}^5 169|\\lambda_k - 1/13|^2$. Since $\\lambda_k$ are roots of $z^{10}+1=0$, let $P(z)=z^{10}+1$. The sum of squared distances from $1/13$ to the roots is $\\sum |\\lambda_k - 1/13|^2 = \\sum \\lambda_k^2 - \\frac{2}{13}\\sum \\lambda_k + \\frac{10}{169}$. Using Newton sums for $z^{10}+1=0$: $\\sum \\lambda_k = 0$ and $\\sum \\lambda_k^2 = (\\sum \\lambda_k)^2 - 2\\sum_{i<j}\\lambda_i\\lambda_j = -2(-1) = 2$ (since coeff of $z^8$ is $-1$). Thus sum $= 2 + 0 + 10/169 = 348/169$. The final answer is $169 \\times (348/169) = 348$.",
+              "summary_token_count": 372,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0012700999996013707
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 373,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The roots of $x^{10} + (13x-1)^{10} = 0$ satisfy $x = \\frac{\\lambda}{13\\lambda-1}$ where $\\lambda^{10} = -1$. Thus $|x|^2 = \\frac{|\\lambda|^2}{|13\\lambda-1|^2} = \\frac{1}{169|\\lambda-1/13|^2}$. The sum required is $\\sum_{k=1}^5 \\frac{1}{|r_k|^2} = \\sum_{k=1}^5 169|\\lambda_k - 1/13|^2$. Since $\\lambda_k$ are roots of $z^{10}+1=0$, let $P(z)=z^{10}+1$. The sum of squared distances from $1/13$ to the roots is $\\sum |\\lambda_k - 1/13|^2 = \\sum \\lambda_k^2 - \\frac{2}{13}\\sum \\lambda_k + \\frac{10}{169}$. Using Newton sums for $z^{10}+1=0$: $\\sum \\lambda_k = 0$ and $\\sum \\lambda_k^2 = (\\sum \\lambda_k)^2 - 2\\sum_{i<j}\\lambda_i\\lambda_j = -2(-1) = 2$ (since coeff of $z^8$ is $-1$). Thus sum $= 2 + 0 + 10/169 = 348/169$. The final answer is $169 \\times (348/169) = 348$."
+          }
+        }
+      ],
+      "created": 1795485957,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 373,
+        "prompt_tokens": 4484,
+        "total_tokens": 4857,
+        "prompt_tokens_details": {
+          "cached_tokens": 4480
+        }
+      },
+      "id": "chatcmpl-lBMLLTahJfcrP1bZvlZygEXjhWu7SQk9",
+      "timings": {
+        "cache_n": 4480,
+        "prompt_n": 4,
+        "prompt_ms": 35.962,
+        "prompt_per_token_ms": 8.9905,
+        "prompt_per_second": 111.22851899226961,
+        "predicted_n": 373,
+        "predicted_ms": 2966.65,
+        "predicted_per_token_ms": 7.97486559139785,
+        "predicted_per_second": 125.39396288743194
+      }
+    }
+  }
+}

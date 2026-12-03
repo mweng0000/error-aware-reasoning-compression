@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/algebra/1031.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T02:35:09.660932+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "error_aware",
+    "summary_source_fingerprint": "c1779bf90e5ce03ddb573095fa28f1e5698c68be3e42b12b4dd0299bc01d9b90",
+    "prompt_version": "error_aware_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: error_aware_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical progress, important intermediate results, unresolved next steps, and the verified failures and corrections listed below. Only items in the verified list may be labeled as mistakes. Do not include unverified candidates and do not invent failures. Allocate space within the fixed budget rather than making the summary longer. Use compact headings such as Established, Rejected, Correction, and Next when helpful. Return only the summary.\n\nVerified failures:\nNone. Do not invent or imply any reasoning failure.\n\nOriginal problem:\nWhat is the smallest real number $x$ in the domain of the function $$g(x) = \\sqrt{(x-3)^2-(x-8)^2}~?$$\n\nShared reasoning checkpoint:\nHere's a thinking process that leads to the solution:\n\n1.  **Analyze the Request:**\n    *   **Input:** A math problem involving finding the smallest real number $x$ in the domain of a specific function $g(x)$.\n    *   **Function:** $g(x) = \\sqrt{(x-3)^2 - (x-8)^2}$.\n    *   **Constraint:** Solve carefully, beginning with concrete calculations and intermediate results, proceeding naturally.\n    *   **Version:** checkpoint_v2 (implies a standard, high-quality reasoning output).\n\n2.  **Understand the Mathematical Condition for the Domain:**\n    *   The function involves a square root: $\\sqrt{A}$.\n    *   For $g(x)$ to be defined in the set of real numbers, the expression inside the square root must be non-negative.\n    *   So, $(x-3)^2 - (x-8)^2 \\ge 0$.\n\n3.  **Perform Algebraic Simplification:**\n    *   Let $A = (x-3)^2 - (x-8)^2$.\n    *   Expand the terms:\n        *   $(x-3)^2 = x^2 - 6x + 9$\n        *   $(x-8)^2 = x^2 - 16x + 64$\n    *   Substitute back into the inequality:\n        *   $(x^2 - 6x + 9) - (x^2 - 16x + 64) \\ge 0$\n    *   Combine like terms:\n        *   $x^2 - x^2 - 6x + 16x + 9 - 64 \\ge 0$\n        *   $10x - 55 \\ge 0$\n\n    *   *Alternative Method (Difference of Squares):*\n        *   Recall $a^2 - b^2 = (a-b)(a+b)$.\n        *   Here $a = (x-3)$ and $b = (x-8)$.\n        *   $(x-3) - (x-8) = x - 3 - x + 8 = 5$.\n        *   $(x-3) + (x-8) = 2x - 11$.\n        *   So, $5(2x - 11) \\ge 0$.\n    *   Let's check consistency:\n        *   $5(2x - 11) = 10x - 55$.\n        *   Matches the expansion method. This confirms the algebraic simplification is correct.\n\n4.  **Solve the Inequality:**\n    *   $10x - 55 \\ge 0$\n    *   Add 55 to both sides:\n        *   $10x \\ge 55$\n    *   Divide by 10:\n        *   $x \\ge \\frac{55}{10}$\n        *   $x \\ge 5.5$\n\n5.  **Identify the Smallest Real Number:**\n    *   The domain is the interval $[5.5, \\infty)$.\n    *   The question asks for the *smallest* real number $x$ in this domain.\n    *   The smallest value is the lower bound of the interval.\n    *   Smallest value = $5.5$.\n\n6.  **Verify the Solution:**\n    *   Test $x = 5.5$:\n        *   $x - 3 = 2.5$\n        *   $x - 8 = -2.5$\n        *   $(2.5)^2 - (-2.5)^2 = 6.25 - 6.25 = 0$.\n        *   $\\sqrt{0} = 0$. Defined.\n    *   Test $x = 6$:\n        *   $x - 3 = 3$\n        *   $x - 8 = -2$\n        *   $3^2 - (-2)^2 = 9 - 4 = 5 \\ge 0$. Defined.\n    *   Test $x = 5$:\n        *   $x - 3 = 2$\n        *   $x - 8 = -3$\n        *   $2^2 - (-3)^2 = 4 - 9 = -5 < 0$. Undefined.\n    *   The condition $x \\ge 5.5$ holds.\n\n7.  **Format the Output:**\n    *   Start with the condition for the domain (non-negative radicand).\n    *   Show the simplification steps clearly.\n    *   Solve the inequality.\n    *   State the domain.\n    *   Identify the minimum value.\n    *   Ensure the tone is natural and the steps are logical.\n\n8.  **Drafting the Response (Internal Monologue/Trial):**\n    *   Okay, start by saying for the square root to be real, the inside must be $\\ge 0$.\n    *   Write down $(x-3)^2 - (x-8)^2 \\ge 0$.\n    *   Expand it. $x^2 - 6x + 9 - (x^2 - 16x + 64) \\ge 0$.\n    *   Simplify to $10x - 55 \\ge 0$.\n    *   Solve for $x$. $x \\ge 5.5$.\n    *   The smallest number is $5.5$.\n    *   Wait, check the prompt requirements again. \"Begin with concrete calculations and intermediate results\".\n    *   I should explicitly write out the expansion steps.\n    *   Also, note the alternative method (difference of squares) as it's elegant, but expansion is usually more \"concrete\" for step-by-step clarity. I'll stick to expansion but maybe mention the difference of squares as a check or just stick to the simplest clear path. Expansion is very standard. Let's use the expansion method as the primary explanation.\n\n9.  **Final Polish:**\n    *   Ensure LaTeX formatting is correct.\n    *   Make sure the final answer is clearly highlighted.\n\n    *   *Self-Correction on \"Smallest Real Number\":* Is it possible there are no real numbers? No, the inequality $x \\ge 5.5$ defines a valid range. Is it possible the domain is empty? No. So the minimum exists.\n\n    *   *Structure:*\n        1.  Condition for existence.\n        2.  Algebraic expansion.\n        3.  Solving inequality.\n        4.  Conclusion.\n\n    *   Let's write it out.\n\n    *   Step 1: Set condition.\n    *   Step 2: Expand terms.\n        $(x-3)^2 = x^2 - 6x + 9$\n        $(x-8)^2 = x^2 - 16x + 64$\n    *   Step 3: Subtract.\n        $(x^2 - 6x + 9) - (x^2 - 16x + 64) = 10x - 55$.\n    *   Step 4: Inequality.\n        $10x - 55 \\ge 0 \\Rightarrow 10x \\ge 55 \\Rightarrow x \\ge 5.5$.\n    *   Step 5: Answer.\n        $5.5$ or $11/2$.\n\n    *   Looks solid. Ready to generate.\n\n    *   Wait, let's double check the difference of squares method just to be absolutely sure.\n    *   $((x-3) - (x-8)) \\cdot ((x-3) + (x-8)) \\ge 0$\n    *   $(5) \\cdot (2x - 11) \\ge 0$\n    *   Since $5 > 0$, then $2x - 11 \\ge 0$\n    *   $2x \\ge 11$\n    *   $x \\ge 11/2 = 5.5$.\n    *   Both methods yield the exact same result. The expansion method is slightly more \"concrete\" in terms of arithmetic operations, which aligns with the prompt's instruction to \"begin with concrete calculations\". I will use the expansion method for the main derivation.\n\n    *   Okay, ready.\n\n    *   Wait, check the prompt version \"checkpoint_v2\". Usually implies I should be very precise and follow instructions strictly.\n    *   Instruction: \"Begin with concrete calculations and intermediate results, and proceed naturally.\"\n    *   I will ensure the expansion steps are shown explicitly.\n\n    *   Final check of the question: \"What is the smallest real number $x$\".\n    *   Domain is $[5.5, \\infty)$. Smallest is $5.5$.\n\n    *   Okay, proceeding to generate output.\n\n    *   One more check: Is $x$ restricted to integers? No, \"smallest real number\".\n    *   Okay.\n\n    *   Let's write the response.\n\n    *   Start with the",
+    "summary_text": "To find the domain of $g(x) = \\sqrt{(x-3)^2-(x-8)^2}$, the expression under the square root must be non-negative:\n$$(x-3)^2 - (x-8)^2 \\ge 0$$\n\nExpanding the squares:\n$$(x^2 - 6x + 9) - (x^2 - 16x + 64) \\ge 0$$\n\nSimplifying the inequality by combining like terms:\n$$x^2 - x^2 - 6x + 16x + 9 - 64 \\ge 0$$\n$$10x - 55 \\ge 0$$\n\nSolving for $x$:\n$$10x \\ge 55$$\n$$x \\ge 5.5$$\n\nThe domain is the interval $[5.5, \\infty)$. The smallest real number in this domain is **5.5** (or $\\frac{11}{2}$).",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 221,
+    "initial_summary_token_count": 221,
+    "final_summary_token_count": 221,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": false,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": false,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 0,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": null,
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.0012205000002722954,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 2247,
+    "completion_tokens": 222,
+    "total_attempt_prompt_tokens": 2247,
+    "auxiliary_attempt_count": 1,
+    "summary_generation_round_count": 1,
+    "total_tokens": 2469,
+    "elapsed_seconds": 2.2242059000000154,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 0,
+      "fallback_attempted": false,
+      "fallback_succeeded": false,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "To find the domain of $g(x) = \\sqrt{(x-3)^2-(x-8)^2}$, the expression under the square root must be non-negative:\n$$(x-3)^2 - (x-8)^2 \\ge 0$$\n\nExpanding the squares:\n$$(x^2 - 6x + 9) - (x^2 - 16x + 64) \\ge 0$$\n\nSimplifying the inequality by combining like terms:\n$$x^2 - x^2 - 6x + 16x + 9 - 64 \\ge 0$$\n$$10x - 55 \\ge 0$$\n\nSolving for $x$:\n$$10x \\ge 55$$\n$$x \\ge 5.5$$\n\nThe domain is the interval $[5.5, \\infty)$. The smallest real number in this domain is **5.5** (or $\\frac{11}{2}$).",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2247,
+            "completion_tokens": 222,
+            "total_tokens": 2469,
+            "elapsed_seconds": 2.2242059000000154,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "To find the domain of $g(x) = \\sqrt{(x-3)^2-(x-8)^2}$, the expression under the square root must be non-negative:\n$$(x-3)^2 - (x-8)^2 \\ge 0$$\n\nExpanding the squares:\n$$(x^2 - 6x + 9) - (x^2 - 16x + 64) \\ge 0$$\n\nSimplifying the inequality by combining like terms:\n$$x^2 - x^2 - 6x + 16x + 9 - 64 \\ge 0$$\n$$10x - 55 \\ge 0$$\n\nSolving for $x$:\n$$10x \\ge 55$$\n$$x \\ge 5.5$$\n\nThe domain is the interval $[5.5, \\infty)$. The smallest real number in this domain is **5.5** (or $\\frac{11}{2}$)."
+                  }
+                }
+              ],
+              "created": 1795487709,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 222,
+                "prompt_tokens": 2247,
+                "total_tokens": 2469,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-yDET7HRcpuZ9Vmb8CR31Jex42PhrU3Bx",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 2247,
+                "prompt_ms": 432.7,
+                "prompt_per_token_ms": 0.19256786826880284,
+                "prompt_per_second": 5192.974347122718,
+                "predicted_n": 222,
+                "predicted_ms": 1732.794,
+                "predicted_per_token_ms": 7.840696832579186,
+                "predicted_per_second": 127.53968446335801
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "To find the domain of $g(x) = \\sqrt{(x-3)^2-(x-8)^2}$, the expression under the square root must be non-negative:\n$$(x-3)^2 - (x-8)^2 \\ge 0$$\n\nExpanding the squares:\n$$(x^2 - 6x + 9) - (x^2 - 16x + 64) \\ge 0$$\n\nSimplifying the inequality by combining like terms:\n$$x^2 - x^2 - 6x + 16x + 9 - 64 \\ge 0$$\n$$10x - 55 \\ge 0$$\n\nSolving for $x$:\n$$10x \\ge 55$$\n$$x \\ge 5.5$$\n\nThe domain is the interval $[5.5, \\infty)$. The smallest real number in this domain is **5.5** (or $\\frac{11}{2}$).",
+            "summary_token_count": 221,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0012205000002722954
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": true,
+        "selected_attempt_index": 0,
+        "fallback_attempted": false,
+        "fallback_succeeded": false,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "To find the domain of $g(x) = \\sqrt{(x-3)^2-(x-8)^2}$, the expression under the square root must be non-negative:\n$$(x-3)^2 - (x-8)^2 \\ge 0$$\n\nExpanding the squares:\n$$(x^2 - 6x + 9) - (x^2 - 16x + 64) \\ge 0$$\n\nSimplifying the inequality by combining like terms:\n$$x^2 - x^2 - 6x + 16x + 9 - 64 \\ge 0$$\n$$10x - 55 \\ge 0$$\n\nSolving for $x$:\n$$10x \\ge 55$$\n$$x \\ge 5.5$$\n\nThe domain is the interval $[5.5, \\infty)$. The smallest real number in this domain is **5.5** (or $\\frac{11}{2}$).",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2247,
+              "completion_tokens": 222,
+              "total_tokens": 2469,
+              "elapsed_seconds": 2.2242059000000154,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "To find the domain of $g(x) = \\sqrt{(x-3)^2-(x-8)^2}$, the expression under the square root must be non-negative:\n$$(x-3)^2 - (x-8)^2 \\ge 0$$\n\nExpanding the squares:\n$$(x^2 - 6x + 9) - (x^2 - 16x + 64) \\ge 0$$\n\nSimplifying the inequality by combining like terms:\n$$x^2 - x^2 - 6x + 16x + 9 - 64 \\ge 0$$\n$$10x - 55 \\ge 0$$\n\nSolving for $x$:\n$$10x \\ge 55$$\n$$x \\ge 5.5$$\n\nThe domain is the interval $[5.5, \\infty)$. The smallest real number in this domain is **5.5** (or $\\frac{11}{2}$)."
+                    }
+                  }
+                ],
+                "created": 1795487709,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 222,
+                  "prompt_tokens": 2247,
+                  "total_tokens": 2469,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-yDET7HRcpuZ9Vmb8CR31Jex42PhrU3Bx",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2247,
+                  "prompt_ms": 432.7,
+                  "prompt_per_token_ms": 0.19256786826880284,
+                  "prompt_per_second": 5192.974347122718,
+                  "predicted_n": 222,
+                  "predicted_ms": 1732.794,
+                  "predicted_per_token_ms": 7.840696832579186,
+                  "predicted_per_second": 127.53968446335801
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "To find the domain of $g(x) = \\sqrt{(x-3)^2-(x-8)^2}$, the expression under the square root must be non-negative:\n$$(x-3)^2 - (x-8)^2 \\ge 0$$\n\nExpanding the squares:\n$$(x^2 - 6x + 9) - (x^2 - 16x + 64) \\ge 0$$\n\nSimplifying the inequality by combining like terms:\n$$x^2 - x^2 - 6x + 16x + 9 - 64 \\ge 0$$\n$$10x - 55 \\ge 0$$\n\nSolving for $x$:\n$$10x \\ge 55$$\n$$x \\ge 5.5$$\n\nThe domain is the interval $[5.5, \\infty)$. The smallest real number in this domain is **5.5** (or $\\frac{11}{2}$).",
+              "summary_token_count": 221,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0012205000002722954
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 222,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "To find the domain of $g(x) = \\sqrt{(x-3)^2-(x-8)^2}$, the expression under the square root must be non-negative:\n$$(x-3)^2 - (x-8)^2 \\ge 0$$\n\nExpanding the squares:\n$$(x^2 - 6x + 9) - (x^2 - 16x + 64) \\ge 0$$\n\nSimplifying the inequality by combining like terms:\n$$x^2 - x^2 - 6x + 16x + 9 - 64 \\ge 0$$\n$$10x - 55 \\ge 0$$\n\nSolving for $x$:\n$$10x \\ge 55$$\n$$x \\ge 5.5$$\n\nThe domain is the interval $[5.5, \\infty)$. The smallest real number in this domain is **5.5** (or $\\frac{11}{2}$)."
+          }
+        }
+      ],
+      "created": 1795487709,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 222,
+        "prompt_tokens": 2247,
+        "total_tokens": 2469,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-yDET7HRcpuZ9Vmb8CR31Jex42PhrU3Bx",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2247,
+        "prompt_ms": 432.7,
+        "prompt_per_token_ms": 0.19256786826880284,
+        "prompt_per_second": 5192.974347122718,
+        "predicted_n": 222,
+        "predicted_ms": 1732.794,
+        "predicted_per_token_ms": 7.840696832579186,
+        "predicted_per_second": 127.53968446335801
+      }
+    }
+  }
+}

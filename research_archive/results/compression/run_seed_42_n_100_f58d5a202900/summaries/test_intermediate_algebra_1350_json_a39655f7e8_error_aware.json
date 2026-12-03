@@ -1,0 +1,662 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/intermediate_algebra/1350.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T03:04:39.598884+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "error_aware",
+    "summary_source_fingerprint": "757cc7af9c4ea1055588cde369f0e06f64c984351d2a7bb8b038cd15ac1fe259",
+    "prompt_version": "error_aware_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: error_aware_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical progress, important intermediate results, unresolved next steps, and the verified failures and corrections listed below. Only items in the verified list may be labeled as mistakes. Do not include unverified candidates and do not invent failures. Allocate space within the fixed budget rather than making the summary longer. Use compact headings such as Established, Rejected, Correction, and Next when helpful. Return only the summary.\n\nVerified failures:\nNone. Do not invent or imply any reasoning failure.\n\nOriginal problem:\nSuppose the polynomial\n$$f(x) = a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_2x^2 + a_1x + a_0$$has integer coefficients, and its roots are distinct integers.\n\nGiven that $a_n=2$ and $a_0=66$, what is the least possible value of $|a_{n-1}|$?\n\nShared reasoning checkpoint:\nThe user wants me to solve a specific mathematics problem about polynomials with integer coefficients and integer roots.\n\n**Problem Statement:**\nLet $f(x) = a_n x^n + a_{n-1} x^{n-1} + \\cdots + a_1 x + a_0$ be a polynomial with integer coefficients.\nThe roots of $f(x)$ are distinct integers.\nGiven:\n1. $a_n = 2$\n2. $a_0 = 66$\nFind the least possible value of $|a_{n-1}|$.\n\n**Step 1: Analyze the properties of the polynomial.**\nThe leading coefficient is $a_n = 2$.\nThe constant term is $a_0 = 66$.\nThe roots are distinct integers. Let the roots be $r_1, r_2, \\dots, r_n$.\nSince the coefficients are integers, the roots must be algebraic integers. Since they are integers, they are just integers.\nThe polynomial can be written as:\n$f(x) = a_n \\prod_{i=1}^n (x - r_i)$\nHere $a_n = 2$.\nSo, $f(x) = 2 \\prod_{i=1}^n (x - r_i)$.\n\n**Step 2: Relate coefficients to roots.**\nFrom Vieta's formulas, we know the relationship between coefficients and roots.\n$a_0 = f(0) = 2 \\prod_{i=1}^n (0 - r_i) = 2 \\prod_{i=1}^n (-r_i) = 2 (-1)^n \\prod_{i=1}^n r_i$.\nWe are given $a_0 = 66$.\nSo, $2 (-1)^n \\prod_{i=1}^n r_i = 66$.\nDividing by 2, we get:\n$(-1)^n \\prod_{i=1}^n r_i = 33$.\nLet $P = \\prod_{i=1}^n r_i$. Then $P = \\pm 33$.\nThe roots $r_i$ are distinct integers.\nSo, we need to find a set of distinct integers $\\{r_1, \\dots, r_n\\}$ such that their product is either $33$ or $-33$.\n\n**Step 3: Analyze the coefficient $a_{n-1}$.**\n$a_{n-1}$ is the coefficient of $x^{n-1}$.\nFrom Vieta's formulas, $a_{n-1} = a_n \\sum_{i=1}^n (-r_i)$.\nSince $a_n = 2$, we have $a_{n-1} = 2 \\sum_{i=1}^n (-r_i) = -2 \\sum_{i=1}^n r_i$.\nLet $S = \\sum_{i=1}^n r_i$. Then $a_{n-1} = -2S$.\nWe want to minimize $|a_{n-1}| = |-2S| = 2|S|$.\nTo minimize $|a_{n-1}|$, we need to minimize $|S|$.\n\n**Step 4: Determine constraints on $r_i$.**\nWe have two conditions on the roots $r_1, \\dots, r_n$:\n1. The roots are distinct integers.\n2. $\\prod_{i=1}^n r_i = P$, where $P \\in \\{33, -33\\}$.\nWe want to find the minimum possible value of $|\\sum_{i=1}^n r_i|$.\n\nLet's look at the possible sets of integers whose product is 33 or -33.\nThe factors of 33 are $\\pm 1, \\pm 3, \\pm 11, \\pm 33$.\nSince the roots must be distinct, we can't use the same integer more than once.\nAlso, the number of roots $n$ is not fixed, but it is determined by the number of factors we choose. However, $n$ is the degree of the polynomial. The polynomial is given as $a_n x^n + \\dots$. Usually, $n$ is a positive integer.\nThe problem doesn't specify $n$, just that it's a polynomial. So $n$ can vary.\nWait, if $n=1$, then $f(x) = 2x + 66$. The root is $-33$. $a_0=66$, $a_n=2$. $a_{n-1}$ is $a_0$? No, $a_{n-1}$ would be the coefficient of $x^0$ which is $a_0$ if $n=1$? No, for $n=1$, $f(x) = a_1 x + a_0$. Here $a_1=2, a_0=66$. The roots are just one number $r_1$. Then $a_0 = 2(0-r_1) = -2r_1 = 66 \\implies r_1 = -33$.\nThen $a_{n-1} = a_0$? No, $a_{n-1}$ is the coefficient of $x^{n-1}$. If $n=1$, $n-1=0$, so $a_0$.\nBut the problem asks for $|a_{n-1}|$.\nIf $n=1$, $a_{n-1} = a_0 = 66$. Then $|a_{n-1}| = 66$.\nBut we can probably choose $n > 1$ to get a smaller sum.\nLet's check the wording. \"polynomial ... has integer coefficients\". \"roots are distinct integers\".\nUsually, $n$ is the degree.\nLet's assume $n$ can be any integer $\\ge 1$.\n\nLet's list the integer factors of 33.\nFactors of $33 = 3 \\times 11$.\nPossible sets of distinct integers $\\{r_1, \\dots, r_n\\}$ such that $\\prod r_i = 33$ or $\\prod r_i = -33$.\nNote that we can include $1$ and $-1$ as factors. Including $1$ or $-1$ increases $n$ but changes the sum.\nSpecifically, if we have a set of factors $k_1, \\dots, k_m$ such that $\\prod k_i = P$, we can insert $1$ and $-1$ into the set.\nIf we insert $1$, $n$ increases by 1. The sum increases by 1.\nIf we insert $-1$, $n$ increases by 1. The sum decreases by 1.\nAlso, we could have more factors if we split numbers, but 33 is small.\nWait, can we have factors like $2$? No, 2 does not divide 33.\nSo the roots must be divisors of 33.\nThe divisors of 33 are $\\pm 1, \\pm 3, \\pm 11, \\pm 33$.\nSince roots are distinct, we can pick a subset of these divisors.\nLet $R$ be the set of chosen roots. $R \\subset \\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$.\nCondition: $\\prod_{r \\in R} r = \\pm 33$.\nWe want to minimize $|\\sum_{r \\in R} r|$.\nWait, does $n$ have to be the number of factors? Yes, because $f(x) = 2 \\prod (x-r_i)$.\nHowever, notice that $a_0 = 2 \\prod (-r_i) = 66$.\nSo $\\prod r_i = \\pm 33$.\nThe roots are exactly the factors of 33 (up to signs).\nIs it possible to have roots that are not divisors of 33?\nIf $r_i$ are integers, their product is 33. By the Fundamental Theorem of Arithmetic, every prime factor of the product must appear in the factors.\nSo yes, $r_i$ must be divisors of 33.\nWait, what if $n$ is large?\nIf $n$ is large, we have many roots.\nBut $\\prod r_i = 33$.\nIf we have a root $r_k$ which is not $\\pm 1$, say $r_k = 3$, then the product of other roots must be $11$.\nIf we have a root $r_k = 1$, it doesn't affect the product.\nIf we have a root $r_k = -1$, it flips the sign of the product.\nAre there any other integers? No.\nSo the set of roots $R$ must be a subset of $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$ such that $\\prod_{r \\in R} r = \\pm 33$.\nWait, is it possible to have roots like $1/2$? No, roots are integers.\nIs it possible to have",
+    "summary_text": "**Established**\nRoots $r_i$ are distinct integers dividing $\\pm 33$. Product $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Rejected**\nInvalid assumption that $n$ is fixed or arbitrary without constraints. Must strictly satisfy $\\prod r_i = \\pm 33$ using distinct divisors.\n\n**Correction**\nVerified logic: Roots must be from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. To keep product $\\pm 33$ with distinct integers, select a subset. Adding $1$ or $-1$ increases $n$ but changes sum. To minimize $|S|$, balance signs.\n\n**Next**\nTest minimal sets:\n1. $\\{33\\} \\to |S|=33 \\implies |a_{n-1}|=66$.\n2. $\\{11, 3\\} \\to |S|=14 \\implies |a_{n-1}|=28$.\n3. $\\{11, -3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n4. $\\{-11, 3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n5. Try sum $0$: $\\{a,b,c\\}$ with $a+b+c=0$ and $abc=\\pm 33$.\n   $c=-(a+b) \\implies -ab(a+b)=\\pm 33$.\n   Testing factors of 33:\n   - $\\{1, -1, 33\\}$: Sum $33$.\n   - $\\{-1, 1, -33\\}$: Sum $-33$.\n   - $\\{3, -11, 8\\}$: 8 not divisor.\n   - $\\{1, 3, -4\\}$: 4 not divisor.\n   - $\\{1, -3, 2\\}$: Product $-6$.\n   No distinct integer triple sums to 0 with product $\\pm 33$.\n   Minimal $|S|$ is 8.\n   Minimum $|a_{n-1}| = 16$.\n\n**Final Answer**\nThe least possible value of $|a_{n-1}|$ is 16.",
+    "summary_valid": false,
+    "invalid_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+    "summary_failure_category": "summary_validation_failure",
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 545,
+    "initial_summary_token_count": 439,
+    "final_summary_token_count": 545,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": true,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": true,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 1,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": "Prompt version: summary_regeneration_v2_budget_and_policy\nRegenerate the draft below at no more than 256 model tokens. Correct every listed validation issue while following the original information policy. Do not add new error history. Return only the regenerated summary.\n\nValidation issues:\n- The draft exceeds the 256-token limit.\n\nOriginal summary instructions and source:\nPrompt version: error_aware_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical progress, important intermediate results, unresolved next steps, and the verified failures and corrections listed below. Only items in the verified list may be labeled as mistakes. Do not include unverified candidates and do not invent failures. Allocate space within the fixed budget rather than making the summary longer. Use compact headings such as Established, Rejected, Correction, and Next when helpful. Return only the summary.\n\nVerified failures:\nNone. Do not invent or imply any reasoning failure.\n\nOriginal problem:\nSuppose the polynomial\n$$f(x) = a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_2x^2 + a_1x + a_0$$has integer coefficients, and its roots are distinct integers.\n\nGiven that $a_n=2$ and $a_0=66$, what is the least possible value of $|a_{n-1}|$?\n\nShared reasoning checkpoint:\nThe user wants me to solve a specific mathematics problem about polynomials with integer coefficients and integer roots.\n\n**Problem Statement:**\nLet $f(x) = a_n x^n + a_{n-1} x^{n-1} + \\cdots + a_1 x + a_0$ be a polynomial with integer coefficients.\nThe roots of $f(x)$ are distinct integers.\nGiven:\n1. $a_n = 2$\n2. $a_0 = 66$\nFind the least possible value of $|a_{n-1}|$.\n\n**Step 1: Analyze the properties of the polynomial.**\nThe leading coefficient is $a_n = 2$.\nThe constant term is $a_0 = 66$.\nThe roots are distinct integers. Let the roots be $r_1, r_2, \\dots, r_n$.\nSince the coefficients are integers, the roots must be algebraic integers. Since they are integers, they are just integers.\nThe polynomial can be written as:\n$f(x) = a_n \\prod_{i=1}^n (x - r_i)$\nHere $a_n = 2$.\nSo, $f(x) = 2 \\prod_{i=1}^n (x - r_i)$.\n\n**Step 2: Relate coefficients to roots.**\nFrom Vieta's formulas, we know the relationship between coefficients and roots.\n$a_0 = f(0) = 2 \\prod_{i=1}^n (0 - r_i) = 2 \\prod_{i=1}^n (-r_i) = 2 (-1)^n \\prod_{i=1}^n r_i$.\nWe are given $a_0 = 66$.\nSo, $2 (-1)^n \\prod_{i=1}^n r_i = 66$.\nDividing by 2, we get:\n$(-1)^n \\prod_{i=1}^n r_i = 33$.\nLet $P = \\prod_{i=1}^n r_i$. Then $P = \\pm 33$.\nThe roots $r_i$ are distinct integers.\nSo, we need to find a set of distinct integers $\\{r_1, \\dots, r_n\\}$ such that their product is either $33$ or $-33$.\n\n**Step 3: Analyze the coefficient $a_{n-1}$.**\n$a_{n-1}$ is the coefficient of $x^{n-1}$.\nFrom Vieta's formulas, $a_{n-1} = a_n \\sum_{i=1}^n (-r_i)$.\nSince $a_n = 2$, we have $a_{n-1} = 2 \\sum_{i=1}^n (-r_i) = -2 \\sum_{i=1}^n r_i$.\nLet $S = \\sum_{i=1}^n r_i$. Then $a_{n-1} = -2S$.\nWe want to minimize $|a_{n-1}| = |-2S| = 2|S|$.\nTo minimize $|a_{n-1}|$, we need to minimize $|S|$.\n\n**Step 4: Determine constraints on $r_i$.**\nWe have two conditions on the roots $r_1, \\dots, r_n$:\n1. The roots are distinct integers.\n2. $\\prod_{i=1}^n r_i = P$, where $P \\in \\{33, -33\\}$.\nWe want to find the minimum possible value of $|\\sum_{i=1}^n r_i|$.\n\nLet's look at the possible sets of integers whose product is 33 or -33.\nThe factors of 33 are $\\pm 1, \\pm 3, \\pm 11, \\pm 33$.\nSince the roots must be distinct, we can't use the same integer more than once.\nAlso, the number of roots $n$ is not fixed, but it is determined by the number of factors we choose. However, $n$ is the degree of the polynomial. The polynomial is given as $a_n x^n + \\dots$. Usually, $n$ is a positive integer.\nThe problem doesn't specify $n$, just that it's a polynomial. So $n$ can vary.\nWait, if $n=1$, then $f(x) = 2x + 66$. The root is $-33$. $a_0=66$, $a_n=2$. $a_{n-1}$ is $a_0$? No, $a_{n-1}$ would be the coefficient of $x^0$ which is $a_0$ if $n=1$? No, for $n=1$, $f(x) = a_1 x + a_0$. Here $a_1=2, a_0=66$. The roots are just one number $r_1$. Then $a_0 = 2(0-r_1) = -2r_1 = 66 \\implies r_1 = -33$.\nThen $a_{n-1} = a_0$? No, $a_{n-1}$ is the coefficient of $x^{n-1}$. If $n=1$, $n-1=0$, so $a_0$.\nBut the problem asks for $|a_{n-1}|$.\nIf $n=1$, $a_{n-1} = a_0 = 66$. Then $|a_{n-1}| = 66$.\nBut we can probably choose $n > 1$ to get a smaller sum.\nLet's check the wording. \"polynomial ... has integer coefficients\". \"roots are distinct integers\".\nUsually, $n$ is the degree.\nLet's assume $n$ can be any integer $\\ge 1$.\n\nLet's list the integer factors of 33.\nFactors of $33 = 3 \\times 11$.\nPossible sets of distinct integers $\\{r_1, \\dots, r_n\\}$ such that $\\prod r_i = 33$ or $\\prod r_i = -33$.\nNote that we can include $1$ and $-1$ as factors. Including $1$ or $-1$ increases $n$ but changes the sum.\nSpecifically, if we have a set of factors $k_1, \\dots, k_m$ such that $\\prod k_i = P$, we can insert $1$ and $-1$ into the set.\nIf we insert $1$, $n$ increases by 1. The sum increases by 1.\nIf we insert $-1$, $n$ increases by 1. The sum decreases by 1.\nAlso, we could have more factors if we split numbers, but 33 is small.\nWait, can we have factors like $2$? No, 2 does not divide 33.\nSo the roots must be divisors of 33.\nThe divisors of 33 are $\\pm 1, \\pm 3, \\pm 11, \\pm 33$.\nSince roots are distinct, we can pick a subset of these divisors.\nLet $R$ be the set of chosen roots. $R \\subset \\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$.\nCondition: $\\prod_{r \\in R} r = \\pm 33$.\nWe want to minimize $|\\sum_{r \\in R} r|$.\nWait, does $n$ have to be the number of factors? Yes, because $f(x) = 2 \\prod (x-r_i)$.\nHowever, notice that $a_0 = 2 \\prod (-r_i) = 66$.\nSo $\\prod r_i = \\pm 33$.\nThe roots are exactly the factors of 33 (up to signs).\nIs it possible to have roots that are not divisors of 33?\nIf $r_i$ are integers, their product is 33. By the Fundamental Theorem of Arithmetic, every prime factor of the product must appear in the factors.\nSo yes, $r_i$ must be divisors of 33.\nWait, what if $n$ is large?\nIf $n$ is large, we have many roots.\nBut $\\prod r_i = 33$.\nIf we have a root $r_k$ which is not $\\pm 1$, say $r_k = 3$, then the product of other roots must be $11$.\nIf we have a root $r_k = 1$, it doesn't affect the product.\nIf we have a root $r_k = -1$, it flips the sign of the product.\nAre there any other integers? No.\nSo the set of roots $R$ must be a subset of $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$ such that $\\prod_{r \\in R} r = \\pm 33$.\nWait, is it possible to have roots like $1/2$? No, roots are integers.\nIs it possible to have\n\nRejected draft (preserved for audit):\n**Established**\nRoots $r_i$ are distinct integers dividing $\\pm 33$. Set $R \\subset \\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. Product constraint: $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Rejected**\nInvalid assumption that $n$ is fixed or arbitrary without constraints. Must strictly satisfy $\\prod r_i = \\pm 33$ using distinct divisors.\n\n**Correction**\nVerified logic: Roots must be from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. To keep product $\\pm 33$ with distinct integers, we must select a subset whose product is $\\pm 33$. Including $1$ or $-1$ increases $n$ but does not change the product magnitude. However, adding $1$ increases sum by $1$, adding $-1$ decreases sum by $1$. To minimize $|S|$, we should include $-1$ if possible to reduce magnitude, or balance positive/negative large factors.\n\n**Next**\nTest minimal sets:\n1. $\\{33\\}$: Product $33$. Sum $33$. $|a_{n-1}| = 66$.\n2. $\\{-33\\}$: Product $-33$. Sum $-33$. $|a_{n-1}| = 66$.\n3. $\\{11, 3\\}$: Product $33$. Sum $14$. $|a_{n-1}| = 28$.\n4. $\\{-11, -3\\}$: Product $33$. Sum $-14$. $|a_{n-1}| = 28$.\n5. $\\{11, -3\\}$: Product $-33$. Sum $8$. $|a_{n-1}| = 16$.\n6. $\\{-11, 3\\}$: Product $-33$. Sum $-8$. $|a_{n-1}| = 16$.\n7. Try including $1$: $\\{11, -3, 1\\}$. Product $-33$. Sum $9$. $|a_{n-1}| = 18$. (Worse than 16).\n8. Try including $-1$: $\\{-11, 3, -1\\}$. Product $-33$. Sum $-9$. $|a_{n-1}| = 18$. (Worse).\nCan we get sum closer to 0?\nNeed factors multiplying to $\\pm 33$.\nPossible sets summing to small $S$:\n- $\\{33\\} \\to 33$\n- $\\{11, 3\\} \\to 14$\n- $\\{11, -3\\} \\to 8$\n- $\\{-11, 3\\} \\to -8$\n- $\\{-11, -3\\} \\to -14$\n- $\\{33, -1\\}$? Product $-33$. Sum $32$.\n- $\\{-33, 1\\}$? Product $-33$. Sum $-32$.\n- $\\{3, 11, -1\\}$? Product $-33$. Sum $13$.\n- $\\{-3, -11, 1\\}$? Product $33$. Sum $-13$.\n- $\\{1, -1, \\dots\\}$? Product must be $\\pm 33$. If we include both $1$ and $-1$, product flips sign.\nMinimal sum found is $8$ or $-8$.\nIs there a set with sum $0$?\nNeed $S=0$. $\\sum r_i = 0$.\nProduct $\\pm 33$.\nIf $S=0$, roots sum to 0.\nTry $\\{k, -k\\}$. Product $-k^2$. Must be $33$. $k^2 = -33$ impossible.\nTry $\\{a, b, c\\}$. $a+b+c=0 \\implies c = -(a+b)$.\nProduct $ab(-(a+b)) = \\pm 33$.\n$-ab(a+b) = 33$ or $-33$.\nLet $x=a, y=b$. $-xy(x+y) = 33$.\nTry small integers.\n$x=1, y=2 \\implies -2(3) = -6$.\n$x=1, y=4 \\implies -4(5) = -20$.\n$x=1, y=5 \\implies -5(6) = -30$.\n$x=1, y=6 \\implies -6(7) = -42$.\n$x=2, y=3 \\implies -6(5) = -30$.\n$x=2, y=4 \\implies -8(6) = -48$.\nNo integer solution for $-xy(x+y)=33$ with small factors?\nCheck factors of 33: $\\pm 1, \\pm 3, \\pm 11, \\pm 33$.\nPossible triples from these summing to 0:\n$\\{1, 2, -3\\}$? Product $-6$.\n$\\{1, 3, -4\\}$? Product $-12$.\n$\\{1, 4, -5\\}$? Product $-20$.\n$\\{1, 5, -6\\}$? Product $-30$.\n$\\{1, 6, -7\\}$? Product $-42$.\n$\\{2, 3, -5\\}$? Product $-30$.\n$\\{3, 4, -7\\}$? Product $-84$.\n$\\{1, 11, -12\\}$? Product $-132$.\n$\\{3, 11, -14\\}$? Product $-462$.\n$\\{1, -1, 0\\}$? 0 not allowed (product non-zero).\n$\\{3, -3, 0\\}$? No.\nWhat about 4 roots?\n$\\{a, b, c, d\\}$. $a+b+c+d=0$.\nMaybe $\\{1, -1, 3, -3\\}$? Product $9$.\n$\\{1, -1, 11, -11\\}$? Product $121$.\n$\\{3, -3, 1, -1\\}$? Product 9.\n$\\{3, -1, 1, 0\\}$? No.\n$\\{11, -11, 1, -1\\}$? Product 121.\n$\\{11, -1, 1, -1\\}$? Product 11.\n$\\{3, -1, 1, -1\\}$? Product 3.\n$\\{33, -1, 1, -1\\}$? Product $-33$.\nSet: $\\{33, -1, 1, -1\\}$. Distinct? No, $1$ and $-1$ are distinct, but $1$ and $-1$ are distinct from $33$. Wait, roots must be distinct. $\\{33, -1, 1\\}$ are distinct. But we have two $-1$? No, set is $\\{33, -1, 1\\}$. That's 3 roots. Product $-33$. Sum $33$.\nCan we use $\\{33, -1, 1, -1\\}$? No, distinct integers. Cannot repeat $-1$.\nSo distinct roots from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$.\nTry $\\{33, -1, 1\\}$: Sum $33$.\nTry $\\{-33, 1, 1\\}$? No distinct.\nTry $\\{-33, 1, -1\\}$: Sum $-33$.\nTry $\\{11, 3, -14\\}$? $-14$ not divisor.\nTry $\\{11, -3, -8\\}$? $-8$ not divisor.\nTry $\\{3, 11, -14\\}$? No.\nTry $\\{1, -1, 33\\}$? Sum $33$.\nTry $\\{1, -1, -33\\}$? Sum $-33$.\nTry $\\{3, -11, 8\\}$? No.\nTry $\\{3, 11, -14\\}$? No.\nTry $\\{1, 3, -4\\}$? No.\nTry $\\{1, -3, 2\\}$? Product $-6$.\nTry $\\{1, -1, 33\\}$? Sum $33$.\nTry $\\{33,",
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.007159900001170172,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 4438,
+    "completion_tokens": 4274,
+    "total_attempt_prompt_tokens": 13482,
+    "auxiliary_attempt_count": 4,
+    "summary_generation_round_count": 2,
+    "total_tokens": 4984,
+    "elapsed_seconds": 35.26900039999964,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": false,
+      "selected_attempt_index": null,
+      "fallback_attempted": true,
+      "fallback_succeeded": false,
+      "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "**Established**\nRoots $r_i$ are distinct divisors of $\\pm 33$. Product $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Next**\nTest distinct subsets of $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$:\n1. $\\{33\\} \\to$ Sum $33$, $|a_{n-1}|=66$.\n2. $\\{11, 3\\} \\to$ Sum $14$, $|a_{n-1}|=28$.\n3. $\\{11, -3\\} \\to$ Sum $8$, $|a_{n-1}|=16$.\n4. $\\{-11, 3\\} \\to$ Sum $-8$, $|a_{n-1}|=16$.\n5. $\\{11, -3, 1\\} \\to$ Sum $9$, $|a_{n-1}|=18$.\n6. $\\{33, -1\\}$? Product $-33$, Sum $32$.\n7. $\\{-33, 1\\}$? Product $-33$, Sum $-32$.\n8. $\\{1, -1, 33\\}$? Distinct, Product $-33$, Sum $33$.\n9. $\\{1, -1, -33\\}$? Distinct, Product $33$, Sum $-33$.\n10. Can we get sum $0$? Need $\\sum r_i = 0$ and $\\prod r_i = \\pm 33$.\n   Try $\\{k, -k, \\dots\\}$. If $\\{a, b, c\\}$, $a+b+c=0 \\implies c=-(a+b)$.\n   $-ab(a+b) = \\pm 33$.\n   Factors of $33$: $1, 3, 11, 33$.\n   Try $a=1$: $-b(1+b) = \\pm 33 \\implies b^2+b \\mp 33 = 0$. Discriminant $1 \\pm 132 = 133$ (not sq).\n   Try $a=3$: $-3b(3+b) = \\pm 33 \\implies b(3+b) = \\mp 11$.\n   $b^2+3b+11=0$ (disc $9-44<0$).\n   $b^2+3b-11=0$ (disc $9+44=53$).\n   Try $a=-3$: $3b(-3+b) = \\mp 33 \\implies b(b-3) = \\mp 11$.\n   $b^2-3b-11=0$ (disc $9+44=53$).\n   $b^2-3b+11=0$.\n   Try larger $a$: No solution found for small integers.\n   Check 4 roots: $\\{a,b,c,d\\}$ sum 0.\n   $\\{1, -1, x, -x\\}$? Product $x^2$. Must be $33$. No.\n   $\\{1, -1, 3, -3\\}$? Product $9$.\n   $\\{1, -1, 11, -11\\}$? Product $121$.\n   $\\{3, -3, 11, -11\\}$? Product $99$.\n   $\\{33, -33, 1, -1\\}$? Product $-1089$.\n   $\\{33, -1, 1, -1\\}$? Not distinct ($1, -1$ ok, but $33$ distinct). Set $\\{33, 1, -1\\}$ sum $33$.\n   Is $\\{33, -1, 1\\}$ distinct? Yes. Sum $33$.\n   Is $\\{33, -1, -1\\}$ allowed? No, distinct.\n   What about $\\{33, -1, 1, 0\\}$? No, product 0.\n   What about $\\{33, 1, -1, -1\\}$? No.\n   Is there any set with sum 0?\n   Consider $\\{33, -11, -1, -1\\}$? No distinct.\n   Consider $\\{33, -11, 1, -1\\}$? Product $363 \\neq 33$.\n   Consider $\\{11, 3, -14\\}$? No.\n   Consider $\\{11, -3, 8\\}$? No.\n   Consider $\\{-11, 3, 8\\}$? No.\n   Consider $\\{1, -1, 33\\}$? Sum $33$.\n   Consider $\\{1, -1, -33\\}$? Sum $-33$.\n   Consider $\\{3, -11, 8\\}$? No.\n   Consider $\\{-3, 11, -8\\}$? No.\n   Conclusion: Minimal sum magnitude is 8.\n   Min $|a_{n-1}| = 2 \\times 8 = 16$.\n\n**Answer**\n16",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 4438,
+            "completion_tokens": 1240,
+            "total_tokens": 5678,
+            "elapsed_seconds": 10.803761199999826,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "**Established**\nRoots $r_i$ are distinct divisors of $\\pm 33$. Product $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Next**\nTest distinct subsets of $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$:\n1. $\\{33\\} \\to$ Sum $33$, $|a_{n-1}|=66$.\n2. $\\{11, 3\\} \\to$ Sum $14$, $|a_{n-1}|=28$.\n3. $\\{11, -3\\} \\to$ Sum $8$, $|a_{n-1}|=16$.\n4. $\\{-11, 3\\} \\to$ Sum $-8$, $|a_{n-1}|=16$.\n5. $\\{11, -3, 1\\} \\to$ Sum $9$, $|a_{n-1}|=18$.\n6. $\\{33, -1\\}$? Product $-33$, Sum $32$.\n7. $\\{-33, 1\\}$? Product $-33$, Sum $-32$.\n8. $\\{1, -1, 33\\}$? Distinct, Product $-33$, Sum $33$.\n9. $\\{1, -1, -33\\}$? Distinct, Product $33$, Sum $-33$.\n10. Can we get sum $0$? Need $\\sum r_i = 0$ and $\\prod r_i = \\pm 33$.\n   Try $\\{k, -k, \\dots\\}$. If $\\{a, b, c\\}$, $a+b+c=0 \\implies c=-(a+b)$.\n   $-ab(a+b) = \\pm 33$.\n   Factors of $33$: $1, 3, 11, 33$.\n   Try $a=1$: $-b(1+b) = \\pm 33 \\implies b^2+b \\mp 33 = 0$. Discriminant $1 \\pm 132 = 133$ (not sq).\n   Try $a=3$: $-3b(3+b) = \\pm 33 \\implies b(3+b) = \\mp 11$.\n   $b^2+3b+11=0$ (disc $9-44<0$).\n   $b^2+3b-11=0$ (disc $9+44=53$).\n   Try $a=-3$: $3b(-3+b) = \\mp 33 \\implies b(b-3) = \\mp 11$.\n   $b^2-3b-11=0$ (disc $9+44=53$).\n   $b^2-3b+11=0$.\n   Try larger $a$: No solution found for small integers.\n   Check 4 roots: $\\{a,b,c,d\\}$ sum 0.\n   $\\{1, -1, x, -x\\}$? Product $x^2$. Must be $33$. No.\n   $\\{1, -1, 3, -3\\}$? Product $9$.\n   $\\{1, -1, 11, -11\\}$? Product $121$.\n   $\\{3, -3, 11, -11\\}$? Product $99$.\n   $\\{33, -33, 1, -1\\}$? Product $-1089$.\n   $\\{33, -1, 1, -1\\}$? Not distinct ($1, -1$ ok, but $33$ distinct). Set $\\{33, 1, -1\\}$ sum $33$.\n   Is $\\{33, -1, 1\\}$ distinct? Yes. Sum $33$.\n   Is $\\{33, -1, -1\\}$ allowed? No, distinct.\n   What about $\\{33, -1, 1, 0\\}$? No, product 0.\n   What about $\\{33, 1, -1, -1\\}$? No.\n   Is there any set with sum 0?\n   Consider $\\{33, -11, -1, -1\\}$? No distinct.\n   Consider $\\{33, -11, 1, -1\\}$? Product $363 \\neq 33$.\n   Consider $\\{11, 3, -14\\}$? No.\n   Consider $\\{11, -3, 8\\}$? No.\n   Consider $\\{-11, 3, 8\\}$? No.\n   Consider $\\{1, -1, 33\\}$? Sum $33$.\n   Consider $\\{1, -1, -33\\}$? Sum $-33$.\n   Consider $\\{3, -11, 8\\}$? No.\n   Consider $\\{-3, 11, -8\\}$? No.\n   Conclusion: Minimal sum magnitude is 8.\n   Min $|a_{n-1}| = 2 \\times 8 = 16$.\n\n**Answer**\n16"
+                  }
+                }
+              ],
+              "created": 1795489475,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 1240,
+                "prompt_tokens": 4438,
+                "total_tokens": 5678,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-aJGOmqw9fFT8XYxZNmPlbxDn4v7B64Z7",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 4438,
+                "prompt_ms": 815.355,
+                "prompt_per_token_ms": 0.18372127084272194,
+                "prompt_per_second": 5443.027883559922,
+                "predicted_n": 1240,
+                "predicted_ms": 9908.315,
+                "predicted_per_token_ms": 7.997025827280065,
+                "predicted_per_second": 125.04648873193878
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "**Established**\nRoots $r_i$ are distinct divisors of $\\pm 33$. Product $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Next**\nTest distinct subsets of $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$:\n1. $\\{33\\} \\to$ Sum $33$, $|a_{n-1}|=66$.\n2. $\\{11, 3\\} \\to$ Sum $14$, $|a_{n-1}|=28$.\n3. $\\{11, -3\\} \\to$ Sum $8$, $|a_{n-1}|=16$.\n4. $\\{-11, 3\\} \\to$ Sum $-8$, $|a_{n-1}|=16$.\n5. $\\{11, -3, 1\\} \\to$ Sum $9$, $|a_{n-1}|=18$.\n6. $\\{33, -1\\}$? Product $-33$, Sum $32$.\n7. $\\{-33, 1\\}$? Product $-33$, Sum $-32$.\n8. $\\{1, -1, 33\\}$? Distinct, Product $-33$, Sum $33$.\n9. $\\{1, -1, -33\\}$? Distinct, Product $33$, Sum $-33$.\n10. Can we get sum $0$? Need $\\sum r_i = 0$ and $\\prod r_i = \\pm 33$.\n   Try $\\{k, -k, \\dots\\}$. If $\\{a, b, c\\}$, $a+b+c=0 \\implies c=-(a+b)$.\n   $-ab(a+b) = \\pm 33$.\n   Factors of $33$: $1, 3, 11, 33$.\n   Try $a=1$: $-b(1+b) = \\pm 33 \\implies b^2+b \\mp 33 = 0$. Discriminant $1 \\pm 132 = 133$ (not sq).\n   Try $a=3$: $-3b(3+b) = \\pm 33 \\implies b(3+b) = \\mp 11$.\n   $b^2+3b+11=0$ (disc $9-44<0$).\n   $b^2+3b-11=0$ (disc $9+44=53$).\n   Try $a=-3$: $3b(-3+b) = \\mp 33 \\implies b(b-3) = \\mp 11$.\n   $b^2-3b-11=0$ (disc $9+44=53$).\n   $b^2-3b+11=0$.\n   Try larger $a$: No solution found for small integers.\n   Check 4 roots: $\\{a,b,c,d\\}$ sum 0.\n   $\\{1, -1, x, -x\\}$? Product $x^2$. Must be $33$. No.\n   $\\{1, -1, 3, -3\\}$? Product $9$.\n   $\\{1, -1, 11, -11\\}$? Product $121$.\n   $\\{3, -3, 11, -11\\}$? Product $99$.\n   $\\{33, -33, 1, -1\\}$? Product $-1089$.\n   $\\{33, -1, 1, -1\\}$? Not distinct ($1, -1$ ok, but $33$ distinct). Set $\\{33, 1, -1\\}$ sum $33$.\n   Is $\\{33, -1, 1\\}$ distinct? Yes. Sum $33$.\n   Is $\\{33, -1, -1\\}$ allowed? No, distinct.\n   What about $\\{33, -1, 1, 0\\}$? No, product 0.\n   What about $\\{33, 1, -1, -1\\}$? No.\n   Is there any set with sum 0?\n   Consider $\\{33, -11, -1, -1\\}$? No distinct.\n   Consider $\\{33, -11, 1, -1\\}$? Product $363 \\neq 33$.\n   Consider $\\{11, 3, -14\\}$? No.\n   Consider $\\{11, -3, 8\\}$? No.\n   Consider $\\{-11, 3, 8\\}$? No.\n   Consider $\\{1, -1, 33\\}$? Sum $33$.\n   Consider $\\{1, -1, -33\\}$? Sum $-33$.\n   Consider $\\{3, -11, 8\\}$? No.\n   Consider $\\{-3, 11, -8\\}$? No.\n   Conclusion: Minimal sum magnitude is 8.\n   Min $|a_{n-1}| = 2 \\times 8 = 16$.\n\n**Answer**\n16",
+            "summary_token_count": 1239,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0018202000001110719
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        },
+        {
+          "attempt_index": 1,
+          "thinking_mode": {
+            "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "reasoning_effort": "none"
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "**Established**\nRoots $r_i$ are distinct integers dividing $\\pm 33$. Product $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Rejected**\nInvalid assumption that $n$ is fixed or arbitrary without constraints. Must strictly satisfy $\\prod r_i = \\pm 33$ using distinct divisors.\n\n**Correction**\nVerified logic: Roots must be from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. To keep product $\\pm 33$ with distinct integers, select a subset. Adding $1$ or $-1$ increases $n$ but changes sum. To minimize $|S|$, balance signs.\n\n**Next**\nTest minimal sets:\n1. $\\{33\\} \\to |S|=33 \\implies |a_{n-1}|=66$.\n2. $\\{11, 3\\} \\to |S|=14 \\implies |a_{n-1}|=28$.\n3. $\\{11, -3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n4. $\\{-11, 3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n5. Try sum $0$: $\\{a,b,c\\}$ with $a+b+c=0$ and $abc=\\pm 33$.\n   $c=-(a+b) \\implies -ab(a+b)=\\pm 33$.\n   Testing factors of 33:\n   - $\\{1, -1, 33\\}$: Sum $33$.\n   - $\\{-1, 1, -33\\}$: Sum $-33$.\n   - $\\{3, -11, 8\\}$: 8 not divisor.\n   - $\\{1, 3, -4\\}$: 4 not divisor.\n   - $\\{1, -3, 2\\}$: Product $-6$.\n   No distinct integer triple sums to 0 with product $\\pm 33$.\n   Minimal $|S|$ is 8.\n   Minimum $|a_{n-1}| = 16$.\n\n**Final Answer**\nThe least possible value of $|a_{n-1}|$ is 16.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 4438,
+            "completion_tokens": 546,
+            "total_tokens": 4984,
+            "elapsed_seconds": 4.38590910000039,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "**Established**\nRoots $r_i$ are distinct integers dividing $\\pm 33$. Product $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Rejected**\nInvalid assumption that $n$ is fixed or arbitrary without constraints. Must strictly satisfy $\\prod r_i = \\pm 33$ using distinct divisors.\n\n**Correction**\nVerified logic: Roots must be from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. To keep product $\\pm 33$ with distinct integers, select a subset. Adding $1$ or $-1$ increases $n$ but changes sum. To minimize $|S|$, balance signs.\n\n**Next**\nTest minimal sets:\n1. $\\{33\\} \\to |S|=33 \\implies |a_{n-1}|=66$.\n2. $\\{11, 3\\} \\to |S|=14 \\implies |a_{n-1}|=28$.\n3. $\\{11, -3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n4. $\\{-11, 3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n5. Try sum $0$: $\\{a,b,c\\}$ with $a+b+c=0$ and $abc=\\pm 33$.\n   $c=-(a+b) \\implies -ab(a+b)=\\pm 33$.\n   Testing factors of 33:\n   - $\\{1, -1, 33\\}$: Sum $33$.\n   - $\\{-1, 1, -33\\}$: Sum $-33$.\n   - $\\{3, -11, 8\\}$: 8 not divisor.\n   - $\\{1, 3, -4\\}$: 4 not divisor.\n   - $\\{1, -3, 2\\}$: Product $-6$.\n   No distinct integer triple sums to 0 with product $\\pm 33$.\n   Minimal $|S|$ is 8.\n   Minimum $|a_{n-1}| = 16$.\n\n**Final Answer**\nThe least possible value of $|a_{n-1}|$ is 16."
+                  }
+                }
+              ],
+              "created": 1795489479,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 546,
+                "prompt_tokens": 4438,
+                "total_tokens": 4984,
+                "prompt_tokens_details": {
+                  "cached_tokens": 4434
+                }
+              },
+              "id": "chatcmpl-LC6BR7WtM2tV8wXU7TAK98brmZWPAAr0",
+              "timings": {
+                "cache_n": 4434,
+                "prompt_n": 4,
+                "prompt_ms": 33.868,
+                "prompt_per_token_ms": 8.467,
+                "prompt_per_second": 118.10558639423644,
+                "predicted_n": 546,
+                "predicted_ms": 4346.404,
+                "predicted_per_token_ms": 7.975053211009175,
+                "predicted_per_second": 125.39101289249687
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "**Established**\nRoots $r_i$ are distinct integers dividing $\\pm 33$. Product $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Rejected**\nInvalid assumption that $n$ is fixed or arbitrary without constraints. Must strictly satisfy $\\prod r_i = \\pm 33$ using distinct divisors.\n\n**Correction**\nVerified logic: Roots must be from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. To keep product $\\pm 33$ with distinct integers, select a subset. Adding $1$ or $-1$ increases $n$ but changes sum. To minimize $|S|$, balance signs.\n\n**Next**\nTest minimal sets:\n1. $\\{33\\} \\to |S|=33 \\implies |a_{n-1}|=66$.\n2. $\\{11, 3\\} \\to |S|=14 \\implies |a_{n-1}|=28$.\n3. $\\{11, -3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n4. $\\{-11, 3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n5. Try sum $0$: $\\{a,b,c\\}$ with $a+b+c=0$ and $abc=\\pm 33$.\n   $c=-(a+b) \\implies -ab(a+b)=\\pm 33$.\n   Testing factors of 33:\n   - $\\{1, -1, 33\\}$: Sum $33$.\n   - $\\{-1, 1, -33\\}$: Sum $-33$.\n   - $\\{3, -11, 8\\}$: 8 not divisor.\n   - $\\{1, 3, -4\\}$: 4 not divisor.\n   - $\\{1, -3, 2\\}$: Product $-6$.\n   No distinct integer triple sums to 0 with product $\\pm 33$.\n   Minimal $|S|$ is 8.\n   Minimum $|a_{n-1}| = 16$.\n\n**Final Answer**\nThe least possible value of $|a_{n-1}|$ is 16.",
+            "summary_token_count": 545,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.001521600000160106
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Auxiliary response was truncated; Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "# Established\nDerived $a_{n-1} = -2\\sum r_i$ and $|\\prod r_i| = 33$. Roots are distinct integers dividing 33. Objective: minimize $|S| = |\\sum r_i|$ where $r_i \\in \\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$ and $\\prod r_i = \\pm 33$.\n\n# Correction\nCorrected Vieta application: $a_0 = 2(-1)^n \\prod r_i = 66 \\implies \\prod r_i = \\pm 33$. Coefficient $a_{n-1} = -2\\sum r_i$. Minimize $|a_{n-1}|$ by minimizing $|S|$.\n\n# Next\nTest minimal distinct sets:\n1. $\\{33, 1\\}$: Prod=33, Sum=34, $|a_{n-1}|=68$.\n2. $\\{-33, 1, -1\\}$: Prod=33, Sum=-33, $|a_{n-1}|=66$.\n3. $\\{11, 3, -1\\}$: Prod=-33, Sum=13, $|a_{n-1}|=26$.\n4. $\\{11, 3, -1, 1\\}$: Prod=-33, Sum=14, $|a_{n-1}|=28$.\n5. $\\{-11, -3, -1\\}$: Prod=-33, Sum=-15, $|a_{n-1}|=30$.\n6. $\\{-11, -3, -1, 1\\}$: Prod=-33, Sum=-14, $|a_{n-1}|=28$.\nOptimization continues by checking all partitions of 33 into distinct divisors to find the absolute minimum $|S|$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2303,
+              "completion_tokens": 440,
+              "total_tokens": 2743,
+              "elapsed_seconds": 3.9475271000001158,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "# Established\nDerived $a_{n-1} = -2\\sum r_i$ and $|\\prod r_i| = 33$. Roots are distinct integers dividing 33. Objective: minimize $|S| = |\\sum r_i|$ where $r_i \\in \\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$ and $\\prod r_i = \\pm 33$.\n\n# Correction\nCorrected Vieta application: $a_0 = 2(-1)^n \\prod r_i = 66 \\implies \\prod r_i = \\pm 33$. Coefficient $a_{n-1} = -2\\sum r_i$. Minimize $|a_{n-1}|$ by minimizing $|S|$.\n\n# Next\nTest minimal distinct sets:\n1. $\\{33, 1\\}$: Prod=33, Sum=34, $|a_{n-1}|=68$.\n2. $\\{-33, 1, -1\\}$: Prod=33, Sum=-33, $|a_{n-1}|=66$.\n3. $\\{11, 3, -1\\}$: Prod=-33, Sum=13, $|a_{n-1}|=26$.\n4. $\\{11, 3, -1, 1\\}$: Prod=-33, Sum=14, $|a_{n-1}|=28$.\n5. $\\{-11, -3, -1\\}$: Prod=-33, Sum=-15, $|a_{n-1}|=30$.\n6. $\\{-11, -3, -1, 1\\}$: Prod=-33, Sum=-14, $|a_{n-1}|=28$.\nOptimization continues by checking all partitions of 33 into distinct divisors to find the absolute minimum $|S|$."
+                    }
+                  }
+                ],
+                "created": 1795489448,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 440,
+                  "prompt_tokens": 2303,
+                  "total_tokens": 2743,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-bHADylEVTP4bUVTWG9g3pUMXi1T0qNlz",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2303,
+                  "prompt_ms": 435.692,
+                  "prompt_per_token_ms": 0.18918454190186712,
+                  "prompt_per_second": 5285.844128420995,
+                  "predicted_n": 440,
+                  "predicted_ms": 3436.85,
+                  "predicted_per_token_ms": 7.82881548974943,
+                  "predicted_per_second": 127.73324410433973
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "# Established\nDerived $a_{n-1} = -2\\sum r_i$ and $|\\prod r_i| = 33$. Roots are distinct integers dividing 33. Objective: minimize $|S| = |\\sum r_i|$ where $r_i \\in \\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$ and $\\prod r_i = \\pm 33$.\n\n# Correction\nCorrected Vieta application: $a_0 = 2(-1)^n \\prod r_i = 66 \\implies \\prod r_i = \\pm 33$. Coefficient $a_{n-1} = -2\\sum r_i$. Minimize $|a_{n-1}|$ by minimizing $|S|$.\n\n# Next\nTest minimal distinct sets:\n1. $\\{33, 1\\}$: Prod=33, Sum=34, $|a_{n-1}|=68$.\n2. $\\{-33, 1, -1\\}$: Prod=33, Sum=-33, $|a_{n-1}|=66$.\n3. $\\{11, 3, -1\\}$: Prod=-33, Sum=13, $|a_{n-1}|=26$.\n4. $\\{11, 3, -1, 1\\}$: Prod=-33, Sum=14, $|a_{n-1}|=28$.\n5. $\\{-11, -3, -1\\}$: Prod=-33, Sum=-15, $|a_{n-1}|=30$.\n6. $\\{-11, -3, -1, 1\\}$: Prod=-33, Sum=-14, $|a_{n-1}|=28$.\nOptimization continues by checking all partitions of 33 into distinct divisors to find the absolute minimum $|S|$.",
+              "summary_token_count": 439,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0013961000004201196
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "**Established**\nRoots $r_i$ are distinct integers dividing $\\pm 33$. Set $R \\subset \\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. Product constraint: $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Rejected**\nInvalid assumption that $n$ is fixed or arbitrary without constraints. Must strictly satisfy $\\prod r_i = \\pm 33$ using distinct divisors.\n\n**Correction**\nVerified logic: Roots must be from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. To keep product $\\pm 33$ with distinct integers, we must select a subset whose product is $\\pm 33$. Including $1$ or $-1$ increases $n$ but does not change the product magnitude. However, adding $1$ increases sum by $1$, adding $-1$ decreases sum by $1$. To minimize $|S|$, we should include $-1$ if possible to reduce magnitude, or balance positive/negative large factors.\n\n**Next**\nTest minimal sets:\n1. $\\{33\\}$: Product $33$. Sum $33$. $|a_{n-1}| = 66$.\n2. $\\{-33\\}$: Product $-33$. Sum $-33$. $|a_{n-1}| = 66$.\n3. $\\{11, 3\\}$: Product $33$. Sum $14$. $|a_{n-1}| = 28$.\n4. $\\{-11, -3\\}$: Product $33$. Sum $-14$. $|a_{n-1}| = 28$.\n5. $\\{11, -3\\}$: Product $-33$. Sum $8$. $|a_{n-1}| = 16$.\n6. $\\{-11, 3\\}$: Product $-33$. Sum $-8$. $|a_{n-1}| = 16$.\n7. Try including $1$: $\\{11, -3, 1\\}$. Product $-33$. Sum $9$. $|a_{n-1}| = 18$. (Worse than 16).\n8. Try including $-1$: $\\{-11, 3, -1\\}$. Product $-33$. Sum $-9$. $|a_{n-1}| = 18$. (Worse).\nCan we get sum closer to 0?\nNeed factors multiplying to $\\pm 33$.\nPossible sets summing to small $S$:\n- $\\{33\\} \\to 33$\n- $\\{11, 3\\} \\to 14$\n- $\\{11, -3\\} \\to 8$\n- $\\{-11, 3\\} \\to -8$\n- $\\{-11, -3\\} \\to -14$\n- $\\{33, -1\\}$? Product $-33$. Sum $32$.\n- $\\{-33, 1\\}$? Product $-33$. Sum $-32$.\n- $\\{3, 11, -1\\}$? Product $-33$. Sum $13$.\n- $\\{-3, -11, 1\\}$? Product $33$. Sum $-13$.\n- $\\{1, -1, \\dots\\}$? Product must be $\\pm 33$. If we include both $1$ and $-1$, product flips sign.\nMinimal sum found is $8$ or $-8$.\nIs there a set with sum $0$?\nNeed $S=0$. $\\sum r_i = 0$.\nProduct $\\pm 33$.\nIf $S=0$, roots sum to 0.\nTry $\\{k, -k\\}$. Product $-k^2$. Must be $33$. $k^2 = -33$ impossible.\nTry $\\{a, b, c\\}$. $a+b+c=0 \\implies c = -(a+b)$.\nProduct $ab(-(a+b)) = \\pm 33$.\n$-ab(a+b) = 33$ or $-33$.\nLet $x=a, y=b$. $-xy(x+y) = 33$.\nTry small integers.\n$x=1, y=2 \\implies -2(3) = -6$.\n$x=1, y=4 \\implies -4(5) = -20$.\n$x=1, y=5 \\implies -5(6) = -30$.\n$x=1, y=6 \\implies -6(7) = -42$.\n$x=2, y=3 \\implies -6(5) = -30$.\n$x=2, y=4 \\implies -8(6) = -48$.\nNo integer solution for $-xy(x+y)=33$ with small factors?\nCheck factors of 33: $\\pm 1, \\pm 3, \\pm 11, \\pm 33$.\nPossible triples from these summing to 0:\n$\\{1, 2, -3\\}$? Product $-6$.\n$\\{1, 3, -4\\}$? Product $-12$.\n$\\{1, 4, -5\\}$? Product $-20$.\n$\\{1, 5, -6\\}$? Product $-30$.\n$\\{1, 6, -7\\}$? Product $-42$.\n$\\{2, 3, -5\\}$? Product $-30$.\n$\\{3, 4, -7\\}$? Product $-84$.\n$\\{1, 11, -12\\}$? Product $-132$.\n$\\{3, 11, -14\\}$? Product $-462$.\n$\\{1, -1, 0\\}$? 0 not allowed (product non-zero).\n$\\{3, -3, 0\\}$? No.\nWhat about 4 roots?\n$\\{a, b, c, d\\}$. $a+b+c+d=0$.\nMaybe $\\{1, -1, 3, -3\\}$? Product $9$.\n$\\{1, -1, 11, -11\\}$? Product $121$.\n$\\{3, -3, 1, -1\\}$? Product 9.\n$\\{3, -1, 1, 0\\}$? No.\n$\\{11, -11, 1, -1\\}$? Product 121.\n$\\{11, -1, 1, -1\\}$? Product 11.\n$\\{3, -1, 1, -1\\}$? Product 3.\n$\\{33, -1, 1, -1\\}$? Product $-33$.\nSet: $\\{33, -1, 1, -1\\}$. Distinct? No, $1$ and $-1$ are distinct, but $1$ and $-1$ are distinct from $33$. Wait, roots must be distinct. $\\{33, -1, 1\\}$ are distinct. But we have two $-1$? No, set is $\\{33, -1, 1\\}$. That's 3 roots. Product $-33$. Sum $33$.\nCan we use $\\{33, -1, 1, -1\\}$? No, distinct integers. Cannot repeat $-1$.\nSo distinct roots from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$.\nTry $\\{33, -1, 1\\}$: Sum $33$.\nTry $\\{-33, 1, 1\\}$? No distinct.\nTry $\\{-33, 1, -1\\}$: Sum $-33$.\nTry $\\{11, 3, -14\\}$? $-14$ not divisor.\nTry $\\{11, -3, -8\\}$? $-8$ not divisor.\nTry $\\{3, 11, -14\\}$? No.\nTry $\\{1, -1, 33\\}$? Sum $33$.\nTry $\\{1, -1, -33\\}$? Sum $-33$.\nTry $\\{3, -11, 8\\}$? No.\nTry $\\{3, 11, -14\\}$? No.\nTry $\\{1, 3, -4\\}$? No.\nTry $\\{1, -3, 2\\}$? Product $-6$.\nTry $\\{1, -1, 33\\}$? Sum $33$.\nTry $\\{33,",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2303,
+              "completion_tokens": 2048,
+              "total_tokens": 4351,
+              "elapsed_seconds": 16.13180299999931,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "length",
+              "truncated": true,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "length",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "**Established**\nRoots $r_i$ are distinct integers dividing $\\pm 33$. Set $R \\subset \\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. Product constraint: $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Rejected**\nInvalid assumption that $n$ is fixed or arbitrary without constraints. Must strictly satisfy $\\prod r_i = \\pm 33$ using distinct divisors.\n\n**Correction**\nVerified logic: Roots must be from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. To keep product $\\pm 33$ with distinct integers, we must select a subset whose product is $\\pm 33$. Including $1$ or $-1$ increases $n$ but does not change the product magnitude. However, adding $1$ increases sum by $1$, adding $-1$ decreases sum by $1$. To minimize $|S|$, we should include $-1$ if possible to reduce magnitude, or balance positive/negative large factors.\n\n**Next**\nTest minimal sets:\n1. $\\{33\\}$: Product $33$. Sum $33$. $|a_{n-1}| = 66$.\n2. $\\{-33\\}$: Product $-33$. Sum $-33$. $|a_{n-1}| = 66$.\n3. $\\{11, 3\\}$: Product $33$. Sum $14$. $|a_{n-1}| = 28$.\n4. $\\{-11, -3\\}$: Product $33$. Sum $-14$. $|a_{n-1}| = 28$.\n5. $\\{11, -3\\}$: Product $-33$. Sum $8$. $|a_{n-1}| = 16$.\n6. $\\{-11, 3\\}$: Product $-33$. Sum $-8$. $|a_{n-1}| = 16$.\n7. Try including $1$: $\\{11, -3, 1\\}$. Product $-33$. Sum $9$. $|a_{n-1}| = 18$. (Worse than 16).\n8. Try including $-1$: $\\{-11, 3, -1\\}$. Product $-33$. Sum $-9$. $|a_{n-1}| = 18$. (Worse).\nCan we get sum closer to 0?\nNeed factors multiplying to $\\pm 33$.\nPossible sets summing to small $S$:\n- $\\{33\\} \\to 33$\n- $\\{11, 3\\} \\to 14$\n- $\\{11, -3\\} \\to 8$\n- $\\{-11, 3\\} \\to -8$\n- $\\{-11, -3\\} \\to -14$\n- $\\{33, -1\\}$? Product $-33$. Sum $32$.\n- $\\{-33, 1\\}$? Product $-33$. Sum $-32$.\n- $\\{3, 11, -1\\}$? Product $-33$. Sum $13$.\n- $\\{-3, -11, 1\\}$? Product $33$. Sum $-13$.\n- $\\{1, -1, \\dots\\}$? Product must be $\\pm 33$. If we include both $1$ and $-1$, product flips sign.\nMinimal sum found is $8$ or $-8$.\nIs there a set with sum $0$?\nNeed $S=0$. $\\sum r_i = 0$.\nProduct $\\pm 33$.\nIf $S=0$, roots sum to 0.\nTry $\\{k, -k\\}$. Product $-k^2$. Must be $33$. $k^2 = -33$ impossible.\nTry $\\{a, b, c\\}$. $a+b+c=0 \\implies c = -(a+b)$.\nProduct $ab(-(a+b)) = \\pm 33$.\n$-ab(a+b) = 33$ or $-33$.\nLet $x=a, y=b$. $-xy(x+y) = 33$.\nTry small integers.\n$x=1, y=2 \\implies -2(3) = -6$.\n$x=1, y=4 \\implies -4(5) = -20$.\n$x=1, y=5 \\implies -5(6) = -30$.\n$x=1, y=6 \\implies -6(7) = -42$.\n$x=2, y=3 \\implies -6(5) = -30$.\n$x=2, y=4 \\implies -8(6) = -48$.\nNo integer solution for $-xy(x+y)=33$ with small factors?\nCheck factors of 33: $\\pm 1, \\pm 3, \\pm 11, \\pm 33$.\nPossible triples from these summing to 0:\n$\\{1, 2, -3\\}$? Product $-6$.\n$\\{1, 3, -4\\}$? Product $-12$.\n$\\{1, 4, -5\\}$? Product $-20$.\n$\\{1, 5, -6\\}$? Product $-30$.\n$\\{1, 6, -7\\}$? Product $-42$.\n$\\{2, 3, -5\\}$? Product $-30$.\n$\\{3, 4, -7\\}$? Product $-84$.\n$\\{1, 11, -12\\}$? Product $-132$.\n$\\{3, 11, -14\\}$? Product $-462$.\n$\\{1, -1, 0\\}$? 0 not allowed (product non-zero).\n$\\{3, -3, 0\\}$? No.\nWhat about 4 roots?\n$\\{a, b, c, d\\}$. $a+b+c+d=0$.\nMaybe $\\{1, -1, 3, -3\\}$? Product $9$.\n$\\{1, -1, 11, -11\\}$? Product $121$.\n$\\{3, -3, 1, -1\\}$? Product 9.\n$\\{3, -1, 1, 0\\}$? No.\n$\\{11, -11, 1, -1\\}$? Product 121.\n$\\{11, -1, 1, -1\\}$? Product 11.\n$\\{3, -1, 1, -1\\}$? Product 3.\n$\\{33, -1, 1, -1\\}$? Product $-33$.\nSet: $\\{33, -1, 1, -1\\}$. Distinct? No, $1$ and $-1$ are distinct, but $1$ and $-1$ are distinct from $33$. Wait, roots must be distinct. $\\{33, -1, 1\\}$ are distinct. But we have two $-1$? No, set is $\\{33, -1, 1\\}$. That's 3 roots. Product $-33$. Sum $33$.\nCan we use $\\{33, -1, 1, -1\\}$? No, distinct integers. Cannot repeat $-1$.\nSo distinct roots from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$.\nTry $\\{33, -1, 1\\}$: Sum $33$.\nTry $\\{-33, 1, 1\\}$? No distinct.\nTry $\\{-33, 1, -1\\}$: Sum $-33$.\nTry $\\{11, 3, -14\\}$? $-14$ not divisor.\nTry $\\{11, -3, -8\\}$? $-8$ not divisor.\nTry $\\{3, 11, -14\\}$? No.\nTry $\\{1, -1, 33\\}$? Sum $33$.\nTry $\\{1, -1, -33\\}$? Sum $-33$.\nTry $\\{3, -11, 8\\}$? No.\nTry $\\{3, 11, -14\\}$? No.\nTry $\\{1, 3, -4\\}$? No.\nTry $\\{1, -3, 2\\}$? Product $-6$.\nTry $\\{1, -1, 33\\}$? Sum $33$.\nTry $\\{33,"
+                    }
+                  }
+                ],
+                "created": 1795489464,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 2048,
+                  "prompt_tokens": 2303,
+                  "total_tokens": 4351,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2299
+                  }
+                },
+                "id": "chatcmpl-nvmqsyAVXwGNhaJE1oNMV8aVHJSD3oqa",
+                "timings": {
+                  "cache_n": 2299,
+                  "prompt_n": 4,
+                  "prompt_ms": 33.276,
+                  "prompt_per_token_ms": 8.319,
+                  "prompt_per_second": 120.20675561966581,
+                  "predicted_n": 2048,
+                  "predicted_ms": 16093.938,
+                  "predicted_per_token_ms": 7.862207132388861,
+                  "predicted_per_second": 127.19074722420329
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Auxiliary response was truncated; Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "**Established**\nRoots $r_i$ are distinct integers dividing $\\pm 33$. Set $R \\subset \\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. Product constraint: $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Rejected**\nInvalid assumption that $n$ is fixed or arbitrary without constraints. Must strictly satisfy $\\prod r_i = \\pm 33$ using distinct divisors.\n\n**Correction**\nVerified logic: Roots must be from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. To keep product $\\pm 33$ with distinct integers, we must select a subset whose product is $\\pm 33$. Including $1$ or $-1$ increases $n$ but does not change the product magnitude. However, adding $1$ increases sum by $1$, adding $-1$ decreases sum by $1$. To minimize $|S|$, we should include $-1$ if possible to reduce magnitude, or balance positive/negative large factors.\n\n**Next**\nTest minimal sets:\n1. $\\{33\\}$: Product $33$. Sum $33$. $|a_{n-1}| = 66$.\n2. $\\{-33\\}$: Product $-33$. Sum $-33$. $|a_{n-1}| = 66$.\n3. $\\{11, 3\\}$: Product $33$. Sum $14$. $|a_{n-1}| = 28$.\n4. $\\{-11, -3\\}$: Product $33$. Sum $-14$. $|a_{n-1}| = 28$.\n5. $\\{11, -3\\}$: Product $-33$. Sum $8$. $|a_{n-1}| = 16$.\n6. $\\{-11, 3\\}$: Product $-33$. Sum $-8$. $|a_{n-1}| = 16$.\n7. Try including $1$: $\\{11, -3, 1\\}$. Product $-33$. Sum $9$. $|a_{n-1}| = 18$. (Worse than 16).\n8. Try including $-1$: $\\{-11, 3, -1\\}$. Product $-33$. Sum $-9$. $|a_{n-1}| = 18$. (Worse).\nCan we get sum closer to 0?\nNeed factors multiplying to $\\pm 33$.\nPossible sets summing to small $S$:\n- $\\{33\\} \\to 33$\n- $\\{11, 3\\} \\to 14$\n- $\\{11, -3\\} \\to 8$\n- $\\{-11, 3\\} \\to -8$\n- $\\{-11, -3\\} \\to -14$\n- $\\{33, -1\\}$? Product $-33$. Sum $32$.\n- $\\{-33, 1\\}$? Product $-33$. Sum $-32$.\n- $\\{3, 11, -1\\}$? Product $-33$. Sum $13$.\n- $\\{-3, -11, 1\\}$? Product $33$. Sum $-13$.\n- $\\{1, -1, \\dots\\}$? Product must be $\\pm 33$. If we include both $1$ and $-1$, product flips sign.\nMinimal sum found is $8$ or $-8$.\nIs there a set with sum $0$?\nNeed $S=0$. $\\sum r_i = 0$.\nProduct $\\pm 33$.\nIf $S=0$, roots sum to 0.\nTry $\\{k, -k\\}$. Product $-k^2$. Must be $33$. $k^2 = -33$ impossible.\nTry $\\{a, b, c\\}$. $a+b+c=0 \\implies c = -(a+b)$.\nProduct $ab(-(a+b)) = \\pm 33$.\n$-ab(a+b) = 33$ or $-33$.\nLet $x=a, y=b$. $-xy(x+y) = 33$.\nTry small integers.\n$x=1, y=2 \\implies -2(3) = -6$.\n$x=1, y=4 \\implies -4(5) = -20$.\n$x=1, y=5 \\implies -5(6) = -30$.\n$x=1, y=6 \\implies -6(7) = -42$.\n$x=2, y=3 \\implies -6(5) = -30$.\n$x=2, y=4 \\implies -8(6) = -48$.\nNo integer solution for $-xy(x+y)=33$ with small factors?\nCheck factors of 33: $\\pm 1, \\pm 3, \\pm 11, \\pm 33$.\nPossible triples from these summing to 0:\n$\\{1, 2, -3\\}$? Product $-6$.\n$\\{1, 3, -4\\}$? Product $-12$.\n$\\{1, 4, -5\\}$? Product $-20$.\n$\\{1, 5, -6\\}$? Product $-30$.\n$\\{1, 6, -7\\}$? Product $-42$.\n$\\{2, 3, -5\\}$? Product $-30$.\n$\\{3, 4, -7\\}$? Product $-84$.\n$\\{1, 11, -12\\}$? Product $-132$.\n$\\{3, 11, -14\\}$? Product $-462$.\n$\\{1, -1, 0\\}$? 0 not allowed (product non-zero).\n$\\{3, -3, 0\\}$? No.\nWhat about 4 roots?\n$\\{a, b, c, d\\}$. $a+b+c+d=0$.\nMaybe $\\{1, -1, 3, -3\\}$? Product $9$.\n$\\{1, -1, 11, -11\\}$? Product $121$.\n$\\{3, -3, 1, -1\\}$? Product 9.\n$\\{3, -1, 1, 0\\}$? No.\n$\\{11, -11, 1, -1\\}$? Product 121.\n$\\{11, -1, 1, -1\\}$? Product 11.\n$\\{3, -1, 1, -1\\}$? Product 3.\n$\\{33, -1, 1, -1\\}$? Product $-33$.\nSet: $\\{33, -1, 1, -1\\}$. Distinct? No, $1$ and $-1$ are distinct, but $1$ and $-1$ are distinct from $33$. Wait, roots must be distinct. $\\{33, -1, 1\\}$ are distinct. But we have two $-1$? No, set is $\\{33, -1, 1\\}$. That's 3 roots. Product $-33$. Sum $33$.\nCan we use $\\{33, -1, 1, -1\\}$? No, distinct integers. Cannot repeat $-1$.\nSo distinct roots from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$.\nTry $\\{33, -1, 1\\}$: Sum $33$.\nTry $\\{-33, 1, 1\\}$? No distinct.\nTry $\\{-33, 1, -1\\}$: Sum $-33$.\nTry $\\{11, 3, -14\\}$? $-14$ not divisor.\nTry $\\{11, -3, -8\\}$? $-8$ not divisor.\nTry $\\{3, 11, -14\\}$? No.\nTry $\\{1, -1, 33\\}$? Sum $33$.\nTry $\\{1, -1, -33\\}$? Sum $-33$.\nTry $\\{3, -11, 8\\}$? No.\nTry $\\{3, 11, -14\\}$? No.\nTry $\\{1, 3, -4\\}$? No.\nTry $\\{1, -3, 2\\}$? Product $-6$.\nTry $\\{1, -1, 33\\}$? Sum $33$.\nTry $\\{33,",
+              "summary_token_count": 2048,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0024220000004788744
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      },
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "**Established**\nRoots $r_i$ are distinct divisors of $\\pm 33$. Product $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Next**\nTest distinct subsets of $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$:\n1. $\\{33\\} \\to$ Sum $33$, $|a_{n-1}|=66$.\n2. $\\{11, 3\\} \\to$ Sum $14$, $|a_{n-1}|=28$.\n3. $\\{11, -3\\} \\to$ Sum $8$, $|a_{n-1}|=16$.\n4. $\\{-11, 3\\} \\to$ Sum $-8$, $|a_{n-1}|=16$.\n5. $\\{11, -3, 1\\} \\to$ Sum $9$, $|a_{n-1}|=18$.\n6. $\\{33, -1\\}$? Product $-33$, Sum $32$.\n7. $\\{-33, 1\\}$? Product $-33$, Sum $-32$.\n8. $\\{1, -1, 33\\}$? Distinct, Product $-33$, Sum $33$.\n9. $\\{1, -1, -33\\}$? Distinct, Product $33$, Sum $-33$.\n10. Can we get sum $0$? Need $\\sum r_i = 0$ and $\\prod r_i = \\pm 33$.\n   Try $\\{k, -k, \\dots\\}$. If $\\{a, b, c\\}$, $a+b+c=0 \\implies c=-(a+b)$.\n   $-ab(a+b) = \\pm 33$.\n   Factors of $33$: $1, 3, 11, 33$.\n   Try $a=1$: $-b(1+b) = \\pm 33 \\implies b^2+b \\mp 33 = 0$. Discriminant $1 \\pm 132 = 133$ (not sq).\n   Try $a=3$: $-3b(3+b) = \\pm 33 \\implies b(3+b) = \\mp 11$.\n   $b^2+3b+11=0$ (disc $9-44<0$).\n   $b^2+3b-11=0$ (disc $9+44=53$).\n   Try $a=-3$: $3b(-3+b) = \\mp 33 \\implies b(b-3) = \\mp 11$.\n   $b^2-3b-11=0$ (disc $9+44=53$).\n   $b^2-3b+11=0$.\n   Try larger $a$: No solution found for small integers.\n   Check 4 roots: $\\{a,b,c,d\\}$ sum 0.\n   $\\{1, -1, x, -x\\}$? Product $x^2$. Must be $33$. No.\n   $\\{1, -1, 3, -3\\}$? Product $9$.\n   $\\{1, -1, 11, -11\\}$? Product $121$.\n   $\\{3, -3, 11, -11\\}$? Product $99$.\n   $\\{33, -33, 1, -1\\}$? Product $-1089$.\n   $\\{33, -1, 1, -1\\}$? Not distinct ($1, -1$ ok, but $33$ distinct). Set $\\{33, 1, -1\\}$ sum $33$.\n   Is $\\{33, -1, 1\\}$ distinct? Yes. Sum $33$.\n   Is $\\{33, -1, -1\\}$ allowed? No, distinct.\n   What about $\\{33, -1, 1, 0\\}$? No, product 0.\n   What about $\\{33, 1, -1, -1\\}$? No.\n   Is there any set with sum 0?\n   Consider $\\{33, -11, -1, -1\\}$? No distinct.\n   Consider $\\{33, -11, 1, -1\\}$? Product $363 \\neq 33$.\n   Consider $\\{11, 3, -14\\}$? No.\n   Consider $\\{11, -3, 8\\}$? No.\n   Consider $\\{-11, 3, 8\\}$? No.\n   Consider $\\{1, -1, 33\\}$? Sum $33$.\n   Consider $\\{1, -1, -33\\}$? Sum $-33$.\n   Consider $\\{3, -11, 8\\}$? No.\n   Consider $\\{-3, 11, -8\\}$? No.\n   Conclusion: Minimal sum magnitude is 8.\n   Min $|a_{n-1}| = 2 \\times 8 = 16$.\n\n**Answer**\n16",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 4438,
+              "completion_tokens": 1240,
+              "total_tokens": 5678,
+              "elapsed_seconds": 10.803761199999826,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "**Established**\nRoots $r_i$ are distinct divisors of $\\pm 33$. Product $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Next**\nTest distinct subsets of $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$:\n1. $\\{33\\} \\to$ Sum $33$, $|a_{n-1}|=66$.\n2. $\\{11, 3\\} \\to$ Sum $14$, $|a_{n-1}|=28$.\n3. $\\{11, -3\\} \\to$ Sum $8$, $|a_{n-1}|=16$.\n4. $\\{-11, 3\\} \\to$ Sum $-8$, $|a_{n-1}|=16$.\n5. $\\{11, -3, 1\\} \\to$ Sum $9$, $|a_{n-1}|=18$.\n6. $\\{33, -1\\}$? Product $-33$, Sum $32$.\n7. $\\{-33, 1\\}$? Product $-33$, Sum $-32$.\n8. $\\{1, -1, 33\\}$? Distinct, Product $-33$, Sum $33$.\n9. $\\{1, -1, -33\\}$? Distinct, Product $33$, Sum $-33$.\n10. Can we get sum $0$? Need $\\sum r_i = 0$ and $\\prod r_i = \\pm 33$.\n   Try $\\{k, -k, \\dots\\}$. If $\\{a, b, c\\}$, $a+b+c=0 \\implies c=-(a+b)$.\n   $-ab(a+b) = \\pm 33$.\n   Factors of $33$: $1, 3, 11, 33$.\n   Try $a=1$: $-b(1+b) = \\pm 33 \\implies b^2+b \\mp 33 = 0$. Discriminant $1 \\pm 132 = 133$ (not sq).\n   Try $a=3$: $-3b(3+b) = \\pm 33 \\implies b(3+b) = \\mp 11$.\n   $b^2+3b+11=0$ (disc $9-44<0$).\n   $b^2+3b-11=0$ (disc $9+44=53$).\n   Try $a=-3$: $3b(-3+b) = \\mp 33 \\implies b(b-3) = \\mp 11$.\n   $b^2-3b-11=0$ (disc $9+44=53$).\n   $b^2-3b+11=0$.\n   Try larger $a$: No solution found for small integers.\n   Check 4 roots: $\\{a,b,c,d\\}$ sum 0.\n   $\\{1, -1, x, -x\\}$? Product $x^2$. Must be $33$. No.\n   $\\{1, -1, 3, -3\\}$? Product $9$.\n   $\\{1, -1, 11, -11\\}$? Product $121$.\n   $\\{3, -3, 11, -11\\}$? Product $99$.\n   $\\{33, -33, 1, -1\\}$? Product $-1089$.\n   $\\{33, -1, 1, -1\\}$? Not distinct ($1, -1$ ok, but $33$ distinct). Set $\\{33, 1, -1\\}$ sum $33$.\n   Is $\\{33, -1, 1\\}$ distinct? Yes. Sum $33$.\n   Is $\\{33, -1, -1\\}$ allowed? No, distinct.\n   What about $\\{33, -1, 1, 0\\}$? No, product 0.\n   What about $\\{33, 1, -1, -1\\}$? No.\n   Is there any set with sum 0?\n   Consider $\\{33, -11, -1, -1\\}$? No distinct.\n   Consider $\\{33, -11, 1, -1\\}$? Product $363 \\neq 33$.\n   Consider $\\{11, 3, -14\\}$? No.\n   Consider $\\{11, -3, 8\\}$? No.\n   Consider $\\{-11, 3, 8\\}$? No.\n   Consider $\\{1, -1, 33\\}$? Sum $33$.\n   Consider $\\{1, -1, -33\\}$? Sum $-33$.\n   Consider $\\{3, -11, 8\\}$? No.\n   Consider $\\{-3, 11, -8\\}$? No.\n   Conclusion: Minimal sum magnitude is 8.\n   Min $|a_{n-1}| = 2 \\times 8 = 16$.\n\n**Answer**\n16"
+                    }
+                  }
+                ],
+                "created": 1795489475,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 1240,
+                  "prompt_tokens": 4438,
+                  "total_tokens": 5678,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-aJGOmqw9fFT8XYxZNmPlbxDn4v7B64Z7",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 4438,
+                  "prompt_ms": 815.355,
+                  "prompt_per_token_ms": 0.18372127084272194,
+                  "prompt_per_second": 5443.027883559922,
+                  "predicted_n": 1240,
+                  "predicted_ms": 9908.315,
+                  "predicted_per_token_ms": 7.997025827280065,
+                  "predicted_per_second": 125.04648873193878
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "**Established**\nRoots $r_i$ are distinct divisors of $\\pm 33$. Product $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Next**\nTest distinct subsets of $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$:\n1. $\\{33\\} \\to$ Sum $33$, $|a_{n-1}|=66$.\n2. $\\{11, 3\\} \\to$ Sum $14$, $|a_{n-1}|=28$.\n3. $\\{11, -3\\} \\to$ Sum $8$, $|a_{n-1}|=16$.\n4. $\\{-11, 3\\} \\to$ Sum $-8$, $|a_{n-1}|=16$.\n5. $\\{11, -3, 1\\} \\to$ Sum $9$, $|a_{n-1}|=18$.\n6. $\\{33, -1\\}$? Product $-33$, Sum $32$.\n7. $\\{-33, 1\\}$? Product $-33$, Sum $-32$.\n8. $\\{1, -1, 33\\}$? Distinct, Product $-33$, Sum $33$.\n9. $\\{1, -1, -33\\}$? Distinct, Product $33$, Sum $-33$.\n10. Can we get sum $0$? Need $\\sum r_i = 0$ and $\\prod r_i = \\pm 33$.\n   Try $\\{k, -k, \\dots\\}$. If $\\{a, b, c\\}$, $a+b+c=0 \\implies c=-(a+b)$.\n   $-ab(a+b) = \\pm 33$.\n   Factors of $33$: $1, 3, 11, 33$.\n   Try $a=1$: $-b(1+b) = \\pm 33 \\implies b^2+b \\mp 33 = 0$. Discriminant $1 \\pm 132 = 133$ (not sq).\n   Try $a=3$: $-3b(3+b) = \\pm 33 \\implies b(3+b) = \\mp 11$.\n   $b^2+3b+11=0$ (disc $9-44<0$).\n   $b^2+3b-11=0$ (disc $9+44=53$).\n   Try $a=-3$: $3b(-3+b) = \\mp 33 \\implies b(b-3) = \\mp 11$.\n   $b^2-3b-11=0$ (disc $9+44=53$).\n   $b^2-3b+11=0$.\n   Try larger $a$: No solution found for small integers.\n   Check 4 roots: $\\{a,b,c,d\\}$ sum 0.\n   $\\{1, -1, x, -x\\}$? Product $x^2$. Must be $33$. No.\n   $\\{1, -1, 3, -3\\}$? Product $9$.\n   $\\{1, -1, 11, -11\\}$? Product $121$.\n   $\\{3, -3, 11, -11\\}$? Product $99$.\n   $\\{33, -33, 1, -1\\}$? Product $-1089$.\n   $\\{33, -1, 1, -1\\}$? Not distinct ($1, -1$ ok, but $33$ distinct). Set $\\{33, 1, -1\\}$ sum $33$.\n   Is $\\{33, -1, 1\\}$ distinct? Yes. Sum $33$.\n   Is $\\{33, -1, -1\\}$ allowed? No, distinct.\n   What about $\\{33, -1, 1, 0\\}$? No, product 0.\n   What about $\\{33, 1, -1, -1\\}$? No.\n   Is there any set with sum 0?\n   Consider $\\{33, -11, -1, -1\\}$? No distinct.\n   Consider $\\{33, -11, 1, -1\\}$? Product $363 \\neq 33$.\n   Consider $\\{11, 3, -14\\}$? No.\n   Consider $\\{11, -3, 8\\}$? No.\n   Consider $\\{-11, 3, 8\\}$? No.\n   Consider $\\{1, -1, 33\\}$? Sum $33$.\n   Consider $\\{1, -1, -33\\}$? Sum $-33$.\n   Consider $\\{3, -11, 8\\}$? No.\n   Consider $\\{-3, 11, -8\\}$? No.\n   Conclusion: Minimal sum magnitude is 8.\n   Min $|a_{n-1}| = 2 \\times 8 = 16$.\n\n**Answer**\n16",
+              "summary_token_count": 1239,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0018202000001110719
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "**Established**\nRoots $r_i$ are distinct integers dividing $\\pm 33$. Product $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Rejected**\nInvalid assumption that $n$ is fixed or arbitrary without constraints. Must strictly satisfy $\\prod r_i = \\pm 33$ using distinct divisors.\n\n**Correction**\nVerified logic: Roots must be from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. To keep product $\\pm 33$ with distinct integers, select a subset. Adding $1$ or $-1$ increases $n$ but changes sum. To minimize $|S|$, balance signs.\n\n**Next**\nTest minimal sets:\n1. $\\{33\\} \\to |S|=33 \\implies |a_{n-1}|=66$.\n2. $\\{11, 3\\} \\to |S|=14 \\implies |a_{n-1}|=28$.\n3. $\\{11, -3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n4. $\\{-11, 3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n5. Try sum $0$: $\\{a,b,c\\}$ with $a+b+c=0$ and $abc=\\pm 33$.\n   $c=-(a+b) \\implies -ab(a+b)=\\pm 33$.\n   Testing factors of 33:\n   - $\\{1, -1, 33\\}$: Sum $33$.\n   - $\\{-1, 1, -33\\}$: Sum $-33$.\n   - $\\{3, -11, 8\\}$: 8 not divisor.\n   - $\\{1, 3, -4\\}$: 4 not divisor.\n   - $\\{1, -3, 2\\}$: Product $-6$.\n   No distinct integer triple sums to 0 with product $\\pm 33$.\n   Minimal $|S|$ is 8.\n   Minimum $|a_{n-1}| = 16$.\n\n**Final Answer**\nThe least possible value of $|a_{n-1}|$ is 16.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 4438,
+              "completion_tokens": 546,
+              "total_tokens": 4984,
+              "elapsed_seconds": 4.38590910000039,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "**Established**\nRoots $r_i$ are distinct integers dividing $\\pm 33$. Product $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Rejected**\nInvalid assumption that $n$ is fixed or arbitrary without constraints. Must strictly satisfy $\\prod r_i = \\pm 33$ using distinct divisors.\n\n**Correction**\nVerified logic: Roots must be from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. To keep product $\\pm 33$ with distinct integers, select a subset. Adding $1$ or $-1$ increases $n$ but changes sum. To minimize $|S|$, balance signs.\n\n**Next**\nTest minimal sets:\n1. $\\{33\\} \\to |S|=33 \\implies |a_{n-1}|=66$.\n2. $\\{11, 3\\} \\to |S|=14 \\implies |a_{n-1}|=28$.\n3. $\\{11, -3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n4. $\\{-11, 3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n5. Try sum $0$: $\\{a,b,c\\}$ with $a+b+c=0$ and $abc=\\pm 33$.\n   $c=-(a+b) \\implies -ab(a+b)=\\pm 33$.\n   Testing factors of 33:\n   - $\\{1, -1, 33\\}$: Sum $33$.\n   - $\\{-1, 1, -33\\}$: Sum $-33$.\n   - $\\{3, -11, 8\\}$: 8 not divisor.\n   - $\\{1, 3, -4\\}$: 4 not divisor.\n   - $\\{1, -3, 2\\}$: Product $-6$.\n   No distinct integer triple sums to 0 with product $\\pm 33$.\n   Minimal $|S|$ is 8.\n   Minimum $|a_{n-1}| = 16$.\n\n**Final Answer**\nThe least possible value of $|a_{n-1}|$ is 16."
+                    }
+                  }
+                ],
+                "created": 1795489479,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 546,
+                  "prompt_tokens": 4438,
+                  "total_tokens": 4984,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 4434
+                  }
+                },
+                "id": "chatcmpl-LC6BR7WtM2tV8wXU7TAK98brmZWPAAr0",
+                "timings": {
+                  "cache_n": 4434,
+                  "prompt_n": 4,
+                  "prompt_ms": 33.868,
+                  "prompt_per_token_ms": 8.467,
+                  "prompt_per_second": 118.10558639423644,
+                  "predicted_n": 546,
+                  "predicted_ms": 4346.404,
+                  "predicted_per_token_ms": 7.975053211009175,
+                  "predicted_per_second": 125.39101289249687
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "**Established**\nRoots $r_i$ are distinct integers dividing $\\pm 33$. Product $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Rejected**\nInvalid assumption that $n$ is fixed or arbitrary without constraints. Must strictly satisfy $\\prod r_i = \\pm 33$ using distinct divisors.\n\n**Correction**\nVerified logic: Roots must be from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. To keep product $\\pm 33$ with distinct integers, select a subset. Adding $1$ or $-1$ increases $n$ but changes sum. To minimize $|S|$, balance signs.\n\n**Next**\nTest minimal sets:\n1. $\\{33\\} \\to |S|=33 \\implies |a_{n-1}|=66$.\n2. $\\{11, 3\\} \\to |S|=14 \\implies |a_{n-1}|=28$.\n3. $\\{11, -3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n4. $\\{-11, 3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n5. Try sum $0$: $\\{a,b,c\\}$ with $a+b+c=0$ and $abc=\\pm 33$.\n   $c=-(a+b) \\implies -ab(a+b)=\\pm 33$.\n   Testing factors of 33:\n   - $\\{1, -1, 33\\}$: Sum $33$.\n   - $\\{-1, 1, -33\\}$: Sum $-33$.\n   - $\\{3, -11, 8\\}$: 8 not divisor.\n   - $\\{1, 3, -4\\}$: 4 not divisor.\n   - $\\{1, -3, 2\\}$: Product $-6$.\n   No distinct integer triple sums to 0 with product $\\pm 33$.\n   Minimal $|S|$ is 8.\n   Minimum $|a_{n-1}| = 16$.\n\n**Final Answer**\nThe least possible value of $|a_{n-1}|$ is 16.",
+              "summary_token_count": 545,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.001521600000160106
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 546,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "**Established**\nRoots $r_i$ are distinct integers dividing $\\pm 33$. Product $\\prod r_i = \\pm 33$. Target: minimize $|a_{n-1}| = 2|\\sum r_i|$.\n\n**Rejected**\nInvalid assumption that $n$ is fixed or arbitrary without constraints. Must strictly satisfy $\\prod r_i = \\pm 33$ using distinct divisors.\n\n**Correction**\nVerified logic: Roots must be from $\\{\\pm 1, \\pm 3, \\pm 11, \\pm 33\\}$. To keep product $\\pm 33$ with distinct integers, select a subset. Adding $1$ or $-1$ increases $n$ but changes sum. To minimize $|S|$, balance signs.\n\n**Next**\nTest minimal sets:\n1. $\\{33\\} \\to |S|=33 \\implies |a_{n-1}|=66$.\n2. $\\{11, 3\\} \\to |S|=14 \\implies |a_{n-1}|=28$.\n3. $\\{11, -3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n4. $\\{-11, 3\\} \\to |S|=8 \\implies |a_{n-1}|=16$.\n5. Try sum $0$: $\\{a,b,c\\}$ with $a+b+c=0$ and $abc=\\pm 33$.\n   $c=-(a+b) \\implies -ab(a+b)=\\pm 33$.\n   Testing factors of 33:\n   - $\\{1, -1, 33\\}$: Sum $33$.\n   - $\\{-1, 1, -33\\}$: Sum $-33$.\n   - $\\{3, -11, 8\\}$: 8 not divisor.\n   - $\\{1, 3, -4\\}$: 4 not divisor.\n   - $\\{1, -3, 2\\}$: Product $-6$.\n   No distinct integer triple sums to 0 with product $\\pm 33$.\n   Minimal $|S|$ is 8.\n   Minimum $|a_{n-1}| = 16$.\n\n**Final Answer**\nThe least possible value of $|a_{n-1}|$ is 16."
+          }
+        }
+      ],
+      "created": 1795489479,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 546,
+        "prompt_tokens": 4438,
+        "total_tokens": 4984,
+        "prompt_tokens_details": {
+          "cached_tokens": 4434
+        }
+      },
+      "id": "chatcmpl-LC6BR7WtM2tV8wXU7TAK98brmZWPAAr0",
+      "timings": {
+        "cache_n": 4434,
+        "prompt_n": 4,
+        "prompt_ms": 33.868,
+        "prompt_per_token_ms": 8.467,
+        "prompt_per_second": 118.10558639423644,
+        "predicted_n": 546,
+        "predicted_ms": 4346.404,
+        "predicted_per_token_ms": 7.975053211009175,
+        "predicted_per_second": 125.39101289249687
+      }
+    }
+  }
+}

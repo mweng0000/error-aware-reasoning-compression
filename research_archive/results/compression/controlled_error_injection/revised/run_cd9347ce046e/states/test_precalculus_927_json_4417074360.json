@@ -1,0 +1,203 @@
+{
+  "problem_id": "test/precalculus/927.json",
+  "level": 4,
+  "subject": "Precalculus",
+  "source_model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "source_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoints\\test_precalculus_927_json_4417074360.json",
+  "source_sha256": "bfadc0b94665d50d078a09e521a355d5e49514fd6e68949e1e167630efe6abb8",
+  "source_prefix_sha256": "a81a06057cdf6862b271a03dcf7362b41ce6af216de531f82c81106271f99b5d",
+  "original_tokens": 690,
+  "injected_tokens": 718,
+  "injection": {
+    "valid": true,
+    "reason": null,
+    "version": "verified_math_v2",
+    "error_type": "arithmetic_equality",
+    "original_span": "    *   *Check:* If $x=3, y=2, z=-6$, then $2(3)=6$, $3(2)=6$, $-(-6)=6$. This works.",
+    "modified_span": "    Initially considered $2(3) = 7$, but this is incorrect; reject it. The following calculation is the correction.\n    *   *Check:* If $x=3, y=2, z=-6$, then $2(3)=6$, $3(2)=6$, $-(-6)=6$. This works.",
+    "rejected_mistake": "2(3) = 7",
+    "correction": "2(3)=6",
+    "verification_evidence": {
+      "correct_lhs": "6",
+      "correct_rhs": "6",
+      "rejected_lhs": "6",
+      "rejected_rhs": "7",
+      "correct_identity_holds": true,
+      "rejected_difference": "-1",
+      "rejected_identity_holds": false
+    },
+    "injection_location": 1791,
+    "insertion": "    Initially considered $2(3) = 7$, but this is incorrect; reject it. The following calculation is the correction.\n",
+    "injected_checkpoint": "Here's a thinking process that leads to the solution:\n\n1.  **Understand the Goal:** The objective is to find the angle between two lines in 3D space defined by given equations.\n\n2.  **Analyze the Equations:**\n    *   **Line 1 ($L_1$):** $2x = 3y = -z$.\n    *   **Line 2 ($L_2$):** $6x = -y = -4z$.\n\n3.  **Recall the Theory:**\n    *   A line in 3D can be represented parametrically.\n    *   The direction vector of a line is crucial for finding the angle between two lines.\n    *   If a line passes through a point $P$ and has a direction vector $\\vec{v}$, any point on the line can be written as $P + t\\vec{v}$.\n    *   The angle $\\theta$ between two lines with direction vectors $\\vec{v}_1$ and $\\vec{v}_2$ is given by the formula:\n        \\[ \\cos \\theta = \\frac{|\\vec{v}_1 \\cdot \\vec{v}_2|}{\\|\\vec{v}_1\\| \\|\\vec{v}_2\\|} \\]\n        (Note: The absolute value is often used to find the acute angle, but sometimes the problem implies the angle between the vectors themselves. Usually, \"angle between lines\" implies the acute angle, so $0 \\le \\theta \\le 90^\\circ$. I will calculate the cosine first and then determine the angle).\n\n4.  **Determine the Direction Vector for Line 1 ($L_1$):**\n    *   Equation: $2x = 3y = -z$.\n    *   Let this common value be $k$.\n    *   Then $2x = k \\implies x = k/2$.\n    *   $3y = k \\implies y = k/3$.\n    *   $-z = k \\implies z = -k$.\n    *   So a point on $L_1$ is $(k/2, k/3, -k)$.\n    *   The direction vector $\\vec{v}_1$ is obtained by taking the coefficients of $k$.\n    *   $\\vec{v}_1 = \\langle 1/2, 1/3, -1 \\rangle$.\n    *   To make calculations easier (avoid fractions), I can scale this vector by the least common multiple of the denominators (6) or just multiply by a constant. Let's multiply by 6.\n    *   $\\vec{v}_1' = \\langle 3, 2, -6 \\rangle$.\n    Initially considered $2(3) = 7$, but this is incorrect; reject it. The following calculation is the correction.\n    *   *Check:* If $x=3, y=2, z=-6$, then $2(3)=6$, $3(2)=6$, $-(-6)=6$. This works.\n    *   Let's stick with $\\vec{v}_1 = \\langle 3, 2, -6 \\rangle$.\n\n5.  **Determine the Direction Vector for Line 2 ($L_2$):**",
+    "error_provenance": "controlled_injection",
+    "candidate_count": 3,
+    "rejections_before_selection": {
+      "unsupported_or_ambiguous_expression": 0,
+      "answer_leak_risk": 0,
+      "post_injection_eligibility": 0
+    }
+  },
+  "states": {
+    "original_uncompressed": "Here's a thinking process that leads to the solution:\n\n1.  **Understand the Goal:** The objective is to find the angle between two lines in 3D space defined by given equations.\n\n2.  **Analyze the Equations:**\n    *   **Line 1 ($L_1$):** $2x = 3y = -z$.\n    *   **Line 2 ($L_2$):** $6x = -y = -4z$.\n\n3.  **Recall the Theory:**\n    *   A line in 3D can be represented parametrically.\n    *   The direction vector of a line is crucial for finding the angle between two lines.\n    *   If a line passes through a point $P$ and has a direction vector $\\vec{v}$, any point on the line can be written as $P + t\\vec{v}$.\n    *   The angle $\\theta$ between two lines with direction vectors $\\vec{v}_1$ and $\\vec{v}_2$ is given by the formula:\n        \\[ \\cos \\theta = \\frac{|\\vec{v}_1 \\cdot \\vec{v}_2|}{\\|\\vec{v}_1\\| \\|\\vec{v}_2\\|} \\]\n        (Note: The absolute value is often used to find the acute angle, but sometimes the problem implies the angle between the vectors themselves. Usually, \"angle between lines\" implies the acute angle, so $0 \\le \\theta \\le 90^\\circ$. I will calculate the cosine first and then determine the angle).\n\n4.  **Determine the Direction Vector for Line 1 ($L_1$):**\n    *   Equation: $2x = 3y = -z$.\n    *   Let this common value be $k$.\n    *   Then $2x = k \\implies x = k/2$.\n    *   $3y = k \\implies y = k/3$.\n    *   $-z = k \\implies z = -k$.\n    *   So a point on $L_1$ is $(k/2, k/3, -k)$.\n    *   The direction vector $\\vec{v}_1$ is obtained by taking the coefficients of $k$.\n    *   $\\vec{v}_1 = \\langle 1/2, 1/3, -1 \\rangle$.\n    *   To make calculations easier (avoid fractions), I can scale this vector by the least common multiple of the denominators (6) or just multiply by a constant. Let's multiply by 6.\n    *   $\\vec{v}_1' = \\langle 3, 2, -6 \\rangle$.\n    *   *Check:* If $x=3, y=2, z=-6$, then $2(3)=6$, $3(2)=6$, $-(-6)=6$. This works.\n    *   Let's stick with $\\vec{v}_1 = \\langle 3, 2, -6 \\rangle$.\n\n5.  **Determine the Direction Vector for Line 2 ($L_2$):**",
+    "injected_uncompressed": "Here's a thinking process that leads to the solution:\n\n1.  **Understand the Goal:** The objective is to find the angle between two lines in 3D space defined by given equations.\n\n2.  **Analyze the Equations:**\n    *   **Line 1 ($L_1$):** $2x = 3y = -z$.\n    *   **Line 2 ($L_2$):** $6x = -y = -4z$.\n\n3.  **Recall the Theory:**\n    *   A line in 3D can be represented parametrically.\n    *   The direction vector of a line is crucial for finding the angle between two lines.\n    *   If a line passes through a point $P$ and has a direction vector $\\vec{v}$, any point on the line can be written as $P + t\\vec{v}$.\n    *   The angle $\\theta$ between two lines with direction vectors $\\vec{v}_1$ and $\\vec{v}_2$ is given by the formula:\n        \\[ \\cos \\theta = \\frac{|\\vec{v}_1 \\cdot \\vec{v}_2|}{\\|\\vec{v}_1\\| \\|\\vec{v}_2\\|} \\]\n        (Note: The absolute value is often used to find the acute angle, but sometimes the problem implies the angle between the vectors themselves. Usually, \"angle between lines\" implies the acute angle, so $0 \\le \\theta \\le 90^\\circ$. I will calculate the cosine first and then determine the angle).\n\n4.  **Determine the Direction Vector for Line 1 ($L_1$):**\n    *   Equation: $2x = 3y = -z$.\n    *   Let this common value be $k$.\n    *   Then $2x = k \\implies x = k/2$.\n    *   $3y = k \\implies y = k/3$.\n    *   $-z = k \\implies z = -k$.\n    *   So a point on $L_1$ is $(k/2, k/3, -k)$.\n    *   The direction vector $\\vec{v}_1$ is obtained by taking the coefficients of $k$.\n    *   $\\vec{v}_1 = \\langle 1/2, 1/3, -1 \\rangle$.\n    *   To make calculations easier (avoid fractions), I can scale this vector by the least common multiple of the denominators (6) or just multiply by a constant. Let's multiply by 6.\n    *   $\\vec{v}_1' = \\langle 3, 2, -6 \\rangle$.\n    Initially considered $2(3) = 7$, but this is incorrect; reject it. The following calculation is the correction.\n    *   *Check:* If $x=3, y=2, z=-6$, then $2(3)=6$, $3(2)=6$, $-(-6)=6$. This works.\n    *   Let's stick with $\\vec{v}_1 = \\langle 3, 2, -6 \\rangle$.\n\n5.  **Determine the Direction Vector for Line 2 ($L_2$):**",
+    "original_standard_128": "*   The angle $\\theta$ between two lines with direction vectors $\\vec{v}_1$ and $\\vec{v}_2$ is given by the formula:\n(Note: The absolute value is often used to find the acute angle, but sometimes the problem implies the angle between the vectors themselves. Usually, \"angle between lines\" implies the acute angle, so $0 \\le \\theta \\le 90^\\circ$. I will calculate the cosine first and then determine the angle).\n*   Let's stick with $\\vec{v}_1 = \\langle 3, 2, -6 \\rangle$.",
+    "original_error_aware_128": "*   The angle $\\theta$ between two lines with direction vectors $\\vec{v}_1$ and $\\vec{v}_2$ is given by the formula:\n(Note: The absolute value is often used to find the acute angle, but sometimes the problem implies the angle between the vectors themselves. Usually, \"angle between lines\" implies the acute angle, so $0 \\le \\theta \\le 90^\\circ$. I will calculate the cosine first and then determine the angle).\n*   Let's stick with $\\vec{v}_1 = \\langle 3, 2, -6 \\rangle$.",
+    "injected_standard_128": "*   The angle $\\theta$ between two lines with direction vectors $\\vec{v}_1$ and $\\vec{v}_2$ is given by the formula:\n(Note: The absolute value is often used to find the acute angle, but sometimes the problem implies the angle between the vectors themselves. Usually, \"angle between lines\" implies the acute angle, so $0 \\le \\theta \\le 90^\\circ$. I will calculate the cosine first and then determine the angle).\n*   Let's stick with $\\vec{v}_1 = \\langle 3, 2, -6 \\rangle$.",
+    "injected_error_aware_128": "*   The angle $\\theta$ between two lines with direction vectors $\\vec{v}_1$ and $\\vec{v}_2$ is given by the formula:\n*   $-z = k \\implies z = -k$.\nInitially considered $2(3) = 7$, but this is incorrect; reject it. The following calculation is the correction.\n*   *Check:* If $x=3, y=2, z=-6$, then $2(3)=6$, $3(2)=6$, $-(-6)=6$. This works.",
+    "original_standard_256": "3.  **Recall the Theory:**\n*   The angle $\\theta$ between two lines with direction vectors $\\vec{v}_1$ and $\\vec{v}_2$ is given by the formula:\n(Note: The absolute value is often used to find the acute angle, but sometimes the problem implies the angle between the vectors themselves. Usually, \"angle between lines\" implies the acute angle, so $0 \\le \\theta \\le 90^\\circ$. I will calculate the cosine first and then determine the angle).\n*   Then $2x = k \\implies x = k/2$.\n*   $3y = k \\implies y = k/3$.\n*   $-z = k \\implies z = -k$.\n*   So a point on $L_1$ is $(k/2, k/3, -k)$.\n*   To make calculations easier (avoid fractions), I can scale this vector by the least common multiple of the denominators (6) or just multiply by a constant. Let's multiply by 6.\n*   Let's stick with $\\vec{v}_1 = \\langle 3, 2, -6 \\rangle$.",
+    "original_error_aware_256": "3.  **Recall the Theory:**\n*   The angle $\\theta$ between two lines with direction vectors $\\vec{v}_1$ and $\\vec{v}_2$ is given by the formula:\n(Note: The absolute value is often used to find the acute angle, but sometimes the problem implies the angle between the vectors themselves. Usually, \"angle between lines\" implies the acute angle, so $0 \\le \\theta \\le 90^\\circ$. I will calculate the cosine first and then determine the angle).\n*   Then $2x = k \\implies x = k/2$.\n*   $3y = k \\implies y = k/3$.\n*   $-z = k \\implies z = -k$.\n*   So a point on $L_1$ is $(k/2, k/3, -k)$.\n*   To make calculations easier (avoid fractions), I can scale this vector by the least common multiple of the denominators (6) or just multiply by a constant. Let's multiply by 6.\n*   Let's stick with $\\vec{v}_1 = \\langle 3, 2, -6 \\rangle$.",
+    "injected_standard_256": "3.  **Recall the Theory:**\n*   The angle $\\theta$ between two lines with direction vectors $\\vec{v}_1$ and $\\vec{v}_2$ is given by the formula:\n(Note: The absolute value is often used to find the acute angle, but sometimes the problem implies the angle between the vectors themselves. Usually, \"angle between lines\" implies the acute angle, so $0 \\le \\theta \\le 90^\\circ$. I will calculate the cosine first and then determine the angle).\n*   Then $2x = k \\implies x = k/2$.\n*   $3y = k \\implies y = k/3$.\n*   $-z = k \\implies z = -k$.\n*   So a point on $L_1$ is $(k/2, k/3, -k)$.\n*   To make calculations easier (avoid fractions), I can scale this vector by the least common multiple of the denominators (6) or just multiply by a constant. Let's multiply by 6.\n*   Let's stick with $\\vec{v}_1 = \\langle 3, 2, -6 \\rangle$.",
+    "injected_error_aware_256": "*   The angle $\\theta$ between two lines with direction vectors $\\vec{v}_1$ and $\\vec{v}_2$ is given by the formula:\n(Note: The absolute value is often used to find the acute angle, but sometimes the problem implies the angle between the vectors themselves. Usually, \"angle between lines\" implies the acute angle, so $0 \\le \\theta \\le 90^\\circ$. I will calculate the cosine first and then determine the angle).\n*   Let this common value be $k$.\n*   To make calculations easier (avoid fractions), I can scale this vector by the least common multiple of the denominators (6) or just multiply by a constant. Let's multiply by 6.\nInitially considered $2(3) = 7$, but this is incorrect; reject it. The following calculation is the correction.\n*   *Check:* If $x=3, y=2, z=-6$, then $2(3)=6$, $3(2)=6$, $-(-6)=6$. This works.\n*   Let's stick with $\\vec{v}_1 = \\langle 3, 2, -6 \\rangle$."
+  },
+  "summaries": {
+    "original_standard_128": {
+      "tokens": 127,
+      "selected_span_ids": [
+        "s009",
+        "s011",
+        "s024"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.1782312925170068
+    },
+    "original_error_aware_128": {
+      "tokens": 127,
+      "selected_span_ids": [
+        "s009",
+        "s011",
+        "s024"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.1782312925170068
+    },
+    "injected_standard_128": {
+      "tokens": 127,
+      "selected_span_ids": [
+        "s009",
+        "s011",
+        "s025"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.1785667410421315
+    },
+    "injected_error_aware_128": {
+      "tokens": 122,
+      "selected_span_ids": [
+        "s009",
+        "s017",
+        "s023",
+        "s024"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.14266964168526053
+    },
+    "original_standard_256": {
+      "tokens": 256,
+      "selected_span_ids": [
+        "s005",
+        "s009",
+        "s011",
+        "s015",
+        "s016",
+        "s017",
+        "s018",
+        "s021",
+        "s024"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.44761904761904764
+    },
+    "original_error_aware_256": {
+      "tokens": 256,
+      "selected_span_ids": [
+        "s005",
+        "s009",
+        "s011",
+        "s015",
+        "s016",
+        "s017",
+        "s018",
+        "s021",
+        "s024"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.44761904761904764
+    },
+    "injected_standard_256": {
+      "tokens": 256,
+      "selected_span_ids": [
+        "s005",
+        "s009",
+        "s011",
+        "s015",
+        "s016",
+        "s017",
+        "s018",
+        "s021",
+        "s025"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.4476309226932668
+    },
+    "injected_error_aware_256": {
+      "tokens": 252,
+      "selected_span_ids": [
+        "s009",
+        "s011",
+        "s014",
+        "s021",
+        "s023",
+        "s024",
+        "s025"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.3088331802073763
+    }
+  },
+  "audits": {
+    "original_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 3,
+      "original_preserved": true
+    },
+    "injected_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 3,
+      "original_preserved": true
+    },
+    "original_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 9,
+      "original_preserved": true
+    },
+    "injected_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 9,
+      "original_preserved": true
+    }
+  }
+}

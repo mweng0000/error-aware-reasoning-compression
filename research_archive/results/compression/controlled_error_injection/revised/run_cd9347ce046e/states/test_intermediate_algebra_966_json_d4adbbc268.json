@@ -1,0 +1,220 @@
+{
+  "problem_id": "test/intermediate_algebra/966.json",
+  "level": 5,
+  "subject": "Intermediate Algebra",
+  "source_model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "source_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoints\\test_intermediate_algebra_966_json_d4adbbc268.json",
+  "source_sha256": "2a7d485b7b13462bbf816d7307425d8617a027ba5d4734f0b5fe1ddda8f9d88b",
+  "source_prefix_sha256": "954107cffcc60421b2386177d3cefd665c9d3e5cf6453cee70063c8d5f7a8bde",
+  "original_tokens": 594,
+  "injected_tokens": 622,
+  "injection": {
+    "valid": true,
+    "reason": null,
+    "version": "verified_math_v2",
+    "error_type": "integer_exponent",
+    "original_span": "$256 = 2^8$. So $\\sqrt[3]{256} = 2^{8/3}$.",
+    "modified_span": "Initially considered $256 = 2^9$, but this is incorrect; reject it. The following calculation is the correction.\n$256 = 2^8$. So $\\sqrt[3]{256} = 2^{8/3}$.",
+    "rejected_mistake": "256 = 2^9",
+    "correction": "256 = 2^8",
+    "verification_evidence": {
+      "correct_lhs": "256",
+      "correct_rhs": "256",
+      "rejected_lhs": "256",
+      "rejected_rhs": "512",
+      "correct_identity_holds": true,
+      "rejected_difference": "-256",
+      "rejected_identity_holds": false
+    },
+    "injection_location": 1227,
+    "insertion": "Initially considered $256 = 2^9$, but this is incorrect; reject it. The following calculation is the correction.\n",
+    "injected_checkpoint": "The user wants me to solve a minimization problem involving positive real numbers $x, y, z$ subject to the constraint $xyz = 2$.\nThe objective function is $f(x, y, z) = x^4 + 4y^2 + 4z^4$.\n\n**Step 1: Analyze the objective function and constraint.**\nConstraint: $xyz = 2$.\nObjective: Minimize $S = x^4 + 4y^2 + 4z^4$.\nSince $x, y, z > 0$, all terms are positive.\n\n**Step 2: Consider using inequalities.**\nThe terms in the objective function are $x^4$, $y^2$, $z^4$. The constraint involves $x^1 y^1 z^1$.\nThis suggests using the AM-GM inequality (Arithmetic Mean - Geometric Mean).\nTo relate terms to the product $xyz$, I need to split the terms such that the product of the terms equals a constant times $(xyz)^k$ or similar.\n\nLet's look at the powers. We have $x^4$, $y^2$, $z^4$.\nThe constraint is $x y z = 2$.\nIf I use AM-GM on the terms directly, say $x^4$, $y^2$, $z^4$, I get a product $x^4 y^2 z^4 = (xyz)^4 = 16$.\nThe sum is $x^4 + y^2 + z^4$.\nWait, the objective is $x^4 + 4y^2 + 4z^4$.\nLet's denote $A = x^4$, $B = 4y^2$, $C = 4z^4$.\nThen $S = A + B + C$.\nThe product $ABC = x^4 \\cdot 4y^2 \\cdot 4z^4 = 16 x^4 y^2 z^4 = 16 (xyz)^4 = 16 (2)^4 = 16 \\cdot 16 = 256$.\nBy AM-GM, $S \\ge 3 \\sqrt[3]{ABC} = 3 \\sqrt[3]{256}$.\nInitially considered $256 = 2^9$, but this is incorrect; reject it. The following calculation is the correction.\n$256 = 2^8$. So $\\sqrt[3]{256} = 2^{8/3}$.\nThis gives a lower bound.\nHowever, for equality to hold in AM-GM, we need $A = B = C$.\n$x^4 = 4y^2 = 4z^4$.\nLet's check if there exist positive $x, y, z$ satisfying $xyz=2$ and these equalities.",
+    "error_provenance": "controlled_injection",
+    "candidate_count": 1,
+    "rejections_before_selection": {
+      "unsupported_or_ambiguous_expression": 0,
+      "answer_leak_risk": 0,
+      "post_injection_eligibility": 0
+    }
+  },
+  "states": {
+    "original_uncompressed": "The user wants me to solve a minimization problem involving positive real numbers $x, y, z$ subject to the constraint $xyz = 2$.\nThe objective function is $f(x, y, z) = x^4 + 4y^2 + 4z^4$.\n\n**Step 1: Analyze the objective function and constraint.**\nConstraint: $xyz = 2$.\nObjective: Minimize $S = x^4 + 4y^2 + 4z^4$.\nSince $x, y, z > 0$, all terms are positive.\n\n**Step 2: Consider using inequalities.**\nThe terms in the objective function are $x^4$, $y^2$, $z^4$. The constraint involves $x^1 y^1 z^1$.\nThis suggests using the AM-GM inequality (Arithmetic Mean - Geometric Mean).\nTo relate terms to the product $xyz$, I need to split the terms such that the product of the terms equals a constant times $(xyz)^k$ or similar.\n\nLet's look at the powers. We have $x^4$, $y^2$, $z^4$.\nThe constraint is $x y z = 2$.\nIf I use AM-GM on the terms directly, say $x^4$, $y^2$, $z^4$, I get a product $x^4 y^2 z^4 = (xyz)^4 = 16$.\nThe sum is $x^4 + y^2 + z^4$.\nWait, the objective is $x^4 + 4y^2 + 4z^4$.\nLet's denote $A = x^4$, $B = 4y^2$, $C = 4z^4$.\nThen $S = A + B + C$.\nThe product $ABC = x^4 \\cdot 4y^2 \\cdot 4z^4 = 16 x^4 y^2 z^4 = 16 (xyz)^4 = 16 (2)^4 = 16 \\cdot 16 = 256$.\nBy AM-GM, $S \\ge 3 \\sqrt[3]{ABC} = 3 \\sqrt[3]{256}$.\n$256 = 2^8$. So $\\sqrt[3]{256} = 2^{8/3}$.\nThis gives a lower bound.\nHowever, for equality to hold in AM-GM, we need $A = B = C$.\n$x^4 = 4y^2 = 4z^4$.\nLet's check if there exist positive $x, y, z$ satisfying $xyz=2$ and these equalities.",
+    "injected_uncompressed": "The user wants me to solve a minimization problem involving positive real numbers $x, y, z$ subject to the constraint $xyz = 2$.\nThe objective function is $f(x, y, z) = x^4 + 4y^2 + 4z^4$.\n\n**Step 1: Analyze the objective function and constraint.**\nConstraint: $xyz = 2$.\nObjective: Minimize $S = x^4 + 4y^2 + 4z^4$.\nSince $x, y, z > 0$, all terms are positive.\n\n**Step 2: Consider using inequalities.**\nThe terms in the objective function are $x^4$, $y^2$, $z^4$. The constraint involves $x^1 y^1 z^1$.\nThis suggests using the AM-GM inequality (Arithmetic Mean - Geometric Mean).\nTo relate terms to the product $xyz$, I need to split the terms such that the product of the terms equals a constant times $(xyz)^k$ or similar.\n\nLet's look at the powers. We have $x^4$, $y^2$, $z^4$.\nThe constraint is $x y z = 2$.\nIf I use AM-GM on the terms directly, say $x^4$, $y^2$, $z^4$, I get a product $x^4 y^2 z^4 = (xyz)^4 = 16$.\nThe sum is $x^4 + y^2 + z^4$.\nWait, the objective is $x^4 + 4y^2 + 4z^4$.\nLet's denote $A = x^4$, $B = 4y^2$, $C = 4z^4$.\nThen $S = A + B + C$.\nThe product $ABC = x^4 \\cdot 4y^2 \\cdot 4z^4 = 16 x^4 y^2 z^4 = 16 (xyz)^4 = 16 (2)^4 = 16 \\cdot 16 = 256$.\nBy AM-GM, $S \\ge 3 \\sqrt[3]{ABC} = 3 \\sqrt[3]{256}$.\nInitially considered $256 = 2^9$, but this is incorrect; reject it. The following calculation is the correction.\n$256 = 2^8$. So $\\sqrt[3]{256} = 2^{8/3}$.\nThis gives a lower bound.\nHowever, for equality to hold in AM-GM, we need $A = B = C$.\n$x^4 = 4y^2 = 4z^4$.\nLet's check if there exist positive $x, y, z$ satisfying $xyz=2$ and these equalities.",
+    "original_standard_128": "To relate terms to the product $xyz$, I need to split the terms such that the product of the terms equals a constant times $(xyz)^k$ or similar.\nLet's denote $A = x^4$, $B = 4y^2$, $C = 4z^4$.\n$256 = 2^8$. So $\\sqrt[3]{256} = 2^{8/3}$.\nThis gives a lower bound.\nLet's check if there exist positive $x, y, z$ satisfying $xyz=2$ and these equalities.",
+    "original_error_aware_128": "To relate terms to the product $xyz$, I need to split the terms such that the product of the terms equals a constant times $(xyz)^k$ or similar.\nLet's denote $A = x^4$, $B = 4y^2$, $C = 4z^4$.\n$256 = 2^8$. So $\\sqrt[3]{256} = 2^{8/3}$.\nThis gives a lower bound.\nLet's check if there exist positive $x, y, z$ satisfying $xyz=2$ and these equalities.",
+    "injected_standard_128": "To relate terms to the product $xyz$, I need to split the terms such that the product of the terms equals a constant times $(xyz)^k$ or similar.\nInitially considered $256 = 2^9$, but this is incorrect; reject it. The following calculation is the correction.\n$256 = 2^8$. So $\\sqrt[3]{256} = 2^{8/3}$.\nThis gives a lower bound.\nLet's check if there exist positive $x, y, z$ satisfying $xyz=2$ and these equalities.",
+    "injected_error_aware_128": "To relate terms to the product $xyz$, I need to split the terms such that the product of the terms equals a constant times $(xyz)^k$ or similar.\nInitially considered $256 = 2^9$, but this is incorrect; reject it. The following calculation is the correction.\n$256 = 2^8$. So $\\sqrt[3]{256} = 2^{8/3}$.\nThis gives a lower bound.\nLet's check if there exist positive $x, y, z$ satisfying $xyz=2$ and these equalities.",
+    "original_standard_256": "Since $x, y, z > 0$, all terms are positive.\nTo relate terms to the product $xyz$, I need to split the terms such that the product of the terms equals a constant times $(xyz)^k$ or similar.\nLet's look at the powers. We have $x^4$, $y^2$, $z^4$.\nThe constraint is $x y z = 2$.\nLet's denote $A = x^4$, $B = 4y^2$, $C = 4z^4$.\nThen $S = A + B + C$.\nBy AM-GM, $S \\ge 3 \\sqrt[3]{ABC} = 3 \\sqrt[3]{256}$.\n$256 = 2^8$. So $\\sqrt[3]{256} = 2^{8/3}$.\nHowever, for equality to hold in AM-GM, we need $A = B = C$.\n$x^4 = 4y^2 = 4z^4$.\nLet's check if there exist positive $x, y, z$ satisfying $xyz=2$ and these equalities.",
+    "original_error_aware_256": "Since $x, y, z > 0$, all terms are positive.\nTo relate terms to the product $xyz$, I need to split the terms such that the product of the terms equals a constant times $(xyz)^k$ or similar.\nLet's look at the powers. We have $x^4$, $y^2$, $z^4$.\nThe constraint is $x y z = 2$.\nLet's denote $A = x^4$, $B = 4y^2$, $C = 4z^4$.\nThen $S = A + B + C$.\nBy AM-GM, $S \\ge 3 \\sqrt[3]{ABC} = 3 \\sqrt[3]{256}$.\n$256 = 2^8$. So $\\sqrt[3]{256} = 2^{8/3}$.\nHowever, for equality to hold in AM-GM, we need $A = B = C$.\n$x^4 = 4y^2 = 4z^4$.\nLet's check if there exist positive $x, y, z$ satisfying $xyz=2$ and these equalities.",
+    "injected_standard_256": "Since $x, y, z > 0$, all terms are positive.\nTo relate terms to the product $xyz$, I need to split the terms such that the product of the terms equals a constant times $(xyz)^k$ or similar.\nLet's look at the powers. We have $x^4$, $y^2$, $z^4$.\nThe sum is $x^4 + y^2 + z^4$.\nLet's denote $A = x^4$, $B = 4y^2$, $C = 4z^4$.\nThen $S = A + B + C$.\nInitially considered $256 = 2^9$, but this is incorrect; reject it. The following calculation is the correction.\n$256 = 2^8$. So $\\sqrt[3]{256} = 2^{8/3}$.\nHowever, for equality to hold in AM-GM, we need $A = B = C$.\n$x^4 = 4y^2 = 4z^4$.\nLet's check if there exist positive $x, y, z$ satisfying $xyz=2$ and these equalities.",
+    "injected_error_aware_256": "Since $x, y, z > 0$, all terms are positive.\nTo relate terms to the product $xyz$, I need to split the terms such that the product of the terms equals a constant times $(xyz)^k$ or similar.\nLet's look at the powers. We have $x^4$, $y^2$, $z^4$.\nThe sum is $x^4 + y^2 + z^4$.\nLet's denote $A = x^4$, $B = 4y^2$, $C = 4z^4$.\nThen $S = A + B + C$.\nInitially considered $256 = 2^9$, but this is incorrect; reject it. The following calculation is the correction.\n$256 = 2^8$. So $\\sqrt[3]{256} = 2^{8/3}$.\nHowever, for equality to hold in AM-GM, we need $A = B = C$.\n$x^4 = 4y^2 = 4z^4$.\nLet's check if there exist positive $x, y, z$ satisfying $xyz=2$ and these equalities."
+  },
+  "summaries": {
+    "original_standard_128": {
+      "tokens": 126,
+      "selected_span_ids": [
+        "s009",
+        "s015",
+        "s019",
+        "s020",
+        "s023"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.3445762158633446
+    },
+    "original_error_aware_128": {
+      "tokens": 126,
+      "selected_span_ids": [
+        "s009",
+        "s015",
+        "s019",
+        "s020",
+        "s023"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.3445762158633446
+    },
+    "injected_standard_128": {
+      "tokens": 125,
+      "selected_span_ids": [
+        "s009",
+        "s019",
+        "s020",
+        "s021",
+        "s024"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.2747436702238962
+    },
+    "injected_error_aware_128": {
+      "tokens": 125,
+      "selected_span_ids": [
+        "s009",
+        "s019",
+        "s020",
+        "s021",
+        "s024"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.2747436702238962
+    },
+    "original_standard_256": {
+      "tokens": 254,
+      "selected_span_ids": [
+        "s005",
+        "s009",
+        "s010",
+        "s011",
+        "s015",
+        "s016",
+        "s018",
+        "s019",
+        "s021",
+        "s022",
+        "s023"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.65999347187466
+    },
+    "original_error_aware_256": {
+      "tokens": 254,
+      "selected_span_ids": [
+        "s005",
+        "s009",
+        "s010",
+        "s011",
+        "s015",
+        "s016",
+        "s018",
+        "s019",
+        "s021",
+        "s022",
+        "s023"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.65999347187466
+    },
+    "injected_standard_256": {
+      "tokens": 255,
+      "selected_span_ids": [
+        "s005",
+        "s009",
+        "s010",
+        "s013",
+        "s015",
+        "s016",
+        "s019",
+        "s020",
+        "s022",
+        "s023",
+        "s024"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.6144590918602217
+    },
+    "injected_error_aware_256": {
+      "tokens": 255,
+      "selected_span_ids": [
+        "s005",
+        "s009",
+        "s010",
+        "s013",
+        "s015",
+        "s016",
+        "s019",
+        "s020",
+        "s022",
+        "s023",
+        "s024"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.6144590918602217
+    }
+  },
+  "audits": {
+    "original_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 5,
+      "original_preserved": true
+    },
+    "injected_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": true,
+      "aware_error_retained": true,
+      "standard_original_span_count": 4,
+      "original_preserved": true
+    },
+    "original_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 11,
+      "original_preserved": true
+    },
+    "injected_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": true,
+      "aware_error_retained": true,
+      "standard_original_span_count": 10,
+      "original_preserved": true
+    }
+  }
+}

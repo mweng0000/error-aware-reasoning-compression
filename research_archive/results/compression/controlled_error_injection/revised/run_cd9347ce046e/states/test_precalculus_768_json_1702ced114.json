@@ -1,0 +1,199 @@
+{
+  "problem_id": "test/precalculus/768.json",
+  "level": 5,
+  "subject": "Precalculus",
+  "source_model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "source_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoints\\test_precalculus_768_json_1702ced114.json",
+  "source_sha256": "cd86674bf174671d2985077ff5b9cc4111ad59562d93a46944a9fcff4f5bc3c9",
+  "source_prefix_sha256": "73e468d78b3face8fa5362fd81bd6558391b1434a62942bd1e0333e08aa3e8a4",
+  "original_tokens": 923,
+  "injected_tokens": 955,
+  "injection": {
+    "valid": true,
+    "reason": null,
+    "version": "verified_math_v2",
+    "error_type": "rational_arithmetic",
+    "original_span": "        If $x = 0$, $\\theta = 0$. $\\cot^{-1}(0) = \\pi/2$. $\\pi/2 - 0 = \\pi/2$.",
+    "modified_span": "        Initially considered $\\pi/2 - 0 = \\pi/3$, but this is incorrect; reject it. The following calculation is the correction.\n        If $x = 0$, $\\theta = 0$. $\\cot^{-1}(0) = \\pi/2$. $\\pi/2 - 0 = \\pi/2$.",
+    "rejected_mistake": "\\pi/2 - 0 = \\pi/3",
+    "correction": "\\pi/2 - 0 = \\pi/2",
+    "verification_evidence": {
+      "correct_lhs": "pi/2",
+      "correct_rhs": "pi/2",
+      "rejected_lhs": "pi/2",
+      "rejected_rhs": "pi/3",
+      "correct_identity_holds": true,
+      "rejected_difference": "pi/6",
+      "rejected_identity_holds": false
+    },
+    "injection_location": 2062,
+    "insertion": "        Initially considered $\\pi/2 - 0 = \\pi/3$, but this is incorrect; reject it. The following calculation is the correction.\n",
+    "injected_checkpoint": "Here's a thinking process to solve the given trigonometric equation:\n\n1.  **Analyze the Equation:**\n    The equation is $\\sin \\left( \\tan^{-1} (x) + \\cot^{-1} \\left( \\frac{1}{x} \\right) \\right) = \\frac{1}{3}$.\n    The domain of $\\tan^{-1}(x)$ is all real numbers $x \\in \\mathbb{R}$.\n    The domain of $\\cot^{-1}(y)$ is all real numbers $y \\in \\mathbb{R}$. So $1/x$ must be defined, meaning $x \\neq 0$.\n    Let $\\alpha = \\tan^{-1}(x)$ and $\\beta = \\cot^{-1}(1/x)$.\n    The equation becomes $\\sin(\\alpha + \\beta) = \\frac{1}{3}$.\n\n2.  **Analyze the Angles $\\alpha$ and $\\beta$:**\n    *   $\\alpha = \\tan^{-1}(x)$. The range of $\\tan^{-1}(x)$ is $(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$.\n    *   $\\beta = \\cot^{-1}(1/x)$. The range of $\\cot^{-1}(y)$ is usually defined as $(0, \\pi)$.\n        Let's look at the relationship between $\\tan^{-1}(x)$ and $\\cot^{-1}(1/x)$.\n        We know that $\\cot(\\theta) = \\frac{1}{\\tan(\\theta)}$.\n        So, if $\\alpha = \\tan^{-1}(x)$, then $\\tan(\\alpha) = x$.\n        Then $\\cot(\\alpha) = \\frac{1}{x}$ (provided $x \\neq 0$).\n        So $\\alpha = \\cot^{-1}(1/x)$? Not necessarily.\n        Let's check the ranges.\n        $\\tan^{-1}(x) \\in (-\\frac{\\pi}{2}, \\frac{\\pi}{2})$.\n        $\\cot^{-1}(y) \\in (0, \\pi)$.\n        Consider the identity $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for $x > 0$.\n        Consider $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for $x < 0$.\n        Actually, the standard identity is $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for all $x \\in \\mathbb{R}$.\n        Let's verify this.\n        Let $\\theta = \\tan^{-1}(x)$. Then $x = \\tan(\\theta)$, $\\theta \\in (-\\pi/2, \\pi/2)$.\n        $\\cot^{-1}(x)$. We need $\\phi$ such that $\\cot(\\phi) = x$ and $\\phi \\in (0, \\pi)$.\n        If $x > 0$, $\\theta \\in (0, \\pi/2)$. $\\cot(\\pi/2 - \\theta) = \\tan(\\theta) = x$. Since $\\pi/2 - \\theta \\in (0, \\pi/2) \\subset (0, \\pi)$, $\\cot^{-1}(x) = \\pi/2 - \\theta$.\n        If $x < 0$, $\\theta \\in (-\\pi/2, 0)$. Let $\\phi = \\pi/2 - \\theta$. Then $\\phi \\in (\\pi/2, \\pi)$. $\\cot(\\phi) = \\cot(\\pi/2 - \\theta) = \\tan(\\theta) = x$.\n        Initially considered $\\pi/2 - 0 = \\pi/3$, but this is incorrect; reject it. The following calculation is the correction.\n        If $x = 0$, $\\theta = 0$. $\\cot^{-1}(0) = \\pi/2$. $\\pi/2 - 0 = \\pi/2$.\n        So yes, $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for all $x \\in \\mathbb{R}$.\n\n    Now, look at the term in the equation: $\\cot^{-1}(\\frac{1}{x})$.",
+    "error_provenance": "controlled_injection",
+    "candidate_count": 1,
+    "rejections_before_selection": {
+      "unsupported_or_ambiguous_expression": 0,
+      "answer_leak_risk": 0,
+      "post_injection_eligibility": 0
+    }
+  },
+  "states": {
+    "original_uncompressed": "Here's a thinking process to solve the given trigonometric equation:\n\n1.  **Analyze the Equation:**\n    The equation is $\\sin \\left( \\tan^{-1} (x) + \\cot^{-1} \\left( \\frac{1}{x} \\right) \\right) = \\frac{1}{3}$.\n    The domain of $\\tan^{-1}(x)$ is all real numbers $x \\in \\mathbb{R}$.\n    The domain of $\\cot^{-1}(y)$ is all real numbers $y \\in \\mathbb{R}$. So $1/x$ must be defined, meaning $x \\neq 0$.\n    Let $\\alpha = \\tan^{-1}(x)$ and $\\beta = \\cot^{-1}(1/x)$.\n    The equation becomes $\\sin(\\alpha + \\beta) = \\frac{1}{3}$.\n\n2.  **Analyze the Angles $\\alpha$ and $\\beta$:**\n    *   $\\alpha = \\tan^{-1}(x)$. The range of $\\tan^{-1}(x)$ is $(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$.\n    *   $\\beta = \\cot^{-1}(1/x)$. The range of $\\cot^{-1}(y)$ is usually defined as $(0, \\pi)$.\n        Let's look at the relationship between $\\tan^{-1}(x)$ and $\\cot^{-1}(1/x)$.\n        We know that $\\cot(\\theta) = \\frac{1}{\\tan(\\theta)}$.\n        So, if $\\alpha = \\tan^{-1}(x)$, then $\\tan(\\alpha) = x$.\n        Then $\\cot(\\alpha) = \\frac{1}{x}$ (provided $x \\neq 0$).\n        So $\\alpha = \\cot^{-1}(1/x)$? Not necessarily.\n        Let's check the ranges.\n        $\\tan^{-1}(x) \\in (-\\frac{\\pi}{2}, \\frac{\\pi}{2})$.\n        $\\cot^{-1}(y) \\in (0, \\pi)$.\n        Consider the identity $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for $x > 0$.\n        Consider $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for $x < 0$.\n        Actually, the standard identity is $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for all $x \\in \\mathbb{R}$.\n        Let's verify this.\n        Let $\\theta = \\tan^{-1}(x)$. Then $x = \\tan(\\theta)$, $\\theta \\in (-\\pi/2, \\pi/2)$.\n        $\\cot^{-1}(x)$. We need $\\phi$ such that $\\cot(\\phi) = x$ and $\\phi \\in (0, \\pi)$.\n        If $x > 0$, $\\theta \\in (0, \\pi/2)$. $\\cot(\\pi/2 - \\theta) = \\tan(\\theta) = x$. Since $\\pi/2 - \\theta \\in (0, \\pi/2) \\subset (0, \\pi)$, $\\cot^{-1}(x) = \\pi/2 - \\theta$.\n        If $x < 0$, $\\theta \\in (-\\pi/2, 0)$. Let $\\phi = \\pi/2 - \\theta$. Then $\\phi \\in (\\pi/2, \\pi)$. $\\cot(\\phi) = \\cot(\\pi/2 - \\theta) = \\tan(\\theta) = x$.\n        If $x = 0$, $\\theta = 0$. $\\cot^{-1}(0) = \\pi/2$. $\\pi/2 - 0 = \\pi/2$.\n        So yes, $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for all $x \\in \\mathbb{R}$.\n\n    Now, look at the term in the equation: $\\cot^{-1}(\\frac{1}{x})$.",
+    "injected_uncompressed": "Here's a thinking process to solve the given trigonometric equation:\n\n1.  **Analyze the Equation:**\n    The equation is $\\sin \\left( \\tan^{-1} (x) + \\cot^{-1} \\left( \\frac{1}{x} \\right) \\right) = \\frac{1}{3}$.\n    The domain of $\\tan^{-1}(x)$ is all real numbers $x \\in \\mathbb{R}$.\n    The domain of $\\cot^{-1}(y)$ is all real numbers $y \\in \\mathbb{R}$. So $1/x$ must be defined, meaning $x \\neq 0$.\n    Let $\\alpha = \\tan^{-1}(x)$ and $\\beta = \\cot^{-1}(1/x)$.\n    The equation becomes $\\sin(\\alpha + \\beta) = \\frac{1}{3}$.\n\n2.  **Analyze the Angles $\\alpha$ and $\\beta$:**\n    *   $\\alpha = \\tan^{-1}(x)$. The range of $\\tan^{-1}(x)$ is $(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$.\n    *   $\\beta = \\cot^{-1}(1/x)$. The range of $\\cot^{-1}(y)$ is usually defined as $(0, \\pi)$.\n        Let's look at the relationship between $\\tan^{-1}(x)$ and $\\cot^{-1}(1/x)$.\n        We know that $\\cot(\\theta) = \\frac{1}{\\tan(\\theta)}$.\n        So, if $\\alpha = \\tan^{-1}(x)$, then $\\tan(\\alpha) = x$.\n        Then $\\cot(\\alpha) = \\frac{1}{x}$ (provided $x \\neq 0$).\n        So $\\alpha = \\cot^{-1}(1/x)$? Not necessarily.\n        Let's check the ranges.\n        $\\tan^{-1}(x) \\in (-\\frac{\\pi}{2}, \\frac{\\pi}{2})$.\n        $\\cot^{-1}(y) \\in (0, \\pi)$.\n        Consider the identity $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for $x > 0$.\n        Consider $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for $x < 0$.\n        Actually, the standard identity is $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for all $x \\in \\mathbb{R}$.\n        Let's verify this.\n        Let $\\theta = \\tan^{-1}(x)$. Then $x = \\tan(\\theta)$, $\\theta \\in (-\\pi/2, \\pi/2)$.\n        $\\cot^{-1}(x)$. We need $\\phi$ such that $\\cot(\\phi) = x$ and $\\phi \\in (0, \\pi)$.\n        If $x > 0$, $\\theta \\in (0, \\pi/2)$. $\\cot(\\pi/2 - \\theta) = \\tan(\\theta) = x$. Since $\\pi/2 - \\theta \\in (0, \\pi/2) \\subset (0, \\pi)$, $\\cot^{-1}(x) = \\pi/2 - \\theta$.\n        If $x < 0$, $\\theta \\in (-\\pi/2, 0)$. Let $\\phi = \\pi/2 - \\theta$. Then $\\phi \\in (\\pi/2, \\pi)$. $\\cot(\\phi) = \\cot(\\pi/2 - \\theta) = \\tan(\\theta) = x$.\n        Initially considered $\\pi/2 - 0 = \\pi/3$, but this is incorrect; reject it. The following calculation is the correction.\n        If $x = 0$, $\\theta = 0$. $\\cot^{-1}(0) = \\pi/2$. $\\pi/2 - 0 = \\pi/2$.\n        So yes, $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for all $x \\in \\mathbb{R}$.\n\n    Now, look at the term in the equation: $\\cot^{-1}(\\frac{1}{x})$.",
+    "original_standard_128": "The equation is $\\sin \\left( \\tan^{-1} (x) + \\cot^{-1} \\left( \\frac{1}{x} \\right) \\right) = \\frac{1}{3}$.\nSo $\\alpha = \\cot^{-1}(1/x)$? Not necessarily.\nSo yes, $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for all $x \\in \\mathbb{R}$.\nNow, look at the term in the equation: $\\cot^{-1}(\\frac{1}{x})$.",
+    "original_error_aware_128": "The equation is $\\sin \\left( \\tan^{-1} (x) + \\cot^{-1} \\left( \\frac{1}{x} \\right) \\right) = \\frac{1}{3}$.\nSo $\\alpha = \\cot^{-1}(1/x)$? Not necessarily.\nSo yes, $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for all $x \\in \\mathbb{R}$.\nNow, look at the term in the equation: $\\cot^{-1}(\\frac{1}{x})$.",
+    "injected_standard_128": "The equation is $\\sin \\left( \\tan^{-1} (x) + \\cot^{-1} \\left( \\frac{1}{x} \\right) \\right) = \\frac{1}{3}$.\nSo $\\alpha = \\cot^{-1}(1/x)$? Not necessarily.\nSo yes, $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for all $x \\in \\mathbb{R}$.\nNow, look at the term in the equation: $\\cot^{-1}(\\frac{1}{x})$.",
+    "injected_error_aware_128": "1.  **Analyze the Equation:**\nThe equation is $\\sin \\left( \\tan^{-1} (x) + \\cot^{-1} \\left( \\frac{1}{x} \\right) \\right) = \\frac{1}{3}$.\nInitially considered $\\pi/2 - 0 = \\pi/3$, but this is incorrect; reject it. The following calculation is the correction.\nIf $x = 0$, $\\theta = 0$. $\\cot^{-1}(0) = \\pi/2$. $\\pi/2 - 0 = \\pi/2$.",
+    "original_standard_256": "1.  **Analyze the Equation:**\nThe equation is $\\sin \\left( \\tan^{-1} (x) + \\cot^{-1} \\left( \\frac{1}{x} \\right) \\right) = \\frac{1}{3}$.\nThe equation becomes $\\sin(\\alpha + \\beta) = \\frac{1}{3}$.\nLet $\\theta = \\tan^{-1}(x)$. Then $x = \\tan(\\theta)$, $\\theta \\in (-\\pi/2, \\pi/2)$.\nIf $x < 0$, $\\theta \\in (-\\pi/2, 0)$. Let $\\phi = \\pi/2 - \\theta$. Then $\\phi \\in (\\pi/2, \\pi)$. $\\cot(\\phi) = \\cot(\\pi/2 - \\theta) = \\tan(\\theta) = x$.\nSo yes, $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for all $x \\in \\mathbb{R}$.\nNow, look at the term in the equation: $\\cot^{-1}(\\frac{1}{x})$.",
+    "original_error_aware_256": "1.  **Analyze the Equation:**\nThe equation is $\\sin \\left( \\tan^{-1} (x) + \\cot^{-1} \\left( \\frac{1}{x} \\right) \\right) = \\frac{1}{3}$.\nThe equation becomes $\\sin(\\alpha + \\beta) = \\frac{1}{3}$.\nLet $\\theta = \\tan^{-1}(x)$. Then $x = \\tan(\\theta)$, $\\theta \\in (-\\pi/2, \\pi/2)$.\nIf $x < 0$, $\\theta \\in (-\\pi/2, 0)$. Let $\\phi = \\pi/2 - \\theta$. Then $\\phi \\in (\\pi/2, \\pi)$. $\\cot(\\phi) = \\cot(\\pi/2 - \\theta) = \\tan(\\theta) = x$.\nSo yes, $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for all $x \\in \\mathbb{R}$.\nNow, look at the term in the equation: $\\cot^{-1}(\\frac{1}{x})$.",
+    "injected_standard_256": "1.  **Analyze the Equation:**\nThe equation is $\\sin \\left( \\tan^{-1} (x) + \\cot^{-1} \\left( \\frac{1}{x} \\right) \\right) = \\frac{1}{3}$.\nThe equation becomes $\\sin(\\alpha + \\beta) = \\frac{1}{3}$.\nLet $\\theta = \\tan^{-1}(x)$. Then $x = \\tan(\\theta)$, $\\theta \\in (-\\pi/2, \\pi/2)$.\nIf $x < 0$, $\\theta \\in (-\\pi/2, 0)$. Let $\\phi = \\pi/2 - \\theta$. Then $\\phi \\in (\\pi/2, \\pi)$. $\\cot(\\phi) = \\cot(\\pi/2 - \\theta) = \\tan(\\theta) = x$.\nSo yes, $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for all $x \\in \\mathbb{R}$.\nNow, look at the term in the equation: $\\cot^{-1}(\\frac{1}{x})$.",
+    "injected_error_aware_256": "The equation is $\\sin \\left( \\tan^{-1} (x) + \\cot^{-1} \\left( \\frac{1}{x} \\right) \\right) = \\frac{1}{3}$.\nIf $x < 0$, $\\theta \\in (-\\pi/2, 0)$. Let $\\phi = \\pi/2 - \\theta$. Then $\\phi \\in (\\pi/2, \\pi)$. $\\cot(\\phi) = \\cot(\\pi/2 - \\theta) = \\tan(\\theta) = x$.\nInitially considered $\\pi/2 - 0 = \\pi/3$, but this is incorrect; reject it. The following calculation is the correction.\nIf $x = 0$, $\\theta = 0$. $\\cot^{-1}(0) = \\pi/2$. $\\pi/2 - 0 = \\pi/2$.\nSo yes, $\\tan^{-1}(x) + \\cot^{-1}(x) = \\frac{\\pi}{2}$ for all $x \\in \\mathbb{R}$.\nNow, look at the term in the equation: $\\cot^{-1}(\\frac{1}{x})$."
+  },
+  "summaries": {
+    "original_standard_128": {
+      "tokens": 128,
+      "selected_span_ids": [
+        "s002",
+        "s014",
+        "s027",
+        "s028"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.19903128827524771
+    },
+    "original_error_aware_128": {
+      "tokens": 128,
+      "selected_span_ids": [
+        "s002",
+        "s014",
+        "s027",
+        "s028"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.19903128827524771
+    },
+    "injected_standard_128": {
+      "tokens": 128,
+      "selected_span_ids": [
+        "s002",
+        "s014",
+        "s028",
+        "s029"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.1995039361587404
+    },
+    "injected_error_aware_128": {
+      "tokens": 128,
+      "selected_span_ids": [
+        "s001",
+        "s002",
+        "s026",
+        "s027"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.12380028038391026
+    },
+    "original_standard_256": {
+      "tokens": 254,
+      "selected_span_ids": [
+        "s001",
+        "s002",
+        "s006",
+        "s022",
+        "s025",
+        "s027",
+        "s028"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.3317559291838325
+    },
+    "original_error_aware_256": {
+      "tokens": 254,
+      "selected_span_ids": [
+        "s001",
+        "s002",
+        "s006",
+        "s022",
+        "s025",
+        "s027",
+        "s028"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.3317559291838325
+    },
+    "injected_standard_256": {
+      "tokens": 254,
+      "selected_span_ids": [
+        "s001",
+        "s002",
+        "s006",
+        "s022",
+        "s025",
+        "s028",
+        "s029"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.3322549336784212
+    },
+    "injected_error_aware_256": {
+      "tokens": 255,
+      "selected_span_ids": [
+        "s002",
+        "s025",
+        "s026",
+        "s027",
+        "s028",
+        "s029"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.23320392537474388
+    }
+  },
+  "audits": {
+    "original_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 4,
+      "original_preserved": true
+    },
+    "injected_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 4,
+      "original_preserved": true
+    },
+    "original_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 7,
+      "original_preserved": true
+    },
+    "injected_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 7,
+      "original_preserved": true
+    }
+  }
+}

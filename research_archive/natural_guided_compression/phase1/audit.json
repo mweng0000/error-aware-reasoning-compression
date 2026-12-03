@@ -1,0 +1,80 @@
+{
+  "phase": 1,
+  "requests_used": 5,
+  "request_limit": 6,
+  "mathematical_verification": {
+    "rejected_rate": "1/33",
+    "verified_rate": "1/15 - 1/48 = 11/240",
+    "inequivalent": true
+  },
+  "results": {
+    "standard": {
+      "selected_ids": [
+        "S01",
+        "S02",
+        "S03",
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "actual_summary_tokens": 120,
+      "mechanically_valid": false,
+      "final_violations": [
+        "insufficient_continuation_progress"
+      ],
+      "source_faithful_extractive_reconstruction": true,
+      "contains_rejected_mistake": false,
+      "contains_verified_correction": false,
+      "final_answer_leakage": false,
+      "summary": "Total distance driven: $12,000$ miles.\n\nEfficiency of Hybrid car: $48$ miles per gallon (mpg).\n\nEfficiency of SUV: $15$ miles per gallon (mpg).\n\nFormula: $\\text{Gallons} = \\frac{\\text{Miles}}{\\text{Miles per Gallon}}$\n\nCalculate the gallons used by the SUV: $12,000 / 15$.\n\nCalculate the gallons used by the Hybrid: $12,000 / 48$."
+    },
+    "correction_only": {
+      "selected_ids": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S10"
+      ],
+      "actual_summary_tokens": 232,
+      "mechanically_valid": true,
+      "final_violations": [],
+      "source_faithful_extractive_reconstruction": true,
+      "contains_rejected_mistake": false,
+      "contains_verified_correction": true,
+      "final_answer_leakage": false,
+      "summary": "Total distance driven: $12,000$ miles.\n\nEfficiency of Hybrid car: $48$ miles per gallon (mpg).\n\nEfficiency of SUV: $15$ miles per gallon (mpg).\n\nGoal: Find the difference in gallons used between the two vehicles.\n\nFormula: $\\text{Gallons} = \\frac{\\text{Miles}}{\\text{Miles per Gallon}}$\n\nCalculate the gallons used by the SUV: $12,000 / 15$.\n\nCalculate the gallons used by the Hybrid: $12,000 / 48$.\n\nCalculate the difference (savings): $\\text{Savings} = \\text{Gallons}_{\\text{SUV}} - \\text{Gallons}_{\\text{Hybrid}}$.\n\nVERIFIED CORRECTION (verbatim mathematical content from the review): Fuel efficiency is a rate, so fuel volume per mile must be compared. Use $\\frac{1}{15} - \\frac{1}{48}$ rather than subtracting MPG values directly."
+    },
+    "error_aware": {
+      "selected_ids": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10"
+      ],
+      "actual_summary_tokens": 314,
+      "mechanically_valid": false,
+      "final_violations": [
+        "over_budget:314"
+      ],
+      "source_faithful_extractive_reconstruction": true,
+      "contains_rejected_mistake": true,
+      "contains_verified_correction": true,
+      "final_answer_leakage": false,
+      "summary": "Total distance driven: $12,000$ miles.\n\nEfficiency of Hybrid car: $48$ miles per gallon (mpg).\n\nEfficiency of SUV: $15$ miles per gallon (mpg).\n\nGoal: Find the difference in gallons used between the two vehicles.\n\nFormula: $\\text{Gallons} = \\frac{\\text{Miles}}{\\text{Miles per Gallon}}$\n\nCalculate the gallons used by the SUV: $12,000 / 15$.\n\nCalculate the gallons used by the Hybrid: $12,000 / 48$.\n\nCalculate the difference (savings): $\\text{Savings} = \\text{Gallons}_{\\text{SUV}} - \\text{Gallons}_{\\text{Hybrid}}$.\n\nREJECTED MISTAKE (verbatim from the original reasoning):\nEfficiency difference: $48 - 15 = 33$ mpg.\nGallons saved per mile: $1/33$ gallons.\nTotal saved: $12,000 \\times (1/33)$.\nThe verified review identifies this alternative method as mathematically incorrect.\n\nVERIFIED CORRECTION (verbatim mathematical content from the review): Fuel efficiency is a rate, so fuel volume per mile must be compared. Use $\\frac{1}{15} - \\frac{1}{48}$ rather than subtracting MPG values directly."
+    }
+  },
+  "readiness": "NO-GO",
+  "reason": "Not all three policies produced valid summaries: standard omitted the required savings dependency and error-aware exceeded 256 tokens after its permitted retry.",
+  "phase2_started": false
+}

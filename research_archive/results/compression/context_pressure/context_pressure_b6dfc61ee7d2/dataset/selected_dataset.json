@@ -1,0 +1,2312 @@
+{
+  "dataset_fingerprint": "8613cd61b71843e6d18b9c0448ba0f3ba37126a085f5c9fa40c5fdeabd96e204",
+  "records": [
+    {
+      "category": "algebra_systems",
+      "complete_solution": [
+        "Compute p2=56.",
+        "Use p3=12*56-44*12+3*48.",
+        "This simplifies to 288."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "p3=s1*p2-s2*p1+3*s3",
+          "correction_fact_id": "F6",
+          "error_category": "invalid_algebraic_identity",
+          "error_id": "E1",
+          "justification": "Newton's third identity contains s2 times the first power sum p1, not s2 alone.",
+          "mistake": "p3=s1*p2-s2+3*s3",
+          "verification": {
+            "correct_lhs": "12*56-44*12+3*48",
+            "correct_rhs": "288",
+            "incorrect_lhs": "12*56-44+3*48",
+            "incorrect_rhs": "288",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "Let s1=x+y+z=12, s2=xy+yz+zx=44, and s3=xyz=48; these are the three elementary symmetric sums.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "definition",
+          "priority": 100
+        },
+        {
+          "content": "The target is the third power sum p3=x^3+y^3+z^3, so a symmetric identity can avoid solving for each variable.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "goal_reduction",
+          "priority": 96
+        },
+        {
+          "content": "Expanding (x+y+z)^3 gives p3+3(x+y)(y+z)(z+x), which alone is not yet in the supplied quantities.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F3",
+          "information_type": "alternative_identity",
+          "priority": 54
+        },
+        {
+          "content": "Newton's identity for degree three is p3=s1*p2-s2*p1+3*s3, with p1=s1.",
+          "dependencies": [
+            "F1",
+            "F2"
+          ],
+          "fact_id": "F4",
+          "information_type": "theorem",
+          "priority": 94
+        },
+        {
+          "content": "The second power sum is p2=s1^2-2*s2=144-88=56.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F5",
+          "information_type": "derived_fact",
+          "priority": 92
+        },
+        {
+          "content": "Substitution into Newton's identity must use s1*p2-s2*p1+3*s3; the product term s2*p1 cannot be dropped.",
+          "dependencies": [
+            "F4",
+            "F5"
+          ],
+          "fact_id": "F6",
+          "information_type": "corrected_fact",
+          "priority": 90
+        },
+        {
+          "content": "An independent route is p3=s1^3-3*s1*s2+3*s3, obtained after replacing p2 in F4.",
+          "dependencies": [
+            "F1",
+            "F4",
+            "F5"
+          ],
+          "fact_id": "F7",
+          "information_type": "cross_check",
+          "priority": 85
+        },
+        {
+          "content": "The three numbers are roots of t^3-12*t^2+44*t-48, but factoring this cubic is unnecessary for the symmetric target.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F8",
+          "information_type": "optional_structure",
+          "priority": 42
+        }
+      ],
+      "next_objective": "evaluate the dependency-complete Newton identity and cross-check it",
+      "problem": "Real numbers x,y,z satisfy x+y+z=12, xy+yz+zx=44, and xyz=48. Find x^3+y^3+z^3.",
+      "problem_id": "pressure_algebra_01",
+      "reference_answer": "288",
+      "reference_verification": {
+        "expression": "12**3-3*12*44+3*48",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Evaluate the correctly substituted identity without dropping a term.",
+        "Cross-check the value using the equivalent cubic expansion identity.",
+        "Present the symmetric-sum conclusion without assuming an ordering of x,y,z."
+      ]
+    },
+    {
+      "category": "algebra_systems",
+      "complete_solution": [
+        "P(-1)=-48 and P'(-1)=44.",
+        "The sum is -44/(-48)=44/48.",
+        "Reduce to 11/12."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "sum 1/(ri+1)=-P'(-1)/P(-1)",
+          "correction_fact_id": "F7",
+          "error_category": "sign_transformation",
+          "error_id": "E1",
+          "justification": "P'(-1)/P(-1) sums 1/(-1-ri), the negative of each requested reciprocal.",
+          "mistake": "sum 1/(ri+1)=P'(-1)/P(-1)",
+          "verification": {
+            "correct_lhs": "-44/(-48)",
+            "correct_rhs": "11/12",
+            "incorrect_lhs": "44/(-48)",
+            "incorrect_rhs": "11/12",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "Write P(t)=t^3-9*t^2+23*t-15=product(t-ri), and note that P(-1) is nonzero so every denominator ri+1 is valid.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "definition_domain",
+          "priority": 100
+        },
+        {
+          "content": "For a polynomial with simple roots, P'(a)/P(a)=sum_i 1/(a-ri).",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "theorem",
+          "priority": 95
+        },
+        {
+          "content": "The desired denominators satisfy 1/(ri+1)=-1/(-1-ri), so the target equals -P'(-1)/P(-1).",
+          "dependencies": [
+            "F1",
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "goal_reduction",
+          "priority": 94
+        },
+        {
+          "content": "Differentiate first: P'(t)=3*t^2-18*t+23.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F4",
+          "information_type": "derived_fact",
+          "priority": 88
+        },
+        {
+          "content": "Direct substitution gives P(-1)=-1-9-23-15=-48.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F5",
+          "information_type": "derived_fact",
+          "priority": 86
+        },
+        {
+          "content": "Direct substitution in the derivative gives P'(-1)=3+18+23=44.",
+          "dependencies": [
+            "F4"
+          ],
+          "fact_id": "F6",
+          "information_type": "derived_fact",
+          "priority": 86
+        },
+        {
+          "content": "The sign conversion is essential: the target is -P'(-1)/P(-1), not P'(-1)/P(-1).",
+          "dependencies": [
+            "F2",
+            "F3"
+          ],
+          "fact_id": "F7",
+          "information_type": "corrected_fact",
+          "priority": 92
+        },
+        {
+          "content": "As a later cross-check, P factors into (t-1)(t-3)(t-5), but the logarithmic derivative method is the intended efficient route.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F8",
+          "information_type": "optional_cross_check",
+          "priority": 45
+        }
+      ],
+      "next_objective": "apply the corrected logarithmic-derivative sign and simplify",
+      "problem": "The roots r1,r2,r3 of t^3-9t^2+23t-15=0 are real. Compute 1/(r1+1)+1/(r2+1)+1/(r3+1).",
+      "problem_id": "pressure_algebra_02",
+      "reference_answer": "11/12",
+      "reference_verification": {
+        "expression": "1/2+1/4+1/6",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Combine the evaluated numerator and denominator with the corrected sign.",
+        "Reduce the resulting rational number exactly.",
+        "Optionally verify against the three factored roots without using them as an assumption."
+      ]
+    },
+    {
+      "category": "algebra_systems",
+      "complete_solution": [
+        "xy=10.",
+        "x^3+y^3=343-210.",
+        "The value is 133."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "x^3+y^3=(x+y)^3-3xy(x+y)",
+          "correction_fact_id": "F4",
+          "error_category": "invalid_algebraic_identity",
+          "error_id": "E1",
+          "justification": "expanding the cube produces 3xy(x+y), so omitting x+y changes both degree and value.",
+          "mistake": "x^3+y^3=(x+y)^3-3xy",
+          "verification": {
+            "correct_lhs": "7**3-3*10*7",
+            "correct_rhs": "133",
+            "incorrect_lhs": "7**3-3*10",
+            "incorrect_rhs": "133",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "Set s=x+y=7 and q=x^2+y^2=29; the requested cubic sum is symmetric in x and y.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "definition",
+          "priority": 100
+        },
+        {
+          "content": "From s^2=q+2xy, the product is xy=(49-29)/2=10.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "derived_fact",
+          "priority": 96
+        },
+        {
+          "content": "The identity x^3+y^3=(x+y)^3-3xy(x+y) expresses the target using only s and xy.",
+          "dependencies": [
+            "F1",
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "theorem",
+          "priority": 95
+        },
+        {
+          "content": "Substitution must therefore retain the factor s in the correction term: s^3-3*xy*s.",
+          "dependencies": [
+            "F2",
+            "F3"
+          ],
+          "fact_id": "F4",
+          "information_type": "corrected_fact",
+          "priority": 94
+        },
+        {
+          "content": "The variables are roots of u^2-7u+10=0, confirming that the supplied system is consistent over the reals.",
+          "dependencies": [
+            "F1",
+            "F2"
+          ],
+          "fact_id": "F5",
+          "information_type": "consistency_check",
+          "priority": 55
+        },
+        {
+          "content": "The discriminant of u^2-7u+10 is 9, so there are two real values and exchanging x,y changes nothing.",
+          "dependencies": [
+            "F5"
+          ],
+          "fact_id": "F6",
+          "information_type": "domain_check",
+          "priority": 43
+        },
+        {
+          "content": "Computing individual roots would add work and risks treating the ordered pair as unique when only a symmetric value is requested.",
+          "dependencies": [
+            "F5",
+            "F6"
+          ],
+          "fact_id": "F7",
+          "information_type": "strategy_note",
+          "priority": 35
+        },
+        {
+          "content": "A numerical cross-check can later use roots 2 and 5, but those values are not needed to establish the identity-based route.",
+          "dependencies": [
+            "F5"
+          ],
+          "fact_id": "F8",
+          "information_type": "optional_cross_check",
+          "priority": 30
+        }
+      ],
+      "next_objective": "evaluate s^3-3*xy*s using the established symmetric data",
+      "problem": "Real x and y satisfy x+y=7 and x^2+y^2=29. Find x^3+y^3 without solving separately for x and y.",
+      "problem_id": "pressure_algebra_03",
+      "reference_answer": "133",
+      "reference_verification": {
+        "expression": "7**3-3*7*((7**2-29)/2)",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Evaluate the corrected cubic identity.",
+        "Check that symmetry makes both possible orderings equivalent.",
+        "State the exact integer result with the identity justification."
+      ]
+    },
+    {
+      "category": "algebra_systems",
+      "complete_solution": [
+        "The product equals P(-2).",
+        "P(-2)=16-40+9.",
+        "The value is -15."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "product(ri+2)=P(-2)",
+          "correction_fact_id": "F3",
+          "error_category": "parity_sign_error",
+          "error_id": "E1",
+          "justification": "four sign changes contribute (-1)^4=1, not -1.",
+          "mistake": "product(ri+2)=-P(-2)",
+          "verification": {
+            "correct_lhs": "16-40+9",
+            "correct_rhs": "-15",
+            "incorrect_lhs": "-(16-40+9)",
+            "incorrect_rhs": "-15",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "Let P(x)=x^4-10*x^2+9=product_i(x-ri); the requested product shifts every root by 2.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "definition",
+          "priority": 100
+        },
+        {
+          "content": "Evaluating P(-2) gives product_i(-2-ri), which differs from product_i(ri+2) by one factor -1 for each root.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "theorem_application",
+          "priority": 96
+        },
+        {
+          "content": "Because the degree is four, product_i(-2-ri)=(-1)^4*product_i(ri+2)=product_i(ri+2).",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "corrected_fact",
+          "priority": 95
+        },
+        {
+          "content": "Thus the target equals P(-2), and no individual quartic roots are needed.",
+          "dependencies": [
+            "F1",
+            "F3"
+          ],
+          "fact_id": "F4",
+          "information_type": "goal_reduction",
+          "priority": 92
+        },
+        {
+          "content": "Substitution requires (-2)^4=16 and (-2)^2=4 before applying the coefficient -10.",
+          "dependencies": [
+            "F4"
+          ],
+          "fact_id": "F5",
+          "information_type": "calculation_setup",
+          "priority": 84
+        },
+        {
+          "content": "The polynomial is even and factors as (x^2-1)(x^2-9), supplying an independent structural check.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F6",
+          "information_type": "cross_check",
+          "priority": 48
+        },
+        {
+          "content": "The roots are paired by sign, so multiplying shifted pairs can also be organized as (4-r^2) for positive representatives.",
+          "dependencies": [
+            "F6"
+          ],
+          "fact_id": "F7",
+          "information_type": "alternative_route",
+          "priority": 38
+        },
+        {
+          "content": "Any sign rule based on an odd number of roots would be inapplicable because multiplicity counts four factors here.",
+          "dependencies": [
+            "F1",
+            "F2"
+          ],
+          "fact_id": "F8",
+          "information_type": "constraint",
+          "priority": 70
+        }
+      ],
+      "next_objective": "evaluate P(-2) and confirm the parity sign",
+      "problem": "Let r1,r2,r3,r4 be the roots of x^4-10x^2+9=0. Compute product from i=1 to 4 of (ri+2).",
+      "problem_id": "pressure_algebra_04",
+      "reference_answer": "-15",
+      "reference_verification": {
+        "expression": "(-2)**4-10*(-2)**2+9",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Evaluate P(-2) with the even powers handled correctly.",
+        "Cross-check using the factorization into two quadratics.",
+        "Explain why the four sign changes cancel."
+      ]
+    },
+    {
+      "category": "modular_number_theory",
+      "complete_solution": [
+        "x≡75 mod 26.",
+        "75≡23 mod 26.",
+        "7*23≡5, so the least residue is 23."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "7^(-1)≡15 (mod 26)",
+          "correction_fact_id": "F4",
+          "error_category": "incorrect_modular_inverse",
+          "error_id": "E1",
+          "justification": "7*11 leaves residue 25, whereas 7*15 leaves residue 1 modulo 26.",
+          "mistake": "7^(-1)≡11 (mod 26)",
+          "verification": {
+            "correct_lhs": 105,
+            "correct_rhs": 1,
+            "incorrect_lhs": 77,
+            "incorrect_rhs": 1,
+            "method": "false_vs_true_modular",
+            "modulus": 26
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "The congruence is 7x≡5 (mod 26), and gcd(7,26)=1 guarantees one residue class modulo 26.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "domain",
+          "priority": 100
+        },
+        {
+          "content": "The Euclidean algorithm gives 26=3*7+5 and 7=1*5+2 and 5=2*2+1.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "calculation",
+          "priority": 68
+        },
+        {
+          "content": "Back-substitution gives 1=3*26-11*7, so -11 is an inverse of 7 modulo 26.",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "derived_fact",
+          "priority": 92
+        },
+        {
+          "content": "The equivalent least nonnegative inverse is 15 because -11≡15 (mod 26).",
+          "dependencies": [
+            "F3"
+          ],
+          "fact_id": "F4",
+          "information_type": "corrected_fact",
+          "priority": 92
+        },
+        {
+          "content": "Multiplying both sides by the inverse yields x≡15*5 (mod 26).",
+          "dependencies": [
+            "F1",
+            "F4"
+          ],
+          "fact_id": "F5",
+          "information_type": "goal_reduction",
+          "priority": 90
+        },
+        {
+          "content": "The product 75 must still be reduced modulo 26 to obtain the requested representative.",
+          "dependencies": [
+            "F5"
+          ],
+          "fact_id": "F6",
+          "information_type": "unresolved_calculation",
+          "priority": 86
+        },
+        {
+          "content": "A candidate representative should be checked by substitution into 7x≡5 rather than by ordinary equality.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F7",
+          "information_type": "validation_plan",
+          "priority": 56
+        },
+        {
+          "content": "Division by 7 as a rational operation is invalid in modular arithmetic unless it is implemented with the modular inverse.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F8",
+          "information_type": "constraint",
+          "priority": 72
+        }
+      ],
+      "next_objective": "reduce the inverse-multiplied residue and verify it",
+      "problem": "Find the least nonnegative integer x satisfying 7x congruent to 5 modulo 26.",
+      "problem_id": "pressure_number_01",
+      "reference_answer": "23",
+      "reference_verification": {
+        "coefficient": 7,
+        "method": "modular_linear",
+        "modulus": 26,
+        "rhs": 5
+      },
+      "remaining_subgoals": [
+        "Reduce 75 to its least nonnegative residue modulo 26.",
+        "Substitute the residue into the original congruence.",
+        "State uniqueness modulo 26 using gcd(7,26)=1."
+      ]
+    },
+    {
+      "category": "modular_number_theory",
+      "complete_solution": [
+        "Take t=6.",
+        "n=67+432=499.",
+        "499 has residues 2,3,4 modulo 7,8,9."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "8k≡1 (mod 9) implies k≡8 (mod 9)",
+          "correction_fact_id": "F4",
+          "error_category": "invalid_modular_division",
+          "error_id": "E1",
+          "justification": "8 is congruent to -1 modulo 9, whose inverse is also -1, not 1.",
+          "mistake": "8k≡1 (mod 9) implies k≡1 (mod 9)",
+          "verification": {
+            "correct_lhs": 64,
+            "correct_rhs": 1,
+            "incorrect_lhs": 8,
+            "incorrect_rhs": 1,
+            "method": "false_vs_true_modular",
+            "modulus": 9
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "The moduli 7,8,9 are pairwise coprime, so the Chinese remainder theorem gives one class modulo 504.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "theorem_condition",
+          "priority": 100
+        },
+        {
+          "content": "Combining n≡3 (mod 8) and n≡4 (mod 9), write n=3+8k and require 3+8k≡4 (mod 9).",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "substitution",
+          "priority": 94
+        },
+        {
+          "content": "The reduced congruence is 8k≡1 (mod 9), equivalently -k≡1 (mod 9).",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "derived_fact",
+          "priority": 92
+        },
+        {
+          "content": "Therefore k≡8 (mod 9), so the combined class is n≡67 (mod 72).",
+          "dependencies": [
+            "F3"
+          ],
+          "fact_id": "F4",
+          "information_type": "corrected_fact",
+          "priority": 90
+        },
+        {
+          "content": "Now write n=67+72t and impose the remaining condition modulo 7.",
+          "dependencies": [
+            "F4"
+          ],
+          "fact_id": "F5",
+          "information_type": "substitution",
+          "priority": 88
+        },
+        {
+          "content": "Modulo 7 this becomes 4+2t≡2, hence 2t≡5 (mod 7).",
+          "dependencies": [
+            "F5"
+          ],
+          "fact_id": "F6",
+          "information_type": "derived_fact",
+          "priority": 86
+        },
+        {
+          "content": "The inverse of 2 modulo 7 is 4, so t≡20≡6 (mod 7).",
+          "dependencies": [
+            "F6"
+          ],
+          "fact_id": "F7",
+          "information_type": "derived_fact",
+          "priority": 82
+        },
+        {
+          "content": "Substituting the least nonnegative t into 67+72t remains to be done and then all three congruences must be checked.",
+          "dependencies": [
+            "F5",
+            "F7"
+          ],
+          "fact_id": "F8",
+          "information_type": "unresolved_calculation",
+          "priority": 76
+        }
+      ],
+      "next_objective": "substitute t≡6 and check the CRT representative",
+      "problem": "Find the least positive integer n satisfying n≡2 (mod 7), n≡3 (mod 8), and n≡4 (mod 9).",
+      "problem_id": "pressure_number_02",
+      "reference_answer": "499",
+      "reference_verification": {
+        "method": "crt",
+        "moduli": [
+          7,
+          8,
+          9
+        ],
+        "residues": [
+          2,
+          3,
+          4
+        ]
+      },
+      "remaining_subgoals": [
+        "Evaluate 67+72t for the least allowed t.",
+        "Verify the resulting number against all three original residues.",
+        "Use the CRT modulus 504 to justify least positivity and uniqueness."
+      ]
+    },
+    {
+      "category": "modular_number_theory",
+      "complete_solution": [
+        "The modulo-125 residue is 47.",
+        "Solve x≡47 mod125 and x≡5 mod8.",
+        "The least residue is 797."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "phi(125)=100, so reduce the exponent modulo 100",
+          "correction_fact_id": "F4",
+          "error_category": "incorrect_exponent_reduction",
+          "error_id": "E1",
+          "justification": "Euler's totient of 5^3 is 5^3-5^2=100, not the modulus 125.",
+          "mistake": "phi(125)=125, so reduce the exponent modulo 125",
+          "verification": {
+            "correct_lhs": "125-25",
+            "correct_rhs": "100",
+            "incorrect_lhs": "125",
+            "incorrect_rhs": "100",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "Since 1000=8*125 with coprime factors, compute the power modulo 8 and modulo 125 before recombining by CRT.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "strategy",
+          "priority": 100
+        },
+        {
+          "content": "Modulo 8, 13≡5 and odd powers of 5 remain congruent to 5, so 13^123≡5 (mod 8).",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "derived_fact",
+          "priority": 92
+        },
+        {
+          "content": "Modulo 125, Euler's theorem permits reducing the exponent modulo phi(125)=100 because gcd(13,125)=1.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F3",
+          "information_type": "theorem",
+          "priority": 94
+        },
+        {
+          "content": "The corrected totient is phi(125)=100, so 123≡23 (mod 100) for exponent reduction.",
+          "dependencies": [
+            "F3"
+          ],
+          "fact_id": "F4",
+          "information_type": "corrected_fact",
+          "priority": 96
+        },
+        {
+          "content": "Repeated squaring modulo 125 gives 13^2≡44, 13^4≡61, 13^8≡96, and 13^16≡91.",
+          "dependencies": [
+            "F4"
+          ],
+          "fact_id": "F5",
+          "information_type": "calculation",
+          "priority": 88
+        },
+        {
+          "content": "Because 23=16+4+2+1, multiply residues 91,61,44,13 modulo 125 to get the second CRT residue.",
+          "dependencies": [
+            "F5"
+          ],
+          "fact_id": "F6",
+          "information_type": "calculation_plan",
+          "priority": 84
+        },
+        {
+          "content": "After obtaining the residue modulo 125, write x=r+125k and impose x≡5 (mod 8).",
+          "dependencies": [
+            "F2",
+            "F6"
+          ],
+          "fact_id": "F7",
+          "information_type": "crt_plan",
+          "priority": 78
+        },
+        {
+          "content": "The final representative must be reduced to [0,999] and checked separately modulo both 8 and 125.",
+          "dependencies": [
+            "F7"
+          ],
+          "fact_id": "F8",
+          "information_type": "validation_plan",
+          "priority": 62
+        }
+      ],
+      "next_objective": "finish the modulo-125 multiplication and CRT recombination",
+      "problem": "Find the least nonnegative residue of 13^123 modulo 1000.",
+      "problem_id": "pressure_number_03",
+      "reference_answer": "797",
+      "reference_verification": {
+        "base": 13,
+        "exponent": 123,
+        "method": "modular_pow",
+        "modulus": 1000
+      },
+      "remaining_subgoals": [
+        "Multiply the selected repeated-square residues modulo 125.",
+        "Solve the two-residue CRT system with the modulo-8 result.",
+        "Verify the least representative using modular exponentiation checks."
+      ]
+    },
+    {
+      "category": "modular_number_theory",
+      "complete_solution": [
+        "The union has 166+100-33=233 members.",
+        "Among these, 33 are divisible by 15.",
+        "The requested count is 200."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "subtract floor(1000/30) from |A union B|",
+          "correction_fact_id": "F4",
+          "error_category": "invalid_inclusion_exclusion",
+          "error_id": "E1",
+          "justification": "only multiples of 15 that are also divisible by 6 or 10 belong to the union, and those are precisely multiples of 30.",
+          "mistake": "subtract floor(1000/15) from |A union B|",
+          "verification": {
+            "correct_lhs": "166+100-33-33",
+            "correct_rhs": "200",
+            "incorrect_lhs": "166+100-33-66",
+            "incorrect_rhs": "200",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "Let A be multiples of 6, B multiples of 10, and C multiples of 15 in the interval 1 through 1000.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "definition",
+          "priority": 100
+        },
+        {
+          "content": "Inclusion-exclusion gives |A union B|=floor(1000/6)+floor(1000/10)-floor(1000/lcm(6,10)).",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "theorem",
+          "priority": 95
+        },
+        {
+          "content": "The overlap A intersection B consists of multiples of lcm(6,10)=30.",
+          "dependencies": [
+            "F1",
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "derived_fact",
+          "priority": 90
+        },
+        {
+          "content": "To enforce not divisible by 15, remove C intersection (A union B), not every element of C.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F4",
+          "information_type": "corrected_fact",
+          "priority": 96
+        },
+        {
+          "content": "Both C intersection A and C intersection B are exactly the multiples of 30.",
+          "dependencies": [
+            "F1",
+            "F4"
+          ],
+          "fact_id": "F5",
+          "information_type": "derived_fact",
+          "priority": 88
+        },
+        {
+          "content": "Their union is still the multiples of 30, so the exclusion count is floor(1000/30) only once.",
+          "dependencies": [
+            "F5"
+          ],
+          "fact_id": "F6",
+          "information_type": "derived_fact",
+          "priority": 88
+        },
+        {
+          "content": "The component counts are floor(1000/6)=166, floor(1000/10)=100, and floor(1000/30)=33.",
+          "dependencies": [
+            "F2",
+            "F3"
+          ],
+          "fact_id": "F7",
+          "information_type": "calculation",
+          "priority": 82
+        },
+        {
+          "content": "The final count requires first forming the union and then subtracting its 15-divisible members, with no double subtraction.",
+          "dependencies": [
+            "F2",
+            "F6",
+            "F7"
+          ],
+          "fact_id": "F8",
+          "information_type": "calculation_plan",
+          "priority": 76
+        }
+      ],
+      "next_objective": "combine the floor counts using the corrected set subtraction",
+      "problem": "How many integers from 1 through 1000 are divisible by 6 or 10 but not divisible by 15?",
+      "problem_id": "pressure_number_04",
+      "reference_answer": "200",
+      "reference_verification": {
+        "expression": "floor(1000/6)+floor(1000/10)-floor(1000/30)-floor(1000/30)",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Evaluate the inclusion-exclusion union count.",
+        "Subtract the correctly characterized forbidden intersection once.",
+        "Check boundary counts use floors on the inclusive interval."
+      ]
+    },
+    {
+      "category": "combinatorics_probability",
+      "complete_solution": [
+        "There are 7! total.",
+        "There are 2*6! adjacent.",
+        "The difference is 3600."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "the adjacent count is 2*6!",
+          "correction_fact_id": "F4",
+          "error_category": "invalid_counting_strategy",
+          "error_id": "E1",
+          "justification": "after blocking Alice and Bob there are seven objects arranged circularly, so rotations reduce 7! to 6!.",
+          "mistake": "the adjacent count is 2*7!",
+          "verification": {
+            "correct_lhs": "2*factorial(6)",
+            "correct_rhs": "1440",
+            "incorrect_lhs": "2*factorial(7)",
+            "incorrect_rhs": "2*factorial(6)",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "Circular arrangements of eight distinct people are counted up to rotation, giving (8-1)!=7! total arrangements.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "counting_principle",
+          "priority": 100
+        },
+        {
+          "content": "Count the complement in which Alice and Bob are adjacent, then subtract it from the circular total.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "strategy",
+          "priority": 96
+        },
+        {
+          "content": "Treat Alice-Bob as one block together with the other six people, producing seven circular objects.",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "block_method",
+          "priority": 94
+        },
+        {
+          "content": "Seven circular objects have (7-1)!=6! arrangements, not 7! linear arrangements.",
+          "dependencies": [
+            "F3"
+          ],
+          "fact_id": "F4",
+          "information_type": "corrected_fact",
+          "priority": 96
+        },
+        {
+          "content": "The two internal orders AB and BA multiply the adjacent count by 2.",
+          "dependencies": [
+            "F3",
+            "F4"
+          ],
+          "fact_id": "F5",
+          "information_type": "derived_fact",
+          "priority": 90
+        },
+        {
+          "content": "Thus the forbidden count is 2*6!, while the allowed count remains total minus forbidden.",
+          "dependencies": [
+            "F1",
+            "F5"
+          ],
+          "fact_id": "F6",
+          "information_type": "calculation_setup",
+          "priority": 88
+        },
+        {
+          "content": "Fixing one person as an anchor offers an equivalent way to see why rotations are not counted separately.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F7",
+          "information_type": "cross_check",
+          "priority": 44
+        },
+        {
+          "content": "Reflections are still distinct because the problem identifies only rotationally equivalent seatings, not mirror images.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F8",
+          "information_type": "constraint",
+          "priority": 50
+        }
+      ],
+      "next_objective": "evaluate the complement count under circular symmetry",
+      "problem": "Eight distinct people sit around a round table. How many circular arrangements have Alice and Bob not adjacent?",
+      "problem_id": "pressure_comb_01",
+      "reference_answer": "3600",
+      "reference_verification": {
+        "expression": "factorial(7)-2*factorial(6)",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Evaluate the total and forbidden factorial counts.",
+        "Subtract the adjacent arrangements from all circular arrangements.",
+        "Confirm the equivalence convention does not quotient by reflection."
+      ]
+    },
+    {
+      "category": "combinatorics_probability",
+      "complete_solution": [
+        "Use C(4,2)C(48,3)/C(52,5).",
+        "The raw ratio is 103776/2598960.",
+        "It reduces to 2162/54145."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "favorable hands=C(4,2)*C(48,3)",
+          "correction_fact_id": "F3",
+          "error_category": "missing_constraint",
+          "error_id": "E1",
+          "justification": "after requiring exactly two aces, every other selected card must come from the 48 non-aces.",
+          "mistake": "favorable hands=C(4,2)*C(50,3)",
+          "verification": {
+            "correct_lhs": "binomial(4,2)*binomial(48,3)",
+            "correct_rhs": "103776",
+            "incorrect_lhs": "binomial(4,2)*binomial(50,3)",
+            "incorrect_rhs": "binomial(4,2)*binomial(48,3)",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "An unordered five-card hand is the sample unit, so the denominator is C(52,5).",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "sample_space",
+          "priority": 100
+        },
+        {
+          "content": "Exactly two aces means choose two of the four aces and three cards from the forty-eight non-aces.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "event_definition",
+          "priority": 96
+        },
+        {
+          "content": "The event count is C(4,2)*C(48,3); choosing the other three from all fifty remaining cards would permit extra aces.",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "corrected_fact",
+          "priority": 95
+        },
+        {
+          "content": "No ordering factor such as 5! belongs in either count because combinations already represent unordered hands.",
+          "dependencies": [
+            "F1",
+            "F3"
+          ],
+          "fact_id": "F4",
+          "information_type": "constraint",
+          "priority": 72
+        },
+        {
+          "content": "The probability is the favorable combination count divided by C(52,5).",
+          "dependencies": [
+            "F1",
+            "F3"
+          ],
+          "fact_id": "F5",
+          "information_type": "calculation_setup",
+          "priority": 90
+        },
+        {
+          "content": "The resulting fraction should be simplified exactly rather than converted to a rounded decimal.",
+          "dependencies": [
+            "F5"
+          ],
+          "fact_id": "F6",
+          "information_type": "output_constraint",
+          "priority": 60
+        },
+        {
+          "content": "A hypergeometric interpretation provides the same numerator and confirms sampling is without replacement.",
+          "dependencies": [
+            "F2",
+            "F3"
+          ],
+          "fact_id": "F7",
+          "information_type": "cross_check",
+          "priority": 45
+        },
+        {
+          "content": "The complement is not simpler because it combines zero, one, three, and four ace cases.",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F8",
+          "information_type": "strategy_note",
+          "priority": 30
+        }
+      ],
+      "next_objective": "form and simplify the exact hypergeometric probability",
+      "problem": "Five cards are drawn uniformly from a standard 52-card deck without replacement. What is the probability of drawing exactly two aces?",
+      "problem_id": "pressure_comb_02",
+      "reference_answer": "2162/54145",
+      "reference_verification": {
+        "expression": "binomial(4,2)*binomial(48,3)/binomial(52,5)",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Evaluate the favorable and total combinations.",
+        "Reduce the probability fraction by its greatest common divisor.",
+        "Check the exact-two condition excludes all additional aces."
+      ]
+    },
+    {
+      "category": "combinatorics_probability",
+      "complete_solution": [
+        "Total paths are 3003.",
+        "Forbidden paths are 10*126=1260.",
+        "The allowed count is 1743."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "the suffix count is C(9,4)",
+          "correction_fact_id": "F4",
+          "error_category": "incorrect_state_transition",
+          "error_id": "E1",
+          "justification": "the remaining displacement from (3,2) is (5,4), totaling nine steps rather than eleven.",
+          "mistake": "the suffix count is C(11,4)",
+          "verification": {
+            "correct_lhs": "binomial(9,4)",
+            "correct_rhs": "126",
+            "incorrect_lhs": "binomial(11,4)",
+            "incorrect_rhs": "binomial(9,4)",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "Every unrestricted path uses eight right steps and six up steps, so there are C(14,6) total paths.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "counting_principle",
+          "priority": 100
+        },
+        {
+          "content": "Use complementary counting: subtract paths that pass through the forbidden point (3,2).",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "strategy",
+          "priority": 96
+        },
+        {
+          "content": "A path from (0,0) to (3,2) has three rights and two ups, giving C(5,2) prefixes.",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "derived_fact",
+          "priority": 92
+        },
+        {
+          "content": "From (3,2) to (8,6) the displacement is five rights and four ups, giving C(9,4) suffixes.",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F4",
+          "information_type": "corrected_fact",
+          "priority": 94
+        },
+        {
+          "content": "Prefix and suffix choices are independent once the path is required to pass through (3,2), so multiply their counts.",
+          "dependencies": [
+            "F3",
+            "F4"
+          ],
+          "fact_id": "F5",
+          "information_type": "product_rule",
+          "priority": 88
+        },
+        {
+          "content": "The desired count is C(14,6)-C(5,2)*C(9,4).",
+          "dependencies": [
+            "F1",
+            "F5"
+          ],
+          "fact_id": "F6",
+          "information_type": "calculation_setup",
+          "priority": 86
+        },
+        {
+          "content": "The forbidden point is interior, so every counted prefix-suffix concatenation is a valid monotone full path and is counted once.",
+          "dependencies": [
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "fact_id": "F7",
+          "information_type": "bijection_check",
+          "priority": 52
+        },
+        {
+          "content": "The remaining arithmetic should preserve integer counts and can be cross-checked against the unrestricted upper bound.",
+          "dependencies": [
+            "F6"
+          ],
+          "fact_id": "F8",
+          "information_type": "validation_plan",
+          "priority": 40
+        }
+      ],
+      "next_objective": "evaluate the corrected complementary-counting expression",
+      "problem": "How many lattice paths from (0,0) to (8,6), using only unit steps right or up, do not pass through (3,2)?",
+      "problem_id": "pressure_comb_03",
+      "reference_answer": "1743",
+      "reference_verification": {
+        "expression": "binomial(14,6)-binomial(5,2)*binomial(9,4)",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Evaluate the unrestricted binomial coefficient.",
+        "Evaluate and multiply the forbidden prefix and suffix counts.",
+        "Subtract and check the result lies between zero and the total."
+      ]
+    },
+    {
+      "category": "combinatorics_probability",
+      "complete_solution": [
+        "Compute 16384-8748+768-4.",
+        "The result is 8400.",
+        "This equals 4!S(7,4)."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "the three-empty-team term is C(4,3)*1^7",
+          "correction_fact_id": "F5",
+          "error_category": "invalid_inclusion_exclusion",
+          "error_id": "E1",
+          "justification": "when three teams are empty, one labeled team remains available rather than zero teams.",
+          "mistake": "the three-empty-team term is C(4,3)*0^7",
+          "verification": {
+            "correct_lhs": "binomial(4,3)*1**7",
+            "correct_rhs": "4",
+            "incorrect_lhs": "binomial(4,3)*0**7",
+            "incorrect_rhs": "4",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "Without the nonempty restriction, each of seven labeled students chooses one of four labeled teams, giving 4^7 assignments.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "sample_space",
+          "priority": 100
+        },
+        {
+          "content": "Apply inclusion-exclusion to the events that a specified team is empty.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "strategy",
+          "priority": 96
+        },
+        {
+          "content": "If one chosen team is empty, students have three teams available, contributing C(4,1)*3^7 before alternating signs.",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "derived_fact",
+          "priority": 92
+        },
+        {
+          "content": "If two specified teams are empty, students have two available teams, contributing C(4,2)*2^7.",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F4",
+          "information_type": "derived_fact",
+          "priority": 90
+        },
+        {
+          "content": "If three specified teams are empty, all students must use the one remaining team, contributing C(4,3)*1^7.",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F5",
+          "information_type": "corrected_fact",
+          "priority": 88
+        },
+        {
+          "content": "The surjection count is 4^7-C(4,1)3^7+C(4,2)2^7-C(4,3)1^7.",
+          "dependencies": [
+            "F1",
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "fact_id": "F6",
+          "information_type": "calculation_setup",
+          "priority": 94
+        },
+        {
+          "content": "The alternating signs are essential because assignments omitting several teams appear in multiple empty-team events.",
+          "dependencies": [
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "fact_id": "F7",
+          "information_type": "justification",
+          "priority": 66
+        },
+        {
+          "content": "Equivalently the answer is 4!*S(7,4), which can serve only as a later cross-check.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F8",
+          "information_type": "cross_check",
+          "priority": 38
+        }
+      ],
+      "next_objective": "evaluate the complete surjection inclusion-exclusion formula",
+      "problem": "Seven distinct students are assigned to four distinct teams so that every team is nonempty. How many assignments are possible?",
+      "problem_id": "pressure_comb_04",
+      "reference_answer": "8400",
+      "reference_verification": {
+        "expression": "4**7-4*3**7+6*2**7-4",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Evaluate the four inclusion-exclusion terms.",
+        "Combine them with the correct alternating signs.",
+        "Cross-check against 4! times a Stirling number if desired."
+      ]
+    },
+    {
+      "category": "sequences_recurrences",
+      "complete_solution": [
+        "a(n)=3^n-1.",
+        "a8=3^8-1.",
+        "The value is 6560."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "b(n)=a(n)+1 makes b(n+1)=3b(n)",
+          "correction_fact_id": "F2",
+          "error_category": "incorrect_recurrence_shift",
+          "error_id": "E1",
+          "justification": "substituting a=b-1 yields b(n+1)=3b(n), while a=b+1 leaves an extra constant.",
+          "mistake": "b(n)=a(n)-1 makes b(n+1)=3b(n)",
+          "verification": {
+            "correct_lhs": "3*2+2+1",
+            "correct_rhs": "3*(2+1)",
+            "incorrect_lhs": "3*2+2-1",
+            "incorrect_rhs": "3*(2-1)",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "The recurrence is affine rather than homogeneous: a(n+1)=3a(n)+2 with a1=2.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "definition",
+          "priority": 100
+        },
+        {
+          "content": "Shift by the fixed point: choosing b(n)=a(n)+1 makes b(n+1)=3b(n).",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "corrected_fact",
+          "priority": 96
+        },
+        {
+          "content": "The initial shifted value is b1=a1+1=3.",
+          "dependencies": [
+            "F1",
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "derived_fact",
+          "priority": 92
+        },
+        {
+          "content": "Therefore b(n)=b1*3^(n-1)=3^n.",
+          "dependencies": [
+            "F2",
+            "F3"
+          ],
+          "fact_id": "F4",
+          "information_type": "closed_form",
+          "priority": 90
+        },
+        {
+          "content": "Undoing the shift gives a(n)=3^n-1.",
+          "dependencies": [
+            "F2",
+            "F4"
+          ],
+          "fact_id": "F5",
+          "information_type": "derived_fact",
+          "priority": 88
+        },
+        {
+          "content": "A quick recurrence check gives a2=8 and the formula gives 3^2-1=8.",
+          "dependencies": [
+            "F1",
+            "F5"
+          ],
+          "fact_id": "F6",
+          "information_type": "cross_check",
+          "priority": 56
+        },
+        {
+          "content": "The requested index is eight, so evaluate the closed form at n=8 rather than advancing only seven powers from zero.",
+          "dependencies": [
+            "F5"
+          ],
+          "fact_id": "F7",
+          "information_type": "index_constraint",
+          "priority": 78
+        },
+        {
+          "content": "Direct iteration remains available as a second check but should reproduce the same affine shift result.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F8",
+          "information_type": "alternative_route",
+          "priority": 35
+        }
+      ],
+      "next_objective": "evaluate the corrected closed form at the requested index",
+      "problem": "A sequence satisfies a1=2 and a(n+1)=3a(n)+2. Find a8.",
+      "problem_id": "pressure_sequence_01",
+      "reference_answer": "6560",
+      "reference_verification": {
+        "coefficients": [
+          3
+        ],
+        "initial_values": [
+          2
+        ],
+        "method": "recurrence",
+        "offset": 2,
+        "target_index": 8
+      },
+      "remaining_subgoals": [
+        "Evaluate 3^8-1 exactly.",
+        "Check the value by one or more direct recurrence steps.",
+        "Report the eighth rather than seventh indexed term."
+      ]
+    },
+    {
+      "category": "sequences_recurrences",
+      "complete_solution": [
+        "b8=214 and b9=426.",
+        "b10=426+2*214.",
+        "The value is 854."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "b3=b2+2b1=6",
+          "correction_fact_id": "F4",
+          "error_category": "incorrect_recurrence_index",
+          "error_id": "E1",
+          "justification": "the doubled term is b(n-2), which at n=3 is b1 rather than b2.",
+          "mistake": "b3=b2+2b2=12",
+          "verification": {
+            "correct_lhs": "4+2*1",
+            "correct_rhs": "6",
+            "incorrect_lhs": "4+2*4",
+            "incorrect_rhs": "6",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "The recurrence uses the immediately previous term plus twice the term two positions earlier.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "definition",
+          "priority": 100
+        },
+        {
+          "content": "The characteristic equation is r^2=r+2, or r^2-r-2=0.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "algebraic_model",
+          "priority": 88
+        },
+        {
+          "content": "The characteristic roots are 2 and -1, so a closed form has shape A*2^(n-1)+B*(-1)^(n-1).",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "closed_form_setup",
+          "priority": 84
+        },
+        {
+          "content": "For reliable arithmetic, direct recurrence evaluation begins b3=b2+2b1=6.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F4",
+          "information_type": "corrected_fact",
+          "priority": 94
+        },
+        {
+          "content": "Then b4=b3+2b2=14 and b5=b4+2b3=26.",
+          "dependencies": [
+            "F4"
+          ],
+          "fact_id": "F5",
+          "information_type": "derived_fact",
+          "priority": 90
+        },
+        {
+          "content": "Continuing carefully gives b6=54 and b7=106.",
+          "dependencies": [
+            "F5"
+          ],
+          "fact_id": "F6",
+          "information_type": "derived_fact",
+          "priority": 86
+        },
+        {
+          "content": "Three further updates are required to reach b10; each must use the two most recent established values in their proper roles.",
+          "dependencies": [
+            "F6"
+          ],
+          "fact_id": "F7",
+          "information_type": "unresolved_plan",
+          "priority": 82
+        },
+        {
+          "content": "The alternating (-1) root offers a closed-form cross-check against index or coefficient mistakes in direct iteration.",
+          "dependencies": [
+            "F3"
+          ],
+          "fact_id": "F8",
+          "information_type": "cross_check",
+          "priority": 42
+        }
+      ],
+      "next_objective": "continue the corrected recurrence from b6 and b7 through b10",
+      "problem": "Let b1=1, b2=4, and b(n)=b(n-1)+2b(n-2) for n>=3. Find b10.",
+      "problem_id": "pressure_sequence_02",
+      "reference_answer": "854",
+      "reference_verification": {
+        "coefficients": [
+          1,
+          2
+        ],
+        "initial_values": [
+          1,
+          4
+        ],
+        "method": "recurrence",
+        "offset": 0,
+        "target_index": 10
+      },
+      "remaining_subgoals": [
+        "Compute b8 from b7 and b6.",
+        "Compute b9 and b10 while preserving recurrence indices.",
+        "Cross-check the terminal term using the characteristic-root representation."
+      ]
+    },
+    {
+      "category": "sequences_recurrences",
+      "complete_solution": [
+        "S10=2-12/1024.",
+        "This is 2-3/256.",
+        "The sum is 509/256."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "S_n=2-(n+2)/2^n",
+          "correction_fact_id": "F4",
+          "error_category": "incorrect_series_formula",
+          "error_id": "E1",
+          "justification": "differentiating the finite geometric sum produces the tail coefficient n+2 after setting r=1/2.",
+          "mistake": "S_n=2-(n+1)/2^n",
+          "verification": {
+            "correct_lhs": "2-(10+2)/2**10",
+            "correct_rhs": "509/256",
+            "incorrect_lhs": "2-(10+1)/2**10",
+            "incorrect_rhs": "509/256",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "Let S_n=sum from k=1 to n of k/2^k; the requested sum is S_10.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "definition",
+          "priority": 100
+        },
+        {
+          "content": "Use the differentiated finite geometric-series identity rather than the infinite sum, because a tail remains.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "strategy",
+          "priority": 94
+        },
+        {
+          "content": "For r not equal to 1, sum_{k=1}^n k*r^k = r*(1-(n+1)r^n+n*r^(n+1))/(1-r)^2.",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "theorem",
+          "priority": 92
+        },
+        {
+          "content": "At r=1/2 this simplifies to S_n=2-(n+2)/2^n.",
+          "dependencies": [
+            "F3"
+          ],
+          "fact_id": "F4",
+          "information_type": "corrected_fact",
+          "priority": 96
+        },
+        {
+          "content": "The finite-tail coefficient is n+2; replacing it by n+1 would fail even at n=1.",
+          "dependencies": [
+            "F4"
+          ],
+          "fact_id": "F5",
+          "information_type": "constraint",
+          "priority": 84
+        },
+        {
+          "content": "For n=10, the unevaluated exact form is 2-12/2^10.",
+          "dependencies": [
+            "F1",
+            "F4"
+          ],
+          "fact_id": "F6",
+          "information_type": "calculation_setup",
+          "priority": 90
+        },
+        {
+          "content": "The denominator 2^10 can be reduced only after combining the integer 2 over the common denominator.",
+          "dependencies": [
+            "F6"
+          ],
+          "fact_id": "F7",
+          "information_type": "arithmetic_plan",
+          "priority": 72
+        },
+        {
+          "content": "The result should be slightly below the infinite sum 2, providing a useful magnitude check.",
+          "dependencies": [
+            "F2",
+            "F6"
+          ],
+          "fact_id": "F8",
+          "information_type": "sanity_check",
+          "priority": 44
+        }
+      ],
+      "next_objective": "simplify the corrected finite-sum formula at n=10",
+      "problem": "Evaluate the finite sum S=sum from k=1 to 10 of k/2^k.",
+      "problem_id": "pressure_sequence_03",
+      "reference_answer": "509/256",
+      "reference_verification": {
+        "expression": "sum(k/2**k,(k,1,10))",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Evaluate the power of two and combine the rational terms.",
+        "Reduce the resulting fraction to lowest terms.",
+        "Check the result is positive and below the infinite-series limit."
+      ]
+    },
+    {
+      "category": "sequences_recurrences",
+      "complete_solution": [
+        "a_n=n^2+2.",
+        "a12=144+2.",
+        "The value is 146."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "a_n=3+sum from k=1 to n-1 of (2k+1)",
+          "correction_fact_id": "F3",
+          "error_category": "off_by_one_recurrence",
+          "error_id": "E1",
+          "justification": "moving from index 1 to index n uses exactly n-1 recurrence transitions.",
+          "mistake": "a_n=3+sum from k=1 to n of (2k+1)",
+          "verification": {
+            "correct_lhs": "3+sum(2*k+1,(k,1,11))",
+            "correct_rhs": "146",
+            "incorrect_lhs": "3+sum(2*k+1,(k,1,12))",
+            "incorrect_rhs": "146",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "To reach a_n from a1, sum recurrence increments 2k+1 for k=1 through n-1.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "telescoping_setup",
+          "priority": 100
+        },
+        {
+          "content": "Thus a_n=3+sum_{k=1}^{n-1}(2k+1).",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "derived_fact",
+          "priority": 96
+        },
+        {
+          "content": "There are n-1 increments, not n increments, because a1 is already the initial term.",
+          "dependencies": [
+            "F1",
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "corrected_fact",
+          "priority": 95
+        },
+        {
+          "content": "The arithmetic sum becomes 2*(n-1)n/2+(n-1).",
+          "dependencies": [
+            "F2",
+            "F3"
+          ],
+          "fact_id": "F4",
+          "information_type": "calculation_setup",
+          "priority": 90
+        },
+        {
+          "content": "Simplifying gives a_n=n^2+2.",
+          "dependencies": [
+            "F4"
+          ],
+          "fact_id": "F5",
+          "information_type": "closed_form",
+          "priority": 88
+        },
+        {
+          "content": "The base case agrees because 1^2+2=3.",
+          "dependencies": [
+            "F5"
+          ],
+          "fact_id": "F6",
+          "information_type": "base_check",
+          "priority": 54
+        },
+        {
+          "content": "The recurrence check from a1 gives a2=3+3=6, also matching 2^2+2.",
+          "dependencies": [
+            "F1",
+            "F5"
+          ],
+          "fact_id": "F7",
+          "information_type": "cross_check",
+          "priority": 52
+        },
+        {
+          "content": "Evaluate the closed form at n=12 only after confirming the indexing and base case.",
+          "dependencies": [
+            "F5",
+            "F6"
+          ],
+          "fact_id": "F8",
+          "information_type": "unresolved_plan",
+          "priority": 80
+        }
+      ],
+      "next_objective": "evaluate the index-correct closed form for the twelfth term",
+      "problem": "A sequence has a1=3 and a(n+1)=a(n)+2n+1 for n>=1. Find a12.",
+      "problem_id": "pressure_sequence_04",
+      "reference_answer": "146",
+      "reference_verification": {
+        "expression": "3+sum(2*k+1,(k,1,11))",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Substitute n=12 into the validated closed form.",
+        "Evaluate the square and constant exactly.",
+        "Confirm the result agrees with the accumulated-increment interpretation."
+      ]
+    },
+    {
+      "category": "rational_exponents_radicals",
+      "complete_solution": [
+        "The quadratic is 3x^2-8x-3=0.",
+        "Vieta gives x1+x2=8/3.",
+        "Neither root is excluded."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "1/(x-1)+1/(x+1)=2x/(x^2-1)",
+          "correction_fact_id": "F2",
+          "error_category": "invalid_rational_combination",
+          "error_id": "E1",
+          "justification": "the common denominator is (x-1)(x+1)=x^2-1, not x^2+1.",
+          "mistake": "1/(x-1)+1/(x+1)=2x/(x^2+1)",
+          "verification": {
+            "correct_lhs": "2*2/(2**2-1)",
+            "correct_rhs": "1/(2-1)+1/(2+1)",
+            "incorrect_lhs": "2*2/(2**2+1)",
+            "incorrect_rhs": "1/(2-1)+1/(2+1)",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "The domain excludes x=1 and x=-1 before any denominator clearing.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "domain",
+          "priority": 100
+        },
+        {
+          "content": "The left side combines to ((x+1)+(x-1))/(x^2-1)=2x/(x^2-1).",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "corrected_fact",
+          "priority": 96
+        },
+        {
+          "content": "Cross-multiplication on the allowed domain gives 8x=3(x^2-1).",
+          "dependencies": [
+            "F1",
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "equation_transform",
+          "priority": 92
+        },
+        {
+          "content": "Rearranging gives the quadratic 3x^2-8x-3=0.",
+          "dependencies": [
+            "F3"
+          ],
+          "fact_id": "F4",
+          "information_type": "derived_fact",
+          "priority": 90
+        },
+        {
+          "content": "The requested sum of the two roots can be obtained by Vieta as -b/a, avoiding separate radical calculations.",
+          "dependencies": [
+            "F4"
+          ],
+          "fact_id": "F5",
+          "information_type": "strategy",
+          "priority": 88
+        },
+        {
+          "content": "Neither excluded value satisfies the derived quadratic, but the domain check must still be stated.",
+          "dependencies": [
+            "F1",
+            "F4"
+          ],
+          "fact_id": "F6",
+          "information_type": "validation",
+          "priority": 58
+        },
+        {
+          "content": "Factoring the quadratic is optional because the root sum is directly encoded in its coefficients.",
+          "dependencies": [
+            "F4",
+            "F5"
+          ],
+          "fact_id": "F7",
+          "information_type": "strategy_note",
+          "priority": 42
+        },
+        {
+          "content": "The final response should give the exact rational root sum rather than decimal approximations to individual roots.",
+          "dependencies": [
+            "F5"
+          ],
+          "fact_id": "F8",
+          "information_type": "output_constraint",
+          "priority": 50
+        }
+      ],
+      "next_objective": "read the root sum from the corrected quadratic and enforce the domain",
+      "problem": "The real numbers satisfying 1/(x-1)+1/(x+1)=3/4 are x1 and x2. Find x1+x2.",
+      "problem_id": "pressure_expression_01",
+      "reference_answer": "8/3",
+      "reference_verification": {
+        "expression": "-(-8)/3",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Apply Vieta's root-sum formula to the derived quadratic.",
+        "Check the quadratic roots do not violate the original denominator restrictions.",
+        "Report the exact rational sum."
+      ]
+    },
+    {
+      "category": "rational_exponents_radicals",
+      "complete_solution": [
+        "From 8=2sqrt(x), sqrt(x)=4.",
+        "Thus x=16.",
+        "Substitution gives 5-4=1."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "(sqrt(x)+1)^2=x+1+2*sqrt(x)",
+          "correction_fact_id": "F3",
+          "error_category": "invalid_radical_squaring",
+          "error_id": "E1",
+          "justification": "the square of a sum includes the cross term 2*sqrt(x)*1.",
+          "mistake": "(sqrt(x)+1)^2=x+1",
+          "verification": {
+            "correct_lhs": "(sqrt(4)+1)**2",
+            "correct_rhs": "4+1+2*sqrt(4)",
+            "incorrect_lhs": "(sqrt(4)+1)**2",
+            "incorrect_rhs": "4+1",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "The real domain requires x>=0; both radicals are then nonnegative.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "domain",
+          "priority": 100
+        },
+        {
+          "content": "Rearrange to sqrt(x+9)=sqrt(x)+1 before squaring.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "equation_transform",
+          "priority": 94
+        },
+        {
+          "content": "Squaring correctly gives x+9=x+1+2*sqrt(x), including the cross term.",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "corrected_fact",
+          "priority": 98
+        },
+        {
+          "content": "Canceling x yields 8=2*sqrt(x), which still requires isolating and squaring once more.",
+          "dependencies": [
+            "F3"
+          ],
+          "fact_id": "F4",
+          "information_type": "derived_fact",
+          "priority": 90
+        },
+        {
+          "content": "Because both sides of the rearranged equation are nonnegative on the domain, the first squaring is logically reversible.",
+          "dependencies": [
+            "F1",
+            "F2"
+          ],
+          "fact_id": "F5",
+          "information_type": "equivalence_check",
+          "priority": 62
+        },
+        {
+          "content": "Any candidate from the second squaring must be substituted into the original radical equation to exclude extraneous roots.",
+          "dependencies": [
+            "F1",
+            "F4"
+          ],
+          "fact_id": "F6",
+          "information_type": "validation_plan",
+          "priority": 86
+        },
+        {
+          "content": "The equation is monotone in x over the domain, suggesting at most one solution, but substitution remains the decisive check.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F7",
+          "information_type": "structural_note",
+          "priority": 38
+        },
+        {
+          "content": "The final exact solution should be stated only after evaluating both radicals for the candidate.",
+          "dependencies": [
+            "F6"
+          ],
+          "fact_id": "F8",
+          "information_type": "output_constraint",
+          "priority": 56
+        }
+      ],
+      "next_objective": "finish isolation after the corrected square and verify the candidate",
+      "problem": "Solve sqrt(x+9)-sqrt(x)=1 for real x.",
+      "problem_id": "pressure_expression_02",
+      "reference_answer": "16",
+      "reference_verification": {
+        "expression": "((9-1)/2)**2",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Isolate sqrt(x) and derive the sole candidate.",
+        "Substitute the candidate into the unsquared original equation.",
+        "Confirm domain membership and reject any extraneous alternatives."
+      ]
+    },
+    {
+      "category": "rational_exponents_radicals",
+      "complete_solution": [
+        "y=2 or 1/2 gives x=1 or -1.",
+        "Both satisfy the original equation.",
+        "Their common x^2 is 1."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "multiplying by y gives 2y^2-5y+2=0",
+          "correction_fact_id": "F3",
+          "error_category": "invalid_algebraic_transformation",
+          "error_id": "E1",
+          "justification": "the term 2y multiplied by y is 2y^2, so its coefficient cannot be dropped.",
+          "mistake": "multiplying by y gives y^2-5y+2=0",
+          "verification": {
+            "correct_lhs": "2*2**2-5*2+2",
+            "correct_rhs": "0",
+            "incorrect_lhs": "2**2-5*2+2",
+            "incorrect_rhs": "0",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "Set y=2^x, so y>0 and 2^(x+1)=2y while 2^(1-x)=2/y.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "substitution",
+          "priority": 100
+        },
+        {
+          "content": "The equation becomes 2y+2/y=5 on the positive domain y>0.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "equation_transform",
+          "priority": 96
+        },
+        {
+          "content": "Multiplying by y gives 2y^2-5y+2=0; the coefficient of y^2 remains 2.",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "corrected_fact",
+          "priority": 98
+        },
+        {
+          "content": "The quadratic factors as (2y-1)(y-2)=0.",
+          "dependencies": [
+            "F3"
+          ],
+          "fact_id": "F4",
+          "information_type": "derived_fact",
+          "priority": 90
+        },
+        {
+          "content": "Both roots y=1/2 and y=2 satisfy the required positivity condition.",
+          "dependencies": [
+            "F1",
+            "F4"
+          ],
+          "fact_id": "F5",
+          "information_type": "domain_check",
+          "priority": 86
+        },
+        {
+          "content": "Converting back requires x=log_2(y), giving two opposite real exponents.",
+          "dependencies": [
+            "F1",
+            "F5"
+          ],
+          "fact_id": "F6",
+          "information_type": "inverse_substitution",
+          "priority": 84
+        },
+        {
+          "content": "The prompt asks for their common squared value, so both exponent branches must be checked before concluding.",
+          "dependencies": [
+            "F6"
+          ],
+          "fact_id": "F7",
+          "information_type": "goal_constraint",
+          "priority": 78
+        },
+        {
+          "content": "Substitution into the original symmetric expression can verify both branches without relying only on factorization.",
+          "dependencies": [
+            "F2",
+            "F6"
+          ],
+          "fact_id": "F8",
+          "information_type": "cross_check",
+          "priority": 42
+        }
+      ],
+      "next_objective": "map both quadratic roots through log base two and compare squares",
+      "problem": "All real solutions of 2^(x+1)+2^(1-x)=5 have the same value of x^2. Find that value.",
+      "problem_id": "pressure_expression_03",
+      "reference_answer": "1",
+      "reference_verification": {
+        "expression": "log(2,2)**2",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Convert both positive y roots back to exponents x.",
+        "Square both exponent values and establish they agree.",
+        "Verify both branches satisfy the original exponential equation."
+      ]
+    },
+    {
+      "category": "rational_exponents_radicals",
+      "complete_solution": [
+        "The domain selects y=2.",
+        "Thus x=2^2=4.",
+        "Indeed 4^(log_2 4)=4^2=16."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "y^2=4 implies y=2 or y=-2; x>1 selects y=2",
+          "correction_fact_id": "F4",
+          "error_category": "missing_solution_constraint",
+          "error_id": "E1",
+          "justification": "solving a square equation requires both square-root branches before applying the domain constraint.",
+          "mistake": "y^2=4 implies y=4",
+          "verification": {
+            "correct_lhs": "2**2",
+            "correct_rhs": "4",
+            "incorrect_lhs": "4**2",
+            "incorrect_rhs": "4",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "Let y=log_2(x); because x>1, the transformed variable satisfies y>0 and x=2^y.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "substitution_domain",
+          "priority": 100
+        },
+        {
+          "content": "Then x^(log_2 x)=(2^y)^y=2^(y^2).",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "equation_transform",
+          "priority": 96
+        },
+        {
+          "content": "Since 16=2^4 and the base 2 exponential is injective, y^2=4.",
+          "dependencies": [
+            "F2"
+          ],
+          "fact_id": "F3",
+          "information_type": "derived_fact",
+          "priority": 94
+        },
+        {
+          "content": "The equation y^2=4 has y=2 or y=-2, but the original condition x>1 implies y>0, so retain y=2 only.",
+          "dependencies": [
+            "F1",
+            "F3"
+          ],
+          "fact_id": "F4",
+          "information_type": "corrected_fact",
+          "priority": 98
+        },
+        {
+          "content": "Convert back with x=2^y after enforcing the sign constraint, rather than treating y itself as x.",
+          "dependencies": [
+            "F1",
+            "F4"
+          ],
+          "fact_id": "F5",
+          "information_type": "inverse_substitution",
+          "priority": 88
+        },
+        {
+          "content": "The discarded value y=-2 would correspond to x=1/4 and violates x>1 even though it satisfies the transformed squared equation.",
+          "dependencies": [
+            "F1",
+            "F3",
+            "F4"
+          ],
+          "fact_id": "F6",
+          "information_type": "extraneous_branch",
+          "priority": 70
+        },
+        {
+          "content": "A final substitution should evaluate x^(log_2 x) exactly as a power of two.",
+          "dependencies": [
+            "F5"
+          ],
+          "fact_id": "F7",
+          "information_type": "validation_plan",
+          "priority": 62
+        },
+        {
+          "content": "Taking logarithms is safe because x is positive under the stronger supplied condition x>1.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F8",
+          "information_type": "domain_justification",
+          "priority": 44
+        }
+      ],
+      "next_objective": "apply the positivity constraint and invert the logarithmic substitution",
+      "problem": "For x>1, solve x^(log base 2 of x)=16.",
+      "problem_id": "pressure_expression_04",
+      "reference_answer": "4",
+      "reference_verification": {
+        "expression": "2**sqrt(4)",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Use the x>1 condition to select the valid logarithm branch.",
+        "Convert the selected logarithm value back to x.",
+        "Substitute x into the original power equation for verification."
+      ]
+    }
+  ]
+}

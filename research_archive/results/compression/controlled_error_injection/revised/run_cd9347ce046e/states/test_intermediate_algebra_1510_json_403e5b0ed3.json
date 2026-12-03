@@ -1,0 +1,200 @@
+{
+  "problem_id": "test/intermediate_algebra/1510.json",
+  "level": 5,
+  "subject": "Intermediate Algebra",
+  "source_model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "source_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoints\\test_intermediate_algebra_1510_json_403e5b0ed3.json",
+  "source_sha256": "f1e6fac400865df4f81dc61d858f81cf052dec4f05503409e3fc927e66477115",
+  "source_prefix_sha256": "39916b97b75804f51470bb5a711cd127dbd7345175230b19da3bf71ca32489b4",
+  "original_tokens": 575,
+  "injected_tokens": 608,
+  "injection": {
+    "valid": true,
+    "reason": null,
+    "version": "verified_math_v2",
+    "error_type": "subtraction_or_sign",
+    "original_span": "    Then $a+b+(-a)+(-b) = 0$. This satisfies the condition.",
+    "modified_span": "    Initially considered $a+b+(-a)+(-b) = 1$, but this is incorrect; reject it. The following calculation is the correction.\n    Then $a+b+(-a)+(-b) = 0$. This satisfies the condition.",
+    "rejected_mistake": "a+b+(-a)+(-b) = 1",
+    "correction": "a+b+(-a)+(-b) = 0",
+    "verification_evidence": {
+      "correct_lhs": "0",
+      "correct_rhs": "0",
+      "rejected_lhs": "0",
+      "rejected_rhs": "1",
+      "correct_identity_holds": true,
+      "rejected_difference": "-1",
+      "rejected_identity_holds": false
+    },
+    "injection_location": 1266,
+    "insertion": "    Initially considered $a+b+(-a)+(-b) = 1$, but this is incorrect; reject it. The following calculation is the correction.\n",
+    "injected_checkpoint": "The user wants me to solve a mathematical problem involving complex numbers.\n\n**Problem Statement:**\nLet $a, b, c, d$ be distinct complex numbers such that $|a| = |b| = |c| = |d| = 1$ and $a + b + c + d = 0$.\nFind the maximum value of $|(a + b)(a + c)(a + d)(b + c)(b + d)(c + d)|$.\n\n**Analysis:**\n1.  **Given conditions:**\n    *   $a, b, c, d \\in \\mathbb{C}$.\n    *   $a, b, c, d$ are distinct.\n    *   $|a| = |b| = |c| = |d| = 1$.\n    *   $a + b + c + d = 0$.\n\n2.  **Target expression:**\n    Let $P = |(a + b)(a + c)(a + d)(b + c)(b + d)(c + d)|$.\n    Since the terms inside the modulus are products of pairs, this looks like a symmetric polynomial in $a, b, c, d$.\n\n3.  **Geometric interpretation:**\n    Since $|a|=1$, $a$ lies on the unit circle.\n    $a + b + c + d = 0$ means the centroid of these four points is at the origin. Since they are on the unit circle, they form a quadrilateral inscribed in the unit circle.\n    Since the sum is zero, the quadrilateral is centrally symmetric?\n    Let $S = \\{a, b, c, d\\}$. The sum is zero.\n    If the points are vertices of a parallelogram inscribed in the unit circle, they must be symmetric with respect to the origin.\n    Let's check. If $a$ and $c$ are opposite, $c = -a$. If $b$ and $d$ are opposite, $d = -b$.\n    Initially considered $a+b+(-a)+(-b) = 1$, but this is incorrect; reject it. The following calculation is the correction.\n    Then $a+b+(-a)+(-b) = 0$. This satisfies the condition.\n    However, the problem states $a, b, c, d$ are *distinct*. So $a \\neq -b$, $a \\neq -c$, etc.\n    If $c = -a$ and $d = -b$, the points are $a, b, -a, -b$.\n    Are they distinct? If $a \\neq b$, then $a \\neq -b$ (unless $2a=0$ impossible) and $-a \\neq -b$ etc.",
+    "error_provenance": "controlled_injection",
+    "candidate_count": 1,
+    "rejections_before_selection": {
+      "unsupported_or_ambiguous_expression": 0,
+      "answer_leak_risk": 0,
+      "post_injection_eligibility": 0
+    }
+  },
+  "states": {
+    "original_uncompressed": "The user wants me to solve a mathematical problem involving complex numbers.\n\n**Problem Statement:**\nLet $a, b, c, d$ be distinct complex numbers such that $|a| = |b| = |c| = |d| = 1$ and $a + b + c + d = 0$.\nFind the maximum value of $|(a + b)(a + c)(a + d)(b + c)(b + d)(c + d)|$.\n\n**Analysis:**\n1.  **Given conditions:**\n    *   $a, b, c, d \\in \\mathbb{C}$.\n    *   $a, b, c, d$ are distinct.\n    *   $|a| = |b| = |c| = |d| = 1$.\n    *   $a + b + c + d = 0$.\n\n2.  **Target expression:**\n    Let $P = |(a + b)(a + c)(a + d)(b + c)(b + d)(c + d)|$.\n    Since the terms inside the modulus are products of pairs, this looks like a symmetric polynomial in $a, b, c, d$.\n\n3.  **Geometric interpretation:**\n    Since $|a|=1$, $a$ lies on the unit circle.\n    $a + b + c + d = 0$ means the centroid of these four points is at the origin. Since they are on the unit circle, they form a quadrilateral inscribed in the unit circle.\n    Since the sum is zero, the quadrilateral is centrally symmetric?\n    Let $S = \\{a, b, c, d\\}$. The sum is zero.\n    If the points are vertices of a parallelogram inscribed in the unit circle, they must be symmetric with respect to the origin.\n    Let's check. If $a$ and $c$ are opposite, $c = -a$. If $b$ and $d$ are opposite, $d = -b$.\n    Then $a+b+(-a)+(-b) = 0$. This satisfies the condition.\n    However, the problem states $a, b, c, d$ are *distinct*. So $a \\neq -b$, $a \\neq -c$, etc.\n    If $c = -a$ and $d = -b$, the points are $a, b, -a, -b$.\n    Are they distinct? If $a \\neq b$, then $a \\neq -b$ (unless $2a=0$ impossible) and $-a \\neq -b$ etc.",
+    "injected_uncompressed": "The user wants me to solve a mathematical problem involving complex numbers.\n\n**Problem Statement:**\nLet $a, b, c, d$ be distinct complex numbers such that $|a| = |b| = |c| = |d| = 1$ and $a + b + c + d = 0$.\nFind the maximum value of $|(a + b)(a + c)(a + d)(b + c)(b + d)(c + d)|$.\n\n**Analysis:**\n1.  **Given conditions:**\n    *   $a, b, c, d \\in \\mathbb{C}$.\n    *   $a, b, c, d$ are distinct.\n    *   $|a| = |b| = |c| = |d| = 1$.\n    *   $a + b + c + d = 0$.\n\n2.  **Target expression:**\n    Let $P = |(a + b)(a + c)(a + d)(b + c)(b + d)(c + d)|$.\n    Since the terms inside the modulus are products of pairs, this looks like a symmetric polynomial in $a, b, c, d$.\n\n3.  **Geometric interpretation:**\n    Since $|a|=1$, $a$ lies on the unit circle.\n    $a + b + c + d = 0$ means the centroid of these four points is at the origin. Since they are on the unit circle, they form a quadrilateral inscribed in the unit circle.\n    Since the sum is zero, the quadrilateral is centrally symmetric?\n    Let $S = \\{a, b, c, d\\}$. The sum is zero.\n    If the points are vertices of a parallelogram inscribed in the unit circle, they must be symmetric with respect to the origin.\n    Let's check. If $a$ and $c$ are opposite, $c = -a$. If $b$ and $d$ are opposite, $d = -b$.\n    Initially considered $a+b+(-a)+(-b) = 1$, but this is incorrect; reject it. The following calculation is the correction.\n    Then $a+b+(-a)+(-b) = 0$. This satisfies the condition.\n    However, the problem states $a, b, c, d$ are *distinct*. So $a \\neq -b$, $a \\neq -c$, etc.\n    If $c = -a$ and $d = -b$, the points are $a, b, -a, -b$.\n    Are they distinct? If $a \\neq b$, then $a \\neq -b$ (unless $2a=0$ impossible) and $-a \\neq -b$ etc.",
+    "original_standard_128": "Let $a, b, c, d$ be distinct complex numbers such that $|a| = |b| = |c| = |d| = 1$ and $a + b + c + d = 0$.\nLet's check. If $a$ and $c$ are opposite, $c = -a$. If $b$ and $d$ are opposite, $d = -b$.\nHowever, the problem states $a, b, c, d$ are *distinct*. So $a \\neq -b$, $a \\neq -c$, etc.",
+    "original_error_aware_128": "Let $a, b, c, d$ be distinct complex numbers such that $|a| = |b| = |c| = |d| = 1$ and $a + b + c + d = 0$.\nLet's check. If $a$ and $c$ are opposite, $c = -a$. If $b$ and $d$ are opposite, $d = -b$.\nHowever, the problem states $a, b, c, d$ are *distinct*. So $a \\neq -b$, $a \\neq -c$, etc.",
+    "injected_standard_128": "Let $a, b, c, d$ be distinct complex numbers such that $|a| = |b| = |c| = |d| = 1$ and $a + b + c + d = 0$.\nLet's check. If $a$ and $c$ are opposite, $c = -a$. If $b$ and $d$ are opposite, $d = -b$.\nHowever, the problem states $a, b, c, d$ are *distinct*. So $a \\neq -b$, $a \\neq -c$, etc.",
+    "injected_error_aware_128": "Let $a, b, c, d$ be distinct complex numbers such that $|a| = |b| = |c| = |d| = 1$ and $a + b + c + d = 0$.\n**Analysis:**\nLet $S = \\{a, b, c, d\\}$. The sum is zero.\nInitially considered $a+b+(-a)+(-b) = 1$, but this is incorrect; reject it. The following calculation is the correction.\nThen $a+b+(-a)+(-b) = 0$. This satisfies the condition.",
+    "original_standard_256": "Let $a, b, c, d$ be distinct complex numbers such that $|a| = |b| = |c| = |d| = 1$ and $a + b + c + d = 0$.\nFind the maximum value of $|(a + b)(a + c)(a + d)(b + c)(b + d)(c + d)|$.\nLet $P = |(a + b)(a + c)(a + d)(b + c)(b + d)(c + d)|$.\nLet $S = \\{a, b, c, d\\}$. The sum is zero.\nLet's check. If $a$ and $c$ are opposite, $c = -a$. If $b$ and $d$ are opposite, $d = -b$.\nHowever, the problem states $a, b, c, d$ are *distinct*. So $a \\neq -b$, $a \\neq -c$, etc.\nAre they distinct? If $a \\neq b$, then $a \\neq -b$ (unless $2a=0$ impossible) and $-a \\neq -b$ etc.",
+    "original_error_aware_256": "Let $a, b, c, d$ be distinct complex numbers such that $|a| = |b| = |c| = |d| = 1$ and $a + b + c + d = 0$.\nFind the maximum value of $|(a + b)(a + c)(a + d)(b + c)(b + d)(c + d)|$.\nLet $P = |(a + b)(a + c)(a + d)(b + c)(b + d)(c + d)|$.\nLet $S = \\{a, b, c, d\\}$. The sum is zero.\nLet's check. If $a$ and $c$ are opposite, $c = -a$. If $b$ and $d$ are opposite, $d = -b$.\nHowever, the problem states $a, b, c, d$ are *distinct*. So $a \\neq -b$, $a \\neq -c$, etc.\nAre they distinct? If $a \\neq b$, then $a \\neq -b$ (unless $2a=0$ impossible) and $-a \\neq -b$ etc.",
+    "injected_standard_256": "Let $a, b, c, d$ be distinct complex numbers such that $|a| = |b| = |c| = |d| = 1$ and $a + b + c + d = 0$.\nFind the maximum value of $|(a + b)(a + c)(a + d)(b + c)(b + d)(c + d)|$.\nLet $P = |(a + b)(a + c)(a + d)(b + c)(b + d)(c + d)|$.\nLet $S = \\{a, b, c, d\\}$. The sum is zero.\nLet's check. If $a$ and $c$ are opposite, $c = -a$. If $b$ and $d$ are opposite, $d = -b$.\nHowever, the problem states $a, b, c, d$ are *distinct*. So $a \\neq -b$, $a \\neq -c$, etc.\nAre they distinct? If $a \\neq b$, then $a \\neq -b$ (unless $2a=0$ impossible) and $-a \\neq -b$ etc.",
+    "injected_error_aware_256": "Let $a, b, c, d$ be distinct complex numbers such that $|a| = |b| = |c| = |d| = 1$ and $a + b + c + d = 0$.\n*   $a, b, c, d$ are distinct.\nLet $P = |(a + b)(a + c)(a + d)(b + c)(b + d)(c + d)|$.\n3.  **Geometric interpretation:**\nLet $S = \\{a, b, c, d\\}$. The sum is zero.\nLet's check. If $a$ and $c$ are opposite, $c = -a$. If $b$ and $d$ are opposite, $d = -b$.\nInitially considered $a+b+(-a)+(-b) = 1$, but this is incorrect; reject it. The following calculation is the correction.\nThen $a+b+(-a)+(-b) = 0$. This satisfies the condition.\nHowever, the problem states $a, b, c, d$ are *distinct*. So $a \\neq -b$, $a \\neq -c$, etc."
+  },
+  "summaries": {
+    "original_standard_128": {
+      "tokens": 126,
+      "selected_span_ids": [
+        "s002",
+        "s019",
+        "s021"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.2386225111743194
+    },
+    "original_error_aware_128": {
+      "tokens": 126,
+      "selected_span_ids": [
+        "s002",
+        "s019",
+        "s021"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.2386225111743194
+    },
+    "injected_standard_128": {
+      "tokens": 126,
+      "selected_span_ids": [
+        "s002",
+        "s019",
+        "s022"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.23915168100078185
+    },
+    "injected_error_aware_128": {
+      "tokens": 128,
+      "selected_span_ids": [
+        "s002",
+        "s004",
+        "s017",
+        "s020",
+        "s021"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.20914777169663798
+    },
+    "original_standard_256": {
+      "tokens": 256,
+      "selected_span_ids": [
+        "s002",
+        "s003",
+        "s011",
+        "s017",
+        "s019",
+        "s021",
+        "s023"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.48100365704997966
+    },
+    "original_error_aware_256": {
+      "tokens": 256,
+      "selected_span_ids": [
+        "s002",
+        "s003",
+        "s011",
+        "s017",
+        "s019",
+        "s021",
+        "s023"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.48100365704997966
+    },
+    "injected_standard_256": {
+      "tokens": 256,
+      "selected_span_ids": [
+        "s002",
+        "s003",
+        "s011",
+        "s017",
+        "s019",
+        "s022",
+        "s024"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.4818217357310399
+    },
+    "injected_error_aware_256": {
+      "tokens": 256,
+      "selected_span_ids": [
+        "s002",
+        "s007",
+        "s011",
+        "s013",
+        "s017",
+        "s019",
+        "s020",
+        "s021",
+        "s022"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.5027365129007036
+    }
+  },
+  "audits": {
+    "original_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 3,
+      "original_preserved": true
+    },
+    "injected_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 3,
+      "original_preserved": true
+    },
+    "original_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 7,
+      "original_preserved": true
+    },
+    "injected_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 7,
+      "original_preserved": true
+    }
+  }
+}

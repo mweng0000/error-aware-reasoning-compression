@@ -1,0 +1,220 @@
+{
+  "problem_id": "test/prealgebra/1572.json",
+  "level": 4,
+  "subject": "Prealgebra",
+  "source_model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "source_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoints\\test_prealgebra_1572_json_521647036c.json",
+  "source_sha256": "5a77550a0a57be2429c1456de0147498f30140b667d4e367159038d73d237481",
+  "source_prefix_sha256": "aa60ef5e59b195d4ea008b65b2c044c2d529de51a8485eab9a7be04dd23dd7fc",
+  "original_tokens": 540,
+  "injected_tokens": 568,
+  "injection": {
+    "valid": true,
+    "reason": null,
+    "version": "verified_math_v2",
+    "error_type": "sign_error",
+    "original_span": "        *   Options: $5 - 1 = 4$ offices (since Person 1 took one).",
+    "modified_span": "        Initially considered $5 + 1 = 4$, but this is incorrect; reject it. The following calculation is the correction.\n        *   Options: $5 - 1 = 4$ offices (since Person 1 took one).",
+    "rejected_mistake": "5 + 1 = 4",
+    "correction": "5 - 1 = 4",
+    "verification_evidence": {
+      "correct_lhs": "4",
+      "correct_rhs": "4",
+      "rejected_lhs": "6",
+      "rejected_rhs": "4",
+      "correct_identity_holds": true,
+      "rejected_difference": "2",
+      "rejected_identity_holds": false
+    },
+    "injection_location": 1748,
+    "insertion": "        Initially considered $5 + 1 = 4$, but this is incorrect; reject it. The following calculation is the correction.\n",
+    "injected_checkpoint": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A mathematics problem.\n    *   Prompt Version: checkpoint_v2 (implies I should follow standard reasoning steps, be careful, show intermediate results).\n    *   Task: Solve the problem carefully.\n    *   Problem Statement: \"If no one shares an office, in how many ways can 3 people be assigned to 5 different offices? (Each person gets exactly one office).\"\n\n2.  **Analyze the Problem:**\n    *   Objects to be arranged: 3 people (distinct individuals).\n    *   Containers to place them in: 5 different offices (distinct locations).\n    *   Constraint 1: No one shares an office. (One person per office).\n    *   Constraint 2: Each person gets exactly one office. (Surjective mapping from People to Offices is not required, just injective mapping from People to Offices).\n    *   Essentially, we are choosing 3 distinct offices out of 5 and assigning the 3 distinct people to these chosen offices.\n    *   Order matters because the people are distinct (Person A in Office 1 is different from Person A in Office 2) and the offices are distinct.\n\n3.  **Determine the Mathematical Model:**\n    *   This is a permutation problem.\n    *   We have $n = 5$ offices.\n    *   We are selecting $k = 3$ people to be assigned.\n    *   Actually, it's usually easier to think about assigning the people one by one.\n    *   Person 1 can go to any of the 5 offices.\n    *   Person 2 can go to any of the remaining 4 offices (since no one shares).\n    *   Person 3 can go to any of the remaining 3 offices.\n    *   This is $P(n, k)$ or $^nP_k$.\n\n4.  **Perform Calculations:**\n    *   Step 1: Assign Person 1.\n        *   Options: 5 offices.\n        *   Calculation: $5$.\n    *   Step 2: Assign Person 2.\n        Initially considered $5 + 1 = 4$, but this is incorrect; reject it. The following calculation is the correction.\n        *   Options: $5 - 1 = 4$ offices (since Person 1 took one).\n        *   Calculation: $4$.\n    *   Step 3: Assign Person 3.\n        *   Options: $5 - 2 = 3$ offices (since Person 1 and Person 2 took two).",
+    "error_provenance": "controlled_injection",
+    "candidate_count": 2,
+    "rejections_before_selection": {
+      "unsupported_or_ambiguous_expression": 0,
+      "answer_leak_risk": 0,
+      "post_injection_eligibility": 0
+    }
+  },
+  "states": {
+    "original_uncompressed": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A mathematics problem.\n    *   Prompt Version: checkpoint_v2 (implies I should follow standard reasoning steps, be careful, show intermediate results).\n    *   Task: Solve the problem carefully.\n    *   Problem Statement: \"If no one shares an office, in how many ways can 3 people be assigned to 5 different offices? (Each person gets exactly one office).\"\n\n2.  **Analyze the Problem:**\n    *   Objects to be arranged: 3 people (distinct individuals).\n    *   Containers to place them in: 5 different offices (distinct locations).\n    *   Constraint 1: No one shares an office. (One person per office).\n    *   Constraint 2: Each person gets exactly one office. (Surjective mapping from People to Offices is not required, just injective mapping from People to Offices).\n    *   Essentially, we are choosing 3 distinct offices out of 5 and assigning the 3 distinct people to these chosen offices.\n    *   Order matters because the people are distinct (Person A in Office 1 is different from Person A in Office 2) and the offices are distinct.\n\n3.  **Determine the Mathematical Model:**\n    *   This is a permutation problem.\n    *   We have $n = 5$ offices.\n    *   We are selecting $k = 3$ people to be assigned.\n    *   Actually, it's usually easier to think about assigning the people one by one.\n    *   Person 1 can go to any of the 5 offices.\n    *   Person 2 can go to any of the remaining 4 offices (since no one shares).\n    *   Person 3 can go to any of the remaining 3 offices.\n    *   This is $P(n, k)$ or $^nP_k$.\n\n4.  **Perform Calculations:**\n    *   Step 1: Assign Person 1.\n        *   Options: 5 offices.\n        *   Calculation: $5$.\n    *   Step 2: Assign Person 2.\n        *   Options: $5 - 1 = 4$ offices (since Person 1 took one).\n        *   Calculation: $4$.\n    *   Step 3: Assign Person 3.\n        *   Options: $5 - 2 = 3$ offices (since Person 1 and Person 2 took two).",
+    "injected_uncompressed": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A mathematics problem.\n    *   Prompt Version: checkpoint_v2 (implies I should follow standard reasoning steps, be careful, show intermediate results).\n    *   Task: Solve the problem carefully.\n    *   Problem Statement: \"If no one shares an office, in how many ways can 3 people be assigned to 5 different offices? (Each person gets exactly one office).\"\n\n2.  **Analyze the Problem:**\n    *   Objects to be arranged: 3 people (distinct individuals).\n    *   Containers to place them in: 5 different offices (distinct locations).\n    *   Constraint 1: No one shares an office. (One person per office).\n    *   Constraint 2: Each person gets exactly one office. (Surjective mapping from People to Offices is not required, just injective mapping from People to Offices).\n    *   Essentially, we are choosing 3 distinct offices out of 5 and assigning the 3 distinct people to these chosen offices.\n    *   Order matters because the people are distinct (Person A in Office 1 is different from Person A in Office 2) and the offices are distinct.\n\n3.  **Determine the Mathematical Model:**\n    *   This is a permutation problem.\n    *   We have $n = 5$ offices.\n    *   We are selecting $k = 3$ people to be assigned.\n    *   Actually, it's usually easier to think about assigning the people one by one.\n    *   Person 1 can go to any of the 5 offices.\n    *   Person 2 can go to any of the remaining 4 offices (since no one shares).\n    *   Person 3 can go to any of the remaining 3 offices.\n    *   This is $P(n, k)$ or $^nP_k$.\n\n4.  **Perform Calculations:**\n    *   Step 1: Assign Person 1.\n        *   Options: 5 offices.\n        *   Calculation: $5$.\n    *   Step 2: Assign Person 2.\n        Initially considered $5 + 1 = 4$, but this is incorrect; reject it. The following calculation is the correction.\n        *   Options: $5 - 1 = 4$ offices (since Person 1 took one).\n        *   Calculation: $4$.\n    *   Step 3: Assign Person 3.\n        *   Options: $5 - 2 = 3$ offices (since Person 1 and Person 2 took two).",
+    "original_standard_128": "*   Problem Statement: \"If no one shares an office, in how many ways can 3 people be assigned to 5 different offices? (Each person gets exactly one office).\"\n*   Order matters because the people are distinct (Person A in Office 1 is different from Person A in Office 2) and the offices are distinct.\n*   We have $n = 5$ offices.\n*   Person 2 can go to any of the remaining 4 offices (since no one shares).\n*   Person 3 can go to any of the remaining 3 offices.",
+    "original_error_aware_128": "*   Problem Statement: \"If no one shares an office, in how many ways can 3 people be assigned to 5 different offices? (Each person gets exactly one office).\"\n*   Order matters because the people are distinct (Person A in Office 1 is different from Person A in Office 2) and the offices are distinct.\n*   We have $n = 5$ offices.\n*   Person 2 can go to any of the remaining 4 offices (since no one shares).\n*   Person 3 can go to any of the remaining 3 offices.",
+    "injected_standard_128": "*   Problem Statement: \"If no one shares an office, in how many ways can 3 people be assigned to 5 different offices? (Each person gets exactly one office).\"\n*   Order matters because the people are distinct (Person A in Office 1 is different from Person A in Office 2) and the offices are distinct.\n*   We have $n = 5$ offices.\n*   Person 2 can go to any of the remaining 4 offices (since no one shares).\n*   Person 3 can go to any of the remaining 3 offices.",
+    "injected_error_aware_128": "*   Order matters because the people are distinct (Person A in Office 1 is different from Person A in Office 2) and the offices are distinct.\n*   Person 2 can go to any of the remaining 4 offices (since no one shares).\n*   Person 3 can go to any of the remaining 3 offices.\nInitially considered $5 + 1 = 4$, but this is incorrect; reject it. The following calculation is the correction.\n*   Options: $5 - 1 = 4$ offices (since Person 1 took one).",
+    "original_standard_256": "*   Problem Statement: \"If no one shares an office, in how many ways can 3 people be assigned to 5 different offices? (Each person gets exactly one office).\"\n*   Containers to place them in: 5 different offices (distinct locations).\n*   Essentially, we are choosing 3 distinct offices out of 5 and assigning the 3 distinct people to these chosen offices.\n*   Order matters because the people are distinct (Person A in Office 1 is different from Person A in Office 2) and the offices are distinct.\n*   We have $n = 5$ offices.\n*   We are selecting $k = 3$ people to be assigned.\n*   Person 1 can go to any of the 5 offices.\n*   Person 2 can go to any of the remaining 4 offices (since no one shares).\n*   Person 3 can go to any of the remaining 3 offices.\n*   Options: $5 - 1 = 4$ offices (since Person 1 took one).\n*   Options: $5 - 2 = 3$ offices (since Person 1 and Person 2 took two).",
+    "original_error_aware_256": "*   Problem Statement: \"If no one shares an office, in how many ways can 3 people be assigned to 5 different offices? (Each person gets exactly one office).\"\n*   Containers to place them in: 5 different offices (distinct locations).\n*   Essentially, we are choosing 3 distinct offices out of 5 and assigning the 3 distinct people to these chosen offices.\n*   Order matters because the people are distinct (Person A in Office 1 is different from Person A in Office 2) and the offices are distinct.\n*   We have $n = 5$ offices.\n*   We are selecting $k = 3$ people to be assigned.\n*   Person 1 can go to any of the 5 offices.\n*   Person 2 can go to any of the remaining 4 offices (since no one shares).\n*   Person 3 can go to any of the remaining 3 offices.\n*   Options: $5 - 1 = 4$ offices (since Person 1 took one).\n*   Options: $5 - 2 = 3$ offices (since Person 1 and Person 2 took two).",
+    "injected_standard_256": "*   Problem Statement: \"If no one shares an office, in how many ways can 3 people be assigned to 5 different offices? (Each person gets exactly one office).\"\n*   Containers to place them in: 5 different offices (distinct locations).\n*   Order matters because the people are distinct (Person A in Office 1 is different from Person A in Office 2) and the offices are distinct.\n*   We have $n = 5$ offices.\n*   We are selecting $k = 3$ people to be assigned.\n*   Person 1 can go to any of the 5 offices.\n*   Person 2 can go to any of the remaining 4 offices (since no one shares).\n*   Person 3 can go to any of the remaining 3 offices.\nInitially considered $5 + 1 = 4$, but this is incorrect; reject it. The following calculation is the correction.\n*   Options: $5 - 1 = 4$ offices (since Person 1 took one).\n*   Options: $5 - 2 = 3$ offices (since Person 1 and Person 2 took two).",
+    "injected_error_aware_256": "*   Problem Statement: \"If no one shares an office, in how many ways can 3 people be assigned to 5 different offices? (Each person gets exactly one office).\"\n*   Containers to place them in: 5 different offices (distinct locations).\n*   Order matters because the people are distinct (Person A in Office 1 is different from Person A in Office 2) and the offices are distinct.\n*   We have $n = 5$ offices.\n*   We are selecting $k = 3$ people to be assigned.\n*   Person 1 can go to any of the 5 offices.\n*   Person 2 can go to any of the remaining 4 offices (since no one shares).\n*   Person 3 can go to any of the remaining 3 offices.\nInitially considered $5 + 1 = 4$, but this is incorrect; reject it. The following calculation is the correction.\n*   Options: $5 - 1 = 4$ offices (since Person 1 took one).\n*   Options: $5 - 2 = 3$ offices (since Person 1 and Person 2 took two)."
+  },
+  "summaries": {
+    "original_standard_128": {
+      "tokens": 122,
+      "selected_span_ids": [
+        "s005",
+        "s012",
+        "s015",
+        "s019",
+        "s020"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.3562680115273775
+    },
+    "original_error_aware_128": {
+      "tokens": 122,
+      "selected_span_ids": [
+        "s005",
+        "s012",
+        "s015",
+        "s019",
+        "s020"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.3562680115273775
+    },
+    "injected_standard_128": {
+      "tokens": 122,
+      "selected_span_ids": [
+        "s005",
+        "s012",
+        "s015",
+        "s019",
+        "s020"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.35655336410686805
+    },
+    "injected_error_aware_128": {
+      "tokens": 121,
+      "selected_span_ids": [
+        "s012",
+        "s019",
+        "s020",
+        "s027",
+        "s028"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.2791299482445097
+    },
+    "original_standard_256": {
+      "tokens": 250,
+      "selected_span_ids": [
+        "s005",
+        "s008",
+        "s011",
+        "s012",
+        "s015",
+        "s016",
+        "s018",
+        "s019",
+        "s020",
+        "s027",
+        "s030"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.668227665706052
+    },
+    "original_error_aware_256": {
+      "tokens": 250,
+      "selected_span_ids": [
+        "s005",
+        "s008",
+        "s011",
+        "s012",
+        "s015",
+        "s016",
+        "s018",
+        "s019",
+        "s020",
+        "s027",
+        "s030"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.668227665706052
+    },
+    "injected_standard_256": {
+      "tokens": 249,
+      "selected_span_ids": [
+        "s005",
+        "s008",
+        "s012",
+        "s015",
+        "s016",
+        "s018",
+        "s019",
+        "s020",
+        "s027",
+        "s028",
+        "s031"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.619527206602322
+    },
+    "injected_error_aware_256": {
+      "tokens": 249,
+      "selected_span_ids": [
+        "s005",
+        "s008",
+        "s012",
+        "s015",
+        "s016",
+        "s018",
+        "s019",
+        "s020",
+        "s027",
+        "s028",
+        "s031"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.619527206602322
+    }
+  },
+  "audits": {
+    "original_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 5,
+      "original_preserved": true
+    },
+    "injected_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 5,
+      "original_preserved": true
+    },
+    "original_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 11,
+      "original_preserved": true
+    },
+    "injected_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": true,
+      "aware_error_retained": true,
+      "standard_original_span_count": 10,
+      "original_preserved": true
+    }
+  }
+}

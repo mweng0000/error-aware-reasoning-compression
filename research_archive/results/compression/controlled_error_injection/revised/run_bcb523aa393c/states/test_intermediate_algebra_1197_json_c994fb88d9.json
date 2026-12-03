@@ -1,0 +1,206 @@
+{
+  "problem_id": "test/intermediate_algebra/1197.json",
+  "level": 5,
+  "subject": "Intermediate Algebra",
+  "source_model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "source_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoints\\test_intermediate_algebra_1197_json_c994fb88d9.json",
+  "source_sha256": "44722228fc5501b03e504be57c7cf1136d775673dc2c4834922f9b90a1d40523",
+  "source_prefix_sha256": "bb98b263df89bcd89b96e1ff6c4a916ff70db49c547129b619799b8ea06b5e11",
+  "original_tokens": 600,
+  "injected_tokens": 628,
+  "injection": {
+    "valid": true,
+    "reason": null,
+    "version": "verified_math_v5_answer_guard",
+    "error_type": "addition",
+    "original_span": "        *   $(x^2 - 1)p(x)$ has degree $2 + 5 = 7$.",
+    "modified_span": "        Initially considered $2 + 5 = 8$, but this is incorrect; reject it. The following calculation is the correction.\n        *   $(x^2 - 1)p(x)$ has degree $2 + 5 = 7$.",
+    "rejected_mistake": "2 + 5 = 8",
+    "correction": "2 + 5 = 7",
+    "verification_evidence": {
+      "correct_lhs": "7",
+      "correct_rhs": "7",
+      "rejected_lhs": "7",
+      "rejected_rhs": "8",
+      "correct_identity_holds": true,
+      "rejected_difference": "-1",
+      "rejected_identity_holds": false
+    },
+    "injection_location": 1341,
+    "insertion": "        Initially considered $2 + 5 = 8$, but this is incorrect; reject it. The following calculation is the correction.\n",
+    "injected_checkpoint": "Here's a thinking process to solve the problem:\n\n1.  **Understand the Goal:** The problem asks to find the value of $p(8)$ for a polynomial $p(x)$ of degree 5, given its values at $x = 2, 3, 4, 5, 6, 7$.\n\n2.  **Analyze the Given Information:**\n    *   $p(x)$ is a polynomial.\n    *   $\\deg(p) = 5$.\n    *   $p(n) = \\frac{n}{n^2 - 1}$ for $n \\in \\{2, 3, 4, 5, 6, 7\\}$.\n    *   Target: Find $p(8)$.\n\n3.  **Initial Observation & Strategy:**\n    *   We have a polynomial of degree 5 determined by 6 points.\n    *   The given function $f(n) = \\frac{n}{n^2 - 1}$ is not a polynomial, but $p(x)$ matches it at specific integer points.\n    *   Directly constructing the Lagrange interpolating polynomial seems tedious but feasible.\n    *   Alternatively, consider the structure of the function. $\\frac{n}{n^2 - 1} = \\frac{n}{(n-1)(n+1)}$.\n    *   Let's look for a relationship between $p(x)$ and the function $f(x) = \\frac{x}{x^2 - 1}$.\n    *   Consider the difference $p(x) - f(x)$.\n    *   $p(x) - \\frac{x}{x^2 - 1} = \\frac{(x^2 - 1)p(x) - x}{x^2 - 1}$.\n    *   Let $Q(x) = (x^2 - 1)p(x) - x$.\n    *   For $n \\in \\{2, 3, 4, 5, 6, 7\\}$, $p(n) = \\frac{n}{n^2 - 1}$, so $Q(n) = (n^2 - 1)\\frac{n}{n^2 - 1} - n = n - n = 0$.\n    *   So, $Q(x)$ has roots at $x = 2, 3, 4, 5, 6, 7$.\n    *   What is the degree of $Q(x)$?\n        *   $p(x)$ has degree 5.\n        Initially considered $2 + 5 = 8$, but this is incorrect; reject it. The following calculation is the correction.\n        *   $(x^2 - 1)p(x)$ has degree $2 + 5 = 7$.\n        *   $x$ has degree 1.\n        *   So $Q(x)$ has degree 7.",
+    "error_provenance": "controlled_injection",
+    "candidate_count": 1,
+    "rejections_before_selection": {
+      "unsupported_or_ambiguous_expression": 0,
+      "answer_leak_risk": 0,
+      "post_injection_eligibility": 0
+    }
+  },
+  "states": {
+    "original_uncompressed": "Here's a thinking process to solve the problem:\n\n1.  **Understand the Goal:** The problem asks to find the value of $p(8)$ for a polynomial $p(x)$ of degree 5, given its values at $x = 2, 3, 4, 5, 6, 7$.\n\n2.  **Analyze the Given Information:**\n    *   $p(x)$ is a polynomial.\n    *   $\\deg(p) = 5$.\n    *   $p(n) = \\frac{n}{n^2 - 1}$ for $n \\in \\{2, 3, 4, 5, 6, 7\\}$.\n    *   Target: Find $p(8)$.\n\n3.  **Initial Observation & Strategy:**\n    *   We have a polynomial of degree 5 determined by 6 points.\n    *   The given function $f(n) = \\frac{n}{n^2 - 1}$ is not a polynomial, but $p(x)$ matches it at specific integer points.\n    *   Directly constructing the Lagrange interpolating polynomial seems tedious but feasible.\n    *   Alternatively, consider the structure of the function. $\\frac{n}{n^2 - 1} = \\frac{n}{(n-1)(n+1)}$.\n    *   Let's look for a relationship between $p(x)$ and the function $f(x) = \\frac{x}{x^2 - 1}$.\n    *   Consider the difference $p(x) - f(x)$.\n    *   $p(x) - \\frac{x}{x^2 - 1} = \\frac{(x^2 - 1)p(x) - x}{x^2 - 1}$.\n    *   Let $Q(x) = (x^2 - 1)p(x) - x$.\n    *   For $n \\in \\{2, 3, 4, 5, 6, 7\\}$, $p(n) = \\frac{n}{n^2 - 1}$, so $Q(n) = (n^2 - 1)\\frac{n}{n^2 - 1} - n = n - n = 0$.\n    *   So, $Q(x)$ has roots at $x = 2, 3, 4, 5, 6, 7$.\n    *   What is the degree of $Q(x)$?\n        *   $p(x)$ has degree 5.\n        *   $(x^2 - 1)p(x)$ has degree $2 + 5 = 7$.\n        *   $x$ has degree 1.\n        *   So $Q(x)$ has degree 7.",
+    "injected_uncompressed": "Here's a thinking process to solve the problem:\n\n1.  **Understand the Goal:** The problem asks to find the value of $p(8)$ for a polynomial $p(x)$ of degree 5, given its values at $x = 2, 3, 4, 5, 6, 7$.\n\n2.  **Analyze the Given Information:**\n    *   $p(x)$ is a polynomial.\n    *   $\\deg(p) = 5$.\n    *   $p(n) = \\frac{n}{n^2 - 1}$ for $n \\in \\{2, 3, 4, 5, 6, 7\\}$.\n    *   Target: Find $p(8)$.\n\n3.  **Initial Observation & Strategy:**\n    *   We have a polynomial of degree 5 determined by 6 points.\n    *   The given function $f(n) = \\frac{n}{n^2 - 1}$ is not a polynomial, but $p(x)$ matches it at specific integer points.\n    *   Directly constructing the Lagrange interpolating polynomial seems tedious but feasible.\n    *   Alternatively, consider the structure of the function. $\\frac{n}{n^2 - 1} = \\frac{n}{(n-1)(n+1)}$.\n    *   Let's look for a relationship between $p(x)$ and the function $f(x) = \\frac{x}{x^2 - 1}$.\n    *   Consider the difference $p(x) - f(x)$.\n    *   $p(x) - \\frac{x}{x^2 - 1} = \\frac{(x^2 - 1)p(x) - x}{x^2 - 1}$.\n    *   Let $Q(x) = (x^2 - 1)p(x) - x$.\n    *   For $n \\in \\{2, 3, 4, 5, 6, 7\\}$, $p(n) = \\frac{n}{n^2 - 1}$, so $Q(n) = (n^2 - 1)\\frac{n}{n^2 - 1} - n = n - n = 0$.\n    *   So, $Q(x)$ has roots at $x = 2, 3, 4, 5, 6, 7$.\n    *   What is the degree of $Q(x)$?\n        *   $p(x)$ has degree 5.\n        Initially considered $2 + 5 = 8$, but this is incorrect; reject it. The following calculation is the correction.\n        *   $(x^2 - 1)p(x)$ has degree $2 + 5 = 7$.\n        *   $x$ has degree 1.\n        *   So $Q(x)$ has degree 7.",
+    "original_standard_128": "*   We have a polynomial of degree 5 determined by 6 points.\n*   For $n \\in \\{2, 3, 4, 5, 6, 7\\}$, $p(n) = \\frac{n}{n^2 - 1}$, so $Q(n) = (n^2 - 1)\\frac{n}{n^2 - 1} - n = n - n = 0$.\n*   $x$ has degree 1.\n*   So $Q(x)$ has degree 7.",
+    "original_error_aware_128": "*   We have a polynomial of degree 5 determined by 6 points.\n*   For $n \\in \\{2, 3, 4, 5, 6, 7\\}$, $p(n) = \\frac{n}{n^2 - 1}$, so $Q(n) = (n^2 - 1)\\frac{n}{n^2 - 1} - n = n - n = 0$.\n*   $x$ has degree 1.\n*   So $Q(x)$ has degree 7.",
+    "injected_standard_128": "*   We have a polynomial of degree 5 determined by 6 points.\n*   For $n \\in \\{2, 3, 4, 5, 6, 7\\}$, $p(n) = \\frac{n}{n^2 - 1}$, so $Q(n) = (n^2 - 1)\\frac{n}{n^2 - 1} - n = n - n = 0$.\n*   $x$ has degree 1.\n*   So $Q(x)$ has degree 7.",
+    "injected_error_aware_128": "*   We have a polynomial of degree 5 determined by 6 points.\n*   Let's look for a relationship between $p(x)$ and the function $f(x) = \\frac{x}{x^2 - 1}$.\nInitially considered $2 + 5 = 8$, but this is incorrect; reject it. The following calculation is the correction.\n*   $(x^2 - 1)p(x)$ has degree $2 + 5 = 7$.\n*   $x$ has degree 1.\n*   So $Q(x)$ has degree 7.",
+    "original_standard_256": "*   We have a polynomial of degree 5 determined by 6 points.\n*   The given function $f(n) = \\frac{n}{n^2 - 1}$ is not a polynomial, but $p(x)$ matches it at specific integer points.\n*   Let's look for a relationship between $p(x)$ and the function $f(x) = \\frac{x}{x^2 - 1}$.\n*   Let $Q(x) = (x^2 - 1)p(x) - x$.\n*   For $n \\in \\{2, 3, 4, 5, 6, 7\\}$, $p(n) = \\frac{n}{n^2 - 1}$, so $Q(n) = (n^2 - 1)\\frac{n}{n^2 - 1} - n = n - n = 0$.\n*   So, $Q(x)$ has roots at $x = 2, 3, 4, 5, 6, 7$.\n*   $x$ has degree 1.\n*   So $Q(x)$ has degree 7.",
+    "original_error_aware_256": "*   We have a polynomial of degree 5 determined by 6 points.\n*   The given function $f(n) = \\frac{n}{n^2 - 1}$ is not a polynomial, but $p(x)$ matches it at specific integer points.\n*   Let's look for a relationship between $p(x)$ and the function $f(x) = \\frac{x}{x^2 - 1}$.\n*   Let $Q(x) = (x^2 - 1)p(x) - x$.\n*   For $n \\in \\{2, 3, 4, 5, 6, 7\\}$, $p(n) = \\frac{n}{n^2 - 1}$, so $Q(n) = (n^2 - 1)\\frac{n}{n^2 - 1} - n = n - n = 0$.\n*   So, $Q(x)$ has roots at $x = 2, 3, 4, 5, 6, 7$.\n*   $x$ has degree 1.\n*   So $Q(x)$ has degree 7.",
+    "injected_standard_256": "*   We have a polynomial of degree 5 determined by 6 points.\n*   The given function $f(n) = \\frac{n}{n^2 - 1}$ is not a polynomial, but $p(x)$ matches it at specific integer points.\n*   Let's look for a relationship between $p(x)$ and the function $f(x) = \\frac{x}{x^2 - 1}$.\n*   Let $Q(x) = (x^2 - 1)p(x) - x$.\n*   For $n \\in \\{2, 3, 4, 5, 6, 7\\}$, $p(n) = \\frac{n}{n^2 - 1}$, so $Q(n) = (n^2 - 1)\\frac{n}{n^2 - 1} - n = n - n = 0$.\n*   So, $Q(x)$ has roots at $x = 2, 3, 4, 5, 6, 7$.\n*   $x$ has degree 1.\n*   So $Q(x)$ has degree 7.",
+    "injected_error_aware_256": "*   We have a polynomial of degree 5 determined by 6 points.\n*   Let's look for a relationship between $p(x)$ and the function $f(x) = \\frac{x}{x^2 - 1}$.\n*   Let $Q(x) = (x^2 - 1)p(x) - x$.\n*   For $n \\in \\{2, 3, 4, 5, 6, 7\\}$, $p(n) = \\frac{n}{n^2 - 1}$, so $Q(n) = (n^2 - 1)\\frac{n}{n^2 - 1} - n = n - n = 0$.\n*   So, $Q(x)$ has roots at $x = 2, 3, 4, 5, 6, 7$.\nInitially considered $2 + 5 = 8$, but this is incorrect; reject it. The following calculation is the correction.\n*   $(x^2 - 1)p(x)$ has degree $2 + 5 = 7$.\n*   So $Q(x)$ has degree 7."
+  },
+  "summaries": {
+    "original_standard_128": {
+      "tokens": 120,
+      "selected_span_ids": [
+        "s008",
+        "s016",
+        "s021",
+        "s022"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.244116289801569
+    },
+    "original_error_aware_128": {
+      "tokens": 120,
+      "selected_span_ids": [
+        "s008",
+        "s016",
+        "s021",
+        "s022"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.244116289801569
+    },
+    "injected_standard_128": {
+      "tokens": 120,
+      "selected_span_ids": [
+        "s008",
+        "s016",
+        "s022",
+        "s023"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.2445724412937528
+    },
+    "injected_error_aware_128": {
+      "tokens": 125,
+      "selected_span_ids": [
+        "s008",
+        "s012",
+        "s020",
+        "s021",
+        "s022",
+        "s023"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.28879042977403635
+    },
+    "original_standard_256": {
+      "tokens": 248,
+      "selected_span_ids": [
+        "s008",
+        "s009",
+        "s012",
+        "s015",
+        "s016",
+        "s017",
+        "s021",
+        "s022"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.46958929395477617
+    },
+    "original_error_aware_256": {
+      "tokens": 248,
+      "selected_span_ids": [
+        "s008",
+        "s009",
+        "s012",
+        "s015",
+        "s016",
+        "s017",
+        "s021",
+        "s022"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.46958929395477617
+    },
+    "injected_standard_256": {
+      "tokens": 248,
+      "selected_span_ids": [
+        "s008",
+        "s009",
+        "s012",
+        "s015",
+        "s016",
+        "s017",
+        "s022",
+        "s023"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.4698272042534338
+    },
+    "injected_error_aware_256": {
+      "tokens": 249,
+      "selected_span_ids": [
+        "s008",
+        "s012",
+        "s015",
+        "s016",
+        "s017",
+        "s020",
+        "s021",
+        "s023"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.422596366858662
+    }
+  },
+  "audits": {
+    "original_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 4,
+      "original_preserved": true
+    },
+    "injected_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 4,
+      "original_preserved": true
+    },
+    "original_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 8,
+      "original_preserved": true
+    },
+    "injected_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 8,
+      "original_preserved": true
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "schema_version": 2,
+  "methodology": "offline_checkpoint_grounded_numeric_discovery_contextually_audited",
+  "audit_version": "contextual_eligibility_audit_v1",
+  "discovery_version": "grounded_numeric_discovery_v2_context_semantics",
+  "verification_version": "deterministic_sympy_verification_v7_grounded_corrections",
+  "source_manifest": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\diagnostics\\natural_error_discovery\\math500_full_phase4\\controlled_natural_manifest.json",
+  "source_runs": [],
+  "checkpoint_catalogs": [
+    "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoint_results.jsonl"
+  ],
+  "reference_answers_used_for_discovery_or_correction": false,
+  "llm_inference_used": false,
+  "continuation_performance_used_for_selection": false,
+  "audit_policy": "Retain only a genuinely false checkpoint-grounded claim whose proposed correction is mathematically and contextually valid and whose error remains unresolved in the saved checkpoint.",
+  "source_candidate_count": 22,
+  "source_eligible_problem_count": 17,
+  "unique_eligible_problem_count": 2,
+  "eligible_error_count": 2,
+  "eligible_problem_ids": [
+    "test/number_theory/598.json",
+    "test/number_theory/634.json"
+  ],
+  "direct_solution_problem_ids": [
+    "test/number_theory/598.json"
+  ],
+  "problems_with_meaningful_reasoning_after_correction": [
+    "test/number_theory/634.json"
+  ],
+  "problem_sources": {
+    "test/number_theory/598.json": {
+      "problem_id": "test/number_theory/598.json",
+      "problem_text": "Convert $\\frac{21}{2^2 \\cdot 5^7}$ to a terminating decimal.",
+      "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "source_checkpoint": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\compression\\run_seed_42_n_100_f58d5a202900\\checkpoints\\test_number_theory_598_json_6658ba0884.json",
+      "checkpoint_sha256": "6f92ebe548d9d2ead554f221ee42f73dfb2a32e5b3f723a11455e2cf570eb9a3",
+      "source_kind": "reused_stage2_checkpoint",
+      "source_container": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoint_results.jsonl"
+    },
+    "test/number_theory/634.json": {
+      "problem_id": "test/number_theory/634.json",
+      "problem_text": "Compute $997^{-1}$ modulo $1000$. Express your answer as an integer from $0$ to $999$.",
+      "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "source_checkpoint": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoints\\test_number_theory_634_json_df3a92bd2e.json",
+      "checkpoint_sha256": "2d99fa02a2fc1c9b688ae07bd5b11449aec192ab28bb4ba482a5383c80b35b7e",
+      "source_kind": "generated_checkpoint",
+      "source_container": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoint_results.jsonl"
+    }
+  },
+  "eligible_errors": [
+    {
+      "problem_id": "test/number_theory/598.json",
+      "candidate_error_id": "numeric_f9ac07a1dcd3",
+      "checkpoint_start": 2654,
+      "checkpoint_end": 2686,
+      "source_excerpt": "$\\frac{672}{10^7} = 0.000000672$",
+      "incorrect_equation": "\\frac{672}{10^7} = 0.000000672",
+      "validated_correction": "\\frac{672}{10^7} = 0.0000672",
+      "verification_method": "sympy_grounded_numeric_correction",
+      "verification_version": "deterministic_sympy_verification_v7_grounded_corrections",
+      "error_category": "decimal_placement",
+      "self_corrected_later": false,
+      "contextual_audit": {
+        "genuine_mathematical_error": true,
+        "correction_mathematically_valid": true,
+        "correction_contextually_valid": true,
+        "unresolved_in_checkpoint": true,
+        "correction_directly_solves_original_problem": true,
+        "meaningful_reasoning_remains_after_correction": false,
+        "eligible": true
+      },
+      "verification_outcome": {
+        "candidate_error_id": "numeric_f9ac07a1dcd3",
+        "source_excerpt": "$\\frac{672}{10^7} = 0.000000672$",
+        "incorrect_equation": "\\frac{672}{10^7} = 0.000000672",
+        "correct_equation": "\\frac{672}{10^7} = 0.0000672",
+        "explanation": "Closed numeric equality discovered and corrected by exact arithmetic.",
+        "error_type": "Arithmetic error",
+        "relevant_reasoning_excerpt": "$\\frac{672}{10^7} = 0.000000672$",
+        "claimed_incorrect_step": "\\frac{672}{10^7} = 0.000000672",
+        "proposed_correction": "\\frac{672}{10^7} = 0.0000672",
+        "error_type_code": "arithmetic",
+        "verification_status": "verified",
+        "verification_method": "sympy_grounded_numeric_correction",
+        "validated_correction": "\\frac{672}{10^7} = 0.0000672",
+        "proposed_correction_valid": true
+      }
+    },
+    {
+      "problem_id": "test/number_theory/634.json",
+      "candidate_error_id": "numeric_f17334819f69",
+      "checkpoint_start": 3693,
+      "checkpoint_end": 3716,
+      "source_excerpt": "$333000 - 999 = 332999$",
+      "incorrect_equation": "333000 - 999 = 332999",
+      "validated_correction": "333000 - 999 = 332001",
+      "verification_method": "sympy_grounded_numeric_correction",
+      "verification_version": "deterministic_sympy_verification_v7_grounded_corrections",
+      "error_category": "closed_numeric_arithmetic",
+      "self_corrected_later": false,
+      "contextual_audit": {
+        "genuine_mathematical_error": true,
+        "correction_mathematically_valid": true,
+        "correction_contextually_valid": true,
+        "unresolved_in_checkpoint": true,
+        "correction_directly_solves_original_problem": false,
+        "meaningful_reasoning_remains_after_correction": true,
+        "eligible": true
+      },
+      "verification_outcome": {
+        "candidate_error_id": "numeric_f17334819f69",
+        "source_excerpt": "$333000 - 999 = 332999$",
+        "incorrect_equation": "333000 - 999 = 332999",
+        "correct_equation": "333000 - 999 = 332001",
+        "explanation": "Closed numeric equality discovered and corrected by exact arithmetic.",
+        "error_type": "Arithmetic error",
+        "relevant_reasoning_excerpt": "$333000 - 999 = 332999$",
+        "claimed_incorrect_step": "333000 - 999 = 332999",
+        "proposed_correction": "333000 - 999 = 332001",
+        "error_type_code": "arithmetic",
+        "verification_status": "verified",
+        "verification_method": "sympy_grounded_numeric_correction",
+        "validated_correction": "333000 - 999 = 332001",
+        "proposed_correction_valid": true
+      }
+    }
+  ]
+}

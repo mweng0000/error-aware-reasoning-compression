@@ -1,0 +1,1161 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "controlled_linear_subtraction",
+  "experiment_fingerprint": "01ab401d48cb57efd56ea733aab2af03f47cbb4584dbd853a8f9008e70690143",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-23T01:55:28.355445+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "error_aware",
+    "summary_source_fingerprint": "2e75768c060deb8ed84c41eef4ae3fe596d03dc9ad00e1c80561ca064b3b51e8",
+    "prompt_version": "error_aware_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: error_aware_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical progress, important intermediate results, unresolved next steps, and the verified failures and corrections listed below. Only items in the verified list may be labeled as mistakes. Do not include unverified candidates and do not invent failures. Allocate space within the fixed budget rather than making the summary longer. Use compact headings such as Established, Rejected, Correction, and Next when helpful. Return only the summary.\n\nVerified failures:\n- Verified failure E1: 26-5=20\n  Correction: 26-5=21\n  Verification: The checkpoint contains a false numeric equality and the proposed numeric correction is true\n\nOriginal problem:\nSolve for x: 3x + 5 = 26.\n\nShared reasoning checkpoint:\nSubtract 5 from both sides. I calculated 26-5=20, so 3x=20. Correction: 26-5=21, so the established equation is 3x=21. Next divide both sides by 3.",
+    "summary_text": "**Established**: $3x+5=26 \\to 3x=21$ ($26-5=21$).  \n**Rejected**: False calc $26-5=20$ yielding $3x=20$.  \n**Correction**: Verified error fixed; $3x=21$ is correct.  \n**Next**: Divide by 3 to get $x=7$.",
+    "summary_valid": false,
+    "invalid_reason": "Error-aware summary labels an equation as rejected that is not in the verified-error list | Error-aware summary labels an equation as rejected that is not in the verified-error list",
+    "summary_failure_category": "information_policy_violation",
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 87,
+    "initial_summary_token_count": 66,
+    "final_summary_token_count": 87,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": false,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": false,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": true,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 1,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": "Prompt version: summary_regeneration_v2_budget_and_policy\nRegenerate the draft below at no more than 256 model tokens. Correct every listed validation issue while following the original information policy. Do not add new error history. Return only the regenerated summary.\n\nValidation issues:\n- Error-aware summary labels an equation as rejected that is not in the verified-error list\n\nOriginal summary instructions and source:\nPrompt version: error_aware_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical progress, important intermediate results, unresolved next steps, and the verified failures and corrections listed below. Only items in the verified list may be labeled as mistakes. Do not include unverified candidates and do not invent failures. Allocate space within the fixed budget rather than making the summary longer. Use compact headings such as Established, Rejected, Correction, and Next when helpful. Return only the summary.\n\nVerified failures:\n- Verified failure E1: 26-5=20\n  Correction: 26-5=21\n  Verification: The checkpoint contains a false numeric equality and the proposed numeric correction is true\n\nOriginal problem:\nSolve for x: 3x + 5 = 26.\n\nShared reasoning checkpoint:\nSubtract 5 from both sides. I calculated 26-5=20, so 3x=20. Correction: 26-5=21, so the established equation is 3x=21. Next divide both sides by 3.\n\nRejected draft (preserved for audit):\n**Established**: $3x+5=26 \\to 3x=21$ (via $26-5=21$).  \n**Rejected**: Intermediate result $3x=20$ based on false calculation $26-5=20$.  \n**Correction**: Verified arithmetic error fixed; $3x=21$ is now correct.  \n**Next**: Divide both sides by 3 to obtain $x=7$.",
+    "information_policy_validation_version": "summary_policy_v2_math_intent",
+    "information_policy_status": "invalid",
+    "information_policy_valid": false,
+    "information_policy_violations": [
+      "Error-aware summary labels an equation as rejected that is not in the verified-error list"
+    ],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [
+      {
+        "candidate_error_id": "E1",
+        "bad_step": {
+          "supported": true,
+          "parse_error": null,
+          "mentions": [
+            {
+              "excerpt": "$26-5=20$",
+              "source": "delimited_math_equality",
+              "intent": "rejected"
+            }
+          ]
+        },
+        "correction": {
+          "supported": true,
+          "parse_error": null,
+          "mentions": [
+            {
+              "excerpt": "$26-5=21$",
+              "source": "delimited_math_equality",
+              "intent": "adopted"
+            }
+          ]
+        }
+      }
+    ],
+    "information_policy_scope_note": "Validation supports conservative scalar equalities and local intent cues. Unsupported or uncertain cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.005096300003060605,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 456,
+    "completion_tokens": 349,
+    "total_attempt_prompt_tokens": 1448,
+    "auxiliary_attempt_count": 4,
+    "summary_generation_round_count": 2,
+    "total_tokens": 544,
+    "elapsed_seconds": 3.4121426999954565,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 1,
+    "verified_error_information_available": true,
+    "auxiliary_inference": {
+      "succeeded": false,
+      "selected_attempt_index": null,
+      "fallback_attempted": true,
+      "fallback_succeeded": false,
+      "failure_reason": "Error-aware summary labels an equation as rejected that is not in the verified-error list | Error-aware summary labels an equation as rejected that is not in the verified-error list",
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "**Established**: $3x+5=26 \\to 3x=21$ (via $26-5=21$).  \n**Rejected**: Intermediate result $3x=20$ based on false calculation $26-5=20$.  \n**Correction**: Verified arithmetic error fixed; $3x=21$ is now correct.  \n**Next**: Divide both sides by 3 to obtain $x=7$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 456,
+            "completion_tokens": 97,
+            "total_tokens": 553,
+            "elapsed_seconds": 0.9837636999982351,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "**Established**: $3x+5=26 \\to 3x=21$ (via $26-5=21$).  \n**Rejected**: Intermediate result $3x=20$ based on false calculation $26-5=20$.  \n**Correction**: Verified arithmetic error fixed; $3x=21$ is now correct.  \n**Next**: Divide both sides by 3 to obtain $x=7$."
+                  }
+                }
+              ],
+              "created": 1795398927,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 97,
+                "prompt_tokens": 456,
+                "total_tokens": 553,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-GcAmW4ReSgui4quYvnwj5MFg7zW17UFJ",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 456,
+                "prompt_ms": 115.973,
+                "prompt_per_token_ms": 0.2543267543859649,
+                "prompt_per_second": 3931.9496779422802,
+                "predicted_n": 97,
+                "predicted_ms": 832.816,
+                "predicted_per_token_ms": 8.675166666666668,
+                "predicted_per_second": 115.27156058481106
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Error-aware summary labels an equation as rejected that is not in the verified-error list",
+          "validation_details": {
+            "summary_text": "**Established**: $3x+5=26 \\to 3x=21$ (via $26-5=21$).  \n**Rejected**: Intermediate result $3x=20$ based on false calculation $26-5=20$.  \n**Correction**: Verified arithmetic error fixed; $3x=21$ is now correct.  \n**Next**: Divide both sides by 3 to obtain $x=7$.",
+            "summary_token_count": 96,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v2_math_intent",
+            "information_policy_status": "invalid",
+            "information_policy_valid": false,
+            "information_policy_violations": [
+              "Error-aware summary labels an equation as rejected that is not in the verified-error list"
+            ],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [
+              {
+                "candidate_error_id": "E1",
+                "bad_step": {
+                  "supported": true,
+                  "parse_error": null,
+                  "mentions": [
+                    {
+                      "excerpt": "$26-5=20$",
+                      "source": "delimited_math_equality",
+                      "intent": "rejected"
+                    }
+                  ]
+                },
+                "correction": {
+                  "supported": true,
+                  "parse_error": null,
+                  "mentions": [
+                    {
+                      "excerpt": "$26-5=21$",
+                      "source": "delimited_math_equality",
+                      "intent": "adopted"
+                    }
+                  ]
+                }
+              }
+            ],
+            "information_policy_scope_note": "Validation supports conservative scalar equalities and local intent cues. Unsupported or uncertain cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0012011000035272446
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        },
+        {
+          "attempt_index": 1,
+          "thinking_mode": {
+            "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "reasoning_effort": "none"
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "**Established**: $3x+5=26 \\to 3x=21$ ($26-5=21$).  \n**Rejected**: False calc $26-5=20$ yielding $3x=20$.  \n**Correction**: Verified error fixed; $3x=21$ is correct.  \n**Next**: Divide by 3 to get $x=7$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 456,
+            "completion_tokens": 88,
+            "total_tokens": 544,
+            "elapsed_seconds": 0.7876904000004288,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "**Established**: $3x+5=26 \\to 3x=21$ ($26-5=21$).  \n**Rejected**: False calc $26-5=20$ yielding $3x=20$.  \n**Correction**: Verified error fixed; $3x=21$ is correct.  \n**Next**: Divide by 3 to get $x=7$."
+                  }
+                }
+              ],
+              "created": 1795398928,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 88,
+                "prompt_tokens": 456,
+                "total_tokens": 544,
+                "prompt_tokens_details": {
+                  "cached_tokens": 452
+                }
+              },
+              "id": "chatcmpl-EPc2oLgTXKegk84hptHLQZhtYTsXtQkR",
+              "timings": {
+                "cache_n": 452,
+                "prompt_n": 4,
+                "prompt_ms": 32.108,
+                "prompt_per_token_ms": 8.027,
+                "prompt_per_second": 124.57954403886883,
+                "predicted_n": 88,
+                "predicted_ms": 752.082,
+                "predicted_per_token_ms": 8.644620689655172,
+                "predicted_per_second": 115.67887544177364
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Error-aware summary labels an equation as rejected that is not in the verified-error list",
+          "validation_details": {
+            "summary_text": "**Established**: $3x+5=26 \\to 3x=21$ ($26-5=21$).  \n**Rejected**: False calc $26-5=20$ yielding $3x=20$.  \n**Correction**: Verified error fixed; $3x=21$ is correct.  \n**Next**: Divide by 3 to get $x=7$.",
+            "summary_token_count": 87,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v2_math_intent",
+            "information_policy_status": "invalid",
+            "information_policy_valid": false,
+            "information_policy_violations": [
+              "Error-aware summary labels an equation as rejected that is not in the verified-error list"
+            ],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [
+              {
+                "candidate_error_id": "E1",
+                "bad_step": {
+                  "supported": true,
+                  "parse_error": null,
+                  "mentions": [
+                    {
+                      "excerpt": "$26-5=20$",
+                      "source": "delimited_math_equality",
+                      "intent": "rejected"
+                    }
+                  ]
+                },
+                "correction": {
+                  "supported": true,
+                  "parse_error": null,
+                  "mentions": [
+                    {
+                      "excerpt": "$26-5=21$",
+                      "source": "delimited_math_equality",
+                      "intent": "adopted"
+                    }
+                  ]
+                }
+              }
+            ],
+            "information_policy_scope_note": "Validation supports conservative scalar equalities and local intent cues. Unsupported or uncertain cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0011204000002180692
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Summary omitted required information: verified rejected step E1 | Error-aware summary labels an equation as rejected that is not in the verified-error list",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "## Established\nSolved $3x + 5 = 26$ by subtracting 5. Verified correction: $26-5=21$, yielding $3x=21$.\n\n## Next\nDivide both sides by 3 to isolate $x$. Result: $x = 7$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 268,
+              "completion_tokens": 67,
+              "total_tokens": 335,
+              "elapsed_seconds": 0.7703982999992149,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "## Established\nSolved $3x + 5 = 26$ by subtracting 5. Verified correction: $26-5=21$, yielding $3x=21$.\n\n## Next\nDivide both sides by 3 to isolate $x$. Result: $x = 7$."
+                    }
+                  }
+                ],
+                "created": 1795398925,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 67,
+                  "prompt_tokens": 268,
+                  "total_tokens": 335,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-tkkubbh0ey5IoKMGZs30hFyvPnxHOEYn",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 268,
+                  "prompt_ms": 98.565,
+                  "prompt_per_token_ms": 0.3677798507462686,
+                  "prompt_per_second": 2719.017906964947,
+                  "predicted_n": 67,
+                  "predicted_ms": 613.68,
+                  "predicted_per_token_ms": 9.298181818181817,
+                  "predicted_per_second": 107.54790770434103
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Summary omitted required information: verified rejected step E1",
+            "validation_details": {
+              "summary_text": "## Established\nSolved $3x + 5 = 26$ by subtracting 5. Verified correction: $26-5=21$, yielding $3x=21$.\n\n## Next\nDivide both sides by 3 to isolate $x$. Result: $x = 7$.",
+              "summary_token_count": 66,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v2_math_intent",
+              "information_policy_status": "invalid",
+              "information_policy_valid": false,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [
+                "verified rejected step E1"
+              ],
+              "information_policy_evidence": [
+                {
+                  "candidate_error_id": "E1",
+                  "bad_step": {
+                    "supported": true,
+                    "parse_error": null,
+                    "mentions": []
+                  },
+                  "correction": {
+                    "supported": true,
+                    "parse_error": null,
+                    "mentions": [
+                      {
+                        "excerpt": "$26-5=21$",
+                        "source": "delimited_math_equality",
+                        "intent": "adopted"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "information_policy_scope_note": "Validation supports conservative scalar equalities and local intent cues. Unsupported or uncertain cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0015495000006922055
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "**Established**: $3x+5=26 \\to 3x=21$ (via $26-5=21$).  \n**Rejected**: Intermediate result $3x=20$ based on false calculation $26-5=20$.  \n**Correction**: Verified arithmetic error fixed; $3x=21$ is now correct.  \n**Next**: Divide both sides by 3 to obtain $x=7$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 268,
+              "completion_tokens": 97,
+              "total_tokens": 365,
+              "elapsed_seconds": 0.8702902999975777,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "**Established**: $3x+5=26 \\to 3x=21$ (via $26-5=21$).  \n**Rejected**: Intermediate result $3x=20$ based on false calculation $26-5=20$.  \n**Correction**: Verified arithmetic error fixed; $3x=21$ is now correct.  \n**Next**: Divide both sides by 3 to obtain $x=7$."
+                    }
+                  }
+                ],
+                "created": 1795398926,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 97,
+                  "prompt_tokens": 268,
+                  "total_tokens": 365,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 264
+                  }
+                },
+                "id": "chatcmpl-psj4pPVL7MNI4paoeTXKmva2mXeJjyjY",
+                "timings": {
+                  "cache_n": 264,
+                  "prompt_n": 4,
+                  "prompt_ms": 34.224,
+                  "prompt_per_token_ms": 8.556,
+                  "prompt_per_second": 116.8770453482936,
+                  "predicted_n": 97,
+                  "predicted_ms": 832.912,
+                  "predicted_per_token_ms": 8.676166666666667,
+                  "predicted_per_second": 115.25827458362949
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Error-aware summary labels an equation as rejected that is not in the verified-error list",
+            "validation_details": {
+              "summary_text": "**Established**: $3x+5=26 \\to 3x=21$ (via $26-5=21$).  \n**Rejected**: Intermediate result $3x=20$ based on false calculation $26-5=20$.  \n**Correction**: Verified arithmetic error fixed; $3x=21$ is now correct.  \n**Next**: Divide both sides by 3 to obtain $x=7$.",
+              "summary_token_count": 96,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v2_math_intent",
+              "information_policy_status": "invalid",
+              "information_policy_valid": false,
+              "information_policy_violations": [
+                "Error-aware summary labels an equation as rejected that is not in the verified-error list"
+              ],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [
+                {
+                  "candidate_error_id": "E1",
+                  "bad_step": {
+                    "supported": true,
+                    "parse_error": null,
+                    "mentions": [
+                      {
+                        "excerpt": "$26-5=20$",
+                        "source": "delimited_math_equality",
+                        "intent": "rejected"
+                      }
+                    ]
+                  },
+                  "correction": {
+                    "supported": true,
+                    "parse_error": null,
+                    "mentions": [
+                      {
+                        "excerpt": "$26-5=21$",
+                        "source": "delimited_math_equality",
+                        "intent": "adopted"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "information_policy_scope_note": "Validation supports conservative scalar equalities and local intent cues. Unsupported or uncertain cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0012252999986230861
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      },
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Error-aware summary labels an equation as rejected that is not in the verified-error list | Error-aware summary labels an equation as rejected that is not in the verified-error list",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "**Established**: $3x+5=26 \\to 3x=21$ (via $26-5=21$).  \n**Rejected**: Intermediate result $3x=20$ based on false calculation $26-5=20$.  \n**Correction**: Verified arithmetic error fixed; $3x=21$ is now correct.  \n**Next**: Divide both sides by 3 to obtain $x=7$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 456,
+              "completion_tokens": 97,
+              "total_tokens": 553,
+              "elapsed_seconds": 0.9837636999982351,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "**Established**: $3x+5=26 \\to 3x=21$ (via $26-5=21$).  \n**Rejected**: Intermediate result $3x=20$ based on false calculation $26-5=20$.  \n**Correction**: Verified arithmetic error fixed; $3x=21$ is now correct.  \n**Next**: Divide both sides by 3 to obtain $x=7$."
+                    }
+                  }
+                ],
+                "created": 1795398927,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 97,
+                  "prompt_tokens": 456,
+                  "total_tokens": 553,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-GcAmW4ReSgui4quYvnwj5MFg7zW17UFJ",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 456,
+                  "prompt_ms": 115.973,
+                  "prompt_per_token_ms": 0.2543267543859649,
+                  "prompt_per_second": 3931.9496779422802,
+                  "predicted_n": 97,
+                  "predicted_ms": 832.816,
+                  "predicted_per_token_ms": 8.675166666666668,
+                  "predicted_per_second": 115.27156058481106
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Error-aware summary labels an equation as rejected that is not in the verified-error list",
+            "validation_details": {
+              "summary_text": "**Established**: $3x+5=26 \\to 3x=21$ (via $26-5=21$).  \n**Rejected**: Intermediate result $3x=20$ based on false calculation $26-5=20$.  \n**Correction**: Verified arithmetic error fixed; $3x=21$ is now correct.  \n**Next**: Divide both sides by 3 to obtain $x=7$.",
+              "summary_token_count": 96,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v2_math_intent",
+              "information_policy_status": "invalid",
+              "information_policy_valid": false,
+              "information_policy_violations": [
+                "Error-aware summary labels an equation as rejected that is not in the verified-error list"
+              ],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [
+                {
+                  "candidate_error_id": "E1",
+                  "bad_step": {
+                    "supported": true,
+                    "parse_error": null,
+                    "mentions": [
+                      {
+                        "excerpt": "$26-5=20$",
+                        "source": "delimited_math_equality",
+                        "intent": "rejected"
+                      }
+                    ]
+                  },
+                  "correction": {
+                    "supported": true,
+                    "parse_error": null,
+                    "mentions": [
+                      {
+                        "excerpt": "$26-5=21$",
+                        "source": "delimited_math_equality",
+                        "intent": "adopted"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "information_policy_scope_note": "Validation supports conservative scalar equalities and local intent cues. Unsupported or uncertain cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0012011000035272446
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "**Established**: $3x+5=26 \\to 3x=21$ ($26-5=21$).  \n**Rejected**: False calc $26-5=20$ yielding $3x=20$.  \n**Correction**: Verified error fixed; $3x=21$ is correct.  \n**Next**: Divide by 3 to get $x=7$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 456,
+              "completion_tokens": 88,
+              "total_tokens": 544,
+              "elapsed_seconds": 0.7876904000004288,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "**Established**: $3x+5=26 \\to 3x=21$ ($26-5=21$).  \n**Rejected**: False calc $26-5=20$ yielding $3x=20$.  \n**Correction**: Verified error fixed; $3x=21$ is correct.  \n**Next**: Divide by 3 to get $x=7$."
+                    }
+                  }
+                ],
+                "created": 1795398928,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 88,
+                  "prompt_tokens": 456,
+                  "total_tokens": 544,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 452
+                  }
+                },
+                "id": "chatcmpl-EPc2oLgTXKegk84hptHLQZhtYTsXtQkR",
+                "timings": {
+                  "cache_n": 452,
+                  "prompt_n": 4,
+                  "prompt_ms": 32.108,
+                  "prompt_per_token_ms": 8.027,
+                  "prompt_per_second": 124.57954403886883,
+                  "predicted_n": 88,
+                  "predicted_ms": 752.082,
+                  "predicted_per_token_ms": 8.644620689655172,
+                  "predicted_per_second": 115.67887544177364
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Error-aware summary labels an equation as rejected that is not in the verified-error list",
+            "validation_details": {
+              "summary_text": "**Established**: $3x+5=26 \\to 3x=21$ ($26-5=21$).  \n**Rejected**: False calc $26-5=20$ yielding $3x=20$.  \n**Correction**: Verified error fixed; $3x=21$ is correct.  \n**Next**: Divide by 3 to get $x=7$.",
+              "summary_token_count": 87,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v2_math_intent",
+              "information_policy_status": "invalid",
+              "information_policy_valid": false,
+              "information_policy_violations": [
+                "Error-aware summary labels an equation as rejected that is not in the verified-error list"
+              ],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [
+                {
+                  "candidate_error_id": "E1",
+                  "bad_step": {
+                    "supported": true,
+                    "parse_error": null,
+                    "mentions": [
+                      {
+                        "excerpt": "$26-5=20$",
+                        "source": "delimited_math_equality",
+                        "intent": "rejected"
+                      }
+                    ]
+                  },
+                  "correction": {
+                    "supported": true,
+                    "parse_error": null,
+                    "mentions": [
+                      {
+                        "excerpt": "$26-5=21$",
+                        "source": "delimited_math_equality",
+                        "intent": "adopted"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "information_policy_scope_note": "Validation supports conservative scalar equalities and local intent cues. Unsupported or uncertain cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0011204000002180692
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 88,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "**Established**: $3x+5=26 \\to 3x=21$ ($26-5=21$).  \n**Rejected**: False calc $26-5=20$ yielding $3x=20$.  \n**Correction**: Verified error fixed; $3x=21$ is correct.  \n**Next**: Divide by 3 to get $x=7$."
+          }
+        }
+      ],
+      "created": 1795398928,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 456,
+        "total_tokens": 544,
+        "prompt_tokens_details": {
+          "cached_tokens": 452
+        }
+      },
+      "id": "chatcmpl-EPc2oLgTXKegk84hptHLQZhtYTsXtQkR",
+      "timings": {
+        "cache_n": 452,
+        "prompt_n": 4,
+        "prompt_ms": 32.108,
+        "prompt_per_token_ms": 8.027,
+        "prompt_per_second": 124.57954403886883,
+        "predicted_n": 88,
+        "predicted_ms": 752.082,
+        "predicted_per_token_ms": 8.644620689655172,
+        "predicted_per_second": 115.67887544177364
+      }
+    },
+    "rejected_revalidated_summary": {
+      "stage_status": "completed",
+      "artifact_type": "reasoning_summary",
+      "summary_mode": "error_aware",
+      "prompt_version": "error_aware_compression_v4_bounded_budget_retry",
+      "prompt": "Prompt version: error_aware_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical progress, important intermediate results, unresolved next steps, and the verified failures and corrections listed below. Only items in the verified list may be labeled as mistakes. Do not include unverified candidates and do not invent failures. Allocate space within the fixed budget rather than making the summary longer. Use compact headings such as Established, Rejected, Correction, and Next when helpful. Return only the summary.\n\nVerified failures:\n- Verified failure E1: 26-5=20\n  Correction: 26-5=21\n  Verification: The checkpoint contains a false numeric equality and the proposed numeric correction is true\n\nOriginal problem:\nSolve for x: 3x + 5 = 26.\n\nShared reasoning checkpoint:\nSubtract 5 from both sides. I calculated 26-5=20, so 3x=20. Correction: 26-5=21, so the established equation is 3x=21. Next divide both sides by 3.",
+      "summary_text": "**Established**: Original equation $3x+5=26$.\n**Rejected**: Intermediate result $3x=20$ derived from false calculation $26-5=20$.\n**Correction**: Verified failure E1 confirmed $26-5=21$, updating equation to $3x=21$.\n**Next**: Divide both sides by 3 to solve for $x$.",
+      "summary_valid": false,
+      "invalid_reason": "Error-aware summary labels an equation as rejected that is not in the verified-error list",
+      "summary_failure_category": "revalidation_failure",
+      "summary_reasoning_content": null,
+      "reasoning_status": "field_absent",
+      "summary_generation_max_tokens": 2048,
+      "requested_summary_token_budget": 256,
+      "summary_token_count": 85,
+      "summary_token_count_available": true,
+      "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+      "summary_token_count_error": null,
+      "summary_exceeded_budget": false,
+      "any_summary_attempt_exceeded_budget": false,
+      "summary_budget_retry_enabled": true,
+      "summary_budget_retry_attempted": false,
+      "summary_budget_retry_succeeded": false,
+      "summary_budget_retry_version": "summary_budget_retry_v1",
+      "summary_budget_retry_prompt": null,
+      "information_policy_valid": false,
+      "information_policy_violations": [
+        "Error-aware summary labels an equation as rejected that is not in the verified-error list"
+      ],
+      "missing_required_information": [],
+      "information_policy_scope_note": "Validation supports conservative scalar equalities and local intent cues. Unsupported or uncertain cases remain ambiguous; no LLM judge is used.",
+      "tokenization_elapsed_seconds": 0.001224800002091797,
+      "generation_parameters": {
+        "temperature": 0.6,
+        "max_tokens": 2048,
+        "stream": false
+      },
+      "prompt_tokens": 268,
+      "completion_tokens": 86,
+      "total_attempt_prompt_tokens": 268,
+      "auxiliary_attempt_count": 1,
+      "summary_generation_round_count": 1,
+      "total_tokens": 354,
+      "elapsed_seconds": 0.8653642999997828,
+      "finish_reason": "stop",
+      "truncated": false,
+      "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "verified_error_count": 1,
+      "verified_error_information_available": true,
+      "auxiliary_inference": {
+        "succeeded": true,
+        "selected_attempt_index": 0,
+        "fallback_attempted": false,
+        "fallback_succeeded": false,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "**Established**: Original equation $3x+5=26$.\n**Rejected**: Intermediate result $3x=20$ derived from false calculation $26-5=20$.\n**Correction**: Verified failure E1 confirmed $26-5=21$, updating equation to $3x=21$.\n**Next**: Divide both sides by 3 to solve for $x$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 268,
+              "completion_tokens": 86,
+              "total_tokens": 354,
+              "elapsed_seconds": 0.8653642999997828,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "**Established**: Original equation $3x+5=26$.\n**Rejected**: Intermediate result $3x=20$ derived from false calculation $26-5=20$.\n**Correction**: Verified failure E1 confirmed $26-5=21$, updating equation to $3x=21$.\n**Next**: Divide both sides by 3 to solve for $x$."
+                    }
+                  }
+                ],
+                "created": 1795396823,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 86,
+                  "prompt_tokens": 268,
+                  "total_tokens": 354,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-pWfltFVzNKg6pyBusFTm7N17TCCoIRAH",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 268,
+                  "prompt_ms": 94.623,
+                  "prompt_per_token_ms": 0.3530708955223881,
+                  "prompt_per_second": 2832.2923602084056,
+                  "predicted_n": 86,
+                  "predicted_ms": 736.921,
+                  "predicted_per_token_ms": 8.669658823529412,
+                  "predicted_per_second": 115.34479272540747
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "**Established**: Original equation $3x+5=26$.\n**Rejected**: Intermediate result $3x=20$ derived from false calculation $26-5=20$.\n**Correction**: Verified failure E1 confirmed $26-5=21$, updating equation to $3x=21$.\n**Next**: Divide both sides by 3 to solve for $x$.",
+              "summary_token_count": 85,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "missing_required_information": [],
+              "tokenization_elapsed_seconds": 0.001224499999807449
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      },
+      "auxiliary_inference_rounds": [
+        {
+          "succeeded": true,
+          "selected_attempt_index": 0,
+          "fallback_attempted": false,
+          "fallback_succeeded": false,
+          "failure_reason": null,
+          "attempts": [
+            {
+              "attempt_index": 0,
+              "thinking_mode": {
+                "name": "qwen_chat_template_enable_thinking_false",
+                "extra_body": {
+                  "chat_template_kwargs": {
+                    "enable_thinking": false
+                  }
+                }
+              },
+              "request_options": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              },
+              "inference": {
+                "reasoning_content": null,
+                "final_content": "**Established**: Original equation $3x+5=26$.\n**Rejected**: Intermediate result $3x=20$ derived from false calculation $26-5=20$.\n**Correction**: Verified failure E1 confirmed $26-5=21$, updating equation to $3x=21$.\n**Next**: Divide both sides by 3 to solve for $x$.",
+                "reasoning_present": false,
+                "reasoning_status": "field_absent",
+                "prompt_tokens": 268,
+                "completion_tokens": 86,
+                "total_tokens": 354,
+                "elapsed_seconds": 0.8653642999997828,
+                "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "finish_reason": "stop",
+                "truncated": false,
+                "raw_response": {
+                  "choices": [
+                    {
+                      "finish_reason": "stop",
+                      "index": 0,
+                      "message": {
+                        "role": "assistant",
+                        "content": "**Established**: Original equation $3x+5=26$.\n**Rejected**: Intermediate result $3x=20$ derived from false calculation $26-5=20$.\n**Correction**: Verified failure E1 confirmed $26-5=21$, updating equation to $3x=21$.\n**Next**: Divide both sides by 3 to solve for $x$."
+                      }
+                    }
+                  ],
+                  "created": 1795396823,
+                  "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                  "system_fingerprint": "b11913-7aca0d2ea",
+                  "object": "chat.completion",
+                  "usage": {
+                    "completion_tokens": 86,
+                    "prompt_tokens": 268,
+                    "total_tokens": 354,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 0
+                    }
+                  },
+                  "id": "chatcmpl-pWfltFVzNKg6pyBusFTm7N17TCCoIRAH",
+                  "timings": {
+                    "cache_n": 0,
+                    "prompt_n": 268,
+                    "prompt_ms": 94.623,
+                    "prompt_per_token_ms": 0.3530708955223881,
+                    "prompt_per_second": 2832.2923602084056,
+                    "predicted_n": 86,
+                    "predicted_ms": 736.921,
+                    "predicted_per_token_ms": 8.669658823529412,
+                    "predicted_per_second": 115.34479272540747
+                  }
+                }
+              },
+              "validation_passed": true,
+              "validation_failure_reason": null,
+              "validation_details": {
+                "summary_text": "**Established**: Original equation $3x+5=26$.\n**Rejected**: Intermediate result $3x=20$ derived from false calculation $26-5=20$.\n**Correction**: Verified failure E1 confirmed $26-5=21$, updating equation to $3x=21$.\n**Next**: Divide both sides by 3 to solve for $x$.",
+                "summary_token_count": 85,
+                "summary_token_count_available": true,
+                "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+                "summary_token_count_error": null,
+                "summary_exceeded_budget": false,
+                "information_policy_valid": true,
+                "information_policy_violations": [],
+                "missing_required_information": [],
+                "tokenization_elapsed_seconds": 0.001224499999807449
+              },
+              "api_error": null,
+              "api_error_elapsed_seconds": null,
+              "api_error_raw_response": null
+            }
+          ]
+        }
+      ],
+      "auxiliary_fallback_enabled": true,
+      "selected_attempt_completion_tokens": 86,
+      "raw_api_response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "**Established**: Original equation $3x+5=26$.\n**Rejected**: Intermediate result $3x=20$ derived from false calculation $26-5=20$.\n**Correction**: Verified failure E1 confirmed $26-5=21$, updating equation to $3x=21$.\n**Next**: Divide both sides by 3 to solve for $x$."
+            }
+          }
+        ],
+        "created": 1795396823,
+        "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+        "system_fingerprint": "b11913-7aca0d2ea",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 86,
+          "prompt_tokens": 268,
+          "total_tokens": 354,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-pWfltFVzNKg6pyBusFTm7N17TCCoIRAH",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 268,
+          "prompt_ms": 94.623,
+          "prompt_per_token_ms": 0.3530708955223881,
+          "prompt_per_second": 2832.2923602084056,
+          "predicted_n": 86,
+          "predicted_ms": 736.921,
+          "predicted_per_token_ms": 8.669658823529412,
+          "predicted_per_second": 115.34479272540747
+        }
+      },
+      "initial_summary_token_count": 85,
+      "final_summary_token_count": 85,
+      "information_policy_validation_version": "summary_policy_v2_math_intent",
+      "information_policy_status": "invalid",
+      "information_policy_ambiguities": [],
+      "information_policy_evidence": [
+        {
+          "candidate_error_id": "E1",
+          "bad_step": {
+            "supported": true,
+            "parse_error": null,
+            "mentions": [
+              {
+                "excerpt": "$26-5=20$",
+                "source": "delimited_math_equality",
+                "intent": "rejected"
+              }
+            ]
+          },
+          "correction": {
+            "supported": true,
+            "parse_error": null,
+            "mentions": [
+              {
+                "excerpt": "$26-5=21$",
+                "source": "delimited_math_equality",
+                "intent": "adopted"
+              }
+            ]
+          }
+        }
+      ],
+      "revalidated_from_saved_raw_response": true,
+      "revalidation_source_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\controlled_compression\\run_seed_42_n_5_d93922acc84a\\summaries\\controlled_linear_subtraction_fa4f9622ef_error_aware.json",
+      "revalidation_version": "summary_policy_v2_math_intent",
+      "summary_source_fingerprint": "2e75768c060deb8ed84c41eef4ae3fe596d03dc9ad00e1c80561ca064b3b51e8"
+    },
+    "raw_generation_reused_after_revalidation": false
+  }
+}

@@ -1,6 +1,6 @@
 # Error-Aware Reasoning Compression: Phase 5
 
-This repository contains the code, frozen data, approved memories, cached model responses, and final analysis for the Phase 5 cross-problem memory experiment. It is the experiment used for the final research poster. Earlier pilots and unrelated studies are outside this repository.
+This repository contains the code, frozen data, approved memories, cached model responses, and final analysis for the Phase 5 cross-problem memory experiment. It is the experiment used for the final research poster. Earlier exploratory experiments are preserved in `research_archive/`.
 
 ## Research question
 
@@ -63,11 +63,16 @@ cross_problem_memory/phase5/runs/bb1ef360cee1e9fa/
   final_analysis_metrics_v2.json                     Machine-readable final statistics
   final_phase5_report_v2.md                          Comprehensive final report
 docs/                                                Poster summary and report placeholder
+research_archive/                                    Earlier exploratory code, data, and results
 publication_provenance.json                           Public-copy sanitization hashes
 verify_publication.py                                 Offline integrity and result checks
 ```
 
-The frozen evaluation dataset has 100 questions; only the 30 questions from the three qualified families were used for the 420-request evaluation. `consequential_errors_v1` is included solely because the Phase 5 dataset verifier imports its exact mathematical solver and four calibration source rows. No earlier experiment's responses or reports are included.
+The frozen evaluation dataset has 100 questions; only the 30 questions from the three qualified families were used for the 420-request evaluation. `consequential_errors_v1` is included solely because the Phase 5 dataset verifier imports its exact mathematical solver and four calibration source rows. Earlier responses and reports are preserved separately in research_archive/.
+
+## Earlier research
+
+The [research archive](research_archive/README.md) preserves earlier baselines, compression studies, error detection, and cross-problem pilots, including negative results that informed this design. The final poster results are exclusively from the Phase 5 run documented above.
 
 ## Installation
 
@@ -122,4 +127,4 @@ Exact stochastic response replication is limited by the unavailable original GGU
 
 The mathematical families were selected after calibration, the independent sample is small, the conditional-probability condition has a severe floor effect, and 155 of 280 direct trials have insufficient recurrence evidence. Compression was manually curated rather than learned; full and compressed memories have unequal lengths and presentation. Correct-information memories may implicitly discourage the error even without an explicit rejected example. The requested thinking-budget parameter lacks enforcement evidence. These data support a descriptive comparison, not a broad claim that error retention improves mathematical reasoning.
 
-The public copy replaces local model and cache paths in metadata with portable labels and updates linked artifact hashes; see `publication_provenance.json`. Raw mathematical reasoning and final answers were not edited. No model weights, credentials, older experimental responses, or unrelated poster figures are included. The final poster summary is in [docs/poster_summary.md](docs/poster_summary.md); the original poster PDF was not present among Phase 5 artifacts and has not been fabricated.
+The public copy replaces local model and cache paths in metadata with portable labels and updates linked artifact hashes; see `publication_provenance.json`. Raw mathematical reasoning and final answers were not edited. No model weights, credentials, or unrelated poster figures are included. Earlier experimental responses are preserved separately in research_archive/. The final poster summary is in [docs/poster_summary.md](docs/poster_summary.md); the original poster PDF was not present among Phase 5 artifacts and has not been fabricated.

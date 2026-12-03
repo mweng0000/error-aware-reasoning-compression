@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/intermediate_algebra/2196.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T03:09:53.718570+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "error_aware",
+    "summary_source_fingerprint": "3df5eabdca8b1a5f365e9ac0f2d893a61e644b956435f689bb6ef1904720b4e8",
+    "prompt_version": "error_aware_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: error_aware_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical progress, important intermediate results, unresolved next steps, and the verified failures and corrections listed below. Only items in the verified list may be labeled as mistakes. Do not include unverified candidates and do not invent failures. Allocate space within the fixed budget rather than making the summary longer. Use compact headings such as Established, Rejected, Correction, and Next when helpful. Return only the summary.\n\nVerified failures:\nNone. Do not invent or imply any reasoning failure.\n\nOriginal problem:\nFind the maximum value of\n\\[\\frac{x - y}{x^4 + y^4 + 6}\\]over all real numbers $x$ and $y.$\n\nShared reasoning checkpoint:\nThe user wants to find the maximum value of the function $f(x, y) = \\frac{x - y}{x^4 + y^4 + 6}$ for real numbers $x$ and $y$.\n\nLet $k$ be the maximum value. Then we want to maximize $k$ such that\n$k = \\frac{x - y}{x^4 + y^4 + 6}$.\nThis is equivalent to $k(x^4 + y^4 + 6) = x - y$, or\n$k x^4 + k y^4 - x + y + 6k = 0$.\n\nLet's try to bound the denominator or relate the numerator and denominator.\nWe can rewrite the expression as $\\frac{x - y}{x^4 + y^4 + 6}$.\nIf $x$ and $y$ are large, the denominator grows as 4th power while numerator is linear, so the ratio goes to 0.\nIf $x=y$, the value is 0.\nSo we are looking for positive values.\nLet's assume $x > y$.\nLet $x = y + h$. Then $x - y = h$.\nThe denominator becomes $(y+h)^4 + y^4 + 6$.\nSo we want to maximize $\\frac{h}{(y+h)^4 + y^4 + 6}$.\nLet's analyze the denominator $(y+h)^4 + y^4$.\n$(y+h)^4 + y^4 = y^4 + 4y^3h + 6y^2h^2 + 4yh^3 + h^4 + y^4 = 2y^4 + 4y^3h + 6y^2h^2 + 4yh^3 + h^4$.\nThis looks complicated to optimize with respect to both $y$ and $h$.\n\nLet's try a different approach.\nWe want to maximize $f(x, y)$.\nLet's fix $x$ and vary $y$ to find the optimal $y$.\nOr maybe use inequalities.\nWe know $x^4 + y^4 \\ge \\frac{1}{2}(x^2+y^2)^2$ is not quite right.\nActually $x^4 + y^4 \\ge \\frac{1}{8}(x^2+y^2)^2$? No.\nBy AM-GM, $x^4 + y^4 + 6 \\ge 2 x^2 y^2 + 6$? No.\n$x^4 + y^4 \\ge 2 x^2 y^2$.\nSo $x^4 + y^4 + 6 \\ge 2 x^2 y^2 + 6$.\nAlso $x^4 + y^4 \\ge \\frac{1}{2}(x^2+y^2)^2$.\nWait, let's look at the term $x^4 + y^4$.\nWe want to make the denominator small relative to $x-y$.\nLet's try to substitute variables.\nLet $x = r \\cos \\theta$, $y = r \\sin \\theta$? No, $x-y$ is not homogeneous.\nLet's try to relate $x-y$ to $x^4+y^4$.\nMaybe we can assume $x$ and $y$ have the same sign? Or just one is positive?\nIf $x < 0$ and $y > 0$, then $x-y < 0$, so the ratio is negative. We want maximum, so likely positive.\nSo $x > y$.\nIf $x, y > 0$, then $x^4 + y^4$ is large.\nLet's check if the maximum occurs when $x, y \\ge 0$.\nIf $x$ is large positive and $y$ is negative, $x-y$ is large positive, denominator is large.\nLet $x = t, y = -t$. Then $\\frac{2t}{2t^4 + 6} = \\frac{t}{t^4 + 3}$.\nFor $t > 0$, let $g(t) = \\frac{t}{t^4 + 3}$.\n$g'(t) = \\frac{1(t^4+3) - t(4t^3)}{(t^4+3)^2} = \\frac{3 - 3t^4}{(t^4+3)^2}$.\n$g'(t) = 0 \\implies t^4 = 3 \\implies t = 3^{1/4}$.\nMax value is $\\frac{3^{1/4}}{3^{1} + 3} = \\frac{3^{1/4}}{6}$.\n$3^{1/4} \\approx 1.316$.\nMax value $\\approx \\frac{1.316}{6} \\approx 0.219$.\n\nIs it possible to get a higher value?\nLet's check the case $y=0$.\n$f(x, 0) = \\frac{x}{x^4 + 6}$.\nMax of $\\frac{x}{x^4+6}$.\nDerivative: $\\frac{1(x^4+6) - x(4x^3)}{(x^4+6)^2} = \\frac{6 - 3x^4}{(x^4+6)^2}$.\n$x^4 = 2 \\implies x = 2^{1/4}$.\nMax value $\\frac{2^{1/4}}{2+6} = \\frac{2^{1/4}}{8}$.\n$2^{1/4} \\approx 1.189$.\nMax value $\\approx \\frac{1.189}{8} \\approx 0.148$.\nThis is smaller than $\\frac{3^{1/4}}{6}$.\n\nSo $y=0$ is not the optimal case. The optimal $y$ might be negative to reduce the denominator $x^4+y^4$ while keeping $x-y$ large.\nWait, if $y$ is negative, $y^4$ is positive.\nLet $y = -z$ where $z > 0$.\nThen we maximize $\\frac{x+z}{x^4+z^4+6}$.\nLet $x = z$. Then $\\frac{2z}{2z^4+6} = \\frac{z}{z^4+3}$. This is the case $x=y$ but $y$ negative? No $x=y$ means $x-y=0$.\nWait, in the case $x=t, y=-t$, we have $x-y = 2t$. Denominator $t^4 + (-t)^4 + 6 = 2t^4 + 6$.\nSo we maximize $\\frac{2t}{2t^4+6} = \\frac{t}{t^4+3}$.\nThis gave $\\frac{3^{1/4}}{6}$.\n\nLet's try to optimize $\\frac{x+z}{x^4+z^4+6}$.\nLet $x = z$. Then $\\frac{2z}{2z^4+6}$.\nLet's try $x = 2z$. Then $\\frac{3z}{16z^4+z^4+6} = \\frac{3z}{17z^4+6}$.\nLet's try to set $x$ and $y$ such that $x^4+y^4$ is small.\nMaybe $x$ and $y$ are close to each other?\nIf $x \\approx y$, numerator is small.\nIf $x \\gg y$, denominator is dominated by $x^4$.\nLet's check the constraint $x^4+y^4+6$.\nWe want to maximize $\\frac{x-y}{x^4+y^4+6}$.\nLet's try to use inequalities.\nWe want to find $k$ such that $x^4+y^4+6 \\ge \\frac{x-y}{k}$.\nOr $k(x^4+y^4) - x + y + 6k \\ge 0$.\nLet's consider the function $h(x, y) = k(x^4+y^4) - x + y + 6k$.\nIf we can find a $k$ such that $h(x, y) \\ge 0$ for all $x, y$, then the maximum value is $k$.\nWait, the condition is $k = \\frac{x-y}{x^4+y^4+6}$.\nSo $k(x^4+y^4+6) = x-y$.\nSo $x-y - k(x^4+y^4+6) = 0$.\nWe want to find the minimum of $x-y - k(x^4+y^4+6)$ which is 0?\nNo, we want to find the maximum $k$ such that there exist $x, y$ satisfying this.\nActually, the maximum value is the supremum of $k$.\nSo we want to find the largest $k$ such that the equation $x - y = k(x^4+y^4+6)$ has a solution.\nLet's rewrite this as $k x^4 - x + k y^4 + y",
+    "summary_text": "Max of $\\frac{x-y}{x^4+y^4+6}$ occurs near $y \\approx -x$. Substituting $y=-x$ yields $f(x,-x) = \\frac{x}{x^4+3}$. Maximized at $x=3^{1/4}$ giving $\\frac{3^{1/4}}{6}$. Case $y=0$ yields $\\frac{2^{1/4}}{8} \\approx 0.149$, smaller. Verified $y=-x$ is a valid candidate. Next: Prove global bound $\\frac{x-y}{x^4+y^4+6} \\le \\frac{3^{1/4}}{6}$ using inequalities.",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 155,
+    "initial_summary_token_count": 2048,
+    "final_summary_token_count": 155,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": true,
+    "summary_budget_retry_succeeded": true,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 1,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": "Prompt version: summary_regeneration_v2_budget_and_policy\nRegenerate the draft below at no more than 256 model tokens. Correct every listed validation issue while following the original information policy. Do not add new error history. Return only the regenerated summary.\n\nValidation issues:\n- The draft exceeds the 256-token limit.\n\nOriginal summary instructions and source:\nPrompt version: error_aware_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical progress, important intermediate results, unresolved next steps, and the verified failures and corrections listed below. Only items in the verified list may be labeled as mistakes. Do not include unverified candidates and do not invent failures. Allocate space within the fixed budget rather than making the summary longer. Use compact headings such as Established, Rejected, Correction, and Next when helpful. Return only the summary.\n\nVerified failures:\nNone. Do not invent or imply any reasoning failure.\n\nOriginal problem:\nFind the maximum value of\n\\[\\frac{x - y}{x^4 + y^4 + 6}\\]over all real numbers $x$ and $y.$\n\nShared reasoning checkpoint:\nThe user wants to find the maximum value of the function $f(x, y) = \\frac{x - y}{x^4 + y^4 + 6}$ for real numbers $x$ and $y$.\n\nLet $k$ be the maximum value. Then we want to maximize $k$ such that\n$k = \\frac{x - y}{x^4 + y^4 + 6}$.\nThis is equivalent to $k(x^4 + y^4 + 6) = x - y$, or\n$k x^4 + k y^4 - x + y + 6k = 0$.\n\nLet's try to bound the denominator or relate the numerator and denominator.\nWe can rewrite the expression as $\\frac{x - y}{x^4 + y^4 + 6}$.\nIf $x$ and $y$ are large, the denominator grows as 4th power while numerator is linear, so the ratio goes to 0.\nIf $x=y$, the value is 0.\nSo we are looking for positive values.\nLet's assume $x > y$.\nLet $x = y + h$. Then $x - y = h$.\nThe denominator becomes $(y+h)^4 + y^4 + 6$.\nSo we want to maximize $\\frac{h}{(y+h)^4 + y^4 + 6}$.\nLet's analyze the denominator $(y+h)^4 + y^4$.\n$(y+h)^4 + y^4 = y^4 + 4y^3h + 6y^2h^2 + 4yh^3 + h^4 + y^4 = 2y^4 + 4y^3h + 6y^2h^2 + 4yh^3 + h^4$.\nThis looks complicated to optimize with respect to both $y$ and $h$.\n\nLet's try a different approach.\nWe want to maximize $f(x, y)$.\nLet's fix $x$ and vary $y$ to find the optimal $y$.\nOr maybe use inequalities.\nWe know $x^4 + y^4 \\ge \\frac{1}{2}(x^2+y^2)^2$ is not quite right.\nActually $x^4 + y^4 \\ge \\frac{1}{8}(x^2+y^2)^2$? No.\nBy AM-GM, $x^4 + y^4 + 6 \\ge 2 x^2 y^2 + 6$? No.\n$x^4 + y^4 \\ge 2 x^2 y^2$.\nSo $x^4 + y^4 + 6 \\ge 2 x^2 y^2 + 6$.\nAlso $x^4 + y^4 \\ge \\frac{1}{2}(x^2+y^2)^2$.\nWait, let's look at the term $x^4 + y^4$.\nWe want to make the denominator small relative to $x-y$.\nLet's try to substitute variables.\nLet $x = r \\cos \\theta$, $y = r \\sin \\theta$? No, $x-y$ is not homogeneous.\nLet's try to relate $x-y$ to $x^4+y^4$.\nMaybe we can assume $x$ and $y$ have the same sign? Or just one is positive?\nIf $x < 0$ and $y > 0$, then $x-y < 0$, so the ratio is negative. We want maximum, so likely positive.\nSo $x > y$.\nIf $x, y > 0$, then $x^4 + y^4$ is large.\nLet's check if the maximum occurs when $x, y \\ge 0$.\nIf $x$ is large positive and $y$ is negative, $x-y$ is large positive, denominator is large.\nLet $x = t, y = -t$. Then $\\frac{2t}{2t^4 + 6} = \\frac{t}{t^4 + 3}$.\nFor $t > 0$, let $g(t) = \\frac{t}{t^4 + 3}$.\n$g'(t) = \\frac{1(t^4+3) - t(4t^3)}{(t^4+3)^2} = \\frac{3 - 3t^4}{(t^4+3)^2}$.\n$g'(t) = 0 \\implies t^4 = 3 \\implies t = 3^{1/4}$.\nMax value is $\\frac{3^{1/4}}{3^{1} + 3} = \\frac{3^{1/4}}{6}$.\n$3^{1/4} \\approx 1.316$.\nMax value $\\approx \\frac{1.316}{6} \\approx 0.219$.\n\nIs it possible to get a higher value?\nLet's check the case $y=0$.\n$f(x, 0) = \\frac{x}{x^4 + 6}$.\nMax of $\\frac{x}{x^4+6}$.\nDerivative: $\\frac{1(x^4+6) - x(4x^3)}{(x^4+6)^2} = \\frac{6 - 3x^4}{(x^4+6)^2}$.\n$x^4 = 2 \\implies x = 2^{1/4}$.\nMax value $\\frac{2^{1/4}}{2+6} = \\frac{2^{1/4}}{8}$.\n$2^{1/4} \\approx 1.189$.\nMax value $\\approx \\frac{1.189}{8} \\approx 0.148$.\nThis is smaller than $\\frac{3^{1/4}}{6}$.\n\nSo $y=0$ is not the optimal case. The optimal $y$ might be negative to reduce the denominator $x^4+y^4$ while keeping $x-y$ large.\nWait, if $y$ is negative, $y^4$ is positive.\nLet $y = -z$ where $z > 0$.\nThen we maximize $\\frac{x+z}{x^4+z^4+6}$.\nLet $x = z$. Then $\\frac{2z}{2z^4+6} = \\frac{z}{z^4+3}$. This is the case $x=y$ but $y$ negative? No $x=y$ means $x-y=0$.\nWait, in the case $x=t, y=-t$, we have $x-y = 2t$. Denominator $t^4 + (-t)^4 + 6 = 2t^4 + 6$.\nSo we maximize $\\frac{2t}{2t^4+6} = \\frac{t}{t^4+3}$.\nThis gave $\\frac{3^{1/4}}{6}$.\n\nLet's try to optimize $\\frac{x+z}{x^4+z^4+6}$.\nLet $x = z$. Then $\\frac{2z}{2z^4+6}$.\nLet's try $x = 2z$. Then $\\frac{3z}{16z^4+z^4+6} = \\frac{3z}{17z^4+6}$.\nLet's try to set $x$ and $y$ such that $x^4+y^4$ is small.\nMaybe $x$ and $y$ are close to each other?\nIf $x \\approx y$, numerator is small.\nIf $x \\gg y$, denominator is dominated by $x^4$.\nLet's check the constraint $x^4+y^4+6$.\nWe want to maximize $\\frac{x-y}{x^4+y^4+6}$.\nLet's try to use inequalities.\nWe want to find $k$ such that $x^4+y^4+6 \\ge \\frac{x-y}{k}$.\nOr $k(x^4+y^4) - x + y + 6k \\ge 0$.\nLet's consider the function $h(x, y) = k(x^4+y^4) - x + y + 6k$.\nIf we can find a $k$ such that $h(x, y) \\ge 0$ for all $x, y$, then the maximum value is $k$.\nWait, the condition is $k = \\frac{x-y}{x^4+y^4+6}$.\nSo $k(x^4+y^4+6) = x-y$.\nSo $x-y - k(x^4+y^4+6) = 0$.\nWe want to find the minimum of $x-y - k(x^4+y^4+6)$ which is 0?\nNo, we want to find the maximum $k$ such that there exist $x, y$ satisfying this.\nActually, the maximum value is the supremum of $k$.\nSo we want to find the largest $k$ such that the equation $x - y = k(x^4+y^4+6)$ has a solution.\nLet's rewrite this as $k x^4 - x + k y^4 + y\n\nRejected draft (preserved for audit):\nEstablished: Max of $\\frac{x-y}{x^4+y^4+6}$ occurs near $y \\approx -x$. Substituting $y=-x$ yields $f(x,-x) = \\frac{2x}{2x^4+6} = \\frac{x}{x^4+3}$. Maximized at $x=3^{1/4}$ giving value $\\frac{3^{1/4}}{6}$. Case $y=0$ yields $\\frac{2^{1/4}}{8} \\approx 0.149$, which is smaller.\n\nRejected: General optimization of $y$ for fixed $x$ was abandoned in favor of symmetric substitution $y=-x$ to minimize denominator while maximizing numerator.\n\nCorrection: Verified that $y=-x$ provides a valid candidate. The derivative of $g(t)=\\frac{t}{t^4+3}$ confirms $t=3^{1/4}$ is the global maximum for this path. No previous errors found.\n\nNext: Prove $\\frac{x-y}{x^4+y^4+6} \\le \\frac{3^{1/4}}{6}$ for all real $x,y$ using AM-GM or convexity on $x^4+y^4$.",
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.005182500000046275,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 2604,
+    "completion_tokens": 2477,
+    "total_attempt_prompt_tokens": 7094,
+    "auxiliary_attempt_count": 3,
+    "summary_generation_round_count": 2,
+    "total_tokens": 2760,
+    "elapsed_seconds": 20.514673400000902,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 0,
+      "fallback_attempted": false,
+      "fallback_succeeded": false,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "Max of $\\frac{x-y}{x^4+y^4+6}$ occurs near $y \\approx -x$. Substituting $y=-x$ yields $f(x,-x) = \\frac{x}{x^4+3}$. Maximized at $x=3^{1/4}$ giving $\\frac{3^{1/4}}{6}$. Case $y=0$ yields $\\frac{2^{1/4}}{8} \\approx 0.149$, smaller. Verified $y=-x$ is a valid candidate. Next: Prove global bound $\\frac{x-y}{x^4+y^4+6} \\le \\frac{3^{1/4}}{6}$ using inequalities.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2604,
+            "completion_tokens": 156,
+            "total_tokens": 2760,
+            "elapsed_seconds": 1.77357050000046,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "Max of $\\frac{x-y}{x^4+y^4+6}$ occurs near $y \\approx -x$. Substituting $y=-x$ yields $f(x,-x) = \\frac{x}{x^4+3}$. Maximized at $x=3^{1/4}$ giving $\\frac{3^{1/4}}{6}$. Case $y=0$ yields $\\frac{2^{1/4}}{8} \\approx 0.149$, smaller. Verified $y=-x$ is a valid candidate. Next: Prove global bound $\\frac{x-y}{x^4+y^4+6} \\le \\frac{3^{1/4}}{6}$ using inequalities."
+                  }
+                }
+              ],
+              "created": 1795489793,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 156,
+                "prompt_tokens": 2604,
+                "total_tokens": 2760,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-FguSYNs63DjvlooCkaDDPqYc3Mc18GIF",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 2604,
+                "prompt_ms": 496.31,
+                "prompt_per_token_ms": 0.1905952380952381,
+                "prompt_per_second": 5246.720799500312,
+                "predicted_n": 156,
+                "predicted_ms": 1212.42,
+                "predicted_per_token_ms": 7.822064516129033,
+                "predicted_per_second": 127.84348658055788
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "Max of $\\frac{x-y}{x^4+y^4+6}$ occurs near $y \\approx -x$. Substituting $y=-x$ yields $f(x,-x) = \\frac{x}{x^4+3}$. Maximized at $x=3^{1/4}$ giving $\\frac{3^{1/4}}{6}$. Case $y=0$ yields $\\frac{2^{1/4}}{8} \\approx 0.149$, smaller. Verified $y=-x$ is a valid candidate. Next: Prove global bound $\\frac{x-y}{x^4+y^4+6} \\le \\frac{3^{1/4}}{6}$ using inequalities.",
+            "summary_token_count": 155,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0011374999994586688
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Auxiliary response was truncated; Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "### Established\nThe objective is to maximize $k = \\frac{x-y}{x^4+y^4+6}$.\nCase $y=0$ yields a maximum of $\\frac{2^{1/4}}{8} \\approx 0.148$ at $x=2^{1/4}$.\nCase $y=-x$ yields a maximum of $\\frac{3^{1/4}}{6} \\approx 0.219$ at $x=3^{1/4}$.\nThe strategy is to maximize $f(x,z) = \\frac{x+z}{x^4+z^4+6}$ for $z>0$ (where $y=-z$).\n\n### Rejected\nOptimization of the single-variable slice $y=-x$ is insufficient as it restricts the ratio $x/(-y)$.\n\n### Correction\nGeneral form: maximize $g(x,z) = \\frac{x+z}{x^4+z^4+6}$.\nBy symmetry, assume $x=z$ gives $\\frac{2x}{2x^4+6} = \\frac{x}{x^4+3}$.\nDerivative zero at $x^4=3$, value $\\frac{3^{1/4}}{6}$.\nCheck boundary where $x \\neq z$. Let $x=2z$. Function becomes $\\frac{3z}{17z^4+6}$.\nMax occurs at $z^4 = \\frac{3}{17} \\cdot \\frac{1}{4} = \\frac{3}{68}$?\nDerivative of $\\frac{A z}{B z^4+C}$ is zero when $B z^4 = A/C$.\nFor $x=z$: $A=2, B=2, C=6 \\implies 2z^4 = 2/6 \\implies z^4=1/3$? No.\nLet $h(t) = \\frac{t}{at^4+b}$. $h' \\propto b - 4at^4$. Max at $t^4 = b/4a$.\nCase $x=z$: $a=2, b=6 \\implies t^4 = 6/8 = 3/4$. Value $\\frac{(3/4)^{1/4}}{2(3/4)+6} = \\frac{(3/4)^{1/4}}{7.5}$.\nWait, previous calc for $x=z$ was wrong.\nLet's re-eval $x=z$: $f = \\frac{2x}{2x^4+6} = \\frac{x}{x^4+3}$.\nMax at $x^4 = 3/4$. Value $\\frac{(3/4)^{1/4}}{3+3/4} = \\frac{(3/4)^{1/4}}{15/4} = \\frac{4}{15}(3/4)^{1/4}$.\n$(3/4)^{1/4} \\approx 0.93$. $4/15 \\approx 0.266$. Product $\\approx 0.247$.\nThis is higher than $\\frac{3^{1/4}}{6} \\approx 0.219$.\nSo $x=z$ is better than $y=-x$.\nCase $y=0$ ($z=0$): Max was $\\frac{2^{1/4}}{8} \\approx 0.148$.\nSo optimal $y$ is negative, and $x \\approx y$ (where $y$ is negative).\nLet $y = -x$. Then $x-y=2x$, denom $2x^4+6$. Max at $x^4=3/4$.\nValue $\\frac{4}{15}(3/4)^{1/4}$.\n\n### Next\nVerify if $x \\neq z$ yields higher.\nMaximize $\\frac{x+z}{x^4+z^4+6}$.\nFix $S = x+z$. Denom $x^4+z^4 = (x+z)^4 - 4xz(x+z)^2 + 2x^2z^2$?\n$x^4+z^4 = (x^2+z^2)^2 - 2x^2z^2 = ((x+z)^2-2xz)^2 - 2x^2z^2$.\nLet $u = x+z$, $v = xz$. Denom $D = (u^2-2v)^2 - 2v^2 + 6 = u^4 - 4u^2v + 4v^2 - 2v^2 + 6 = u^4 - 4u^2v + 2v^2 + 6$.\nMaximize $u/D$. For fixed $u$, minimize $D$.\n$D(v) = 2v^2 - 4u^2v + (u^4+6)$. Parabola in $v$. Min at $v = u^2/2$.\nBut $v = xz \\le (u/2)^2 = u^2/4$.\nVertex $u^2/2$ is outside feasible range ($v \\le u^2/4$).\nSince parabola opens up and vertex is to the right of feasible region, $D(v)$ is decreasing on $[0, u^2/4]$.\nMin $D$ occurs at max $v = u^2/4$ (i.e., $x=z$).\nThus, for any fixed sum $x+z$, the denominator is minimized when $x=z$, maximizing the fraction.\nTherefore, the global maximum occurs at $x=z$.\nFinal candidate: $x=z$, max at $x^4=3/4$, value $\\frac{4}{15}(3/4)^{1/4}$.\nExact form: $\\frac{4}{15} \\sqrt[4]{\\frac{3}{4}} = \\frac{4}{15} \\frac{\\sqrt{3}}{\\sqrt{2}} = \\frac{4\\sqrt{6}}{30} = \\frac{2\\sqrt{6}}{15}$.\nWait, $\\sqrt[4]{3/4} = \\frac{\\sqrt{3}}{\\sqrt{2}}$.\n$\\frac{4}{15} \\cdot \\frac{\\sqrt{3}}{\\sqrt{2}} = \\frac{4\\sqrt{6}}{30} = \\frac{2\\sqrt{6}}{15}$.\nValue $\\approx \\frac{2 \\cdot 2.45}{15} \\approx 0.326$.\nCheck derivative logic again.\n$f(x) = \\frac{2x}{2x^4+6}$. $f' = \\frac{2(2x^4+6) - 2x(8x^3)}{(2x^4+6)^2} = \\frac{12-12x^4}{(...)^2}$.\nZero at $x^4=1$.\nAh, calculation error in previous step.\n$f(x) = \\frac{x}{x^4+3}$. $f' = \\frac{1(x^4+3) - x(4x^3)}{(x^4+3)^2} = \\frac{3-3x^4}{(...)^2}$.\nZero at $x^4=1$.\nMax value at $x=1$.\n$f(1) = \\frac{1}{1+3} = 1/4 = 0.25$.\nPrevious check: $x^4=3/4$ was wrong.\nSo max for $x=z$ is $0.25$.\nRe-eval $y=-x$ case: $x=t, y=-t \\implies \\frac{2t}{2t^4+6} = \\frac{t}{t^4+3}$. Same function. Max at $t=1$, value $0.25$.\nIs there any other case?\nWe found $D(v)$ decreases with $v$ for fixed $u$. Max $v$ is $u^2/4$.\nSo $x=z$ is indeed optimal.\nMaximum value is $1/4$.\n\n### Correction\nCorrected derivative analysis for $f(x) = \\frac{x}{x^4+3}$.\nCritical point $x^4=1 \\implies x=1$.\nMax value is $1/4$.\nPrevious estimates of $0.219$ and $0.247$ were incorrect due to arithmetic errors in solving $x^4=b/4a$.\nFor $x=z$, $a=2, b=6$ in $\\frac{2x}{2x^4+6}$? No.\n$f(x) = \\frac{2x}{2x^4+6} = \\frac{x}{x^4+3}$. Here $a=1$ (coeff of $x^4$), $b=3$.\nMin denom term $3-4x^4=0 \\implies x^4=3/4$?\n$f' = \\frac{1(x^4+3) - x",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2245,
+              "completion_tokens": 2048,
+              "total_tokens": 4293,
+              "elapsed_seconds": 16.581320000000233,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "length",
+              "truncated": true,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "length",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "### Established\nThe objective is to maximize $k = \\frac{x-y}{x^4+y^4+6}$.\nCase $y=0$ yields a maximum of $\\frac{2^{1/4}}{8} \\approx 0.148$ at $x=2^{1/4}$.\nCase $y=-x$ yields a maximum of $\\frac{3^{1/4}}{6} \\approx 0.219$ at $x=3^{1/4}$.\nThe strategy is to maximize $f(x,z) = \\frac{x+z}{x^4+z^4+6}$ for $z>0$ (where $y=-z$).\n\n### Rejected\nOptimization of the single-variable slice $y=-x$ is insufficient as it restricts the ratio $x/(-y)$.\n\n### Correction\nGeneral form: maximize $g(x,z) = \\frac{x+z}{x^4+z^4+6}$.\nBy symmetry, assume $x=z$ gives $\\frac{2x}{2x^4+6} = \\frac{x}{x^4+3}$.\nDerivative zero at $x^4=3$, value $\\frac{3^{1/4}}{6}$.\nCheck boundary where $x \\neq z$. Let $x=2z$. Function becomes $\\frac{3z}{17z^4+6}$.\nMax occurs at $z^4 = \\frac{3}{17} \\cdot \\frac{1}{4} = \\frac{3}{68}$?\nDerivative of $\\frac{A z}{B z^4+C}$ is zero when $B z^4 = A/C$.\nFor $x=z$: $A=2, B=2, C=6 \\implies 2z^4 = 2/6 \\implies z^4=1/3$? No.\nLet $h(t) = \\frac{t}{at^4+b}$. $h' \\propto b - 4at^4$. Max at $t^4 = b/4a$.\nCase $x=z$: $a=2, b=6 \\implies t^4 = 6/8 = 3/4$. Value $\\frac{(3/4)^{1/4}}{2(3/4)+6} = \\frac{(3/4)^{1/4}}{7.5}$.\nWait, previous calc for $x=z$ was wrong.\nLet's re-eval $x=z$: $f = \\frac{2x}{2x^4+6} = \\frac{x}{x^4+3}$.\nMax at $x^4 = 3/4$. Value $\\frac{(3/4)^{1/4}}{3+3/4} = \\frac{(3/4)^{1/4}}{15/4} = \\frac{4}{15}(3/4)^{1/4}$.\n$(3/4)^{1/4} \\approx 0.93$. $4/15 \\approx 0.266$. Product $\\approx 0.247$.\nThis is higher than $\\frac{3^{1/4}}{6} \\approx 0.219$.\nSo $x=z$ is better than $y=-x$.\nCase $y=0$ ($z=0$): Max was $\\frac{2^{1/4}}{8} \\approx 0.148$.\nSo optimal $y$ is negative, and $x \\approx y$ (where $y$ is negative).\nLet $y = -x$. Then $x-y=2x$, denom $2x^4+6$. Max at $x^4=3/4$.\nValue $\\frac{4}{15}(3/4)^{1/4}$.\n\n### Next\nVerify if $x \\neq z$ yields higher.\nMaximize $\\frac{x+z}{x^4+z^4+6}$.\nFix $S = x+z$. Denom $x^4+z^4 = (x+z)^4 - 4xz(x+z)^2 + 2x^2z^2$?\n$x^4+z^4 = (x^2+z^2)^2 - 2x^2z^2 = ((x+z)^2-2xz)^2 - 2x^2z^2$.\nLet $u = x+z$, $v = xz$. Denom $D = (u^2-2v)^2 - 2v^2 + 6 = u^4 - 4u^2v + 4v^2 - 2v^2 + 6 = u^4 - 4u^2v + 2v^2 + 6$.\nMaximize $u/D$. For fixed $u$, minimize $D$.\n$D(v) = 2v^2 - 4u^2v + (u^4+6)$. Parabola in $v$. Min at $v = u^2/2$.\nBut $v = xz \\le (u/2)^2 = u^2/4$.\nVertex $u^2/2$ is outside feasible range ($v \\le u^2/4$).\nSince parabola opens up and vertex is to the right of feasible region, $D(v)$ is decreasing on $[0, u^2/4]$.\nMin $D$ occurs at max $v = u^2/4$ (i.e., $x=z$).\nThus, for any fixed sum $x+z$, the denominator is minimized when $x=z$, maximizing the fraction.\nTherefore, the global maximum occurs at $x=z$.\nFinal candidate: $x=z$, max at $x^4=3/4$, value $\\frac{4}{15}(3/4)^{1/4}$.\nExact form: $\\frac{4}{15} \\sqrt[4]{\\frac{3}{4}} = \\frac{4}{15} \\frac{\\sqrt{3}}{\\sqrt{2}} = \\frac{4\\sqrt{6}}{30} = \\frac{2\\sqrt{6}}{15}$.\nWait, $\\sqrt[4]{3/4} = \\frac{\\sqrt{3}}{\\sqrt{2}}$.\n$\\frac{4}{15} \\cdot \\frac{\\sqrt{3}}{\\sqrt{2}} = \\frac{4\\sqrt{6}}{30} = \\frac{2\\sqrt{6}}{15}$.\nValue $\\approx \\frac{2 \\cdot 2.45}{15} \\approx 0.326$.\nCheck derivative logic again.\n$f(x) = \\frac{2x}{2x^4+6}$. $f' = \\frac{2(2x^4+6) - 2x(8x^3)}{(2x^4+6)^2} = \\frac{12-12x^4}{(...)^2}$.\nZero at $x^4=1$.\nAh, calculation error in previous step.\n$f(x) = \\frac{x}{x^4+3}$. $f' = \\frac{1(x^4+3) - x(4x^3)}{(x^4+3)^2} = \\frac{3-3x^4}{(...)^2}$.\nZero at $x^4=1$.\nMax value at $x=1$.\n$f(1) = \\frac{1}{1+3} = 1/4 = 0.25$.\nPrevious check: $x^4=3/4$ was wrong.\nSo max for $x=z$ is $0.25$.\nRe-eval $y=-x$ case: $x=t, y=-t \\implies \\frac{2t}{2t^4+6} = \\frac{t}{t^4+3}$. Same function. Max at $t=1$, value $0.25$.\nIs there any other case?\nWe found $D(v)$ decreases with $v$ for fixed $u$. Max $v$ is $u^2/4$.\nSo $x=z$ is indeed optimal.\nMaximum value is $1/4$.\n\n### Correction\nCorrected derivative analysis for $f(x) = \\frac{x}{x^4+3}$.\nCritical point $x^4=1 \\implies x=1$.\nMax value is $1/4$.\nPrevious estimates of $0.219$ and $0.247$ were incorrect due to arithmetic errors in solving $x^4=b/4a$.\nFor $x=z$, $a=2, b=6$ in $\\frac{2x}{2x^4+6}$? No.\n$f(x) = \\frac{2x}{2x^4+6} = \\frac{x}{x^4+3}$. Here $a=1$ (coeff of $x^4$), $b=3$.\nMin denom term $3-4x^4=0 \\implies x^4=3/4$?\n$f' = \\frac{1(x^4+3) - x"
+                    }
+                  }
+                ],
+                "created": 1795489789,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 2048,
+                  "prompt_tokens": 2245,
+                  "total_tokens": 4293,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-meYJEMrxXMmBmRnDMg0GVERhDyQwVp1X",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2245,
+                  "prompt_ms": 431.968,
+                  "prompt_per_token_ms": 0.19241336302895323,
+                  "prompt_per_second": 5197.144232906141,
+                  "predicted_n": 2048,
+                  "predicted_ms": 16086.331,
+                  "predicted_per_token_ms": 7.858490962383977,
+                  "predicted_per_second": 127.25089394219229
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Auxiliary response was truncated; Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "### Established\nThe objective is to maximize $k = \\frac{x-y}{x^4+y^4+6}$.\nCase $y=0$ yields a maximum of $\\frac{2^{1/4}}{8} \\approx 0.148$ at $x=2^{1/4}$.\nCase $y=-x$ yields a maximum of $\\frac{3^{1/4}}{6} \\approx 0.219$ at $x=3^{1/4}$.\nThe strategy is to maximize $f(x,z) = \\frac{x+z}{x^4+z^4+6}$ for $z>0$ (where $y=-z$).\n\n### Rejected\nOptimization of the single-variable slice $y=-x$ is insufficient as it restricts the ratio $x/(-y)$.\n\n### Correction\nGeneral form: maximize $g(x,z) = \\frac{x+z}{x^4+z^4+6}$.\nBy symmetry, assume $x=z$ gives $\\frac{2x}{2x^4+6} = \\frac{x}{x^4+3}$.\nDerivative zero at $x^4=3$, value $\\frac{3^{1/4}}{6}$.\nCheck boundary where $x \\neq z$. Let $x=2z$. Function becomes $\\frac{3z}{17z^4+6}$.\nMax occurs at $z^4 = \\frac{3}{17} \\cdot \\frac{1}{4} = \\frac{3}{68}$?\nDerivative of $\\frac{A z}{B z^4+C}$ is zero when $B z^4 = A/C$.\nFor $x=z$: $A=2, B=2, C=6 \\implies 2z^4 = 2/6 \\implies z^4=1/3$? No.\nLet $h(t) = \\frac{t}{at^4+b}$. $h' \\propto b - 4at^4$. Max at $t^4 = b/4a$.\nCase $x=z$: $a=2, b=6 \\implies t^4 = 6/8 = 3/4$. Value $\\frac{(3/4)^{1/4}}{2(3/4)+6} = \\frac{(3/4)^{1/4}}{7.5}$.\nWait, previous calc for $x=z$ was wrong.\nLet's re-eval $x=z$: $f = \\frac{2x}{2x^4+6} = \\frac{x}{x^4+3}$.\nMax at $x^4 = 3/4$. Value $\\frac{(3/4)^{1/4}}{3+3/4} = \\frac{(3/4)^{1/4}}{15/4} = \\frac{4}{15}(3/4)^{1/4}$.\n$(3/4)^{1/4} \\approx 0.93$. $4/15 \\approx 0.266$. Product $\\approx 0.247$.\nThis is higher than $\\frac{3^{1/4}}{6} \\approx 0.219$.\nSo $x=z$ is better than $y=-x$.\nCase $y=0$ ($z=0$): Max was $\\frac{2^{1/4}}{8} \\approx 0.148$.\nSo optimal $y$ is negative, and $x \\approx y$ (where $y$ is negative).\nLet $y = -x$. Then $x-y=2x$, denom $2x^4+6$. Max at $x^4=3/4$.\nValue $\\frac{4}{15}(3/4)^{1/4}$.\n\n### Next\nVerify if $x \\neq z$ yields higher.\nMaximize $\\frac{x+z}{x^4+z^4+6}$.\nFix $S = x+z$. Denom $x^4+z^4 = (x+z)^4 - 4xz(x+z)^2 + 2x^2z^2$?\n$x^4+z^4 = (x^2+z^2)^2 - 2x^2z^2 = ((x+z)^2-2xz)^2 - 2x^2z^2$.\nLet $u = x+z$, $v = xz$. Denom $D = (u^2-2v)^2 - 2v^2 + 6 = u^4 - 4u^2v + 4v^2 - 2v^2 + 6 = u^4 - 4u^2v + 2v^2 + 6$.\nMaximize $u/D$. For fixed $u$, minimize $D$.\n$D(v) = 2v^2 - 4u^2v + (u^4+6)$. Parabola in $v$. Min at $v = u^2/2$.\nBut $v = xz \\le (u/2)^2 = u^2/4$.\nVertex $u^2/2$ is outside feasible range ($v \\le u^2/4$).\nSince parabola opens up and vertex is to the right of feasible region, $D(v)$ is decreasing on $[0, u^2/4]$.\nMin $D$ occurs at max $v = u^2/4$ (i.e., $x=z$).\nThus, for any fixed sum $x+z$, the denominator is minimized when $x=z$, maximizing the fraction.\nTherefore, the global maximum occurs at $x=z$.\nFinal candidate: $x=z$, max at $x^4=3/4$, value $\\frac{4}{15}(3/4)^{1/4}$.\nExact form: $\\frac{4}{15} \\sqrt[4]{\\frac{3}{4}} = \\frac{4}{15} \\frac{\\sqrt{3}}{\\sqrt{2}} = \\frac{4\\sqrt{6}}{30} = \\frac{2\\sqrt{6}}{15}$.\nWait, $\\sqrt[4]{3/4} = \\frac{\\sqrt{3}}{\\sqrt{2}}$.\n$\\frac{4}{15} \\cdot \\frac{\\sqrt{3}}{\\sqrt{2}} = \\frac{4\\sqrt{6}}{30} = \\frac{2\\sqrt{6}}{15}$.\nValue $\\approx \\frac{2 \\cdot 2.45}{15} \\approx 0.326$.\nCheck derivative logic again.\n$f(x) = \\frac{2x}{2x^4+6}$. $f' = \\frac{2(2x^4+6) - 2x(8x^3)}{(2x^4+6)^2} = \\frac{12-12x^4}{(...)^2}$.\nZero at $x^4=1$.\nAh, calculation error in previous step.\n$f(x) = \\frac{x}{x^4+3}$. $f' = \\frac{1(x^4+3) - x(4x^3)}{(x^4+3)^2} = \\frac{3-3x^4}{(...)^2}$.\nZero at $x^4=1$.\nMax value at $x=1$.\n$f(1) = \\frac{1}{1+3} = 1/4 = 0.25$.\nPrevious check: $x^4=3/4$ was wrong.\nSo max for $x=z$ is $0.25$.\nRe-eval $y=-x$ case: $x=t, y=-t \\implies \\frac{2t}{2t^4+6} = \\frac{t}{t^4+3}$. Same function. Max at $t=1$, value $0.25$.\nIs there any other case?\nWe found $D(v)$ decreases with $v$ for fixed $u$. Max $v$ is $u^2/4$.\nSo $x=z$ is indeed optimal.\nMaximum value is $1/4$.\n\n### Correction\nCorrected derivative analysis for $f(x) = \\frac{x}{x^4+3}$.\nCritical point $x^4=1 \\implies x=1$.\nMax value is $1/4$.\nPrevious estimates of $0.219$ and $0.247$ were incorrect due to arithmetic errors in solving $x^4=b/4a$.\nFor $x=z$, $a=2, b=6$ in $\\frac{2x}{2x^4+6}$? No.\n$f(x) = \\frac{2x}{2x^4+6} = \\frac{x}{x^4+3}$. Here $a=1$ (coeff of $x^4$), $b=3$.\nMin denom term $3-4x^4=0 \\implies x^4=3/4$?\n$f' = \\frac{1(x^4+3) - x",
+              "summary_token_count": 2048,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0027143000006617513
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "Established: Max of $\\frac{x-y}{x^4+y^4+6}$ occurs near $y \\approx -x$. Substituting $y=-x$ yields $f(x,-x) = \\frac{2x}{2x^4+6} = \\frac{x}{x^4+3}$. Maximized at $x=3^{1/4}$ giving value $\\frac{3^{1/4}}{6}$. Case $y=0$ yields $\\frac{2^{1/4}}{8} \\approx 0.149$, which is smaller.\n\nRejected: General optimization of $y$ for fixed $x$ was abandoned in favor of symmetric substitution $y=-x$ to minimize denominator while maximizing numerator.\n\nCorrection: Verified that $y=-x$ provides a valid candidate. The derivative of $g(t)=\\frac{t}{t^4+3}$ confirms $t=3^{1/4}$ is the global maximum for this path. No previous errors found.\n\nNext: Prove $\\frac{x-y}{x^4+y^4+6} \\le \\frac{3^{1/4}}{6}$ for all real $x,y$ using AM-GM or convexity on $x^4+y^4$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2245,
+              "completion_tokens": 273,
+              "total_tokens": 2518,
+              "elapsed_seconds": 2.1597829000002093,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "Established: Max of $\\frac{x-y}{x^4+y^4+6}$ occurs near $y \\approx -x$. Substituting $y=-x$ yields $f(x,-x) = \\frac{2x}{2x^4+6} = \\frac{x}{x^4+3}$. Maximized at $x=3^{1/4}$ giving value $\\frac{3^{1/4}}{6}$. Case $y=0$ yields $\\frac{2^{1/4}}{8} \\approx 0.149$, which is smaller.\n\nRejected: General optimization of $y$ for fixed $x$ was abandoned in favor of symmetric substitution $y=-x$ to minimize denominator while maximizing numerator.\n\nCorrection: Verified that $y=-x$ provides a valid candidate. The derivative of $g(t)=\\frac{t}{t^4+3}$ confirms $t=3^{1/4}$ is the global maximum for this path. No previous errors found.\n\nNext: Prove $\\frac{x-y}{x^4+y^4+6} \\le \\frac{3^{1/4}}{6}$ for all real $x,y$ using AM-GM or convexity on $x^4+y^4$."
+                    }
+                  }
+                ],
+                "created": 1795489791,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 273,
+                  "prompt_tokens": 2245,
+                  "total_tokens": 2518,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2241
+                  }
+                },
+                "id": "chatcmpl-oizldxgxjVXekDmE9JBlYcKksZU6CaM4",
+                "timings": {
+                  "cache_n": 2241,
+                  "prompt_n": 4,
+                  "prompt_ms": 33.987,
+                  "prompt_per_token_ms": 8.49675,
+                  "prompt_per_second": 117.6920587283373,
+                  "predicted_n": 273,
+                  "predicted_ms": 2121.709,
+                  "predicted_per_token_ms": 7.800400735294117,
+                  "predicted_per_second": 128.19854183585025
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "Established: Max of $\\frac{x-y}{x^4+y^4+6}$ occurs near $y \\approx -x$. Substituting $y=-x$ yields $f(x,-x) = \\frac{2x}{2x^4+6} = \\frac{x}{x^4+3}$. Maximized at $x=3^{1/4}$ giving value $\\frac{3^{1/4}}{6}$. Case $y=0$ yields $\\frac{2^{1/4}}{8} \\approx 0.149$, which is smaller.\n\nRejected: General optimization of $y$ for fixed $x$ was abandoned in favor of symmetric substitution $y=-x$ to minimize denominator while maximizing numerator.\n\nCorrection: Verified that $y=-x$ provides a valid candidate. The derivative of $g(t)=\\frac{t}{t^4+3}$ confirms $t=3^{1/4}$ is the global maximum for this path. No previous errors found.\n\nNext: Prove $\\frac{x-y}{x^4+y^4+6} \\le \\frac{3^{1/4}}{6}$ for all real $x,y$ using AM-GM or convexity on $x^4+y^4$.",
+              "summary_token_count": 272,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.001330699999925855
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      },
+      {
+        "succeeded": true,
+        "selected_attempt_index": 0,
+        "fallback_attempted": false,
+        "fallback_succeeded": false,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "Max of $\\frac{x-y}{x^4+y^4+6}$ occurs near $y \\approx -x$. Substituting $y=-x$ yields $f(x,-x) = \\frac{x}{x^4+3}$. Maximized at $x=3^{1/4}$ giving $\\frac{3^{1/4}}{6}$. Case $y=0$ yields $\\frac{2^{1/4}}{8} \\approx 0.149$, smaller. Verified $y=-x$ is a valid candidate. Next: Prove global bound $\\frac{x-y}{x^4+y^4+6} \\le \\frac{3^{1/4}}{6}$ using inequalities.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2604,
+              "completion_tokens": 156,
+              "total_tokens": 2760,
+              "elapsed_seconds": 1.77357050000046,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "Max of $\\frac{x-y}{x^4+y^4+6}$ occurs near $y \\approx -x$. Substituting $y=-x$ yields $f(x,-x) = \\frac{x}{x^4+3}$. Maximized at $x=3^{1/4}$ giving $\\frac{3^{1/4}}{6}$. Case $y=0$ yields $\\frac{2^{1/4}}{8} \\approx 0.149$, smaller. Verified $y=-x$ is a valid candidate. Next: Prove global bound $\\frac{x-y}{x^4+y^4+6} \\le \\frac{3^{1/4}}{6}$ using inequalities."
+                    }
+                  }
+                ],
+                "created": 1795489793,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 156,
+                  "prompt_tokens": 2604,
+                  "total_tokens": 2760,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-FguSYNs63DjvlooCkaDDPqYc3Mc18GIF",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2604,
+                  "prompt_ms": 496.31,
+                  "prompt_per_token_ms": 0.1905952380952381,
+                  "prompt_per_second": 5246.720799500312,
+                  "predicted_n": 156,
+                  "predicted_ms": 1212.42,
+                  "predicted_per_token_ms": 7.822064516129033,
+                  "predicted_per_second": 127.84348658055788
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "Max of $\\frac{x-y}{x^4+y^4+6}$ occurs near $y \\approx -x$. Substituting $y=-x$ yields $f(x,-x) = \\frac{x}{x^4+3}$. Maximized at $x=3^{1/4}$ giving $\\frac{3^{1/4}}{6}$. Case $y=0$ yields $\\frac{2^{1/4}}{8} \\approx 0.149$, smaller. Verified $y=-x$ is a valid candidate. Next: Prove global bound $\\frac{x-y}{x^4+y^4+6} \\le \\frac{3^{1/4}}{6}$ using inequalities.",
+              "summary_token_count": 155,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0011374999994586688
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 156,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Max of $\\frac{x-y}{x^4+y^4+6}$ occurs near $y \\approx -x$. Substituting $y=-x$ yields $f(x,-x) = \\frac{x}{x^4+3}$. Maximized at $x=3^{1/4}$ giving $\\frac{3^{1/4}}{6}$. Case $y=0$ yields $\\frac{2^{1/4}}{8} \\approx 0.149$, smaller. Verified $y=-x$ is a valid candidate. Next: Prove global bound $\\frac{x-y}{x^4+y^4+6} \\le \\frac{3^{1/4}}{6}$ using inequalities."
+          }
+        }
+      ],
+      "created": 1795489793,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 156,
+        "prompt_tokens": 2604,
+        "total_tokens": 2760,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-FguSYNs63DjvlooCkaDDPqYc3Mc18GIF",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2604,
+        "prompt_ms": 496.31,
+        "prompt_per_token_ms": 0.1905952380952381,
+        "prompt_per_second": 5246.720799500312,
+        "predicted_n": 156,
+        "predicted_ms": 1212.42,
+        "predicted_per_token_ms": 7.822064516129033,
+        "predicted_per_second": 127.84348658055788
+      }
+    }
+  }
+}

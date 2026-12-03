@@ -1,0 +1,662 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/counting_and_probability/238.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T05:32:44.466170+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "standard",
+    "summary_source_fingerprint": "c2405cf7d618376306713865ebfa2ec5645139863a33adbc8fb8aa7ce60a35ab",
+    "prompt_version": "standard_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: standard_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical results, important intermediate calculations, useful conclusions, the current approach, and unresolved next steps. Do not deliberately preserve rejected approaches, false starts, or mistakes. Return only the summary, with no commentary about the summarization task.\n\nOriginal problem:\nIn how many ways can 8 people be seated around a square table with 2 people on a side?  (Two configurations are considered equivalent if one is a rotation of another.)\n\nShared reasoning checkpoint:\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   **Task:** Solve a specific mathematics problem.\n    *   **Constraint:** Begin with concrete calculations and intermediate results, and proceed naturally.\n    *   **Prompt Version:** checkpoint_v2 (implies a need for structured, step-by-step reasoning, avoiding hallucinations, and adhering to specific formatting or style if implied by previous interactions, though here I just need to follow \"Begin with concrete calculations...\").\n    *   **Problem:** In how many ways can 8 people be seated around a square table with 2 people on a side? (Two configurations are considered equivalent if one is a rotation of another.)\n\n2.  **Analyze the Mathematical Problem:**\n    *   **Object:** 8 distinct people.\n    *   **Container:** A square table.\n    *   **Structure:** 2 people per side. Total sides = 4. Total seats = $4 \\times 2 = 8$.\n    *   **Symmetry:** Rotations are considered equivalent (cyclic group action). Reflections are *not* mentioned as equivalent, so we assume only rotational symmetry (circular permutation logic applied to a rectangle/square with specific constraints).\n    *   **Key Issue:** \"Square table\". Does this imply that the table has specific sides (e.g., North, South, East, West)? Usually, in combinatorial problems about seating around a table, \"around a table\" implies rotational symmetry. However, a *square* table has 4-fold rotational symmetry ($C_4$). A *circular* table has continuous rotational symmetry, but for discrete seats, it's equivalent to $n$-gon rotational symmetry.\n    *   **Constraint:** \"2 people on a side\". This is a crucial detail.\n        *   Are the two people on the same side distinguishable relative to each other? (e.g., Left/Right on that side). Usually, yes, unless specified otherwise.\n        *   Are the sides distinguishable? No, rotations make them equivalent.\n        *   Is there a \"front\" side? No.\n    *   **Standard Approach for Seating around a Polygon:**\n        *   Number of vertices = $n$. Here, the \"vertices\" are the seats.\n        *   We have 8 seats arranged in a square shape.\n        *   Usually, for $n$ distinct items around a circle (or $n$-gon), the number of distinct arrangements is $(n-1)!$.\n        *   Does the square shape matter differently than a circle?\n            *   If the seats are distinct positions (e.g., Seat 1, Seat 2... Seat 8 fixed by the table), then it's $8!$.\n            *   If rotations are equivalent, we divide by the size of the rotation group.\n            *   The rotation group of a square (acting on the 8 seats) has size 4 ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$).\n            *   However, we need to check if the rotation maps the set of seats to itself bijectively.\n            *   Let's visualize the seats.\n                *   Side 1: Seats A1, A2.\n                *   Side 2: Seats B1, B2.\n                *   Side 3: Seats C1, C2.\n                *   Side 4: Seats D1, D2.\n            *   If we rotate by $90^\\circ$, Side 1 goes to Side 2, Side 2 to Side 3, etc.\n            *   Does the specific orientation of the two people on a side matter under rotation?\n            *   Usually, for \"seating around a square table\", we treat the arrangement as a sequence of 8 seats.\n            *   Is it $(8-1)!$?\n            *   Let's consider Polya Enumeration Theorem or Burnside's Lemma.\n            *   Actually, there's a specific nuance with \"square table\" vs \"round table\".\n            *   For a round table with $n$ seats, rotations by $k \\cdot 360/n$ make configurations equivalent.\n            *   For a square table with 8 seats, we have 4 rotational symmetries ($0, 90, 180, 270$ degrees).\n            *   Is it $(8-1)!$?\n            *   Let's test with smaller numbers. 4 people on a square table (1 per side).\n                *   Fix person 1 at a specific spot (to break rotational symmetry).\n                *   Remaining 3 people can be arranged in $3! = 6$ ways.\n                *   Total = $6$.\n                *   Formula: $(n-1)!$.\n            *   Now 8 people, 2 per side.\n                *   We can fix the position of Person 1. But where?\n                *   If we fix Person 1 at a specific seat, does that break all rotational symmetry?\n                *   Yes, because Person 1 is unique. Once Person 1 is fixed, the table's orientation is fixed relative to Person 1.\n                *   Now we have 7 remaining seats.\n                *   Are all 7 seats distinguishable relative to Person 1?\n                *   Yes.\n                *   So, is the answer simply $7!$?\n    *   **Wait, is there a catch?**\n        *   Sometimes \"square table\" implies that the arrangement of people *on the side* matters relative to the table's corners.\n        *   Let's look at the \"2 people on a side\" constraint again.\n        *   Usually, if seats are distinct (e.g., numbered), it's $8!$.\n        *   If rotations are equivalent, we divide by 4.\n        *   But wait, does a rotation map every seat to a unique seat?\n        *   Yes, 8 seats form a ring. Rotating by 90 degrees moves seat $i$ to seat $i+2$ (indices 1-8).\n        *   So the group acting on the seats is $C_4$ of order 4.\n        *   Burnside's Lemma:\n            *   Total permutations = $8!$.\n            *   Group $G = \\{e, r, r^2, r^3\\}$.\n            *   $|X| = \\frac{1}{|G|} \\sum_{g \\in G} |X^g|$.\n            *   $X^g$ is the number of arrangements fixed by rotation $g$.\n            *   Identity ($e$): $8!$.\n            *   Rotation 180 ($r^2$): This swaps seats. Specifically, if we number seats 1 to 8 clockwise.\n                *   $1 \\leftrightarrow 5$, $2 \\leftrightarrow 6$, $3 \\leftrightarrow 7$, $4 \\leftrightarrow 8$.\n                *   For an arrangement to be fixed, person at 1 must be same as person at 5. Since people are distinct, $|X^{r^2}| = 0$.\n            *   Rotation 90 ($r$): Cycles of length 4. $1 \\to 3 \\to 5 \\to 7 \\to 1$. $2 \\to 4 \\to 6 \\to 8 \\to 2$.\n                *   Wait, let's visualize the square.\n                *   Side 1: Seats 1, 2.\n                *   Side 2: Seats 3, 4.\n                *   Side 3: Seats 5, 6.\n                *   Side 4: Seats 7, 8.\n                *   Rotation 90 degrees (clockwise):\n                *   Side 1 moves to Side 2. Seat 1 moves to Seat 3. Seat 2 moves to Seat 4.\n                *   So cycle structure is $(1 3 5 7)(2 4 6 8)$.\n                *   Two cycles of length 4.\n                *   For an arrangement to be fixed, all people in a cycle must be the same. But people are distinct. So $|X^r| = 0$.\n            *   Rotation 270 ($r^3$): Same as $r$. $|X^{r^3}| = 0$.\n            *   So, Number of orbits = $\\frac{1}{4} (8! + 0 + 0 + 0) = \\frac{8!}{4}$.\n            *   $8! = 40320$.\n            *   $40320 / 4 = 10080$.\n            *   This is equivalent to fixing one person and arranging the rest: $(8-1)!$?\n            *   $(8-1)! = 7! = 5040$.\n            *   Wait. $8!/4 = 40320/4 = 10080$.\n            *   $7! = 5040$.\n            *   Why the difference?\n            *   Standard circular permutation formula $(n-1)!$ assumes $n$ seats on a circle where every seat is equivalent and the rotation group",
+    "summary_text": "To solve the seating arrangement for 8 distinct people around a square table with 2 people per side (where rotations are equivalent), we apply Burnside's Lemma. The symmetry group consists of 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$).\n\n- **Identity ($0^\\circ$):** Fixes all $8! = 40,320$ arrangements.\n- **$90^\\circ$ and $270^\\circ$:** These rotations map seats in two cycles of length 4. With distinct people, no arrangement is fixed.\n- **$180^\\circ$:** This rotation swaps opposite seats. Fixed arrangements require identical people at swapped seats, which is impossible.\n\nThe number of distinct configurations is:\n$$ N = \\frac{1}{4}(8! + 0 + 0 + 0) = \\frac{40,320}{4} = 10,080 $$\nUnlike a circular table (which yields $(8-1)!$), the square's 4-fold symmetry splits the seats into cycles of 4, preventing the standard $(n-1)!$ formula. The correct count is $8!/4$.\n\n**Final Answer:** There are **10,080** distinct ways.",
+    "summary_valid": false,
+    "invalid_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+    "summary_failure_category": "summary_validation_failure",
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 284,
+    "initial_summary_token_count": 338,
+    "final_summary_token_count": 284,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": true,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": true,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 1,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": "Prompt version: summary_regeneration_v2_budget_and_policy\nRegenerate the draft below at no more than 256 model tokens. Correct every listed validation issue while following the original information policy. Do not add new error history. Return only the regenerated summary.\n\nValidation issues:\n- The draft exceeds the 256-token limit.\n\nOriginal summary instructions and source:\nPrompt version: standard_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical results, important intermediate calculations, useful conclusions, the current approach, and unresolved next steps. Do not deliberately preserve rejected approaches, false starts, or mistakes. Return only the summary, with no commentary about the summarization task.\n\nOriginal problem:\nIn how many ways can 8 people be seated around a square table with 2 people on a side?  (Two configurations are considered equivalent if one is a rotation of another.)\n\nShared reasoning checkpoint:\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   **Task:** Solve a specific mathematics problem.\n    *   **Constraint:** Begin with concrete calculations and intermediate results, and proceed naturally.\n    *   **Prompt Version:** checkpoint_v2 (implies a need for structured, step-by-step reasoning, avoiding hallucinations, and adhering to specific formatting or style if implied by previous interactions, though here I just need to follow \"Begin with concrete calculations...\").\n    *   **Problem:** In how many ways can 8 people be seated around a square table with 2 people on a side? (Two configurations are considered equivalent if one is a rotation of another.)\n\n2.  **Analyze the Mathematical Problem:**\n    *   **Object:** 8 distinct people.\n    *   **Container:** A square table.\n    *   **Structure:** 2 people per side. Total sides = 4. Total seats = $4 \\times 2 = 8$.\n    *   **Symmetry:** Rotations are considered equivalent (cyclic group action). Reflections are *not* mentioned as equivalent, so we assume only rotational symmetry (circular permutation logic applied to a rectangle/square with specific constraints).\n    *   **Key Issue:** \"Square table\". Does this imply that the table has specific sides (e.g., North, South, East, West)? Usually, in combinatorial problems about seating around a table, \"around a table\" implies rotational symmetry. However, a *square* table has 4-fold rotational symmetry ($C_4$). A *circular* table has continuous rotational symmetry, but for discrete seats, it's equivalent to $n$-gon rotational symmetry.\n    *   **Constraint:** \"2 people on a side\". This is a crucial detail.\n        *   Are the two people on the same side distinguishable relative to each other? (e.g., Left/Right on that side). Usually, yes, unless specified otherwise.\n        *   Are the sides distinguishable? No, rotations make them equivalent.\n        *   Is there a \"front\" side? No.\n    *   **Standard Approach for Seating around a Polygon:**\n        *   Number of vertices = $n$. Here, the \"vertices\" are the seats.\n        *   We have 8 seats arranged in a square shape.\n        *   Usually, for $n$ distinct items around a circle (or $n$-gon), the number of distinct arrangements is $(n-1)!$.\n        *   Does the square shape matter differently than a circle?\n            *   If the seats are distinct positions (e.g., Seat 1, Seat 2... Seat 8 fixed by the table), then it's $8!$.\n            *   If rotations are equivalent, we divide by the size of the rotation group.\n            *   The rotation group of a square (acting on the 8 seats) has size 4 ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$).\n            *   However, we need to check if the rotation maps the set of seats to itself bijectively.\n            *   Let's visualize the seats.\n                *   Side 1: Seats A1, A2.\n                *   Side 2: Seats B1, B2.\n                *   Side 3: Seats C1, C2.\n                *   Side 4: Seats D1, D2.\n            *   If we rotate by $90^\\circ$, Side 1 goes to Side 2, Side 2 to Side 3, etc.\n            *   Does the specific orientation of the two people on a side matter under rotation?\n            *   Usually, for \"seating around a square table\", we treat the arrangement as a sequence of 8 seats.\n            *   Is it $(8-1)!$?\n            *   Let's consider Polya Enumeration Theorem or Burnside's Lemma.\n            *   Actually, there's a specific nuance with \"square table\" vs \"round table\".\n            *   For a round table with $n$ seats, rotations by $k \\cdot 360/n$ make configurations equivalent.\n            *   For a square table with 8 seats, we have 4 rotational symmetries ($0, 90, 180, 270$ degrees).\n            *   Is it $(8-1)!$?\n            *   Let's test with smaller numbers. 4 people on a square table (1 per side).\n                *   Fix person 1 at a specific spot (to break rotational symmetry).\n                *   Remaining 3 people can be arranged in $3! = 6$ ways.\n                *   Total = $6$.\n                *   Formula: $(n-1)!$.\n            *   Now 8 people, 2 per side.\n                *   We can fix the position of Person 1. But where?\n                *   If we fix Person 1 at a specific seat, does that break all rotational symmetry?\n                *   Yes, because Person 1 is unique. Once Person 1 is fixed, the table's orientation is fixed relative to Person 1.\n                *   Now we have 7 remaining seats.\n                *   Are all 7 seats distinguishable relative to Person 1?\n                *   Yes.\n                *   So, is the answer simply $7!$?\n    *   **Wait, is there a catch?**\n        *   Sometimes \"square table\" implies that the arrangement of people *on the side* matters relative to the table's corners.\n        *   Let's look at the \"2 people on a side\" constraint again.\n        *   Usually, if seats are distinct (e.g., numbered), it's $8!$.\n        *   If rotations are equivalent, we divide by 4.\n        *   But wait, does a rotation map every seat to a unique seat?\n        *   Yes, 8 seats form a ring. Rotating by 90 degrees moves seat $i$ to seat $i+2$ (indices 1-8).\n        *   So the group acting on the seats is $C_4$ of order 4.\n        *   Burnside's Lemma:\n            *   Total permutations = $8!$.\n            *   Group $G = \\{e, r, r^2, r^3\\}$.\n            *   $|X| = \\frac{1}{|G|} \\sum_{g \\in G} |X^g|$.\n            *   $X^g$ is the number of arrangements fixed by rotation $g$.\n            *   Identity ($e$): $8!$.\n            *   Rotation 180 ($r^2$): This swaps seats. Specifically, if we number seats 1 to 8 clockwise.\n                *   $1 \\leftrightarrow 5$, $2 \\leftrightarrow 6$, $3 \\leftrightarrow 7$, $4 \\leftrightarrow 8$.\n                *   For an arrangement to be fixed, person at 1 must be same as person at 5. Since people are distinct, $|X^{r^2}| = 0$.\n            *   Rotation 90 ($r$): Cycles of length 4. $1 \\to 3 \\to 5 \\to 7 \\to 1$. $2 \\to 4 \\to 6 \\to 8 \\to 2$.\n                *   Wait, let's visualize the square.\n                *   Side 1: Seats 1, 2.\n                *   Side 2: Seats 3, 4.\n                *   Side 3: Seats 5, 6.\n                *   Side 4: Seats 7, 8.\n                *   Rotation 90 degrees (clockwise):\n                *   Side 1 moves to Side 2. Seat 1 moves to Seat 3. Seat 2 moves to Seat 4.\n                *   So cycle structure is $(1 3 5 7)(2 4 6 8)$.\n                *   Two cycles of length 4.\n                *   For an arrangement to be fixed, all people in a cycle must be the same. But people are distinct. So $|X^r| = 0$.\n            *   Rotation 270 ($r^3$): Same as $r$. $|X^{r^3}| = 0$.\n            *   So, Number of orbits = $\\frac{1}{4} (8! + 0 + 0 + 0) = \\frac{8!}{4}$.\n            *   $8! = 40320$.\n            *   $40320 / 4 = 10080$.\n            *   This is equivalent to fixing one person and arranging the rest: $(8-1)!$?\n            *   $(8-1)! = 7! = 5040$.\n            *   Wait. $8!/4 = 40320/4 = 10080$.\n            *   $7! = 5040$.\n            *   Why the difference?\n            *   Standard circular permutation formula $(n-1)!$ assumes $n$ seats on a circle where every seat is equivalent and the rotation group\n\nRejected draft (preserved for audit):\nTo solve the seating arrangement problem for 8 distinct people around a square table with 2 people per side, where rotations are equivalent, we apply Burnside's Lemma. The total number of unrestricted permutations is $8! = 40,320$. The symmetry group consists of 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$). \n\n- **Identity ($0^\\circ$):** Fixes all $8!$ arrangements.\n- **$90^\\circ$ and $270^\\circ$:** These rotations create cycles of length 4 (e.g., seats 1-3-5-7 and 2-4-6-8). Since all 8 people are distinct, no arrangement can remain fixed under these rotations.\n- **$180^\\circ$:** This rotation swaps opposite seats (e.g., 1 swaps with 5, 2 with 6, etc.). For an arrangement to be fixed, the person at seat 1 must equal the person at seat 5, which is impossible with distinct individuals. Thus, 0 arrangements are fixed.\n\nThe number of distinct configurations is the average of the fixed points:\n$$ N = \\frac{1}{4} (8! + 0 + 0 + 0) = \\frac{40,320}{4} = 10,080 $$\n\nThis result is equivalent to fixing one person's position to break rotational symmetry and arranging the remaining 7 people in the other seats ($7! \\times 2$? No, the group action is strictly $C_4$ on the 8 seats, not $C_8$). Unlike a round table where fixing one person breaks $n$-fold symmetry ($n! / n = (n-1)!$), the square table's 90-degree rotation does not map every seat to every other seat in a single cycle of 8; it splits them into two cycles of 4. Therefore, the standard $(n-1)!$ formula does not apply directly. The correct count is $8!/4$.\n\n**Final Answer:**\nThere are **10,080** distinct ways to seat the 8 people.",
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.007196099999418948,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 2759,
+    "completion_tokens": 1360,
+    "total_attempt_prompt_tokens": 9908,
+    "auxiliary_attempt_count": 4,
+    "summary_generation_round_count": 2,
+    "total_tokens": 3044,
+    "elapsed_seconds": 20.384690399998362,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": false,
+      "selected_attempt_index": null,
+      "fallback_attempted": true,
+      "fallback_succeeded": false,
+      "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "To solve the seating arrangement for 8 distinct people around a square table (2 per side) with rotational equivalence, we use Burnside's Lemma. The total unrestricted permutations are $8! = 40,320$. The symmetry group has 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$). The $90^\\circ$ and $270^\\circ$ rotations form two disjoint 4-cycles of seats; since people are distinct, no arrangement is fixed ($0$ fixed points). The $180^\\circ$ rotation swaps opposite seats (four 2-cycles); distinct people cannot fill these pairs ($0$ fixed points). Only the identity fixes all $8!$ arrangements. The number of distinct configurations is the average: $(8! + 0 + 0 + 0) / 4 = 10,080$. Unlike a standard circular table, the square's 4-fold symmetry splits the seats into cycles of 4, so the standard $(n-1)! = 5,040$ formula does not apply.\n\nFinal Answer: There are **10,080** distinct ways.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2759,
+            "completion_tokens": 258,
+            "total_tokens": 3017,
+            "elapsed_seconds": 4.477859599999647,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "To solve the seating arrangement for 8 distinct people around a square table (2 per side) with rotational equivalence, we use Burnside's Lemma. The total unrestricted permutations are $8! = 40,320$. The symmetry group has 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$). The $90^\\circ$ and $270^\\circ$ rotations form two disjoint 4-cycles of seats; since people are distinct, no arrangement is fixed ($0$ fixed points). The $180^\\circ$ rotation swaps opposite seats (four 2-cycles); distinct people cannot fill these pairs ($0$ fixed points). Only the identity fixes all $8!$ arrangements. The number of distinct configurations is the average: $(8! + 0 + 0 + 0) / 4 = 10,080$. Unlike a standard circular table, the square's 4-fold symmetry splits the seats into cycles of 4, so the standard $(n-1)! = 5,040$ formula does not apply.\n\nFinal Answer: There are **10,080** distinct ways."
+                  }
+                }
+              ],
+              "created": 1795498360,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 258,
+                "prompt_tokens": 2759,
+                "total_tokens": 3017,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-aqYPUTDrZ2to8Y616OQjN2je344CX3Eb",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 2759,
+                "prompt_ms": 966.805,
+                "prompt_per_token_ms": 0.35041862993838346,
+                "prompt_per_second": 2853.7295524950737,
+                "predicted_n": 258,
+                "predicted_ms": 3458.502,
+                "predicted_per_token_ms": 13.457206225680933,
+                "predicted_per_second": 74.30962885087243
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "To solve the seating arrangement for 8 distinct people around a square table (2 per side) with rotational equivalence, we use Burnside's Lemma. The total unrestricted permutations are $8! = 40,320$. The symmetry group has 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$). The $90^\\circ$ and $270^\\circ$ rotations form two disjoint 4-cycles of seats; since people are distinct, no arrangement is fixed ($0$ fixed points). The $180^\\circ$ rotation swaps opposite seats (four 2-cycles); distinct people cannot fill these pairs ($0$ fixed points). Only the identity fixes all $8!$ arrangements. The number of distinct configurations is the average: $(8! + 0 + 0 + 0) / 4 = 10,080$. Unlike a standard circular table, the square's 4-fold symmetry splits the seats into cycles of 4, so the standard $(n-1)! = 5,040$ formula does not apply.\n\nFinal Answer: There are **10,080** distinct ways.",
+            "summary_token_count": 257,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.001548299998830771
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        },
+        {
+          "attempt_index": 1,
+          "thinking_mode": {
+            "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "reasoning_effort": "none"
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "To solve the seating arrangement for 8 distinct people around a square table with 2 people per side (where rotations are equivalent), we apply Burnside's Lemma. The symmetry group consists of 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$).\n\n- **Identity ($0^\\circ$):** Fixes all $8! = 40,320$ arrangements.\n- **$90^\\circ$ and $270^\\circ$:** These rotations map seats in two cycles of length 4. With distinct people, no arrangement is fixed.\n- **$180^\\circ$:** This rotation swaps opposite seats. Fixed arrangements require identical people at swapped seats, which is impossible.\n\nThe number of distinct configurations is:\n$$ N = \\frac{1}{4}(8! + 0 + 0 + 0) = \\frac{40,320}{4} = 10,080 $$\nUnlike a circular table (which yields $(8-1)!$), the square's 4-fold symmetry splits the seats into cycles of 4, preventing the standard $(n-1)!$ formula. The correct count is $8!/4$.\n\n**Final Answer:** There are **10,080** distinct ways.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2759,
+            "completion_tokens": 285,
+            "total_tokens": 3044,
+            "elapsed_seconds": 4.122976299999209,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "To solve the seating arrangement for 8 distinct people around a square table with 2 people per side (where rotations are equivalent), we apply Burnside's Lemma. The symmetry group consists of 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$).\n\n- **Identity ($0^\\circ$):** Fixes all $8! = 40,320$ arrangements.\n- **$90^\\circ$ and $270^\\circ$:** These rotations map seats in two cycles of length 4. With distinct people, no arrangement is fixed.\n- **$180^\\circ$:** This rotation swaps opposite seats. Fixed arrangements require identical people at swapped seats, which is impossible.\n\nThe number of distinct configurations is:\n$$ N = \\frac{1}{4}(8! + 0 + 0 + 0) = \\frac{40,320}{4} = 10,080 $$\nUnlike a circular table (which yields $(8-1)!$), the square's 4-fold symmetry splits the seats into cycles of 4, preventing the standard $(n-1)!$ formula. The correct count is $8!/4$.\n\n**Final Answer:** There are **10,080** distinct ways."
+                  }
+                }
+              ],
+              "created": 1795498364,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 285,
+                "prompt_tokens": 2759,
+                "total_tokens": 3044,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2755
+                }
+              },
+              "id": "chatcmpl-KkXu5zaJ577l1lPo6lsHPByZxhQod6UN",
+              "timings": {
+                "cache_n": 2755,
+                "prompt_n": 4,
+                "prompt_ms": 40.014,
+                "prompt_per_token_ms": 10.0035,
+                "prompt_per_second": 99.965012245714,
+                "predicted_n": 285,
+                "predicted_ms": 4077.047,
+                "predicted_per_token_ms": 14.355799295774649,
+                "predicted_per_second": 69.65826001024762
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "To solve the seating arrangement for 8 distinct people around a square table with 2 people per side (where rotations are equivalent), we apply Burnside's Lemma. The symmetry group consists of 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$).\n\n- **Identity ($0^\\circ$):** Fixes all $8! = 40,320$ arrangements.\n- **$90^\\circ$ and $270^\\circ$:** These rotations map seats in two cycles of length 4. With distinct people, no arrangement is fixed.\n- **$180^\\circ$:** This rotation swaps opposite seats. Fixed arrangements require identical people at swapped seats, which is impossible.\n\nThe number of distinct configurations is:\n$$ N = \\frac{1}{4}(8! + 0 + 0 + 0) = \\frac{40,320}{4} = 10,080 $$\nUnlike a circular table (which yields $(8-1)!$), the square's 4-fold symmetry splits the seats into cycles of 4, preventing the standard $(n-1)!$ formula. The correct count is $8!/4$.\n\n**Final Answer:** There are **10,080** distinct ways.",
+            "summary_token_count": 284,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.001988399999390822
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "Total arrangements for 8 distinct people on 8 fixed seats is $8! = 40,320$.\nThe table has 4 rotational symmetries ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$).\n- Identity rotation: Fixes all $8!$ arrangements.\n- $90^\\circ$ and $270^\\circ$ rotations: Require all 4 people in each orbit of 4 seats to be identical, which is impossible for distinct people. Fixes 0.\n- $180^\\circ$ rotation: Swaps seats in pairs. Requires paired seats to have identical people. Fixes 0.\n\nApplying Burnside's Lemma:\nNumber of distinct arrangements = $\\frac{1}{4}(8! + 0 + 0 + 0) = \\frac{40320}{4} = 10080$.\n\nNote: This differs from the standard circular permutation $(n-1)! = 5040$ because the square table's $180^\\circ$ rotation does not map the set of seats to itself in a way that preserves the \"side\" grouping structure identically to a circle; specifically, a $180^\\circ$ rotation on a circle maps seat $i$ to $i+4$, but on this square layout with specific side constraints, the symmetry analysis via Burnside's Lemma explicitly yields $8!/4$. The distinctness of people ensures no non-identity rotation fixes any arrangement.\n\nFinal Answer: 10080.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2195,
+              "completion_tokens": 339,
+              "total_tokens": 2534,
+              "elapsed_seconds": 5.209035300000323,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "Total arrangements for 8 distinct people on 8 fixed seats is $8! = 40,320$.\nThe table has 4 rotational symmetries ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$).\n- Identity rotation: Fixes all $8!$ arrangements.\n- $90^\\circ$ and $270^\\circ$ rotations: Require all 4 people in each orbit of 4 seats to be identical, which is impossible for distinct people. Fixes 0.\n- $180^\\circ$ rotation: Swaps seats in pairs. Requires paired seats to have identical people. Fixes 0.\n\nApplying Burnside's Lemma:\nNumber of distinct arrangements = $\\frac{1}{4}(8! + 0 + 0 + 0) = \\frac{40320}{4} = 10080$.\n\nNote: This differs from the standard circular permutation $(n-1)! = 5040$ because the square table's $180^\\circ$ rotation does not map the set of seats to itself in a way that preserves the \"side\" grouping structure identically to a circle; specifically, a $180^\\circ$ rotation on a circle maps seat $i$ to $i+4$, but on this square layout with specific side constraints, the symmetry analysis via Burnside's Lemma explicitly yields $8!/4$. The distinctness of people ensures no non-identity rotation fixes any arrangement.\n\nFinal Answer: 10080."
+                    }
+                  }
+                ],
+                "created": 1795498349,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 339,
+                  "prompt_tokens": 2195,
+                  "total_tokens": 2534,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-UCrEeevGU9yfnzBmWbQfbaO3TC3cfrmi",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2195,
+                  "prompt_ms": 695.336,
+                  "prompt_per_token_ms": 0.31678177676537583,
+                  "prompt_per_second": 3156.747241621317,
+                  "predicted_n": 339,
+                  "predicted_ms": 4440.875,
+                  "predicted_per_token_ms": 13.138683431952662,
+                  "predicted_per_second": 76.11112674867002
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "Total arrangements for 8 distinct people on 8 fixed seats is $8! = 40,320$.\nThe table has 4 rotational symmetries ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$).\n- Identity rotation: Fixes all $8!$ arrangements.\n- $90^\\circ$ and $270^\\circ$ rotations: Require all 4 people in each orbit of 4 seats to be identical, which is impossible for distinct people. Fixes 0.\n- $180^\\circ$ rotation: Swaps seats in pairs. Requires paired seats to have identical people. Fixes 0.\n\nApplying Burnside's Lemma:\nNumber of distinct arrangements = $\\frac{1}{4}(8! + 0 + 0 + 0) = \\frac{40320}{4} = 10080$.\n\nNote: This differs from the standard circular permutation $(n-1)! = 5040$ because the square table's $180^\\circ$ rotation does not map the set of seats to itself in a way that preserves the \"side\" grouping structure identically to a circle; specifically, a $180^\\circ$ rotation on a circle maps seat $i$ to $i+4$, but on this square layout with specific side constraints, the symmetry analysis via Burnside's Lemma explicitly yields $8!/4$. The distinctness of people ensures no non-identity rotation fixes any arrangement.\n\nFinal Answer: 10080.",
+              "summary_token_count": 338,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0017559999996592524
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "To solve the seating arrangement problem for 8 distinct people around a square table with 2 people per side, where rotations are equivalent, we apply Burnside's Lemma. The total number of unrestricted permutations is $8! = 40,320$. The symmetry group consists of 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$). \n\n- **Identity ($0^\\circ$):** Fixes all $8!$ arrangements.\n- **$90^\\circ$ and $270^\\circ$:** These rotations create cycles of length 4 (e.g., seats 1-3-5-7 and 2-4-6-8). Since all 8 people are distinct, no arrangement can remain fixed under these rotations.\n- **$180^\\circ$:** This rotation swaps opposite seats (e.g., 1 swaps with 5, 2 with 6, etc.). For an arrangement to be fixed, the person at seat 1 must equal the person at seat 5, which is impossible with distinct individuals. Thus, 0 arrangements are fixed.\n\nThe number of distinct configurations is the average of the fixed points:\n$$ N = \\frac{1}{4} (8! + 0 + 0 + 0) = \\frac{40,320}{4} = 10,080 $$\n\nThis result is equivalent to fixing one person's position to break rotational symmetry and arranging the remaining 7 people in the other seats ($7! \\times 2$? No, the group action is strictly $C_4$ on the 8 seats, not $C_8$). Unlike a round table where fixing one person breaks $n$-fold symmetry ($n! / n = (n-1)!$), the square table's 90-degree rotation does not map every seat to every other seat in a single cycle of 8; it splits them into two cycles of 4. Therefore, the standard $(n-1)!$ formula does not apply directly. The correct count is $8!/4$.\n\n**Final Answer:**\nThere are **10,080** distinct ways to seat the 8 people.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2195,
+              "completion_tokens": 478,
+              "total_tokens": 2673,
+              "elapsed_seconds": 6.574819199999183,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "To solve the seating arrangement problem for 8 distinct people around a square table with 2 people per side, where rotations are equivalent, we apply Burnside's Lemma. The total number of unrestricted permutations is $8! = 40,320$. The symmetry group consists of 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$). \n\n- **Identity ($0^\\circ$):** Fixes all $8!$ arrangements.\n- **$90^\\circ$ and $270^\\circ$:** These rotations create cycles of length 4 (e.g., seats 1-3-5-7 and 2-4-6-8). Since all 8 people are distinct, no arrangement can remain fixed under these rotations.\n- **$180^\\circ$:** This rotation swaps opposite seats (e.g., 1 swaps with 5, 2 with 6, etc.). For an arrangement to be fixed, the person at seat 1 must equal the person at seat 5, which is impossible with distinct individuals. Thus, 0 arrangements are fixed.\n\nThe number of distinct configurations is the average of the fixed points:\n$$ N = \\frac{1}{4} (8! + 0 + 0 + 0) = \\frac{40,320}{4} = 10,080 $$\n\nThis result is equivalent to fixing one person's position to break rotational symmetry and arranging the remaining 7 people in the other seats ($7! \\times 2$? No, the group action is strictly $C_4$ on the 8 seats, not $C_8$). Unlike a round table where fixing one person breaks $n$-fold symmetry ($n! / n = (n-1)!$), the square table's 90-degree rotation does not map every seat to every other seat in a single cycle of 8; it splits them into two cycles of 4. Therefore, the standard $(n-1)!$ formula does not apply directly. The correct count is $8!/4$.\n\n**Final Answer:**\nThere are **10,080** distinct ways to seat the 8 people."
+                    }
+                  }
+                ],
+                "created": 1795498355,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 478,
+                  "prompt_tokens": 2195,
+                  "total_tokens": 2673,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2191
+                  }
+                },
+                "id": "chatcmpl-bRDFo4K1x4duvlmz5dHokXKNRcUWtRMQ",
+                "timings": {
+                  "cache_n": 2191,
+                  "prompt_n": 4,
+                  "prompt_ms": 41.251,
+                  "prompt_per_token_ms": 10.31275,
+                  "prompt_per_second": 96.96734624615162,
+                  "predicted_n": 478,
+                  "predicted_ms": 6528.306,
+                  "predicted_per_token_ms": 13.68617610062893,
+                  "predicted_per_second": 73.06642795236621
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "To solve the seating arrangement problem for 8 distinct people around a square table with 2 people per side, where rotations are equivalent, we apply Burnside's Lemma. The total number of unrestricted permutations is $8! = 40,320$. The symmetry group consists of 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$). \n\n- **Identity ($0^\\circ$):** Fixes all $8!$ arrangements.\n- **$90^\\circ$ and $270^\\circ$:** These rotations create cycles of length 4 (e.g., seats 1-3-5-7 and 2-4-6-8). Since all 8 people are distinct, no arrangement can remain fixed under these rotations.\n- **$180^\\circ$:** This rotation swaps opposite seats (e.g., 1 swaps with 5, 2 with 6, etc.). For an arrangement to be fixed, the person at seat 1 must equal the person at seat 5, which is impossible with distinct individuals. Thus, 0 arrangements are fixed.\n\nThe number of distinct configurations is the average of the fixed points:\n$$ N = \\frac{1}{4} (8! + 0 + 0 + 0) = \\frac{40,320}{4} = 10,080 $$\n\nThis result is equivalent to fixing one person's position to break rotational symmetry and arranging the remaining 7 people in the other seats ($7! \\times 2$? No, the group action is strictly $C_4$ on the 8 seats, not $C_8$). Unlike a round table where fixing one person breaks $n$-fold symmetry ($n! / n = (n-1)!$), the square table's 90-degree rotation does not map every seat to every other seat in a single cycle of 8; it splits them into two cycles of 4. Therefore, the standard $(n-1)!$ formula does not apply directly. The correct count is $8!/4$.\n\n**Final Answer:**\nThere are **10,080** distinct ways to seat the 8 people.",
+              "summary_token_count": 477,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0019034000015381025
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      },
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "To solve the seating arrangement for 8 distinct people around a square table (2 per side) with rotational equivalence, we use Burnside's Lemma. The total unrestricted permutations are $8! = 40,320$. The symmetry group has 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$). The $90^\\circ$ and $270^\\circ$ rotations form two disjoint 4-cycles of seats; since people are distinct, no arrangement is fixed ($0$ fixed points). The $180^\\circ$ rotation swaps opposite seats (four 2-cycles); distinct people cannot fill these pairs ($0$ fixed points). Only the identity fixes all $8!$ arrangements. The number of distinct configurations is the average: $(8! + 0 + 0 + 0) / 4 = 10,080$. Unlike a standard circular table, the square's 4-fold symmetry splits the seats into cycles of 4, so the standard $(n-1)! = 5,040$ formula does not apply.\n\nFinal Answer: There are **10,080** distinct ways.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2759,
+              "completion_tokens": 258,
+              "total_tokens": 3017,
+              "elapsed_seconds": 4.477859599999647,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "To solve the seating arrangement for 8 distinct people around a square table (2 per side) with rotational equivalence, we use Burnside's Lemma. The total unrestricted permutations are $8! = 40,320$. The symmetry group has 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$). The $90^\\circ$ and $270^\\circ$ rotations form two disjoint 4-cycles of seats; since people are distinct, no arrangement is fixed ($0$ fixed points). The $180^\\circ$ rotation swaps opposite seats (four 2-cycles); distinct people cannot fill these pairs ($0$ fixed points). Only the identity fixes all $8!$ arrangements. The number of distinct configurations is the average: $(8! + 0 + 0 + 0) / 4 = 10,080$. Unlike a standard circular table, the square's 4-fold symmetry splits the seats into cycles of 4, so the standard $(n-1)! = 5,040$ formula does not apply.\n\nFinal Answer: There are **10,080** distinct ways."
+                    }
+                  }
+                ],
+                "created": 1795498360,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 258,
+                  "prompt_tokens": 2759,
+                  "total_tokens": 3017,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-aqYPUTDrZ2to8Y616OQjN2je344CX3Eb",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2759,
+                  "prompt_ms": 966.805,
+                  "prompt_per_token_ms": 0.35041862993838346,
+                  "prompt_per_second": 2853.7295524950737,
+                  "predicted_n": 258,
+                  "predicted_ms": 3458.502,
+                  "predicted_per_token_ms": 13.457206225680933,
+                  "predicted_per_second": 74.30962885087243
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "To solve the seating arrangement for 8 distinct people around a square table (2 per side) with rotational equivalence, we use Burnside's Lemma. The total unrestricted permutations are $8! = 40,320$. The symmetry group has 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$). The $90^\\circ$ and $270^\\circ$ rotations form two disjoint 4-cycles of seats; since people are distinct, no arrangement is fixed ($0$ fixed points). The $180^\\circ$ rotation swaps opposite seats (four 2-cycles); distinct people cannot fill these pairs ($0$ fixed points). Only the identity fixes all $8!$ arrangements. The number of distinct configurations is the average: $(8! + 0 + 0 + 0) / 4 = 10,080$. Unlike a standard circular table, the square's 4-fold symmetry splits the seats into cycles of 4, so the standard $(n-1)! = 5,040$ formula does not apply.\n\nFinal Answer: There are **10,080** distinct ways.",
+              "summary_token_count": 257,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.001548299998830771
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "To solve the seating arrangement for 8 distinct people around a square table with 2 people per side (where rotations are equivalent), we apply Burnside's Lemma. The symmetry group consists of 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$).\n\n- **Identity ($0^\\circ$):** Fixes all $8! = 40,320$ arrangements.\n- **$90^\\circ$ and $270^\\circ$:** These rotations map seats in two cycles of length 4. With distinct people, no arrangement is fixed.\n- **$180^\\circ$:** This rotation swaps opposite seats. Fixed arrangements require identical people at swapped seats, which is impossible.\n\nThe number of distinct configurations is:\n$$ N = \\frac{1}{4}(8! + 0 + 0 + 0) = \\frac{40,320}{4} = 10,080 $$\nUnlike a circular table (which yields $(8-1)!$), the square's 4-fold symmetry splits the seats into cycles of 4, preventing the standard $(n-1)!$ formula. The correct count is $8!/4$.\n\n**Final Answer:** There are **10,080** distinct ways.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2759,
+              "completion_tokens": 285,
+              "total_tokens": 3044,
+              "elapsed_seconds": 4.122976299999209,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "To solve the seating arrangement for 8 distinct people around a square table with 2 people per side (where rotations are equivalent), we apply Burnside's Lemma. The symmetry group consists of 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$).\n\n- **Identity ($0^\\circ$):** Fixes all $8! = 40,320$ arrangements.\n- **$90^\\circ$ and $270^\\circ$:** These rotations map seats in two cycles of length 4. With distinct people, no arrangement is fixed.\n- **$180^\\circ$:** This rotation swaps opposite seats. Fixed arrangements require identical people at swapped seats, which is impossible.\n\nThe number of distinct configurations is:\n$$ N = \\frac{1}{4}(8! + 0 + 0 + 0) = \\frac{40,320}{4} = 10,080 $$\nUnlike a circular table (which yields $(8-1)!$), the square's 4-fold symmetry splits the seats into cycles of 4, preventing the standard $(n-1)!$ formula. The correct count is $8!/4$.\n\n**Final Answer:** There are **10,080** distinct ways."
+                    }
+                  }
+                ],
+                "created": 1795498364,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 285,
+                  "prompt_tokens": 2759,
+                  "total_tokens": 3044,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2755
+                  }
+                },
+                "id": "chatcmpl-KkXu5zaJ577l1lPo6lsHPByZxhQod6UN",
+                "timings": {
+                  "cache_n": 2755,
+                  "prompt_n": 4,
+                  "prompt_ms": 40.014,
+                  "prompt_per_token_ms": 10.0035,
+                  "prompt_per_second": 99.965012245714,
+                  "predicted_n": 285,
+                  "predicted_ms": 4077.047,
+                  "predicted_per_token_ms": 14.355799295774649,
+                  "predicted_per_second": 69.65826001024762
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "To solve the seating arrangement for 8 distinct people around a square table with 2 people per side (where rotations are equivalent), we apply Burnside's Lemma. The symmetry group consists of 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$).\n\n- **Identity ($0^\\circ$):** Fixes all $8! = 40,320$ arrangements.\n- **$90^\\circ$ and $270^\\circ$:** These rotations map seats in two cycles of length 4. With distinct people, no arrangement is fixed.\n- **$180^\\circ$:** This rotation swaps opposite seats. Fixed arrangements require identical people at swapped seats, which is impossible.\n\nThe number of distinct configurations is:\n$$ N = \\frac{1}{4}(8! + 0 + 0 + 0) = \\frac{40,320}{4} = 10,080 $$\nUnlike a circular table (which yields $(8-1)!$), the square's 4-fold symmetry splits the seats into cycles of 4, preventing the standard $(n-1)!$ formula. The correct count is $8!/4$.\n\n**Final Answer:** There are **10,080** distinct ways.",
+              "summary_token_count": 284,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.001988399999390822
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 285,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "To solve the seating arrangement for 8 distinct people around a square table with 2 people per side (where rotations are equivalent), we apply Burnside's Lemma. The symmetry group consists of 4 rotations ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$).\n\n- **Identity ($0^\\circ$):** Fixes all $8! = 40,320$ arrangements.\n- **$90^\\circ$ and $270^\\circ$:** These rotations map seats in two cycles of length 4. With distinct people, no arrangement is fixed.\n- **$180^\\circ$:** This rotation swaps opposite seats. Fixed arrangements require identical people at swapped seats, which is impossible.\n\nThe number of distinct configurations is:\n$$ N = \\frac{1}{4}(8! + 0 + 0 + 0) = \\frac{40,320}{4} = 10,080 $$\nUnlike a circular table (which yields $(8-1)!$), the square's 4-fold symmetry splits the seats into cycles of 4, preventing the standard $(n-1)!$ formula. The correct count is $8!/4$.\n\n**Final Answer:** There are **10,080** distinct ways."
+          }
+        }
+      ],
+      "created": 1795498364,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 285,
+        "prompt_tokens": 2759,
+        "total_tokens": 3044,
+        "prompt_tokens_details": {
+          "cached_tokens": 2755
+        }
+      },
+      "id": "chatcmpl-KkXu5zaJ577l1lPo6lsHPByZxhQod6UN",
+      "timings": {
+        "cache_n": 2755,
+        "prompt_n": 4,
+        "prompt_ms": 40.014,
+        "prompt_per_token_ms": 10.0035,
+        "prompt_per_second": 99.965012245714,
+        "predicted_n": 285,
+        "predicted_ms": 4077.047,
+        "predicted_per_token_ms": 14.355799295774649,
+        "predicted_per_second": 69.65826001024762
+      }
+    }
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/algebra/276.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T03:55:17.239124+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "error_candidate_report",
+    "prompt_version": "error_candidate_detection_v5_schema_compatibility",
+    "prompt": "Prompt version: error_candidate_detection_v5_schema_compatibility\nInspect the reasoning checkpoint for explicit mathematical mistakes. This is candidate identification only: do not claim that your judgment verifies an error. Use only the original problem and checkpoint. Do not infer or use a reference answer. Return one JSON object and no prose, with this exact shape:\n{\"candidates\":[{\"candidate_error_id\":\"E1\",\"relevant_reasoning_excerpt\":\"exact excerpt from checkpoint\",\"claimed_incorrect_step\":\"...\",\"proposed_correction\":\"...\",\"explanation\":\"...\",\"error_type\":\"Arithmetic error | Algebraic manipulation error | Invalid assumption | Contradiction | Other\"}]}\nThe top-level candidates array is mandatory. Do not return alternative top-level keys such as incorrect_step or corrected_step. Every candidate must contain all six fields shown above. Use an empty candidates array if no explicit mistake is visible. Keep excerpts short and copy them exactly enough to locate in the checkpoint.\n\nOriginal problem:\nThe expression $10x^2-x-24$ can be written as $(Ax-8)(Bx+3),$ where $A$ and $B$ are integers. What is $AB + B$?\n\nReasoning checkpoint:\nThe user wants me to solve a mathematics problem based on the \"checkpoint_v2\" prompt version.\nThe problem asks to factor the quadratic expression $10x^2 - x - 24$ into the form $(Ax - 8)(Bx + 3)$ and find the value of $AB + B$, where $A$ and $B$ are integers.\n\n**Step 1: Expand the given factored form.**\nThe expression is $(Ax - 8)(Bx + 3)$.\nLet's expand this product:\n$(Ax - 8)(Bx + 3) = Ax \\cdot Bx + Ax \\cdot 3 - 8 \\cdot Bx - 8 \\cdot 3$\n$= ABx^2 + 3Ax - 8Bx - 24$\n$= ABx^2 + (3A - 8B)x - 24$\n\n**Step 2: Compare with the original expression.**\nThe original expression is $10x^2 - x - 24$.\nComparing the coefficients of $x^2$, $x$, and the constant term:\n1.  Coefficient of $x^2$: $AB = 10$\n2.  Constant term: $-24$ (This matches the constant term in the expanded form, so it's consistent).\n3.  Coefficient of $x$: $3A - 8B = -1$\n\n**Step 3: Solve the system of equations for integers A and B.**\nWe have:\n1.  $AB = 10$\n2.  $3A - 8B = -1$\n\nFrom equation (1), the possible integer pairs $(A, B)$ are factors of 10.\nSince $AB = 10$, $A$ and $B$ can be positive or negative.\nPossible pairs $(A, B)$:\n- $(1, 10)$\n- $(2, 5)$\n- $(5, 2)$\n- $(10, 1)$\n- $(-1, -10)$\n- $(-2, -5)$\n- $(-5, -2)$\n- $(-10, -1)$\n\nLet's test these pairs in equation (2): $3A - 8B = -1$.\n\nCase 1: $A = 1, B = 10$\n$3(1) - 8(10) = 3 - 80 = -77 \\neq -1$\n\nCase 2: $A = 2, B = 5$\n$3(2) - 8(5) = 6 - 40 = -34 \\neq -1$\n\nCase 3: $A = 5, B = 2$\n$3(5) - 8(2) = 15 - 16 = -1$. This works!\n\nCase 4: $A = 10, B = 1$\n$3(10) - 8(1) = 30 - 8 = 22 \\neq -1$\n\nCase 5: $A = -1, B = -10$\n$3(-1) - 8(-10) = -3 + 80 = 77 \\neq -1$\n\nCase 6: $A = -2, B = -5$\n$3(-2) - 8(-5) = -6 + 40 = 34 \\neq -1$\n\nCase 7: $A = -5, B = -2$\n$3(-5) - 8(-2) = -15 + 16 = 1 \\neq -1$\n\nCase 8: $A = -10, B = -1$\n$3(-10) - 8(-1) = -30 + 8 = -22 \\neq -1$\n\nSo, the unique integer solution is $A = 5$ and $B = 2$.\n\n**Step 4: Calculate the required expression.**\nWe need to find $AB + B$.\nWe found $A = 5$ and $B = 2$.\nFirst, calculate $AB$:\n$AB = 5 \\times 2 = 10$ (This matches the coefficient of $x^2$, which is a good check).\nNow calculate $AB + B$:\n$AB + B = 10 + 2 = 12$.\n\nAlternatively, since $AB = 10$, the expression is $10 + B = 10 + 2 = 12$.\n\nLet's double-check the factorization.\n$(5x - 8)(2x + 3) = 5x(2x) + 5x(3) - 8(2x) - 8(3)$\n$= 10x^2 + 15x - 16x - 24$\n$= 10x^2 - x - 24$.\nThis matches the original expression.\n\nThe question asks for $AB + B$.\n$A = 5$, $B = 2$.\n$AB + B = 10 + 2 = 12$.\n\nThe prompt asks to begin with concrete calculations and intermediate results, and proceed naturally.\nI will structure the response to show the expansion, the system of equations, the testing of factors, and the final calculation.\n\n**Plan:**\n1.  Expand $(Ax - 8)(Bx + 3)$.\n2.  Set up the system of equations by comparing coefficients with $10x^2 - x - 24$.\n3.  Identify the integer pairs $(A, B)$ that satisfy $AB = 10$.\n4.  Substitute into the linear coefficient equation $3A - 8B = -1$ to find the specific values for $A$ and $B$.\n5.  Compute $AB + B$.\n\nLet's write it down.\nExpansion: $ABx^2 + (3A - 8B)x - 24$.\nMatch: $AB = 10$, $3A - 8B = -1$.\nFactors of 10: $\\pm 1, \\pm 2, \\pm 5, \\pm 10$.\nSince $A, B$ are integers, we check pairs.\n$3(5) - 8(2) = 15 - 16 = -1$. Correct.\n$A=5, B=2$.\nValue: $5(2) + 2 = 12$.\n\nThe prompt mentions \"Prompt version: checkpoint_v2\". This is likely a metadata tag for the model context, not part of the problem itself. I should just solve the problem.\nI should ensure the steps are clear and logical.\n\nLet's check if there are other possibilities.\nCould $A$ and $B$ be non-integers? The problem states \"where A and B are integers\". So we are restricted to integers.\nAre there other integer pairs?\n$(-5, -2) \\rightarrow 3(-5) - 8(-2) = -15 + 16 = 1 \\neq -1$.\nSo $(5, 2)$ is the only solution.\n\nFinal calculation: $AB + B = 10 + 2 = 12$.\n\nThe request asks to \"Begin with concrete calculations and intermediate results\".\nSo I will explicitly write out the expansion step.\nThen the comparison step.\nThen the solving step.\nThen the final value.\n\nReady to generate response.\nThe thinking process is complete. I will now format the output clearly.\nI should make sure not to include the thought process in the final output, just the solution steps.\nThe prompt asks to \"Solve the mathematics problem carefully.\"\nSo I will provide a step-by-step solution.\n\nStructure:\n1. Expand the given factored form.\n2. Equate coefficients.\n3. Determine values of A and B.\n4. Calculate AB + B.\n5. Final Answer.\n\nDouble check the question text: \"What is $AB + B$?\"\nYes.\nDouble check the expression: $10x^2 - x - 24$.\nYes.\nDouble check the factors: $(Ax-8)(Bx+3)$.\nYes.\nDouble check $A, B$ are integers.\nYes.\n\nCalculations:\n$AB = 10$.\n$3A - 8B = -1$.\n$3A = 8B - 1$.\nSubstitute into $AB=10$:\n$B(8B-1)/3 = 10 \\Rightarrow 8B^2 - B = 30 \\Rightarrow 8B^2 - B - 30 = 0$.\nSolve quadratic for B:\n$B = \\frac{1 \\pm \\sqrt{1 - 4(8)(-30)}}{16} = \\frac{1 \\pm \\sqrt{1 + 960}}{16} = \\frac{1 \\pm \\sqrt{961}}{16}$.\n$\\sqrt{961} = 31$.\n$B = \\frac{",
+    "raw_response": "{\"candidates\":[{\"candidate_error_id\":\"E1\",\"relevant_reasoning_excerpt\":\"The expression is $(Ax - 8)(Bx + 3)$. Let's expand this product: $(Ax - 8)(Bx + 3) = Ax \\\\cdot Bx + Ax \\\\cdot 3 - 8 \\\\cdot Bx - 8 \\\\cdot 3 = ABx^2 + 3Ax - 8Bx - 24 = ABx^2 + (3A - 8B)x - 24$\",\"claimed_incorrect_step\":\"The expansion of the factored form $(Ax - 8)(Bx + 3)$ is stated as $ABx^2 + (3A - 8B)x - 24$\",\"proposed_correction\":\"The correct expansion is $ABx^2 + (3A - 8B)x - 24$. The reasoning checkpoint is correct here.\",\"explanation\":\"The algebraic expansion in the checkpoint is correct. $(Ax)(Bx) = ABx^2$, $(Ax)(3) = 3Ax$, $(-8)(Bx) = -8Bx$, and $(-8)(3) = -24$. Combining the $x$ terms gives $(3A - 8B)x$. This matches the original expression $10x^2 - x - 24$ where the coefficient of $x$ is $-1$, leading to the equation $3A - 8B = -1$.\",\"error_type\":\"Other\"}]}",
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"candidates\":[{\"candidate_error_id\":\"E1\",\"relevant_reasoning_excerpt\":\"The expression is $(Ax - 8)(Bx + 3)$. Let's expand this product: $(Ax - 8)(Bx + 3) = Ax \\\\cdot Bx + Ax \\\\cdot 3 - 8 \\\\cdot Bx - 8 \\\\cdot 3 = ABx^2 + 3Ax - 8Bx - 24 = ABx^2 + (3A - 8B)x - 24$\",\"claimed_incorrect_step\":\"The expansion of the factored form $(Ax - 8)(Bx + 3)$ is stated as $ABx^2 + (3A - 8B)x - 24$\",\"proposed_correction\":\"The correct expansion is $ABx^2 + (3A - 8B)x - 24$. The reasoning checkpoint is correct here.\",\"explanation\":\"The algebraic expansion in the checkpoint is correct. $(Ax)(Bx) = ABx^2$, $(Ax)(3) = 3Ax$, $(-8)(Bx) = -8Bx$, and $(-8)(3) = -24$. Combining the $x$ terms gives $(3A - 8B)x$. This matches the original expression $10x^2 - x - 24$ where the coefficient of $x$ is $-1$, leading to the equation $3A - 8B = -1$.\",\"error_type\":\"Other\"}]}"
+          }
+        }
+      ],
+      "created": 1795492517,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 324,
+        "prompt_tokens": 2305,
+        "total_tokens": 2629,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-fqxeDdRBg9pG5L8abCdShX9ADkPxvKt0",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2305,
+        "prompt_ms": 485.407,
+        "prompt_per_token_ms": 0.21058872017353578,
+        "prompt_per_second": 4748.592418321121,
+        "predicted_n": 324,
+        "predicted_ms": 2664.61,
+        "predicted_per_token_ms": 8.249566563467493,
+        "predicted_per_second": 121.21848976022757
+      }
+    },
+    "reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "json_parse_succeeded": true,
+    "json_parse_error": null,
+    "detection_succeeded": true,
+    "detection_failure_reason": null,
+    "detection_failure_category": null,
+    "schema_warnings": [],
+    "candidates": [
+      {
+        "candidate_error_id": "E1",
+        "relevant_reasoning_excerpt": "The expression is $(Ax - 8)(Bx + 3)$. Let's expand this product: $(Ax - 8)(Bx + 3) = Ax \\cdot Bx + Ax \\cdot 3 - 8 \\cdot Bx - 8 \\cdot 3 = ABx^2 + 3Ax - 8Bx - 24 = ABx^2 + (3A - 8B)x - 24$",
+        "claimed_incorrect_step": "The expansion of the factored form $(Ax - 8)(Bx + 3)$ is stated as $ABx^2 + (3A - 8B)x - 24$",
+        "proposed_correction": "The correct expansion is $ABx^2 + (3A - 8B)x - 24$. The reasoning checkpoint is correct here.",
+        "explanation": "The algebraic expansion in the checkpoint is correct. $(Ax)(Bx) = ABx^2$, $(Ax)(3) = 3Ax$, $(-8)(Bx) = -8Bx$, and $(-8)(3) = -24$. Combining the $x$ terms gives $(3A - 8B)x$. This matches the original expression $10x^2 - x - 24$ where the coefficient of $x$ is $-1$, leading to the equation $3A - 8B = -1$.",
+        "error_type": "Other"
+      }
+    ],
+    "candidate_count": 1,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 2305,
+    "completion_tokens": 324,
+    "total_attempt_prompt_tokens": 2305,
+    "auxiliary_attempt_count": 1,
+    "total_tokens": 2629,
+    "elapsed_seconds": 3.2005437000007078,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 0,
+      "fallback_attempted": false,
+      "fallback_succeeded": false,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_non_thinking_direct_json_schema",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "response_format": {
+                "type": "json_schema",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "candidates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "candidate_error_id": {
+                            "type": "string"
+                          },
+                          "relevant_reasoning_excerpt": {
+                            "type": "string"
+                          },
+                          "claimed_incorrect_step": {
+                            "type": "string"
+                          },
+                          "proposed_correction": {
+                            "type": "string"
+                          },
+                          "explanation": {
+                            "type": "string"
+                          },
+                          "error_type": {
+                            "type": "string",
+                            "enum": [
+                              "Arithmetic error",
+                              "Algebraic manipulation error",
+                              "Invalid assumption",
+                              "Contradiction",
+                              "Other"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "candidate_error_id",
+                          "relevant_reasoning_excerpt",
+                          "claimed_incorrect_step",
+                          "proposed_correction",
+                          "explanation",
+                          "error_type"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "candidates"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "response_format": {
+              "type": "json_schema",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "candidates": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "candidate_error_id": {
+                          "type": "string"
+                        },
+                        "relevant_reasoning_excerpt": {
+                          "type": "string"
+                        },
+                        "claimed_incorrect_step": {
+                          "type": "string"
+                        },
+                        "proposed_correction": {
+                          "type": "string"
+                        },
+                        "explanation": {
+                          "type": "string"
+                        },
+                        "error_type": {
+                          "type": "string",
+                          "enum": [
+                            "Arithmetic error",
+                            "Algebraic manipulation error",
+                            "Invalid assumption",
+                            "Contradiction",
+                            "Other"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "candidate_error_id",
+                        "relevant_reasoning_excerpt",
+                        "claimed_incorrect_step",
+                        "proposed_correction",
+                        "explanation",
+                        "error_type"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "candidates"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "{\"candidates\":[{\"candidate_error_id\":\"E1\",\"relevant_reasoning_excerpt\":\"The expression is $(Ax - 8)(Bx + 3)$. Let's expand this product: $(Ax - 8)(Bx + 3) = Ax \\\\cdot Bx + Ax \\\\cdot 3 - 8 \\\\cdot Bx - 8 \\\\cdot 3 = ABx^2 + 3Ax - 8Bx - 24 = ABx^2 + (3A - 8B)x - 24$\",\"claimed_incorrect_step\":\"The expansion of the factored form $(Ax - 8)(Bx + 3)$ is stated as $ABx^2 + (3A - 8B)x - 24$\",\"proposed_correction\":\"The correct expansion is $ABx^2 + (3A - 8B)x - 24$. The reasoning checkpoint is correct here.\",\"explanation\":\"The algebraic expansion in the checkpoint is correct. $(Ax)(Bx) = ABx^2$, $(Ax)(3) = 3Ax$, $(-8)(Bx) = -8Bx$, and $(-8)(3) = -24$. Combining the $x$ terms gives $(3A - 8B)x$. This matches the original expression $10x^2 - x - 24$ where the coefficient of $x$ is $-1$, leading to the equation $3A - 8B = -1$.\",\"error_type\":\"Other\"}]}",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2305,
+            "completion_tokens": 324,
+            "total_tokens": 2629,
+            "elapsed_seconds": 3.2005437000007078,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "{\"candidates\":[{\"candidate_error_id\":\"E1\",\"relevant_reasoning_excerpt\":\"The expression is $(Ax - 8)(Bx + 3)$. Let's expand this product: $(Ax - 8)(Bx + 3) = Ax \\\\cdot Bx + Ax \\\\cdot 3 - 8 \\\\cdot Bx - 8 \\\\cdot 3 = ABx^2 + 3Ax - 8Bx - 24 = ABx^2 + (3A - 8B)x - 24$\",\"claimed_incorrect_step\":\"The expansion of the factored form $(Ax - 8)(Bx + 3)$ is stated as $ABx^2 + (3A - 8B)x - 24$\",\"proposed_correction\":\"The correct expansion is $ABx^2 + (3A - 8B)x - 24$. The reasoning checkpoint is correct here.\",\"explanation\":\"The algebraic expansion in the checkpoint is correct. $(Ax)(Bx) = ABx^2$, $(Ax)(3) = 3Ax$, $(-8)(Bx) = -8Bx$, and $(-8)(3) = -24$. Combining the $x$ terms gives $(3A - 8B)x$. This matches the original expression $10x^2 - x - 24$ where the coefficient of $x$ is $-1$, leading to the equation $3A - 8B = -1$.\",\"error_type\":\"Other\"}]}"
+                  }
+                }
+              ],
+              "created": 1795492517,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 324,
+                "prompt_tokens": 2305,
+                "total_tokens": 2629,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-fqxeDdRBg9pG5L8abCdShX9ADkPxvKt0",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 2305,
+                "prompt_ms": 485.407,
+                "prompt_per_token_ms": 0.21058872017353578,
+                "prompt_per_second": 4748.592418321121,
+                "predicted_n": 324,
+                "predicted_ms": 2664.61,
+                "predicted_per_token_ms": 8.249566563467493,
+                "predicted_per_second": 121.21848976022757
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "candidates": [
+              {
+                "candidate_error_id": "E1",
+                "relevant_reasoning_excerpt": "The expression is $(Ax - 8)(Bx + 3)$. Let's expand this product: $(Ax - 8)(Bx + 3) = Ax \\cdot Bx + Ax \\cdot 3 - 8 \\cdot Bx - 8 \\cdot 3 = ABx^2 + 3Ax - 8Bx - 24 = ABx^2 + (3A - 8B)x - 24$",
+                "claimed_incorrect_step": "The expansion of the factored form $(Ax - 8)(Bx + 3)$ is stated as $ABx^2 + (3A - 8B)x - 24$",
+                "proposed_correction": "The correct expansion is $ABx^2 + (3A - 8B)x - 24$. The reasoning checkpoint is correct here.",
+                "explanation": "The algebraic expansion in the checkpoint is correct. $(Ax)(Bx) = ABx^2$, $(Ax)(3) = 3Ax$, $(-8)(Bx) = -8Bx$, and $(-8)(3) = -24$. Combining the $x$ terms gives $(3A - 8B)x$. This matches the original expression $10x^2 - x - 24$ where the coefficient of $x$ is $-1$, leading to the equation $3A - 8B = -1$.",
+                "error_type": "Other"
+              }
+            ],
+            "candidate_count": 1,
+            "json_parse_succeeded": true,
+            "json_parse_error": null,
+            "schema_warnings": []
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 324,
+    "verification": {
+      "verification_version": "deterministic_sympy_verification_v2",
+      "verification_runtime_seconds": 0.00043399999958637636,
+      "outcomes": [
+        {
+          "candidate_error_id": "E1",
+          "relevant_reasoning_excerpt": "The expression is $(Ax - 8)(Bx + 3)$. Let's expand this product: $(Ax - 8)(Bx + 3) = Ax \\cdot Bx + Ax \\cdot 3 - 8 \\cdot Bx - 8 \\cdot 3 = ABx^2 + 3Ax - 8Bx - 24 = ABx^2 + (3A - 8B)x - 24$",
+          "claimed_incorrect_step": "The expansion of the factored form $(Ax - 8)(Bx + 3)$ is stated as $ABx^2 + (3A - 8B)x - 24$",
+          "proposed_correction": "The correct expansion is $ABx^2 + (3A - 8B)x - 24$. The reasoning checkpoint is correct here.",
+          "explanation": "The algebraic expansion in the checkpoint is correct. $(Ax)(Bx) = ABx^2$, $(Ax)(3) = 3Ax$, $(-8)(Bx) = -8Bx$, and $(-8)(3) = -24$. Combining the $x$ terms gives $(3A - 8B)x$. This matches the original expression $10x^2 - x - 24$ where the coefficient of $x$ is $-1$, leading to the equation $3A - 8B = -1$.",
+          "error_type": "Other",
+          "verification_status": "unverified",
+          "verification_method": null,
+          "verification_reason": "A related excerpt was located, but the claimed incorrect equality itself could not be located in the saved checkpoint",
+          "verification_details": null
+        }
+      ],
+      "verified_errors": [],
+      "verified_count": 0,
+      "unverified_count": 1,
+      "rejected_count": 0,
+      "verification_performed": true,
+      "verification_skipped_reason": null
+    }
+  }
+}

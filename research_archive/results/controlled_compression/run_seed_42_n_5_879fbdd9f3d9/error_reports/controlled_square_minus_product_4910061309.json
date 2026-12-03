@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "controlled_square_minus_product",
+  "experiment_fingerprint": "879fbdd9f3d98d86ffe23436dd7ce4a3a9b23c4cd11648258445080696348a3d",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-23T02:19:25.000738+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "controlled_error_report",
+    "prompt_version": "controlled_arithmetic_errors_v1_declared_candidates",
+    "detection_source": "preauthored_candidate_then_deterministic_verification",
+    "detection_succeeded": true,
+    "detection_failure_reason": null,
+    "json_parse_succeeded": true,
+    "candidates": [
+      {
+        "candidate_error_id": "E1",
+        "relevant_reasoning_excerpt": "6^2=32",
+        "claimed_incorrect_step": "6^2=32",
+        "proposed_correction": "6^2=36",
+        "explanation": "The checkpoint states a false arithmetic equality.",
+        "error_type": "Arithmetic error"
+      }
+    ],
+    "candidate_count": 1,
+    "verification": {
+      "verification_version": "deterministic_sympy_verification_v2",
+      "verification_runtime_seconds": 0.0004576999999699183,
+      "outcomes": [
+        {
+          "candidate_error_id": "E1",
+          "relevant_reasoning_excerpt": "6^2=32",
+          "claimed_incorrect_step": "6^2=32",
+          "proposed_correction": "6^2=36",
+          "explanation": "The checkpoint states a false arithmetic equality.",
+          "error_type": "Arithmetic error",
+          "verification_status": "verified",
+          "verification_method": "sympy_numeric_equality",
+          "verification_reason": "The checkpoint contains a false numeric equality and the proposed numeric correction is true",
+          "verification_details": {
+            "incorrect_lhs": "36",
+            "incorrect_rhs": "32",
+            "correction_lhs": "36",
+            "correction_rhs": "36",
+            "incorrect_equality_truth": false,
+            "correction_equality_truth": true
+          }
+        }
+      ],
+      "verified_errors": [
+        {
+          "candidate_error_id": "E1",
+          "relevant_reasoning_excerpt": "6^2=32",
+          "claimed_incorrect_step": "6^2=32",
+          "proposed_correction": "6^2=36",
+          "explanation": "The checkpoint states a false arithmetic equality.",
+          "error_type": "Arithmetic error",
+          "verification_status": "verified",
+          "verification_method": "sympy_numeric_equality",
+          "verification_reason": "The checkpoint contains a false numeric equality and the proposed numeric correction is true",
+          "verification_details": {
+            "incorrect_lhs": "36",
+            "incorrect_rhs": "32",
+            "correction_lhs": "36",
+            "correction_rhs": "36",
+            "incorrect_equality_truth": false,
+            "correction_equality_truth": true
+          }
+        }
+      ],
+      "verified_count": 1,
+      "unverified_count": 0,
+      "rejected_count": 0,
+      "verification_performed": true,
+      "verification_skipped_reason": null
+    },
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_attempt_prompt_tokens": 0,
+    "elapsed_seconds": 0.0,
+    "controlled_fixture_note": "Candidate identification is controlled, but verified status is assigned only by the unchanged deterministic verifier."
+  }
+}

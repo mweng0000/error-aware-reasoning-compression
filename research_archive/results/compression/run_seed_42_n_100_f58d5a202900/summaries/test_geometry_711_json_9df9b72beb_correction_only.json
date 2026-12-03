@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/geometry/711.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T02:01:07.684522+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "correction_only",
+    "summary_source_fingerprint": "71689d09b28fb92bd2e07385ac616664fdf1921d0837dc7e2ee787bc8121097a",
+    "prompt_version": "correction_only_compression_v3_bounded_budget_retry",
+    "prompt": "Prompt version: correction_only_compression_v3_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established progress, important intermediate results, corrected conclusions listed below, and unresolved next steps. Do not quote, describe, or explicitly retain the rejected erroneous steps. Present corrections only as the current valid mathematical state. Do not include unverified candidate claims and do not invent failures. Return only the summary.\n\nVerified corrected conclusions:\nNone. Do not invent corrections or failures.\n\nOriginal problem:\nLet $ABCD$ be a regular tetrahedron with side length 2. The plane parallel to edges $AB$ and $CD$ and lying halfway between them cuts $ABCD$ into two pieces. Find the surface area of one of these pieces.\n\nShared reasoning checkpoint:\nHere's a thinking process to solve the problem:\n\n1.  **Understand the Goal:** The objective is to find the surface area of one of the two pieces created by cutting a regular tetrahedron $ABCD$ (side length 2) with a plane parallel to edges $AB$ and $CD$ and halfway between them.\n\n2.  **Visualize/Model the Geometry:**\n    *   Object: Regular tetrahedron $ABCD$.\n    *   Side length: $s = 2$.\n    *   Edges: $AB, BC, CD, DA, AC, BD$.\n    *   Edges $AB$ and $CD$ are skew edges (opposite edges).\n    *   The cutting plane is parallel to both $AB$ and $CD$.\n    *   The plane is \"halfway between them\".\n    *   We need to find the surface area of one of the resulting solids. Due to symmetry, both pieces are congruent, so finding the area of one is sufficient.\n\n3.  **Coordinate System Setup:**\n    *   To make calculations precise, let's place the tetrahedron in a coordinate system.\n    *   Let the center of the tetrahedron be the origin $(0,0,0)$? Or maybe align edges with axes?\n    *   Standard embedding of a regular tetrahedron with side $s$:\n        *   Vertices can be $(1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)$ scaled and shifted.\n        *   Or, simpler: Let $AB$ lie on the $x$-axis.\n    *   Let's try a specific coordinate setup to visualize the \"midway\" plane.\n    *   Let $AB$ be parallel to the $x$-axis. Let $CD$ be parallel to the $x$-axis (since the projection of $CD$ onto the plane perpendicular to $AB$ is parallel to $AB$? No, they are skew).\n    *   Actually, for a regular tetrahedron, opposite edges are orthogonal. Let's verify.\n    *   Let vertices be $A, B, C, D$.\n    *   Vector $\\vec{AB} \\cdot \\vec{CD} = 0$. Yes, opposite edges of a regular tetrahedron are orthogonal.\n    *   Let's set up coordinates based on this orthogonality.\n    *   Let the midpoint of $AB$ be $M_{AB}$ and midpoint of $CD$ be $M_{CD}$.\n    *   Let the line connecting $M_{AB}$ and $M_{CD}$ be the $z$-axis.\n    *   Let $AB$ be parallel to the $x$-axis.\n    *   Let $CD$ be parallel to the $y$-axis.\n    *   Wait, if $AB$ is parallel to $x$-axis and $CD$ is parallel to $y$-axis, they are orthogonal. This works.\n    *   Let's determine the coordinates.\n    *   Side length $s=2$.\n    *   Midpoint of $AB$ is $(0,0, z_1)$. Length $AB=2$, so $A=(-1, 0, z_1)$, $B=(1, 0, z_1)$.\n    *   Midpoint of $CD$ is $(0,0, z_2)$. Length $CD=2$. Since they are orthogonal, $C=(0, -1, z_2)$, $D=(0, 1, z_2)$.\n    *   We need to find $z_1$ and $z_2$.\n    *   Distance $AC$ must be 2.\n    *   $A=(-1, 0, z_1)$, $C=(0, -1, z_2)$.\n    *   $AC^2 = (-1-0)^2 + (0 - (-1))^2 + (z_1 - z_2)^2 = 1 + 1 + (z_1 - z_2)^2 = 2 + (z_1 - z_2)^2$.\n    *   We need $AC^2 = 2^2 = 4$.\n    *   $2 + (z_1 - z_2)^2 = 4 \\implies (z_1 - z_2)^2 = 2 \\implies |z_1 - z_2| = \\sqrt{2}$.\n    *   Let's place the center of the tetrahedron at the origin for symmetry.\n    *   The midpoint of $AB$ is $M_{AB}$. The midpoint of $CD$ is $M_{CD}$.\n    *   The segment $M_{AB}M_{CD}$ is the altitude of the trapezoid formed by projecting onto the $xy$ plane? No.\n    *   The distance between the midpoints of opposite edges in a regular tetrahedron is $\\frac{s}{\\sqrt{2}}$. Here $s=2$, so distance is $\\sqrt{2}$.\n    *   So $|z_1 - z_2| = \\sqrt{2}$.\n    *   Let's set $M_{AB}$ at $(0, 0, \\frac{\\sqrt{2}}{2})$ and $M_{CD}$ at $(0, 0, -\\frac{\\sqrt{2}}{2})$.\n    *   Then $A = (-1, 0, \\frac{\\sqrt{2}}{2})$, $B = (1, 0, \\frac{\\sqrt{2}}{2})$.\n    *   $C = (0, -1, -\\frac{\\sqrt{2}}{2})$, $D = (0, 1, -\\frac{\\sqrt{2}}{2})$.\n    *   Check side lengths:\n        *   $AB = \\sqrt{2^2} = 2$. Correct.\n        *   $CD = \\sqrt{2^2} = 2$. Correct.\n        *   $AC = \\sqrt{(-1-0)^2 + (0-(-1))^2 + (\\frac{\\sqrt{2}}{2} - (-\\frac{\\sqrt{2}}{2}))^2} = \\sqrt{1 + 1 + (\\sqrt{2})^2} = \\sqrt{4} = 2$. Correct.\n        *   $BC = \\sqrt{(1-0)^2 + (0-(-1))^2 + (\\dots)^2} = 2$. Correct.\n    *   This setup works perfectly.\n\n4.  **Identify the Cutting Plane:**\n    *   The plane is parallel to $AB$ and $CD$.\n    *   $AB$ is along the vector $(1, 0, 0)$.\n    *   $CD$ is along the vector $(0, 1, 0)$.\n    *   A plane parallel to both vectors has a normal vector perpendicular to both $(1,0,0)$ and $(0,1,0)$.\n    *   The normal vector is parallel to the cross product $(1,0,0) \\times (0,1,0) = (0,0,1)$.\n    *   So the plane is of the form $z = k$ (constant).\n    *   The plane is \"lying halfway between them\".\n    *   The edges $AB$ and $CD$ are located at $z = \\frac{\\sqrt{2}}{2}$ and $z = -\\frac{\\sqrt{2}}{2}$.\n    *   The midpoint between these two $z$-values is $z = \\frac{\\frac{\\sqrt{2}}{2} + (-\\frac{\\sqrt{2}}{2})}{2} = 0$.\n    *   So the cutting plane is $z = 0$.\n\n5.  **Analyze the Intersection:**\n    *   The plane $z=0$ cuts through the tetrahedron.\n    *   Let's find the intersection points of the plane $z=0$ with the edges.\n    *   Edges:\n        *   $AB$: $z = \\frac{\\sqrt{2}}{2}$. No intersection.\n        *   $CD$: $z = -\\frac{\\sqrt{2}}{2}$. No intersection.\n        *   $AC$: Connects $A(-1, 0, \\frac{\\sqrt{2}}{2})$ and $C(0, -1, -\\frac{\\sqrt{2}}{2})$.\n            *   Parametric eq: $P(t) = A + t(C-A)$.\n            *   $z(t) = \\frac{\\sqrt{2}}{2} + t(-\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2}) = \\frac{\\sqrt{2}}{2} - t\\sqrt{2}$.\n            *   Set $z(t) = 0 \\implies \\frac{\\sqrt{2}}{2} = t\\sqrt{2} \\implies t = \\frac{1}{2}$.\n            *   Intersection point $P_{AC} = (-\\",
+    "summary_text": "The cutting plane $z=0$ bisects the regular tetrahedron, intersecting edges $AC$, $AD$, $BC$, and $BD$ at their midpoints. These midpoints form a square cross-section with side length 1 (half of the edge length 2), yielding a cross-sectional area of $1^2 = 1$.\n\nThe surface area of one resulting piece consists of three original triangular faces, each cut in half. The area of a full equilateral triangle with side 2 is $\\sqrt{3}$, so each half has area $\\frac{\\sqrt{3}}{2}$. Three such halves contribute $\\frac{3\\sqrt{3}}{2}$.\n\nAdding the cross-sectional area, the total surface area of one piece is $\\frac{3\\sqrt{3}}{2} + 1$.",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 177,
+    "initial_summary_token_count": 2048,
+    "final_summary_token_count": 177,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": true,
+    "summary_budget_retry_succeeded": true,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 1,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": "Prompt version: summary_regeneration_v2_budget_and_policy\nRegenerate the draft below at no more than 256 model tokens. Correct every listed validation issue while following the original information policy. Do not add new error history. Return only the regenerated summary.\n\nValidation issues:\n- The draft exceeds the 256-token limit.\n\nOriginal summary instructions and source:\nPrompt version: correction_only_compression_v3_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established progress, important intermediate results, corrected conclusions listed below, and unresolved next steps. Do not quote, describe, or explicitly retain the rejected erroneous steps. Present corrections only as the current valid mathematical state. Do not include unverified candidate claims and do not invent failures. Return only the summary.\n\nVerified corrected conclusions:\nNone. Do not invent corrections or failures.\n\nOriginal problem:\nLet $ABCD$ be a regular tetrahedron with side length 2. The plane parallel to edges $AB$ and $CD$ and lying halfway between them cuts $ABCD$ into two pieces. Find the surface area of one of these pieces.\n\nShared reasoning checkpoint:\nHere's a thinking process to solve the problem:\n\n1.  **Understand the Goal:** The objective is to find the surface area of one of the two pieces created by cutting a regular tetrahedron $ABCD$ (side length 2) with a plane parallel to edges $AB$ and $CD$ and halfway between them.\n\n2.  **Visualize/Model the Geometry:**\n    *   Object: Regular tetrahedron $ABCD$.\n    *   Side length: $s = 2$.\n    *   Edges: $AB, BC, CD, DA, AC, BD$.\n    *   Edges $AB$ and $CD$ are skew edges (opposite edges).\n    *   The cutting plane is parallel to both $AB$ and $CD$.\n    *   The plane is \"halfway between them\".\n    *   We need to find the surface area of one of the resulting solids. Due to symmetry, both pieces are congruent, so finding the area of one is sufficient.\n\n3.  **Coordinate System Setup:**\n    *   To make calculations precise, let's place the tetrahedron in a coordinate system.\n    *   Let the center of the tetrahedron be the origin $(0,0,0)$? Or maybe align edges with axes?\n    *   Standard embedding of a regular tetrahedron with side $s$:\n        *   Vertices can be $(1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)$ scaled and shifted.\n        *   Or, simpler: Let $AB$ lie on the $x$-axis.\n    *   Let's try a specific coordinate setup to visualize the \"midway\" plane.\n    *   Let $AB$ be parallel to the $x$-axis. Let $CD$ be parallel to the $x$-axis (since the projection of $CD$ onto the plane perpendicular to $AB$ is parallel to $AB$? No, they are skew).\n    *   Actually, for a regular tetrahedron, opposite edges are orthogonal. Let's verify.\n    *   Let vertices be $A, B, C, D$.\n    *   Vector $\\vec{AB} \\cdot \\vec{CD} = 0$. Yes, opposite edges of a regular tetrahedron are orthogonal.\n    *   Let's set up coordinates based on this orthogonality.\n    *   Let the midpoint of $AB$ be $M_{AB}$ and midpoint of $CD$ be $M_{CD}$.\n    *   Let the line connecting $M_{AB}$ and $M_{CD}$ be the $z$-axis.\n    *   Let $AB$ be parallel to the $x$-axis.\n    *   Let $CD$ be parallel to the $y$-axis.\n    *   Wait, if $AB$ is parallel to $x$-axis and $CD$ is parallel to $y$-axis, they are orthogonal. This works.\n    *   Let's determine the coordinates.\n    *   Side length $s=2$.\n    *   Midpoint of $AB$ is $(0,0, z_1)$. Length $AB=2$, so $A=(-1, 0, z_1)$, $B=(1, 0, z_1)$.\n    *   Midpoint of $CD$ is $(0,0, z_2)$. Length $CD=2$. Since they are orthogonal, $C=(0, -1, z_2)$, $D=(0, 1, z_2)$.\n    *   We need to find $z_1$ and $z_2$.\n    *   Distance $AC$ must be 2.\n    *   $A=(-1, 0, z_1)$, $C=(0, -1, z_2)$.\n    *   $AC^2 = (-1-0)^2 + (0 - (-1))^2 + (z_1 - z_2)^2 = 1 + 1 + (z_1 - z_2)^2 = 2 + (z_1 - z_2)^2$.\n    *   We need $AC^2 = 2^2 = 4$.\n    *   $2 + (z_1 - z_2)^2 = 4 \\implies (z_1 - z_2)^2 = 2 \\implies |z_1 - z_2| = \\sqrt{2}$.\n    *   Let's place the center of the tetrahedron at the origin for symmetry.\n    *   The midpoint of $AB$ is $M_{AB}$. The midpoint of $CD$ is $M_{CD}$.\n    *   The segment $M_{AB}M_{CD}$ is the altitude of the trapezoid formed by projecting onto the $xy$ plane? No.\n    *   The distance between the midpoints of opposite edges in a regular tetrahedron is $\\frac{s}{\\sqrt{2}}$. Here $s=2$, so distance is $\\sqrt{2}$.\n    *   So $|z_1 - z_2| = \\sqrt{2}$.\n    *   Let's set $M_{AB}$ at $(0, 0, \\frac{\\sqrt{2}}{2})$ and $M_{CD}$ at $(0, 0, -\\frac{\\sqrt{2}}{2})$.\n    *   Then $A = (-1, 0, \\frac{\\sqrt{2}}{2})$, $B = (1, 0, \\frac{\\sqrt{2}}{2})$.\n    *   $C = (0, -1, -\\frac{\\sqrt{2}}{2})$, $D = (0, 1, -\\frac{\\sqrt{2}}{2})$.\n    *   Check side lengths:\n        *   $AB = \\sqrt{2^2} = 2$. Correct.\n        *   $CD = \\sqrt{2^2} = 2$. Correct.\n        *   $AC = \\sqrt{(-1-0)^2 + (0-(-1))^2 + (\\frac{\\sqrt{2}}{2} - (-\\frac{\\sqrt{2}}{2}))^2} = \\sqrt{1 + 1 + (\\sqrt{2})^2} = \\sqrt{4} = 2$. Correct.\n        *   $BC = \\sqrt{(1-0)^2 + (0-(-1))^2 + (\\dots)^2} = 2$. Correct.\n    *   This setup works perfectly.\n\n4.  **Identify the Cutting Plane:**\n    *   The plane is parallel to $AB$ and $CD$.\n    *   $AB$ is along the vector $(1, 0, 0)$.\n    *   $CD$ is along the vector $(0, 1, 0)$.\n    *   A plane parallel to both vectors has a normal vector perpendicular to both $(1,0,0)$ and $(0,1,0)$.\n    *   The normal vector is parallel to the cross product $(1,0,0) \\times (0,1,0) = (0,0,1)$.\n    *   So the plane is of the form $z = k$ (constant).\n    *   The plane is \"lying halfway between them\".\n    *   The edges $AB$ and $CD$ are located at $z = \\frac{\\sqrt{2}}{2}$ and $z = -\\frac{\\sqrt{2}}{2}$.\n    *   The midpoint between these two $z$-values is $z = \\frac{\\frac{\\sqrt{2}}{2} + (-\\frac{\\sqrt{2}}{2})}{2} = 0$.\n    *   So the cutting plane is $z = 0$.\n\n5.  **Analyze the Intersection:**\n    *   The plane $z=0$ cuts through the tetrahedron.\n    *   Let's find the intersection points of the plane $z=0$ with the edges.\n    *   Edges:\n        *   $AB$: $z = \\frac{\\sqrt{2}}{2}$. No intersection.\n        *   $CD$: $z = -\\frac{\\sqrt{2}}{2}$. No intersection.\n        *   $AC$: Connects $A(-1, 0, \\frac{\\sqrt{2}}{2})$ and $C(0, -1, -\\frac{\\sqrt{2}}{2})$.\n            *   Parametric eq: $P(t) = A + t(C-A)$.\n            *   $z(t) = \\frac{\\sqrt{2}}{2} + t(-\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2}) = \\frac{\\sqrt{2}}{2} - t\\sqrt{2}$.\n            *   Set $z(t) = 0 \\implies \\frac{\\sqrt{2}}{2} = t\\sqrt{2} \\implies t = \\frac{1}{2}$.\n            *   Intersection point $P_{AC} = (-\\\n\nRejected draft (preserved for audit):\nThe cutting plane $z=0$ bisects the tetrahedron symmetrically. The intersection is a square with vertices at the midpoints of edges $AC$, $AD$, $BC$, and $BD$. Each side of this square has length 1 (half of the edge length 2). The cross-sectional area is $1^2 = 1$. The surface area of one piece consists of three original triangular faces (each with area $\\sqrt{3}$) and the new square face (area 1). However, the plane cuts through the middle, removing half of each of the four original faces. Specifically, the plane passes through the midpoints, dividing each of the four original faces into two congruent right triangles. Thus, each piece contains three halves of the original faces plus the square cross-section.\n\nThe area of one original equilateral triangle with side 2 is $\\frac{\\sqrt{3}}{4}(2)^2 = \\sqrt{3}$. Half of this area is $\\frac{\\sqrt{3}}{2}$.\nOne piece comprises three such halves ($3 \\times \\frac{\\sqrt{3}}{2}$) and the square cross-section ($1$).\nTotal surface area = $\\frac{3\\sqrt{3}}{2} + 1$.\n\nFinal Answer: $\\frac{3\\sqrt{3}}{2} + 1$.",
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.005809499999941181,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 2616,
+    "completion_tokens": 2516,
+    "total_attempt_prompt_tokens": 7096,
+    "auxiliary_attempt_count": 3,
+    "summary_generation_round_count": 2,
+    "total_tokens": 2794,
+    "elapsed_seconds": 20.861001800000167,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 0,
+      "fallback_attempted": false,
+      "fallback_succeeded": false,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "The cutting plane $z=0$ bisects the regular tetrahedron, intersecting edges $AC$, $AD$, $BC$, and $BD$ at their midpoints. These midpoints form a square cross-section with side length 1 (half of the edge length 2), yielding a cross-sectional area of $1^2 = 1$.\n\nThe surface area of one resulting piece consists of three original triangular faces, each cut in half. The area of a full equilateral triangle with side 2 is $\\sqrt{3}$, so each half has area $\\frac{\\sqrt{3}}{2}$. Three such halves contribute $\\frac{3\\sqrt{3}}{2}$.\n\nAdding the cross-sectional area, the total surface area of one piece is $\\frac{3\\sqrt{3}}{2} + 1$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2616,
+            "completion_tokens": 178,
+            "total_tokens": 2794,
+            "elapsed_seconds": 1.9325324000001274,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "The cutting plane $z=0$ bisects the regular tetrahedron, intersecting edges $AC$, $AD$, $BC$, and $BD$ at their midpoints. These midpoints form a square cross-section with side length 1 (half of the edge length 2), yielding a cross-sectional area of $1^2 = 1$.\n\nThe surface area of one resulting piece consists of three original triangular faces, each cut in half. The area of a full equilateral triangle with side 2 is $\\sqrt{3}$, so each half has area $\\frac{\\sqrt{3}}{2}$. Three such halves contribute $\\frac{3\\sqrt{3}}{2}$.\n\nAdding the cross-sectional area, the total surface area of one piece is $\\frac{3\\sqrt{3}}{2} + 1$."
+                  }
+                }
+              ],
+              "created": 1795485667,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 178,
+                "prompt_tokens": 2616,
+                "total_tokens": 2794,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-KZ7hmg3OcFgLFfKAsLCwyKwBtjQlmjgX",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 2616,
+                "prompt_ms": 495.121,
+                "prompt_per_token_ms": 0.1892664373088685,
+                "prompt_per_second": 5283.556948705468,
+                "predicted_n": 178,
+                "predicted_ms": 1388.514,
+                "predicted_per_token_ms": 7.844711864406779,
+                "predicted_per_second": 127.47440789217826
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "The cutting plane $z=0$ bisects the regular tetrahedron, intersecting edges $AC$, $AD$, $BC$, and $BD$ at their midpoints. These midpoints form a square cross-section with side length 1 (half of the edge length 2), yielding a cross-sectional area of $1^2 = 1$.\n\nThe surface area of one resulting piece consists of three original triangular faces, each cut in half. The area of a full equilateral triangle with side 2 is $\\sqrt{3}$, so each half has area $\\frac{\\sqrt{3}}{2}$. Three such halves contribute $\\frac{3\\sqrt{3}}{2}$.\n\nAdding the cross-sectional area, the total surface area of one piece is $\\frac{3\\sqrt{3}}{2} + 1$.",
+            "summary_token_count": 177,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0012800999998034968
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Auxiliary response was truncated; Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The cutting plane $z=0$ intersects edges $AC$ and $BD$ at their midpoints, denoted $P$ and $Q$. Since $A$ and $C$ have $z$-coordinates $\\frac{\\sqrt{2}}{2}$ and $-\\frac{\\sqrt{2}}{2}$ respectively, the midpoint lies at $z=0$. Similarly for $B$ and $D$. Thus, $P = (-\\frac{1}{2}, -\\frac{1}{2}, 0)$ and $Q = (\\frac{1}{2}, \\frac{1}{2}, 0)$ (or vice versa depending on edge pairing, but forming a segment of length $\\sqrt{2}$). The cross-section is a square $PQRS$ with side length $\\sqrt{2}$.\n\nThe solid consists of two congruent pyramids with a square base of side $\\sqrt{2}$. The apex of each pyramid is the midpoint of the cut edge (e.g., $A$ for the piece containing it). The height of each pyramid is the distance from the apex ($z=\\frac{\\sqrt{2}}{2}$) to the base plane ($z=0$), which is $h = \\frac{\\sqrt{2}}{2}$.\n\nThe surface area of one piece comprises:\n1.  The square base: $(\\sqrt{2})^2 = 2$.\n2.  Two triangular faces from the original tetrahedron (e.g., $\\triangle ABC$ cut in half? No, the cut passes through $AC$ and $BD$. The faces are $\\triangle ABP$, $\\triangle APD$, $\\triangle BQC$? Wait. The original faces are $\\triangle ABC$, $\\triangle ABD$, $\\triangle ACD$, $\\triangle BCD$.\n    *   Face $\\triangle ABC$ is cut by $P$ (on $AC$) and $Q$ (on $BD$)? No, $Q$ is on $BD$. The line segment $PQ$ cuts through the interior.\n    *   The piece containing $A$ has faces: $\\triangle ABP$ (part of $\\triangle ABC$), $\\triangle ADP$ (part of $\\triangle ABD$), $\\triangle ACP$ (part of $\\triangle ACD$? No, $P$ is on $AC$, so $\\triangle ACP$ is degenerate).\n    *   Let's re-evaluate the faces of the top piece ($z > 0$).\n    *   Vertices: $A, B, D$ and $P, Q$.\n    *   Faces:\n        *   $\\triangle ABP$: Part of face $\\triangle ABC$. $P$ is midpoint of $AC$. So $\\triangle ABP$ is half of $\\triangle ABC$. Area = $\\frac{1}{2} \\times \\text{Area}(\\triangle ABC)$.\n        *   $\\triangle ADP$: Part of face $\\triangle ACD$. $P$ is midpoint of $AC$. So $\\triangle ADP$ is half of $\\triangle ACD$. Area = $\\frac{1}{2} \\times \\text{Area}(\\triangle ACD)$.\n        *   $\\triangle ABQ$: Part of face $\\triangle ABD$. $Q$ is midpoint of $BD$. So $\\triangle ABQ$ is half of $\\triangle ABD$. Area = $\\frac{1}{2} \\times \\text{Area}(\\triangle ABD)$.\n        *   $\\triangle ADQ$: Part of face $\\triangle ABD$? No, $Q$ is on $BD$. $\\triangle ADQ$ is half of $\\triangle ABD$. Wait, $A, D, Q$ form half of $\\triangle ABD$.\n        *   Actually, the lateral surface consists of $\\triangle ABP$, $\\triangle ADP$, $\\triangle ABQ$, $\\triangle ADQ$? No.\n        *   The solid is a square pyramid with apex $A$? No, the base is $PQRS$. The vertices of the solid are $A, B, D$ and $P, Q$.\n        *   The faces are $\\triangle ABP$, $\\triangle ABQ$, $\\triangle ADP$, $\\triangle ADQ$?\n        *   Let's trace the boundary. The original faces are $\\triangle ABC$, $\\triangle ABD$, $\\triangle ACD$, $\\triangle BCD$.\n        *   Cut plane passes through $P$ (mid $AC$) and $Q$ (mid $BD$).\n        *   Top piece contains $A, B, D$.\n        *   Faces of top piece:\n            1.  $\\triangle ABC$ cut by $P$: Region $\\triangle ABP$. Area = $\\frac{1}{2} \\cdot \\frac{\\sqrt{3}}{4}(2)^2 = \\frac{\\sqrt{3}}{2}$.\n            2.  $\\triangle ABD$ cut by $Q$: Region $\\triangle ABQ$? No, $Q$ is on $BD$. So $\\triangle ABD$ is split into $\\triangle ABQ$ and $\\triangle ADQ$. Both are present on the surface of the top piece? Yes. Area = $\\frac{1}{2} \\cdot \\frac{\\sqrt{3}}{2} = \\frac{\\sqrt{3}}{4}$ each.\n            3.  $\\triangle ACD$ cut by $P$: Region $\\triangle ADP$. Area = $\\frac{1}{2} \\cdot \\frac{\\sqrt{3}}{2} = \\frac{\\sqrt{3}}{4}$.\n            4.  $\\triangle BCD$? No, $B$ and $D$ are in the top piece, but $C$ is in the bottom. The face $\\triangle BCD$ is cut by $Q$ (on $BD$) and $P$ (on $AC$)? No, $P$ is not on $\\triangle BCD$. The face $\\triangle BCD$ is entirely in the bottom piece? No.\n            *   Let's check connectivity. $B$ (top), $C$ (bottom), $D$ (top). Edge $BD$ is top. Edge $BC$ is bottom. Edge $CD$ is bottom.\n            *   So $\\triangle BCD$ is cut by the plane? The plane passes through $Q$ (mid $BD$). Does it intersect $BC$ or $CD$?\n            *   $B=(1,0,\\frac{\\sqrt{2}}{2})$, $C=(0,-1,-\\frac{\\sqrt{2}}{2})$. Midpoint of $BC$ is $(\\frac{1}{2}, -\\frac{1}{2}, 0)$. This is $P$?\n            *   Let's re-calculate $P$. $A=(-1,0,z_1)$, $C=(0,-1,z_2)$. Midpoint $P = (-\\frac{1}{2}, -\\frac{1}{2}, 0)$.\n            *   $B=(1,0,z_1)$, $C=(0,-1,z_2)$. Midpoint of $BC$ is $(\\frac{1}{2}, -\\frac{1}{2}, 0)$.\n            *   $D=(0,1,z_2)$. Midpoint of $CD$ is $(0,0,z_2)$.\n            *   Wait, the plane $z=0$ intersects $AC$ at $P(-\\frac{1}{2}, -\\frac{1}{2}, 0)$ and $BC$ at $R(\\frac{1}{2}, -\\frac{1}{2}, 0)$ and $BD$ at $Q(\\frac{1}{2}, \\frac{1}{2}, 0)$ and $AD$ at $S(-\\frac{1}{2}, \\frac{1}{2}, 0)$.\n            *   So the cross section is a square with vertices $P, R, Q, S$.\n            *   The top piece contains $A, B, D$.\n            *   Faces of top piece:\n                1.  $\\triangle ABP$ (half of $\\triangle ABC$).\n                2.  $\\triangle ABQ$ (half of $\\triangle ABD$).\n                3.  $\\triangle ADQ$ (half of $\\triangle ABD$? No, $Q$ is on $BD$. $\\triangle ABD$ is split by $AQ$? No, $Q$ is on $BD$. $A, B, Q$ form half $\\triangle ABD$. $A, D, Q$ form the other half. Both are faces).\n                4.  $\\triangle ADP$ (half of $\\triangle ACD$).\n                5.  $\\triangle B R Q$? No.\n            *   Let's list vertices of the solid: $A, B, D$ and $P, R, Q, S$.\n            *   Faces:\n                *   $\\triangle ABC$ cut by $P, R$. Top part $\\triangle ABP$? No, $P$ is on $AC$, $R$ is on $BC$. The top part is $\\triangle ABC$ minus $\\triangle PRC$. So the face is quadrilateral $ABRP$.\n                *   $\\triangle ABD$ cut by $Q$. $Q$ is on $BD$. Top part is $\\triangle ABD$ minus $\\triangle Q...$? No, $Q$ is on the boundary. The face is $\\triangle ABD$",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2240,
+              "completion_tokens": 2048,
+              "total_tokens": 4288,
+              "elapsed_seconds": 16.62873730000001,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "length",
+              "truncated": true,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "length",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The cutting plane $z=0$ intersects edges $AC$ and $BD$ at their midpoints, denoted $P$ and $Q$. Since $A$ and $C$ have $z$-coordinates $\\frac{\\sqrt{2}}{2}$ and $-\\frac{\\sqrt{2}}{2}$ respectively, the midpoint lies at $z=0$. Similarly for $B$ and $D$. Thus, $P = (-\\frac{1}{2}, -\\frac{1}{2}, 0)$ and $Q = (\\frac{1}{2}, \\frac{1}{2}, 0)$ (or vice versa depending on edge pairing, but forming a segment of length $\\sqrt{2}$). The cross-section is a square $PQRS$ with side length $\\sqrt{2}$.\n\nThe solid consists of two congruent pyramids with a square base of side $\\sqrt{2}$. The apex of each pyramid is the midpoint of the cut edge (e.g., $A$ for the piece containing it). The height of each pyramid is the distance from the apex ($z=\\frac{\\sqrt{2}}{2}$) to the base plane ($z=0$), which is $h = \\frac{\\sqrt{2}}{2}$.\n\nThe surface area of one piece comprises:\n1.  The square base: $(\\sqrt{2})^2 = 2$.\n2.  Two triangular faces from the original tetrahedron (e.g., $\\triangle ABC$ cut in half? No, the cut passes through $AC$ and $BD$. The faces are $\\triangle ABP$, $\\triangle APD$, $\\triangle BQC$? Wait. The original faces are $\\triangle ABC$, $\\triangle ABD$, $\\triangle ACD$, $\\triangle BCD$.\n    *   Face $\\triangle ABC$ is cut by $P$ (on $AC$) and $Q$ (on $BD$)? No, $Q$ is on $BD$. The line segment $PQ$ cuts through the interior.\n    *   The piece containing $A$ has faces: $\\triangle ABP$ (part of $\\triangle ABC$), $\\triangle ADP$ (part of $\\triangle ABD$), $\\triangle ACP$ (part of $\\triangle ACD$? No, $P$ is on $AC$, so $\\triangle ACP$ is degenerate).\n    *   Let's re-evaluate the faces of the top piece ($z > 0$).\n    *   Vertices: $A, B, D$ and $P, Q$.\n    *   Faces:\n        *   $\\triangle ABP$: Part of face $\\triangle ABC$. $P$ is midpoint of $AC$. So $\\triangle ABP$ is half of $\\triangle ABC$. Area = $\\frac{1}{2} \\times \\text{Area}(\\triangle ABC)$.\n        *   $\\triangle ADP$: Part of face $\\triangle ACD$. $P$ is midpoint of $AC$. So $\\triangle ADP$ is half of $\\triangle ACD$. Area = $\\frac{1}{2} \\times \\text{Area}(\\triangle ACD)$.\n        *   $\\triangle ABQ$: Part of face $\\triangle ABD$. $Q$ is midpoint of $BD$. So $\\triangle ABQ$ is half of $\\triangle ABD$. Area = $\\frac{1}{2} \\times \\text{Area}(\\triangle ABD)$.\n        *   $\\triangle ADQ$: Part of face $\\triangle ABD$? No, $Q$ is on $BD$. $\\triangle ADQ$ is half of $\\triangle ABD$. Wait, $A, D, Q$ form half of $\\triangle ABD$.\n        *   Actually, the lateral surface consists of $\\triangle ABP$, $\\triangle ADP$, $\\triangle ABQ$, $\\triangle ADQ$? No.\n        *   The solid is a square pyramid with apex $A$? No, the base is $PQRS$. The vertices of the solid are $A, B, D$ and $P, Q$.\n        *   The faces are $\\triangle ABP$, $\\triangle ABQ$, $\\triangle ADP$, $\\triangle ADQ$?\n        *   Let's trace the boundary. The original faces are $\\triangle ABC$, $\\triangle ABD$, $\\triangle ACD$, $\\triangle BCD$.\n        *   Cut plane passes through $P$ (mid $AC$) and $Q$ (mid $BD$).\n        *   Top piece contains $A, B, D$.\n        *   Faces of top piece:\n            1.  $\\triangle ABC$ cut by $P$: Region $\\triangle ABP$. Area = $\\frac{1}{2} \\cdot \\frac{\\sqrt{3}}{4}(2)^2 = \\frac{\\sqrt{3}}{2}$.\n            2.  $\\triangle ABD$ cut by $Q$: Region $\\triangle ABQ$? No, $Q$ is on $BD$. So $\\triangle ABD$ is split into $\\triangle ABQ$ and $\\triangle ADQ$. Both are present on the surface of the top piece? Yes. Area = $\\frac{1}{2} \\cdot \\frac{\\sqrt{3}}{2} = \\frac{\\sqrt{3}}{4}$ each.\n            3.  $\\triangle ACD$ cut by $P$: Region $\\triangle ADP$. Area = $\\frac{1}{2} \\cdot \\frac{\\sqrt{3}}{2} = \\frac{\\sqrt{3}}{4}$.\n            4.  $\\triangle BCD$? No, $B$ and $D$ are in the top piece, but $C$ is in the bottom. The face $\\triangle BCD$ is cut by $Q$ (on $BD$) and $P$ (on $AC$)? No, $P$ is not on $\\triangle BCD$. The face $\\triangle BCD$ is entirely in the bottom piece? No.\n            *   Let's check connectivity. $B$ (top), $C$ (bottom), $D$ (top). Edge $BD$ is top. Edge $BC$ is bottom. Edge $CD$ is bottom.\n            *   So $\\triangle BCD$ is cut by the plane? The plane passes through $Q$ (mid $BD$). Does it intersect $BC$ or $CD$?\n            *   $B=(1,0,\\frac{\\sqrt{2}}{2})$, $C=(0,-1,-\\frac{\\sqrt{2}}{2})$. Midpoint of $BC$ is $(\\frac{1}{2}, -\\frac{1}{2}, 0)$. This is $P$?\n            *   Let's re-calculate $P$. $A=(-1,0,z_1)$, $C=(0,-1,z_2)$. Midpoint $P = (-\\frac{1}{2}, -\\frac{1}{2}, 0)$.\n            *   $B=(1,0,z_1)$, $C=(0,-1,z_2)$. Midpoint of $BC$ is $(\\frac{1}{2}, -\\frac{1}{2}, 0)$.\n            *   $D=(0,1,z_2)$. Midpoint of $CD$ is $(0,0,z_2)$.\n            *   Wait, the plane $z=0$ intersects $AC$ at $P(-\\frac{1}{2}, -\\frac{1}{2}, 0)$ and $BC$ at $R(\\frac{1}{2}, -\\frac{1}{2}, 0)$ and $BD$ at $Q(\\frac{1}{2}, \\frac{1}{2}, 0)$ and $AD$ at $S(-\\frac{1}{2}, \\frac{1}{2}, 0)$.\n            *   So the cross section is a square with vertices $P, R, Q, S$.\n            *   The top piece contains $A, B, D$.\n            *   Faces of top piece:\n                1.  $\\triangle ABP$ (half of $\\triangle ABC$).\n                2.  $\\triangle ABQ$ (half of $\\triangle ABD$).\n                3.  $\\triangle ADQ$ (half of $\\triangle ABD$? No, $Q$ is on $BD$. $\\triangle ABD$ is split by $AQ$? No, $Q$ is on $BD$. $A, B, Q$ form half $\\triangle ABD$. $A, D, Q$ form the other half. Both are faces).\n                4.  $\\triangle ADP$ (half of $\\triangle ACD$).\n                5.  $\\triangle B R Q$? No.\n            *   Let's list vertices of the solid: $A, B, D$ and $P, R, Q, S$.\n            *   Faces:\n                *   $\\triangle ABC$ cut by $P, R$. Top part $\\triangle ABP$? No, $P$ is on $AC$, $R$ is on $BC$. The top part is $\\triangle ABC$ minus $\\triangle PRC$. So the face is quadrilateral $ABRP$.\n                *   $\\triangle ABD$ cut by $Q$. $Q$ is on $BD$. Top part is $\\triangle ABD$ minus $\\triangle Q...$? No, $Q$ is on the boundary. The face is $\\triangle ABD$"
+                    }
+                  }
+                ],
+                "created": 1795485663,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 2048,
+                  "prompt_tokens": 2240,
+                  "total_tokens": 4288,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-URS7pNGZl3KdZRDPWuYpdRMRoNYmFZSJ",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2240,
+                  "prompt_ms": 429.647,
+                  "prompt_per_token_ms": 0.19180669642857143,
+                  "prompt_per_second": 5213.582312922003,
+                  "predicted_n": 2048,
+                  "predicted_ms": 16119.784,
+                  "predicted_per_token_ms": 7.874833414753297,
+                  "predicted_per_second": 126.98681322280744
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Auxiliary response was truncated; Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "The cutting plane $z=0$ intersects edges $AC$ and $BD$ at their midpoints, denoted $P$ and $Q$. Since $A$ and $C$ have $z$-coordinates $\\frac{\\sqrt{2}}{2}$ and $-\\frac{\\sqrt{2}}{2}$ respectively, the midpoint lies at $z=0$. Similarly for $B$ and $D$. Thus, $P = (-\\frac{1}{2}, -\\frac{1}{2}, 0)$ and $Q = (\\frac{1}{2}, \\frac{1}{2}, 0)$ (or vice versa depending on edge pairing, but forming a segment of length $\\sqrt{2}$). The cross-section is a square $PQRS$ with side length $\\sqrt{2}$.\n\nThe solid consists of two congruent pyramids with a square base of side $\\sqrt{2}$. The apex of each pyramid is the midpoint of the cut edge (e.g., $A$ for the piece containing it). The height of each pyramid is the distance from the apex ($z=\\frac{\\sqrt{2}}{2}$) to the base plane ($z=0$), which is $h = \\frac{\\sqrt{2}}{2}$.\n\nThe surface area of one piece comprises:\n1.  The square base: $(\\sqrt{2})^2 = 2$.\n2.  Two triangular faces from the original tetrahedron (e.g., $\\triangle ABC$ cut in half? No, the cut passes through $AC$ and $BD$. The faces are $\\triangle ABP$, $\\triangle APD$, $\\triangle BQC$? Wait. The original faces are $\\triangle ABC$, $\\triangle ABD$, $\\triangle ACD$, $\\triangle BCD$.\n    *   Face $\\triangle ABC$ is cut by $P$ (on $AC$) and $Q$ (on $BD$)? No, $Q$ is on $BD$. The line segment $PQ$ cuts through the interior.\n    *   The piece containing $A$ has faces: $\\triangle ABP$ (part of $\\triangle ABC$), $\\triangle ADP$ (part of $\\triangle ABD$), $\\triangle ACP$ (part of $\\triangle ACD$? No, $P$ is on $AC$, so $\\triangle ACP$ is degenerate).\n    *   Let's re-evaluate the faces of the top piece ($z > 0$).\n    *   Vertices: $A, B, D$ and $P, Q$.\n    *   Faces:\n        *   $\\triangle ABP$: Part of face $\\triangle ABC$. $P$ is midpoint of $AC$. So $\\triangle ABP$ is half of $\\triangle ABC$. Area = $\\frac{1}{2} \\times \\text{Area}(\\triangle ABC)$.\n        *   $\\triangle ADP$: Part of face $\\triangle ACD$. $P$ is midpoint of $AC$. So $\\triangle ADP$ is half of $\\triangle ACD$. Area = $\\frac{1}{2} \\times \\text{Area}(\\triangle ACD)$.\n        *   $\\triangle ABQ$: Part of face $\\triangle ABD$. $Q$ is midpoint of $BD$. So $\\triangle ABQ$ is half of $\\triangle ABD$. Area = $\\frac{1}{2} \\times \\text{Area}(\\triangle ABD)$.\n        *   $\\triangle ADQ$: Part of face $\\triangle ABD$? No, $Q$ is on $BD$. $\\triangle ADQ$ is half of $\\triangle ABD$. Wait, $A, D, Q$ form half of $\\triangle ABD$.\n        *   Actually, the lateral surface consists of $\\triangle ABP$, $\\triangle ADP$, $\\triangle ABQ$, $\\triangle ADQ$? No.\n        *   The solid is a square pyramid with apex $A$? No, the base is $PQRS$. The vertices of the solid are $A, B, D$ and $P, Q$.\n        *   The faces are $\\triangle ABP$, $\\triangle ABQ$, $\\triangle ADP$, $\\triangle ADQ$?\n        *   Let's trace the boundary. The original faces are $\\triangle ABC$, $\\triangle ABD$, $\\triangle ACD$, $\\triangle BCD$.\n        *   Cut plane passes through $P$ (mid $AC$) and $Q$ (mid $BD$).\n        *   Top piece contains $A, B, D$.\n        *   Faces of top piece:\n            1.  $\\triangle ABC$ cut by $P$: Region $\\triangle ABP$. Area = $\\frac{1}{2} \\cdot \\frac{\\sqrt{3}}{4}(2)^2 = \\frac{\\sqrt{3}}{2}$.\n            2.  $\\triangle ABD$ cut by $Q$: Region $\\triangle ABQ$? No, $Q$ is on $BD$. So $\\triangle ABD$ is split into $\\triangle ABQ$ and $\\triangle ADQ$. Both are present on the surface of the top piece? Yes. Area = $\\frac{1}{2} \\cdot \\frac{\\sqrt{3}}{2} = \\frac{\\sqrt{3}}{4}$ each.\n            3.  $\\triangle ACD$ cut by $P$: Region $\\triangle ADP$. Area = $\\frac{1}{2} \\cdot \\frac{\\sqrt{3}}{2} = \\frac{\\sqrt{3}}{4}$.\n            4.  $\\triangle BCD$? No, $B$ and $D$ are in the top piece, but $C$ is in the bottom. The face $\\triangle BCD$ is cut by $Q$ (on $BD$) and $P$ (on $AC$)? No, $P$ is not on $\\triangle BCD$. The face $\\triangle BCD$ is entirely in the bottom piece? No.\n            *   Let's check connectivity. $B$ (top), $C$ (bottom), $D$ (top). Edge $BD$ is top. Edge $BC$ is bottom. Edge $CD$ is bottom.\n            *   So $\\triangle BCD$ is cut by the plane? The plane passes through $Q$ (mid $BD$). Does it intersect $BC$ or $CD$?\n            *   $B=(1,0,\\frac{\\sqrt{2}}{2})$, $C=(0,-1,-\\frac{\\sqrt{2}}{2})$. Midpoint of $BC$ is $(\\frac{1}{2}, -\\frac{1}{2}, 0)$. This is $P$?\n            *   Let's re-calculate $P$. $A=(-1,0,z_1)$, $C=(0,-1,z_2)$. Midpoint $P = (-\\frac{1}{2}, -\\frac{1}{2}, 0)$.\n            *   $B=(1,0,z_1)$, $C=(0,-1,z_2)$. Midpoint of $BC$ is $(\\frac{1}{2}, -\\frac{1}{2}, 0)$.\n            *   $D=(0,1,z_2)$. Midpoint of $CD$ is $(0,0,z_2)$.\n            *   Wait, the plane $z=0$ intersects $AC$ at $P(-\\frac{1}{2}, -\\frac{1}{2}, 0)$ and $BC$ at $R(\\frac{1}{2}, -\\frac{1}{2}, 0)$ and $BD$ at $Q(\\frac{1}{2}, \\frac{1}{2}, 0)$ and $AD$ at $S(-\\frac{1}{2}, \\frac{1}{2}, 0)$.\n            *   So the cross section is a square with vertices $P, R, Q, S$.\n            *   The top piece contains $A, B, D$.\n            *   Faces of top piece:\n                1.  $\\triangle ABP$ (half of $\\triangle ABC$).\n                2.  $\\triangle ABQ$ (half of $\\triangle ABD$).\n                3.  $\\triangle ADQ$ (half of $\\triangle ABD$? No, $Q$ is on $BD$. $\\triangle ABD$ is split by $AQ$? No, $Q$ is on $BD$. $A, B, Q$ form half $\\triangle ABD$. $A, D, Q$ form the other half. Both are faces).\n                4.  $\\triangle ADP$ (half of $\\triangle ACD$).\n                5.  $\\triangle B R Q$? No.\n            *   Let's list vertices of the solid: $A, B, D$ and $P, R, Q, S$.\n            *   Faces:\n                *   $\\triangle ABC$ cut by $P, R$. Top part $\\triangle ABP$? No, $P$ is on $AC$, $R$ is on $BC$. The top part is $\\triangle ABC$ minus $\\triangle PRC$. So the face is quadrilateral $ABRP$.\n                *   $\\triangle ABD$ cut by $Q$. $Q$ is on $BD$. Top part is $\\triangle ABD$ minus $\\triangle Q...$? No, $Q$ is on the boundary. The face is $\\triangle ABD$",
+              "summary_token_count": 2048,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0031131000000641507
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The cutting plane $z=0$ bisects the tetrahedron symmetrically. The intersection is a square with vertices at the midpoints of edges $AC$, $AD$, $BC$, and $BD$. Each side of this square has length 1 (half of the edge length 2). The cross-sectional area is $1^2 = 1$. The surface area of one piece consists of three original triangular faces (each with area $\\sqrt{3}$) and the new square face (area 1). However, the plane cuts through the middle, removing half of each of the four original faces. Specifically, the plane passes through the midpoints, dividing each of the four original faces into two congruent right triangles. Thus, each piece contains three halves of the original faces plus the square cross-section.\n\nThe area of one original equilateral triangle with side 2 is $\\frac{\\sqrt{3}}{4}(2)^2 = \\sqrt{3}$. Half of this area is $\\frac{\\sqrt{3}}{2}$.\nOne piece comprises three such halves ($3 \\times \\frac{\\sqrt{3}}{2}$) and the square cross-section ($1$).\nTotal surface area = $\\frac{3\\sqrt{3}}{2} + 1$.\n\nFinal Answer: $\\frac{3\\sqrt{3}}{2} + 1$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2240,
+              "completion_tokens": 290,
+              "total_tokens": 2530,
+              "elapsed_seconds": 2.2997321000000284,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The cutting plane $z=0$ bisects the tetrahedron symmetrically. The intersection is a square with vertices at the midpoints of edges $AC$, $AD$, $BC$, and $BD$. Each side of this square has length 1 (half of the edge length 2). The cross-sectional area is $1^2 = 1$. The surface area of one piece consists of three original triangular faces (each with area $\\sqrt{3}$) and the new square face (area 1). However, the plane cuts through the middle, removing half of each of the four original faces. Specifically, the plane passes through the midpoints, dividing each of the four original faces into two congruent right triangles. Thus, each piece contains three halves of the original faces plus the square cross-section.\n\nThe area of one original equilateral triangle with side 2 is $\\frac{\\sqrt{3}}{4}(2)^2 = \\sqrt{3}$. Half of this area is $\\frac{\\sqrt{3}}{2}$.\nOne piece comprises three such halves ($3 \\times \\frac{\\sqrt{3}}{2}$) and the square cross-section ($1$).\nTotal surface area = $\\frac{3\\sqrt{3}}{2} + 1$.\n\nFinal Answer: $\\frac{3\\sqrt{3}}{2} + 1$."
+                    }
+                  }
+                ],
+                "created": 1795485665,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 290,
+                  "prompt_tokens": 2240,
+                  "total_tokens": 2530,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2236
+                  }
+                },
+                "id": "chatcmpl-FbizBpOf4zxzVgiBs5UXzt4BpIoncMJy",
+                "timings": {
+                  "cache_n": 2236,
+                  "prompt_n": 4,
+                  "prompt_ms": 35.79,
+                  "prompt_per_token_ms": 8.9475,
+                  "prompt_per_second": 111.76306230790723,
+                  "predicted_n": 290,
+                  "predicted_ms": 2259.148,
+                  "predicted_per_token_ms": 7.817121107266437,
+                  "predicted_per_second": 127.92433253598259
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "The cutting plane $z=0$ bisects the tetrahedron symmetrically. The intersection is a square with vertices at the midpoints of edges $AC$, $AD$, $BC$, and $BD$. Each side of this square has length 1 (half of the edge length 2). The cross-sectional area is $1^2 = 1$. The surface area of one piece consists of three original triangular faces (each with area $\\sqrt{3}$) and the new square face (area 1). However, the plane cuts through the middle, removing half of each of the four original faces. Specifically, the plane passes through the midpoints, dividing each of the four original faces into two congruent right triangles. Thus, each piece contains three halves of the original faces plus the square cross-section.\n\nThe area of one original equilateral triangle with side 2 is $\\frac{\\sqrt{3}}{4}(2)^2 = \\sqrt{3}$. Half of this area is $\\frac{\\sqrt{3}}{2}$.\nOne piece comprises three such halves ($3 \\times \\frac{\\sqrt{3}}{2}$) and the square cross-section ($1$).\nTotal surface area = $\\frac{3\\sqrt{3}}{2} + 1$.\n\nFinal Answer: $\\frac{3\\sqrt{3}}{2} + 1$.",
+              "summary_token_count": 289,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0014163000000735337
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      },
+      {
+        "succeeded": true,
+        "selected_attempt_index": 0,
+        "fallback_attempted": false,
+        "fallback_succeeded": false,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The cutting plane $z=0$ bisects the regular tetrahedron, intersecting edges $AC$, $AD$, $BC$, and $BD$ at their midpoints. These midpoints form a square cross-section with side length 1 (half of the edge length 2), yielding a cross-sectional area of $1^2 = 1$.\n\nThe surface area of one resulting piece consists of three original triangular faces, each cut in half. The area of a full equilateral triangle with side 2 is $\\sqrt{3}$, so each half has area $\\frac{\\sqrt{3}}{2}$. Three such halves contribute $\\frac{3\\sqrt{3}}{2}$.\n\nAdding the cross-sectional area, the total surface area of one piece is $\\frac{3\\sqrt{3}}{2} + 1$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2616,
+              "completion_tokens": 178,
+              "total_tokens": 2794,
+              "elapsed_seconds": 1.9325324000001274,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The cutting plane $z=0$ bisects the regular tetrahedron, intersecting edges $AC$, $AD$, $BC$, and $BD$ at their midpoints. These midpoints form a square cross-section with side length 1 (half of the edge length 2), yielding a cross-sectional area of $1^2 = 1$.\n\nThe surface area of one resulting piece consists of three original triangular faces, each cut in half. The area of a full equilateral triangle with side 2 is $\\sqrt{3}$, so each half has area $\\frac{\\sqrt{3}}{2}$. Three such halves contribute $\\frac{3\\sqrt{3}}{2}$.\n\nAdding the cross-sectional area, the total surface area of one piece is $\\frac{3\\sqrt{3}}{2} + 1$."
+                    }
+                  }
+                ],
+                "created": 1795485667,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 178,
+                  "prompt_tokens": 2616,
+                  "total_tokens": 2794,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-KZ7hmg3OcFgLFfKAsLCwyKwBtjQlmjgX",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2616,
+                  "prompt_ms": 495.121,
+                  "prompt_per_token_ms": 0.1892664373088685,
+                  "prompt_per_second": 5283.556948705468,
+                  "predicted_n": 178,
+                  "predicted_ms": 1388.514,
+                  "predicted_per_token_ms": 7.844711864406779,
+                  "predicted_per_second": 127.47440789217826
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "The cutting plane $z=0$ bisects the regular tetrahedron, intersecting edges $AC$, $AD$, $BC$, and $BD$ at their midpoints. These midpoints form a square cross-section with side length 1 (half of the edge length 2), yielding a cross-sectional area of $1^2 = 1$.\n\nThe surface area of one resulting piece consists of three original triangular faces, each cut in half. The area of a full equilateral triangle with side 2 is $\\sqrt{3}$, so each half has area $\\frac{\\sqrt{3}}{2}$. Three such halves contribute $\\frac{3\\sqrt{3}}{2}$.\n\nAdding the cross-sectional area, the total surface area of one piece is $\\frac{3\\sqrt{3}}{2} + 1$.",
+              "summary_token_count": 177,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0012800999998034968
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 178,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The cutting plane $z=0$ bisects the regular tetrahedron, intersecting edges $AC$, $AD$, $BC$, and $BD$ at their midpoints. These midpoints form a square cross-section with side length 1 (half of the edge length 2), yielding a cross-sectional area of $1^2 = 1$.\n\nThe surface area of one resulting piece consists of three original triangular faces, each cut in half. The area of a full equilateral triangle with side 2 is $\\sqrt{3}$, so each half has area $\\frac{\\sqrt{3}}{2}$. Three such halves contribute $\\frac{3\\sqrt{3}}{2}$.\n\nAdding the cross-sectional area, the total surface area of one piece is $\\frac{3\\sqrt{3}}{2} + 1$."
+          }
+        }
+      ],
+      "created": 1795485667,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 178,
+        "prompt_tokens": 2616,
+        "total_tokens": 2794,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-KZ7hmg3OcFgLFfKAsLCwyKwBtjQlmjgX",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2616,
+        "prompt_ms": 495.121,
+        "prompt_per_token_ms": 0.1892664373088685,
+        "prompt_per_second": 5283.556948705468,
+        "predicted_n": 178,
+        "predicted_ms": 1388.514,
+        "predicted_per_token_ms": 7.844711864406779,
+        "predicted_per_second": 127.47440789217826
+      }
+    }
+  }
+}

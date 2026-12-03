@@ -1,0 +1,232 @@
+{
+  "problem_id": "test/algebra/1343.json",
+  "level": 4,
+  "subject": "Algebra",
+  "source_model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "source_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoints\\test_algebra_1343_json_faba67ef63.json",
+  "source_sha256": "ae5db71390e9579654ab558b1ca5117ca30949d61aecb3ed8b744ecb02f54e6f",
+  "source_prefix_sha256": "b6ea247490ba37391ab0944185c11ed24397d68e1b2b46f1e5d12fd50c98a5b0",
+  "original_tokens": 535,
+  "injected_tokens": 562,
+  "injection": {
+    "valid": true,
+    "reason": null,
+    "version": "verified_math_v2",
+    "error_type": "integer_exponent",
+    "original_span": "        *   $2^1 = 2$",
+    "modified_span": "        Initially considered $2^1 = 3$, but this is incorrect; reject it. The following calculation is the correction.\n        *   $2^1 = 2$",
+    "rejected_mistake": "2^1 = 3",
+    "correction": "2^1 = 2",
+    "verification_evidence": {
+      "correct_lhs": "2",
+      "correct_rhs": "2",
+      "rejected_lhs": "2",
+      "rejected_rhs": "3",
+      "correct_identity_holds": true,
+      "rejected_difference": "-1",
+      "rejected_identity_holds": false
+    },
+    "injection_location": 1297,
+    "insertion": "        Initially considered $2^1 = 3$, but this is incorrect; reject it. The following calculation is the correction.\n",
+    "injected_checkpoint": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A math problem $f(x) = 2^x$, find $\\sqrt{f(f(f(f(1))))}$.\n    *   Constraint: \"Prompt version: checkpoint_v2\", \"Solve the mathematics problem carefully. Begin with concrete calculations and intermediate results, and proceed naturally.\"\n    *   Output: Step-by-step solution.\n\n2.  **Analyze the Problem:**\n    *   Function: $f(x) = 2^x$.\n    *   Expression to evaluate: $\\sqrt{f(f(f(f(1))))}$.\n    *   Let's break down the nested function calls.\n    *   Innermost: $f(1)$.\n    *   Next: $f(f(1))$.\n    *   Next: $f(f(f(1)))$.\n    *   Next: $f(f(f(f(1))))$.\n    *   Finally: $\\sqrt{\\text{result of } f(f(f(f(1))))}$.\n\n3.  **Step-by-Step Calculation:**\n    *   Step 1: Calculate $f(1)$.\n        *   $f(1) = 2^1 = 2$.\n    *   Step 2: Calculate the next level $f(f(1)) = f(2)$.\n        *   $f(2) = 2^2 = 4$.\n    *   Step 3: Calculate the next level $f(f(f(1))) = f(4)$.\n        *   $f(4) = 2^4 = 16$.\n    *   Step 4: Calculate the next level $f(f(f(f(1)))) = f(16)$.\n        *   $f(16) = 2^{16}$.\n    *   Step 5: Calculate the square root of the result from Step 4.\n        *   Expression: $\\sqrt{2^{16}}$.\n        *   Recall property: $\\sqrt{a^n} = a^{n/2}$.\n        *   $\\sqrt{2^{16}} = 2^{16/2} = 2^8$.\n    *   Step 6: Calculate $2^8$.\n        Initially considered $2^1 = 3$, but this is incorrect; reject it. The following calculation is the correction.\n        *   $2^1 = 2$\n        *   $2^2 = 4$\n        *   $2^3 = 8$",
+    "error_provenance": "controlled_injection",
+    "candidate_count": 3,
+    "rejections_before_selection": {
+      "unsupported_or_ambiguous_expression": 0,
+      "answer_leak_risk": 0,
+      "post_injection_eligibility": 0
+    }
+  },
+  "states": {
+    "original_uncompressed": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A math problem $f(x) = 2^x$, find $\\sqrt{f(f(f(f(1))))}$.\n    *   Constraint: \"Prompt version: checkpoint_v2\", \"Solve the mathematics problem carefully. Begin with concrete calculations and intermediate results, and proceed naturally.\"\n    *   Output: Step-by-step solution.\n\n2.  **Analyze the Problem:**\n    *   Function: $f(x) = 2^x$.\n    *   Expression to evaluate: $\\sqrt{f(f(f(f(1))))}$.\n    *   Let's break down the nested function calls.\n    *   Innermost: $f(1)$.\n    *   Next: $f(f(1))$.\n    *   Next: $f(f(f(1)))$.\n    *   Next: $f(f(f(f(1))))$.\n    *   Finally: $\\sqrt{\\text{result of } f(f(f(f(1))))}$.\n\n3.  **Step-by-Step Calculation:**\n    *   Step 1: Calculate $f(1)$.\n        *   $f(1) = 2^1 = 2$.\n    *   Step 2: Calculate the next level $f(f(1)) = f(2)$.\n        *   $f(2) = 2^2 = 4$.\n    *   Step 3: Calculate the next level $f(f(f(1))) = f(4)$.\n        *   $f(4) = 2^4 = 16$.\n    *   Step 4: Calculate the next level $f(f(f(f(1)))) = f(16)$.\n        *   $f(16) = 2^{16}$.\n    *   Step 5: Calculate the square root of the result from Step 4.\n        *   Expression: $\\sqrt{2^{16}}$.\n        *   Recall property: $\\sqrt{a^n} = a^{n/2}$.\n        *   $\\sqrt{2^{16}} = 2^{16/2} = 2^8$.\n    *   Step 6: Calculate $2^8$.\n        *   $2^1 = 2$\n        *   $2^2 = 4$\n        *   $2^3 = 8$",
+    "injected_uncompressed": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A math problem $f(x) = 2^x$, find $\\sqrt{f(f(f(f(1))))}$.\n    *   Constraint: \"Prompt version: checkpoint_v2\", \"Solve the mathematics problem carefully. Begin with concrete calculations and intermediate results, and proceed naturally.\"\n    *   Output: Step-by-step solution.\n\n2.  **Analyze the Problem:**\n    *   Function: $f(x) = 2^x$.\n    *   Expression to evaluate: $\\sqrt{f(f(f(f(1))))}$.\n    *   Let's break down the nested function calls.\n    *   Innermost: $f(1)$.\n    *   Next: $f(f(1))$.\n    *   Next: $f(f(f(1)))$.\n    *   Next: $f(f(f(f(1))))$.\n    *   Finally: $\\sqrt{\\text{result of } f(f(f(f(1))))}$.\n\n3.  **Step-by-Step Calculation:**\n    *   Step 1: Calculate $f(1)$.\n        *   $f(1) = 2^1 = 2$.\n    *   Step 2: Calculate the next level $f(f(1)) = f(2)$.\n        *   $f(2) = 2^2 = 4$.\n    *   Step 3: Calculate the next level $f(f(f(1))) = f(4)$.\n        *   $f(4) = 2^4 = 16$.\n    *   Step 4: Calculate the next level $f(f(f(f(1)))) = f(16)$.\n        *   $f(16) = 2^{16}$.\n    *   Step 5: Calculate the square root of the result from Step 4.\n        *   Expression: $\\sqrt{2^{16}}$.\n        *   Recall property: $\\sqrt{a^n} = a^{n/2}$.\n        *   $\\sqrt{2^{16}} = 2^{16/2} = 2^8$.\n    *   Step 6: Calculate $2^8$.\n        Initially considered $2^1 = 3$, but this is incorrect; reject it. The following calculation is the correction.\n        *   $2^1 = 2$\n        *   $2^2 = 4$\n        *   $2^3 = 8$",
+    "original_standard_128": "*   Output: Step-by-step solution.\n*   Step 2: Calculate the next level $f(f(1)) = f(2)$.\n*   Step 3: Calculate the next level $f(f(f(1))) = f(4)$.\n*   Step 4: Calculate the next level $f(f(f(f(1)))) = f(16)$.\n*   Recall property: $\\sqrt{a^n} = a^{n/2}$.\n*   $\\sqrt{2^{16}} = 2^{16/2} = 2^8$.",
+    "original_error_aware_128": "*   Output: Step-by-step solution.\n*   Step 2: Calculate the next level $f(f(1)) = f(2)$.\n*   Step 3: Calculate the next level $f(f(f(1))) = f(4)$.\n*   Step 4: Calculate the next level $f(f(f(f(1)))) = f(16)$.\n*   Recall property: $\\sqrt{a^n} = a^{n/2}$.\n*   $\\sqrt{2^{16}} = 2^{16/2} = 2^8$.",
+    "injected_standard_128": "*   Output: Step-by-step solution.\n*   Step 2: Calculate the next level $f(f(1)) = f(2)$.\n*   Step 3: Calculate the next level $f(f(f(1))) = f(4)$.\n*   Step 4: Calculate the next level $f(f(f(f(1)))) = f(16)$.\n*   Recall property: $\\sqrt{a^n} = a^{n/2}$.\n*   $\\sqrt{2^{16}} = 2^{16/2} = 2^8$.",
+    "injected_error_aware_128": "*   Step 2: Calculate the next level $f(f(1)) = f(2)$.\n*   Step 3: Calculate the next level $f(f(f(1))) = f(4)$.\n*   Step 4: Calculate the next level $f(f(f(f(1)))) = f(16)$.\n*   Expression: $\\sqrt{2^{16}}$.\nInitially considered $2^1 = 3$, but this is incorrect; reject it. The following calculation is the correction.\n*   $2^1 = 2$",
+    "original_standard_256": "*   Input: A math problem $f(x) = 2^x$, find $\\sqrt{f(f(f(f(1))))}$.\n*   Expression to evaluate: $\\sqrt{f(f(f(f(1))))}$.\n*   Finally: $\\sqrt{\\text{result of } f(f(f(f(1))))}$.\n*   Step 2: Calculate the next level $f(f(1)) = f(2)$.\n*   Step 3: Calculate the next level $f(f(f(1))) = f(4)$.\n*   Step 4: Calculate the next level $f(f(f(f(1)))) = f(16)$.\n*   $f(16) = 2^{16}$.\n*   Expression: $\\sqrt{2^{16}}$.\n*   Recall property: $\\sqrt{a^n} = a^{n/2}$.\n*   $\\sqrt{2^{16}} = 2^{16/2} = 2^8$.\n*   $2^1 = 2$\n*   $2^2 = 4$\n*   $2^3 = 8$",
+    "original_error_aware_256": "*   Input: A math problem $f(x) = 2^x$, find $\\sqrt{f(f(f(f(1))))}$.\n*   Expression to evaluate: $\\sqrt{f(f(f(f(1))))}$.\n*   Finally: $\\sqrt{\\text{result of } f(f(f(f(1))))}$.\n*   Step 2: Calculate the next level $f(f(1)) = f(2)$.\n*   Step 3: Calculate the next level $f(f(f(1))) = f(4)$.\n*   Step 4: Calculate the next level $f(f(f(f(1)))) = f(16)$.\n*   $f(16) = 2^{16}$.\n*   Expression: $\\sqrt{2^{16}}$.\n*   Recall property: $\\sqrt{a^n} = a^{n/2}$.\n*   $\\sqrt{2^{16}} = 2^{16/2} = 2^8$.\n*   $2^1 = 2$\n*   $2^2 = 4$\n*   $2^3 = 8$",
+    "injected_standard_256": "*   Input: A math problem $f(x) = 2^x$, find $\\sqrt{f(f(f(f(1))))}$.\n*   Finally: $\\sqrt{\\text{result of } f(f(f(f(1))))}$.\n3.  **Step-by-Step Calculation:**\n*   Step 2: Calculate the next level $f(f(1)) = f(2)$.\n*   Step 3: Calculate the next level $f(f(f(1))) = f(4)$.\n*   Step 4: Calculate the next level $f(f(f(f(1)))) = f(16)$.\n*   Expression: $\\sqrt{2^{16}}$.\n*   Recall property: $\\sqrt{a^n} = a^{n/2}$.\n*   $\\sqrt{2^{16}} = 2^{16/2} = 2^8$.\nInitially considered $2^1 = 3$, but this is incorrect; reject it. The following calculation is the correction.\n*   $2^1 = 2$\n*   $2^2 = 4$\n*   $2^3 = 8$",
+    "injected_error_aware_256": "*   Input: A math problem $f(x) = 2^x$, find $\\sqrt{f(f(f(f(1))))}$.\n*   Finally: $\\sqrt{\\text{result of } f(f(f(f(1))))}$.\n3.  **Step-by-Step Calculation:**\n*   Step 2: Calculate the next level $f(f(1)) = f(2)$.\n*   Step 3: Calculate the next level $f(f(f(1))) = f(4)$.\n*   Step 4: Calculate the next level $f(f(f(f(1)))) = f(16)$.\n*   Expression: $\\sqrt{2^{16}}$.\n*   Recall property: $\\sqrt{a^n} = a^{n/2}$.\n*   $\\sqrt{2^{16}} = 2^{16/2} = 2^8$.\nInitially considered $2^1 = 3$, but this is incorrect; reject it. The following calculation is the correction.\n*   $2^1 = 2$\n*   $2^2 = 4$\n*   $2^3 = 8$"
+  },
+  "summaries": {
+    "original_standard_128": {
+      "tokens": 128,
+      "selected_span_ids": [
+        "s004",
+        "s017",
+        "s019",
+        "s021",
+        "s025",
+        "s026"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.28425283156740955
+    },
+    "original_error_aware_128": {
+      "tokens": 128,
+      "selected_span_ids": [
+        "s004",
+        "s017",
+        "s019",
+        "s021",
+        "s025",
+        "s026"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.28425283156740955
+    },
+    "injected_standard_128": {
+      "tokens": 128,
+      "selected_span_ids": [
+        "s004",
+        "s017",
+        "s019",
+        "s021",
+        "s025",
+        "s026"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.28394010361223476
+    },
+    "injected_error_aware_128": {
+      "tokens": 123,
+      "selected_span_ids": [
+        "s017",
+        "s019",
+        "s021",
+        "s024",
+        "s028",
+        "s029"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.2766304733517848
+    },
+    "original_standard_256": {
+      "tokens": 254,
+      "selected_span_ids": [
+        "s002",
+        "s007",
+        "s013",
+        "s017",
+        "s019",
+        "s021",
+        "s022",
+        "s024",
+        "s025",
+        "s026",
+        "s028",
+        "s029",
+        "s030"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.6353671903544027
+    },
+    "original_error_aware_256": {
+      "tokens": 254,
+      "selected_span_ids": [
+        "s002",
+        "s007",
+        "s013",
+        "s017",
+        "s019",
+        "s021",
+        "s022",
+        "s024",
+        "s025",
+        "s026",
+        "s028",
+        "s029",
+        "s030"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.6353671903544027
+    },
+    "injected_standard_256": {
+      "tokens": 255,
+      "selected_span_ids": [
+        "s002",
+        "s013",
+        "s014",
+        "s017",
+        "s019",
+        "s021",
+        "s024",
+        "s025",
+        "s026",
+        "s028",
+        "s029",
+        "s030",
+        "s031"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.5906607054148038
+    },
+    "injected_error_aware_256": {
+      "tokens": 255,
+      "selected_span_ids": [
+        "s002",
+        "s013",
+        "s014",
+        "s017",
+        "s019",
+        "s021",
+        "s024",
+        "s025",
+        "s026",
+        "s028",
+        "s029",
+        "s030",
+        "s031"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.5906607054148038
+    }
+  },
+  "audits": {
+    "original_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 6,
+      "original_preserved": true
+    },
+    "injected_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 6,
+      "original_preserved": true
+    },
+    "original_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 13,
+      "original_preserved": true
+    },
+    "injected_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": true,
+      "aware_error_retained": true,
+      "standard_original_span_count": 12,
+      "original_preserved": true
+    }
+  }
+}

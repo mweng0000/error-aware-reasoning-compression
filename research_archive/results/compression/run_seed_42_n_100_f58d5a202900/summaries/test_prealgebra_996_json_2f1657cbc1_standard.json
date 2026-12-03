@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/prealgebra/996.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T04:34:25.952387+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "standard",
+    "summary_source_fingerprint": "614c46e5f97698dceda549fc4cddd762afe11e618bd2ba13cdaa02f682566a06",
+    "prompt_version": "standard_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: standard_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical results, important intermediate calculations, useful conclusions, the current approach, and unresolved next steps. Do not deliberately preserve rejected approaches, false starts, or mistakes. Return only the summary, with no commentary about the summarization task.\n\nOriginal problem:\nThirty-five students attend a math club meeting. The number of girls at the meeting is a multiple of 13, and there are more girls than boys attending the meeting. How many boys are at the meeting?\n\nShared reasoning checkpoint:\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A math word problem.\n    *   Constraint: \"Prompt version: checkpoint_v2\". This suggests I should follow a specific style or format, likely emphasizing clear steps, concrete calculations, and intermediate results as per the instruction \"Begin with concrete calculations and intermediate results, and proceed naturally.\"\n    *   Problem: Thirty-five students attend a math club meeting. The number of girls at the meeting is a multiple of 13, and there are more girls than boys attending the meeting. How many boys are at the meeting?\n\n2.  **Break Down the Problem:**\n    *   Total students ($T$) = 35.\n    *   Let $G$ be the number of girls.\n    *   Let $B$ be the number of boys.\n    *   Equation 1: $G + B = 35$.\n    *   Condition 1: $G$ is a multiple of 13.\n    *   Condition 2: $G > B$.\n    *   Implicit Condition: $G$ and $B$ must be non-negative integers.\n\n3.  **Step-by-Step Solution:**\n    *   Step 1: List possible values for $G$. Since $G$ is a multiple of 13, possible values are 0, 13, 26, 39, ...\n    *   Step 2: Apply the constraint $G + B = 35$. Since $B \\ge 0$, $G$ must be less than or equal to 35.\n    *   Step 3: Filter the possible values for $G$.\n        *   $G = 0 \\implies B = 35$. But usually \"number of girls\" implies positive in this context, though mathematically 0 is a multiple. However, the condition \"more girls than boys\" ($G > B$) will rule out 0 immediately because $0 > 35$ is false.\n        *   $G = 13$.\n        *   $G = 26$.\n        *   $G = 39$ (Too big, $39 > 35$).\n    *   Step 4: Calculate corresponding $B$ values for valid $G$ candidates.\n        *   If $G = 13$, $B = 35 - 13 = 22$.\n        *   If $G = 26$, $B = 35 - 26 = 9$.\n    *   Step 5: Apply the condition $G > B$.\n        *   Case 1: $G = 13, B = 22$. Is $13 > 22$? No.\n        *   Case 2: $G = 26, B = 9$. Is $26 > 9$? Yes.\n    *   Step 6: Determine the number of boys.\n        *   The only valid case is $G = 26, B = 9$.\n    *   Step 7: Final Answer is 9.\n\n4.  **Formatting:**\n    *   The prompt asks to \"Begin with concrete calculations and intermediate results, and proceed naturally.\"\n    *   I need to show the work clearly.\n    *   I should avoid unnecessary conversational filler but maintain the logical flow.\n\n5.  **Drafting the Response:**\n    *   Start by defining variables.\n    *   State the total number of students.\n    *   Identify the multiples of 13 less than or equal to 35.\n    *   Calculate the number of boys for each multiple.\n    *   Check the \"more girls than boys\" condition.\n    *   Conclude with the specific number of boys.\n\n6.  **Refining the Output:**\n    *   Make sure the intermediate results are explicit.\n    *   Ensure the logic flows naturally.\n    *   Check for any edge cases (e.g., is 0 a multiple? Yes, but $0$ girls implies $35$ boys, and $0 > 35$ is false, so it doesn't matter for the final answer, but good to be rigorous).\n\n    *   *Self-Correction on \"Checkpoints\":* The prompt mentions \"Prompt version: checkpoint_v2\". This looks like a system instruction tag rather than a specific formatting requirement for the output (like \"output in JSON\"). However, the instruction \"Begin with concrete calculations and intermediate results, and proceed naturally\" is the key directive for the content. I will follow the content instruction. I don't need to output anything about the \"checkpoint\" version itself, just solve the",
+    "summary_text": "Let $G$ be the number of girls and $B$ be the number of boys.\nTotal students: $G + B = 35$.\n$G$ is a multiple of 13. Possible values for $G \\le 35$: $0, 13, 26$.\nCalculate $B$ for each case:\n1. If $G = 0$, then $B = 35 - 0 = 35$.\n2. If $G = 13$, then $B = 35 - 13 = 22$.\n3. If $G = 26$, then $B = 35 - 26 = 9$.\nApply condition: $G > B$.\n- Case 1: $0 > 35$ is false.\n- Case 2: $13 > 22$ is false.\n- Case 3: $26 > 9$ is true.\nOnly valid solution is $G = 26$ and $B = 9$.\nThe number of boys is 9.",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 239,
+    "initial_summary_token_count": 239,
+    "final_summary_token_count": 239,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": false,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": false,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 0,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": null,
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.0012059999990015058,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 1177,
+    "completion_tokens": 240,
+    "total_attempt_prompt_tokens": 1177,
+    "auxiliary_attempt_count": 1,
+    "summary_generation_round_count": 1,
+    "total_tokens": 1417,
+    "elapsed_seconds": 4.058098899999095,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 0,
+      "fallback_attempted": false,
+      "fallback_succeeded": false,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "Let $G$ be the number of girls and $B$ be the number of boys.\nTotal students: $G + B = 35$.\n$G$ is a multiple of 13. Possible values for $G \\le 35$: $0, 13, 26$.\nCalculate $B$ for each case:\n1. If $G = 0$, then $B = 35 - 0 = 35$.\n2. If $G = 13$, then $B = 35 - 13 = 22$.\n3. If $G = 26$, then $B = 35 - 26 = 9$.\nApply condition: $G > B$.\n- Case 1: $0 > 35$ is false.\n- Case 2: $13 > 22$ is false.\n- Case 3: $26 > 9$ is true.\nOnly valid solution is $G = 26$ and $B = 9$.\nThe number of boys is 9.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 1177,
+            "completion_tokens": 240,
+            "total_tokens": 1417,
+            "elapsed_seconds": 4.058098899999095,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "Let $G$ be the number of girls and $B$ be the number of boys.\nTotal students: $G + B = 35$.\n$G$ is a multiple of 13. Possible values for $G \\le 35$: $0, 13, 26$.\nCalculate $B$ for each case:\n1. If $G = 0$, then $B = 35 - 0 = 35$.\n2. If $G = 13$, then $B = 35 - 13 = 22$.\n3. If $G = 26$, then $B = 35 - 26 = 9$.\nApply condition: $G > B$.\n- Case 1: $0 > 35$ is false.\n- Case 2: $13 > 22$ is false.\n- Case 3: $26 > 9$ is true.\nOnly valid solution is $G = 26$ and $B = 9$.\nThe number of boys is 9."
+                  }
+                }
+              ],
+              "created": 1795494865,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 240,
+                "prompt_tokens": 1177,
+                "total_tokens": 1417,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-tHtPoXb3KdnIFFIhWjzqPcw3mcEsQDOL",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 1177,
+                "prompt_ms": 471.104,
+                "prompt_per_token_ms": 0.40025828377230244,
+                "prompt_per_second": 2498.3867681021597,
+                "predicted_n": 240,
+                "predicted_ms": 3536.608,
+                "predicted_per_token_ms": 14.797523012552302,
+                "predicted_per_second": 67.57887784000941
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "Let $G$ be the number of girls and $B$ be the number of boys.\nTotal students: $G + B = 35$.\n$G$ is a multiple of 13. Possible values for $G \\le 35$: $0, 13, 26$.\nCalculate $B$ for each case:\n1. If $G = 0$, then $B = 35 - 0 = 35$.\n2. If $G = 13$, then $B = 35 - 13 = 22$.\n3. If $G = 26$, then $B = 35 - 26 = 9$.\nApply condition: $G > B$.\n- Case 1: $0 > 35$ is false.\n- Case 2: $13 > 22$ is false.\n- Case 3: $26 > 9$ is true.\nOnly valid solution is $G = 26$ and $B = 9$.\nThe number of boys is 9.",
+            "summary_token_count": 239,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0012059999990015058
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": true,
+        "selected_attempt_index": 0,
+        "fallback_attempted": false,
+        "fallback_succeeded": false,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "Let $G$ be the number of girls and $B$ be the number of boys.\nTotal students: $G + B = 35$.\n$G$ is a multiple of 13. Possible values for $G \\le 35$: $0, 13, 26$.\nCalculate $B$ for each case:\n1. If $G = 0$, then $B = 35 - 0 = 35$.\n2. If $G = 13$, then $B = 35 - 13 = 22$.\n3. If $G = 26$, then $B = 35 - 26 = 9$.\nApply condition: $G > B$.\n- Case 1: $0 > 35$ is false.\n- Case 2: $13 > 22$ is false.\n- Case 3: $26 > 9$ is true.\nOnly valid solution is $G = 26$ and $B = 9$.\nThe number of boys is 9.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 1177,
+              "completion_tokens": 240,
+              "total_tokens": 1417,
+              "elapsed_seconds": 4.058098899999095,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "Let $G$ be the number of girls and $B$ be the number of boys.\nTotal students: $G + B = 35$.\n$G$ is a multiple of 13. Possible values for $G \\le 35$: $0, 13, 26$.\nCalculate $B$ for each case:\n1. If $G = 0$, then $B = 35 - 0 = 35$.\n2. If $G = 13$, then $B = 35 - 13 = 22$.\n3. If $G = 26$, then $B = 35 - 26 = 9$.\nApply condition: $G > B$.\n- Case 1: $0 > 35$ is false.\n- Case 2: $13 > 22$ is false.\n- Case 3: $26 > 9$ is true.\nOnly valid solution is $G = 26$ and $B = 9$.\nThe number of boys is 9."
+                    }
+                  }
+                ],
+                "created": 1795494865,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 240,
+                  "prompt_tokens": 1177,
+                  "total_tokens": 1417,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-tHtPoXb3KdnIFFIhWjzqPcw3mcEsQDOL",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 1177,
+                  "prompt_ms": 471.104,
+                  "prompt_per_token_ms": 0.40025828377230244,
+                  "prompt_per_second": 2498.3867681021597,
+                  "predicted_n": 240,
+                  "predicted_ms": 3536.608,
+                  "predicted_per_token_ms": 14.797523012552302,
+                  "predicted_per_second": 67.57887784000941
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "Let $G$ be the number of girls and $B$ be the number of boys.\nTotal students: $G + B = 35$.\n$G$ is a multiple of 13. Possible values for $G \\le 35$: $0, 13, 26$.\nCalculate $B$ for each case:\n1. If $G = 0$, then $B = 35 - 0 = 35$.\n2. If $G = 13$, then $B = 35 - 13 = 22$.\n3. If $G = 26$, then $B = 35 - 26 = 9$.\nApply condition: $G > B$.\n- Case 1: $0 > 35$ is false.\n- Case 2: $13 > 22$ is false.\n- Case 3: $26 > 9$ is true.\nOnly valid solution is $G = 26$ and $B = 9$.\nThe number of boys is 9.",
+              "summary_token_count": 239,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0012059999990015058
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 240,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Let $G$ be the number of girls and $B$ be the number of boys.\nTotal students: $G + B = 35$.\n$G$ is a multiple of 13. Possible values for $G \\le 35$: $0, 13, 26$.\nCalculate $B$ for each case:\n1. If $G = 0$, then $B = 35 - 0 = 35$.\n2. If $G = 13$, then $B = 35 - 13 = 22$.\n3. If $G = 26$, then $B = 35 - 26 = 9$.\nApply condition: $G > B$.\n- Case 1: $0 > 35$ is false.\n- Case 2: $13 > 22$ is false.\n- Case 3: $26 > 9$ is true.\nOnly valid solution is $G = 26$ and $B = 9$.\nThe number of boys is 9."
+          }
+        }
+      ],
+      "created": 1795494865,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 240,
+        "prompt_tokens": 1177,
+        "total_tokens": 1417,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-tHtPoXb3KdnIFFIhWjzqPcw3mcEsQDOL",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1177,
+        "prompt_ms": 471.104,
+        "prompt_per_token_ms": 0.40025828377230244,
+        "prompt_per_second": 2498.3867681021597,
+        "predicted_n": 240,
+        "predicted_ms": 3536.608,
+        "predicted_per_token_ms": 14.797523012552302,
+        "predicted_per_second": 67.57887784000941
+      }
+    }
+  }
+}

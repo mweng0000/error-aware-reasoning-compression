@@ -1,0 +1,662 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/geometry/711.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T02:00:46.810851+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "error_aware",
+    "summary_source_fingerprint": "64fb3473bc42dc49d8ee3d7c8a01aed255741fb8e14c06d16586e8ebb651f9bc",
+    "prompt_version": "error_aware_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: error_aware_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical progress, important intermediate results, unresolved next steps, and the verified failures and corrections listed below. Only items in the verified list may be labeled as mistakes. Do not include unverified candidates and do not invent failures. Allocate space within the fixed budget rather than making the summary longer. Use compact headings such as Established, Rejected, Correction, and Next when helpful. Return only the summary.\n\nVerified failures:\nNone. Do not invent or imply any reasoning failure.\n\nOriginal problem:\nLet $ABCD$ be a regular tetrahedron with side length 2. The plane parallel to edges $AB$ and $CD$ and lying halfway between them cuts $ABCD$ into two pieces. Find the surface area of one of these pieces.\n\nShared reasoning checkpoint:\nHere's a thinking process to solve the problem:\n\n1.  **Understand the Goal:** The objective is to find the surface area of one of the two pieces created by cutting a regular tetrahedron $ABCD$ (side length 2) with a plane parallel to edges $AB$ and $CD$ and halfway between them.\n\n2.  **Visualize/Model the Geometry:**\n    *   Object: Regular tetrahedron $ABCD$.\n    *   Side length: $s = 2$.\n    *   Edges: $AB, BC, CD, DA, AC, BD$.\n    *   Edges $AB$ and $CD$ are skew edges (opposite edges).\n    *   The cutting plane is parallel to both $AB$ and $CD$.\n    *   The plane is \"halfway between them\".\n    *   We need to find the surface area of one of the resulting solids. Due to symmetry, both pieces are congruent, so finding the area of one is sufficient.\n\n3.  **Coordinate System Setup:**\n    *   To make calculations precise, let's place the tetrahedron in a coordinate system.\n    *   Let the center of the tetrahedron be the origin $(0,0,0)$? Or maybe align edges with axes?\n    *   Standard embedding of a regular tetrahedron with side $s$:\n        *   Vertices can be $(1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)$ scaled and shifted.\n        *   Or, simpler: Let $AB$ lie on the $x$-axis.\n    *   Let's try a specific coordinate setup to visualize the \"midway\" plane.\n    *   Let $AB$ be parallel to the $x$-axis. Let $CD$ be parallel to the $x$-axis (since the projection of $CD$ onto the plane perpendicular to $AB$ is parallel to $AB$? No, they are skew).\n    *   Actually, for a regular tetrahedron, opposite edges are orthogonal. Let's verify.\n    *   Let vertices be $A, B, C, D$.\n    *   Vector $\\vec{AB} \\cdot \\vec{CD} = 0$. Yes, opposite edges of a regular tetrahedron are orthogonal.\n    *   Let's set up coordinates based on this orthogonality.\n    *   Let the midpoint of $AB$ be $M_{AB}$ and midpoint of $CD$ be $M_{CD}$.\n    *   Let the line connecting $M_{AB}$ and $M_{CD}$ be the $z$-axis.\n    *   Let $AB$ be parallel to the $x$-axis.\n    *   Let $CD$ be parallel to the $y$-axis.\n    *   Wait, if $AB$ is parallel to $x$-axis and $CD$ is parallel to $y$-axis, they are orthogonal. This works.\n    *   Let's determine the coordinates.\n    *   Side length $s=2$.\n    *   Midpoint of $AB$ is $(0,0, z_1)$. Length $AB=2$, so $A=(-1, 0, z_1)$, $B=(1, 0, z_1)$.\n    *   Midpoint of $CD$ is $(0,0, z_2)$. Length $CD=2$. Since they are orthogonal, $C=(0, -1, z_2)$, $D=(0, 1, z_2)$.\n    *   We need to find $z_1$ and $z_2$.\n    *   Distance $AC$ must be 2.\n    *   $A=(-1, 0, z_1)$, $C=(0, -1, z_2)$.\n    *   $AC^2 = (-1-0)^2 + (0 - (-1))^2 + (z_1 - z_2)^2 = 1 + 1 + (z_1 - z_2)^2 = 2 + (z_1 - z_2)^2$.\n    *   We need $AC^2 = 2^2 = 4$.\n    *   $2 + (z_1 - z_2)^2 = 4 \\implies (z_1 - z_2)^2 = 2 \\implies |z_1 - z_2| = \\sqrt{2}$.\n    *   Let's place the center of the tetrahedron at the origin for symmetry.\n    *   The midpoint of $AB$ is $M_{AB}$. The midpoint of $CD$ is $M_{CD}$.\n    *   The segment $M_{AB}M_{CD}$ is the altitude of the trapezoid formed by projecting onto the $xy$ plane? No.\n    *   The distance between the midpoints of opposite edges in a regular tetrahedron is $\\frac{s}{\\sqrt{2}}$. Here $s=2$, so distance is $\\sqrt{2}$.\n    *   So $|z_1 - z_2| = \\sqrt{2}$.\n    *   Let's set $M_{AB}$ at $(0, 0, \\frac{\\sqrt{2}}{2})$ and $M_{CD}$ at $(0, 0, -\\frac{\\sqrt{2}}{2})$.\n    *   Then $A = (-1, 0, \\frac{\\sqrt{2}}{2})$, $B = (1, 0, \\frac{\\sqrt{2}}{2})$.\n    *   $C = (0, -1, -\\frac{\\sqrt{2}}{2})$, $D = (0, 1, -\\frac{\\sqrt{2}}{2})$.\n    *   Check side lengths:\n        *   $AB = \\sqrt{2^2} = 2$. Correct.\n        *   $CD = \\sqrt{2^2} = 2$. Correct.\n        *   $AC = \\sqrt{(-1-0)^2 + (0-(-1))^2 + (\\frac{\\sqrt{2}}{2} - (-\\frac{\\sqrt{2}}{2}))^2} = \\sqrt{1 + 1 + (\\sqrt{2})^2} = \\sqrt{4} = 2$. Correct.\n        *   $BC = \\sqrt{(1-0)^2 + (0-(-1))^2 + (\\dots)^2} = 2$. Correct.\n    *   This setup works perfectly.\n\n4.  **Identify the Cutting Plane:**\n    *   The plane is parallel to $AB$ and $CD$.\n    *   $AB$ is along the vector $(1, 0, 0)$.\n    *   $CD$ is along the vector $(0, 1, 0)$.\n    *   A plane parallel to both vectors has a normal vector perpendicular to both $(1,0,0)$ and $(0,1,0)$.\n    *   The normal vector is parallel to the cross product $(1,0,0) \\times (0,1,0) = (0,0,1)$.\n    *   So the plane is of the form $z = k$ (constant).\n    *   The plane is \"lying halfway between them\".\n    *   The edges $AB$ and $CD$ are located at $z = \\frac{\\sqrt{2}}{2}$ and $z = -\\frac{\\sqrt{2}}{2}$.\n    *   The midpoint between these two $z$-values is $z = \\frac{\\frac{\\sqrt{2}}{2} + (-\\frac{\\sqrt{2}}{2})}{2} = 0$.\n    *   So the cutting plane is $z = 0$.\n\n5.  **Analyze the Intersection:**\n    *   The plane $z=0$ cuts through the tetrahedron.\n    *   Let's find the intersection points of the plane $z=0$ with the edges.\n    *   Edges:\n        *   $AB$: $z = \\frac{\\sqrt{2}}{2}$. No intersection.\n        *   $CD$: $z = -\\frac{\\sqrt{2}}{2}$. No intersection.\n        *   $AC$: Connects $A(-1, 0, \\frac{\\sqrt{2}}{2})$ and $C(0, -1, -\\frac{\\sqrt{2}}{2})$.\n            *   Parametric eq: $P(t) = A + t(C-A)$.\n            *   $z(t) = \\frac{\\sqrt{2}}{2} + t(-\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2}) = \\frac{\\sqrt{2}}{2} - t\\sqrt{2}$.\n            *   Set $z(t) = 0 \\implies \\frac{\\sqrt{2}}{2} = t\\sqrt{2} \\implies t = \\frac{1}{2}$.\n            *   Intersection point $P_{AC} = (-\\",
+    "summary_text": "### Established\n- **Geometry**: Regular tetrahedron $ABCD$ ($s=2$). Vertices: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cut**: Plane $z=0$ (midway between $AB$ and $CD$).\n- **Cross-Section**: Square with vertices at midpoints of $AC, BC, BD, DA$. Side length $=1$. Area $= 1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area**:\n  1. **Base**: Square area $= 1$.\n  2. **Lateral Faces**: Four triangles (e.g., $\\triangle C P_{AC} P_{BC}$) are half of original equilateral triangles ($Area = \\frac{\\sqrt{3}}{4} \\cdot 2^2 = \\sqrt{3}$).\n  3. **Lateral Area**: $4 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$.\n  4. **Total**: $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$.",
+    "summary_valid": false,
+    "invalid_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+    "summary_failure_category": "summary_validation_failure",
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 320,
+    "initial_summary_token_count": 315,
+    "final_summary_token_count": 320,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": true,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": true,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 1,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": "Prompt version: summary_regeneration_v2_budget_and_policy\nRegenerate the draft below at no more than 256 model tokens. Correct every listed validation issue while following the original information policy. Do not add new error history. Return only the regenerated summary.\n\nValidation issues:\n- The draft exceeds the 256-token limit.\n\nOriginal summary instructions and source:\nPrompt version: error_aware_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical progress, important intermediate results, unresolved next steps, and the verified failures and corrections listed below. Only items in the verified list may be labeled as mistakes. Do not include unverified candidates and do not invent failures. Allocate space within the fixed budget rather than making the summary longer. Use compact headings such as Established, Rejected, Correction, and Next when helpful. Return only the summary.\n\nVerified failures:\nNone. Do not invent or imply any reasoning failure.\n\nOriginal problem:\nLet $ABCD$ be a regular tetrahedron with side length 2. The plane parallel to edges $AB$ and $CD$ and lying halfway between them cuts $ABCD$ into two pieces. Find the surface area of one of these pieces.\n\nShared reasoning checkpoint:\nHere's a thinking process to solve the problem:\n\n1.  **Understand the Goal:** The objective is to find the surface area of one of the two pieces created by cutting a regular tetrahedron $ABCD$ (side length 2) with a plane parallel to edges $AB$ and $CD$ and halfway between them.\n\n2.  **Visualize/Model the Geometry:**\n    *   Object: Regular tetrahedron $ABCD$.\n    *   Side length: $s = 2$.\n    *   Edges: $AB, BC, CD, DA, AC, BD$.\n    *   Edges $AB$ and $CD$ are skew edges (opposite edges).\n    *   The cutting plane is parallel to both $AB$ and $CD$.\n    *   The plane is \"halfway between them\".\n    *   We need to find the surface area of one of the resulting solids. Due to symmetry, both pieces are congruent, so finding the area of one is sufficient.\n\n3.  **Coordinate System Setup:**\n    *   To make calculations precise, let's place the tetrahedron in a coordinate system.\n    *   Let the center of the tetrahedron be the origin $(0,0,0)$? Or maybe align edges with axes?\n    *   Standard embedding of a regular tetrahedron with side $s$:\n        *   Vertices can be $(1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)$ scaled and shifted.\n        *   Or, simpler: Let $AB$ lie on the $x$-axis.\n    *   Let's try a specific coordinate setup to visualize the \"midway\" plane.\n    *   Let $AB$ be parallel to the $x$-axis. Let $CD$ be parallel to the $x$-axis (since the projection of $CD$ onto the plane perpendicular to $AB$ is parallel to $AB$? No, they are skew).\n    *   Actually, for a regular tetrahedron, opposite edges are orthogonal. Let's verify.\n    *   Let vertices be $A, B, C, D$.\n    *   Vector $\\vec{AB} \\cdot \\vec{CD} = 0$. Yes, opposite edges of a regular tetrahedron are orthogonal.\n    *   Let's set up coordinates based on this orthogonality.\n    *   Let the midpoint of $AB$ be $M_{AB}$ and midpoint of $CD$ be $M_{CD}$.\n    *   Let the line connecting $M_{AB}$ and $M_{CD}$ be the $z$-axis.\n    *   Let $AB$ be parallel to the $x$-axis.\n    *   Let $CD$ be parallel to the $y$-axis.\n    *   Wait, if $AB$ is parallel to $x$-axis and $CD$ is parallel to $y$-axis, they are orthogonal. This works.\n    *   Let's determine the coordinates.\n    *   Side length $s=2$.\n    *   Midpoint of $AB$ is $(0,0, z_1)$. Length $AB=2$, so $A=(-1, 0, z_1)$, $B=(1, 0, z_1)$.\n    *   Midpoint of $CD$ is $(0,0, z_2)$. Length $CD=2$. Since they are orthogonal, $C=(0, -1, z_2)$, $D=(0, 1, z_2)$.\n    *   We need to find $z_1$ and $z_2$.\n    *   Distance $AC$ must be 2.\n    *   $A=(-1, 0, z_1)$, $C=(0, -1, z_2)$.\n    *   $AC^2 = (-1-0)^2 + (0 - (-1))^2 + (z_1 - z_2)^2 = 1 + 1 + (z_1 - z_2)^2 = 2 + (z_1 - z_2)^2$.\n    *   We need $AC^2 = 2^2 = 4$.\n    *   $2 + (z_1 - z_2)^2 = 4 \\implies (z_1 - z_2)^2 = 2 \\implies |z_1 - z_2| = \\sqrt{2}$.\n    *   Let's place the center of the tetrahedron at the origin for symmetry.\n    *   The midpoint of $AB$ is $M_{AB}$. The midpoint of $CD$ is $M_{CD}$.\n    *   The segment $M_{AB}M_{CD}$ is the altitude of the trapezoid formed by projecting onto the $xy$ plane? No.\n    *   The distance between the midpoints of opposite edges in a regular tetrahedron is $\\frac{s}{\\sqrt{2}}$. Here $s=2$, so distance is $\\sqrt{2}$.\n    *   So $|z_1 - z_2| = \\sqrt{2}$.\n    *   Let's set $M_{AB}$ at $(0, 0, \\frac{\\sqrt{2}}{2})$ and $M_{CD}$ at $(0, 0, -\\frac{\\sqrt{2}}{2})$.\n    *   Then $A = (-1, 0, \\frac{\\sqrt{2}}{2})$, $B = (1, 0, \\frac{\\sqrt{2}}{2})$.\n    *   $C = (0, -1, -\\frac{\\sqrt{2}}{2})$, $D = (0, 1, -\\frac{\\sqrt{2}}{2})$.\n    *   Check side lengths:\n        *   $AB = \\sqrt{2^2} = 2$. Correct.\n        *   $CD = \\sqrt{2^2} = 2$. Correct.\n        *   $AC = \\sqrt{(-1-0)^2 + (0-(-1))^2 + (\\frac{\\sqrt{2}}{2} - (-\\frac{\\sqrt{2}}{2}))^2} = \\sqrt{1 + 1 + (\\sqrt{2})^2} = \\sqrt{4} = 2$. Correct.\n        *   $BC = \\sqrt{(1-0)^2 + (0-(-1))^2 + (\\dots)^2} = 2$. Correct.\n    *   This setup works perfectly.\n\n4.  **Identify the Cutting Plane:**\n    *   The plane is parallel to $AB$ and $CD$.\n    *   $AB$ is along the vector $(1, 0, 0)$.\n    *   $CD$ is along the vector $(0, 1, 0)$.\n    *   A plane parallel to both vectors has a normal vector perpendicular to both $(1,0,0)$ and $(0,1,0)$.\n    *   The normal vector is parallel to the cross product $(1,0,0) \\times (0,1,0) = (0,0,1)$.\n    *   So the plane is of the form $z = k$ (constant).\n    *   The plane is \"lying halfway between them\".\n    *   The edges $AB$ and $CD$ are located at $z = \\frac{\\sqrt{2}}{2}$ and $z = -\\frac{\\sqrt{2}}{2}$.\n    *   The midpoint between these two $z$-values is $z = \\frac{\\frac{\\sqrt{2}}{2} + (-\\frac{\\sqrt{2}}{2})}{2} = 0$.\n    *   So the cutting plane is $z = 0$.\n\n5.  **Analyze the Intersection:**\n    *   The plane $z=0$ cuts through the tetrahedron.\n    *   Let's find the intersection points of the plane $z=0$ with the edges.\n    *   Edges:\n        *   $AB$: $z = \\frac{\\sqrt{2}}{2}$. No intersection.\n        *   $CD$: $z = -\\frac{\\sqrt{2}}{2}$. No intersection.\n        *   $AC$: Connects $A(-1, 0, \\frac{\\sqrt{2}}{2})$ and $C(0, -1, -\\frac{\\sqrt{2}}{2})$.\n            *   Parametric eq: $P(t) = A + t(C-A)$.\n            *   $z(t) = \\frac{\\sqrt{2}}{2} + t(-\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2}) = \\frac{\\sqrt{2}}{2} - t\\sqrt{2}$.\n            *   Set $z(t) = 0 \\implies \\frac{\\sqrt{2}}{2} = t\\sqrt{2} \\implies t = \\frac{1}{2}$.\n            *   Intersection point $P_{AC} = (-\\\n\nRejected draft (preserved for audit):\n### Established\n- **Geometry Setup**: Regular tetrahedron $ABCD$ (side $s=2$) with vertices $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cutting Plane**: Defined by $z=0$, parallel to skew edges $AB$ and $CD$ and exactly midway between them.\n- **Intersection Points**: The plane intersects edges $AC$ and $BD$ at their midpoints ($P_{AC}(-\\frac{1}{2}, -\\frac{1}{2}, 0)$ and $P_{BD}(\\frac{1}{2}, \\frac{1}{2}, 0)$).\n- **Cross-Section**: The intersection is a square with vertices $P_{AC}, P_{BD}$ and projections of $A,B$ onto $z=0$? No, the cross section connects midpoints of $AC, BC, BD, DA$.\n  - Midpoint of $AC$: $(-\\frac{1}{2}, -\\frac{1}{2}, 0)$.\n  - Midpoint of $BC$: $(\\frac{1}{2}, -\\frac{1}{2}, 0)$.\n  - Midpoint of $BD$: $(\\frac{1}{2}, \\frac{1}{2}, 0)$.\n  - Midpoint of $DA$: $(-\\frac{1}{2}, \\frac{1}{2}, 0)$.\n  - This forms a square of side length $1$ ($\\sqrt{1^2+0^2}=1$). Area of cross-section = $1^2 = 1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area Calculation**:\n  1. **Base Area**: Area of the square cross-section ($z=0$) is $1$.\n  2. **Lateral Faces**: Each lateral face is an isosceles triangle.\n     - Consider the lower piece (containing $C, D$). Its faces are bounded by the base square and segments from $C, D$ to the square vertices.\n     - Actually, the solid is composed of 4 triangular faces meeting at the base square.\n     - The vertices of the lower solid are $C, D$ and the four midpoints of the upper edges ($AC, BC, BD, DA$).\n     - Wait, the cut separates $A, B$ from $C, D$.\n     - The lower piece has vertices $C, D, P_{AC}, P_{BC}, P_{BD}, P_{DA}$.\n     - The faces are:\n       - Base: Square $P_{AC}P_{BC}P_{BD}P_{DA}$ (Area = 1).\n       - Side 1: $\\triangle C P_{AC} P_{BC}$. This is half of $\\triangle ABC$. Area = $\\frac{1}{2} \\times \\text{Area}(ABC)$.\n       - Side 2: $\\triangle C P_{AC} P_{DA}$. This is half of $\\triangle ADC$.\n       - Side 3: $\\triangle D P_{BD} P_{BC}$. Half of $\\triangle BCD$.\n       - Side 4: $\\triangle D P_{BD} P_{DA}$. Half of $\\triangle ABD$.\n     - Area of equilateral triangle with side 2: $\\frac{\\sqrt{3}}{4}(2^2) = \\sqrt{3}$.\n     - Area of each lateral triangle face in the new solid: $\\frac{1}{2} \\sqrt{3}$.\n     - There are 4 such faces. Total lateral area = $4 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$.\n  3. **Total Surface Area**: Base + Lateral = $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$.",
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.006660000000010768,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 3269,
+    "completion_tokens": 1833,
+    "total_attempt_prompt_tokens": 11064,
+    "auxiliary_attempt_count": 4,
+    "summary_generation_round_count": 2,
+    "total_tokens": 3590,
+    "elapsed_seconds": 15.625152999999955,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": false,
+      "selected_attempt_index": null,
+      "fallback_attempted": true,
+      "fallback_succeeded": false,
+      "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "### Established\n- **Geometry**: Regular tetrahedron $ABCD$ ($s=2$). Vertices: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cut**: Plane $z=0$ (midway between edges $AB$ and $CD$).\n- **Intersection**: Square cross-section connecting midpoints of $AC, BC, BD, DA$. Side length $=1$. Area $=1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area**:\n  1. **Base**: Square area $=1$.\n  2. **Lateral Faces**: 4 triangles (half-equilateral triangles of side 2). Area per triangle $= \\frac{1}{2}\\sqrt{3}$. Total lateral $= 2\\sqrt{3}$.\n  3. **Total**: $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 3269,
+            "completion_tokens": 276,
+            "total_tokens": 3545,
+            "elapsed_seconds": 2.8403770999998414,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "### Established\n- **Geometry**: Regular tetrahedron $ABCD$ ($s=2$). Vertices: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cut**: Plane $z=0$ (midway between edges $AB$ and $CD$).\n- **Intersection**: Square cross-section connecting midpoints of $AC, BC, BD, DA$. Side length $=1$. Area $=1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area**:\n  1. **Base**: Square area $=1$.\n  2. **Lateral Faces**: 4 triangles (half-equilateral triangles of side 2). Area per triangle $= \\frac{1}{2}\\sqrt{3}$. Total lateral $= 2\\sqrt{3}$.\n  3. **Total**: $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$."
+                  }
+                }
+              ],
+              "created": 1795485644,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 276,
+                "prompt_tokens": 3269,
+                "total_tokens": 3545,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-AOybffaHJF4ZUJegcIhEUEy2U3BclHh0",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 3269,
+                "prompt_ms": 606.292,
+                "prompt_per_token_ms": 0.18546711532578772,
+                "prompt_per_second": 5391.79141403812,
+                "predicted_n": 276,
+                "predicted_ms": 2170.245,
+                "predicted_per_token_ms": 7.8918,
+                "predicted_per_second": 126.71380420182976
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "### Established\n- **Geometry**: Regular tetrahedron $ABCD$ ($s=2$). Vertices: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cut**: Plane $z=0$ (midway between edges $AB$ and $CD$).\n- **Intersection**: Square cross-section connecting midpoints of $AC, BC, BD, DA$. Side length $=1$. Area $=1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area**:\n  1. **Base**: Square area $=1$.\n  2. **Lateral Faces**: 4 triangles (half-equilateral triangles of side 2). Area per triangle $= \\frac{1}{2}\\sqrt{3}$. Total lateral $= 2\\sqrt{3}$.\n  3. **Total**: $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$.",
+            "summary_token_count": 275,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0013215999999829364
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        },
+        {
+          "attempt_index": 1,
+          "thinking_mode": {
+            "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "reasoning_effort": "none"
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "### Established\n- **Geometry**: Regular tetrahedron $ABCD$ ($s=2$). Vertices: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cut**: Plane $z=0$ (midway between $AB$ and $CD$).\n- **Cross-Section**: Square with vertices at midpoints of $AC, BC, BD, DA$. Side length $=1$. Area $= 1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area**:\n  1. **Base**: Square area $= 1$.\n  2. **Lateral Faces**: Four triangles (e.g., $\\triangle C P_{AC} P_{BC}$) are half of original equilateral triangles ($Area = \\frac{\\sqrt{3}}{4} \\cdot 2^2 = \\sqrt{3}$).\n  3. **Lateral Area**: $4 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$.\n  4. **Total**: $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 3269,
+            "completion_tokens": 321,
+            "total_tokens": 3590,
+            "elapsed_seconds": 2.5702055000001565,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "### Established\n- **Geometry**: Regular tetrahedron $ABCD$ ($s=2$). Vertices: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cut**: Plane $z=0$ (midway between $AB$ and $CD$).\n- **Cross-Section**: Square with vertices at midpoints of $AC, BC, BD, DA$. Side length $=1$. Area $= 1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area**:\n  1. **Base**: Square area $= 1$.\n  2. **Lateral Faces**: Four triangles (e.g., $\\triangle C P_{AC} P_{BC}$) are half of original equilateral triangles ($Area = \\frac{\\sqrt{3}}{4} \\cdot 2^2 = \\sqrt{3}$).\n  3. **Lateral Area**: $4 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$.\n  4. **Total**: $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$."
+                  }
+                }
+              ],
+              "created": 1795485646,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 321,
+                "prompt_tokens": 3269,
+                "total_tokens": 3590,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3265
+                }
+              },
+              "id": "chatcmpl-QPUTUeAMUbQTmTZeVrsI2Dxj7CEdNENW",
+              "timings": {
+                "cache_n": 3265,
+                "prompt_n": 4,
+                "prompt_ms": 34.724,
+                "prompt_per_token_ms": 8.681,
+                "prompt_per_second": 115.19410206197443,
+                "predicted_n": 321,
+                "predicted_ms": 2530.15,
+                "predicted_per_token_ms": 7.9067187500000005,
+                "predicted_per_second": 126.47471493784954
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "### Established\n- **Geometry**: Regular tetrahedron $ABCD$ ($s=2$). Vertices: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cut**: Plane $z=0$ (midway between $AB$ and $CD$).\n- **Cross-Section**: Square with vertices at midpoints of $AC, BC, BD, DA$. Side length $=1$. Area $= 1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area**:\n  1. **Base**: Square area $= 1$.\n  2. **Lateral Faces**: Four triangles (e.g., $\\triangle C P_{AC} P_{BC}$) are half of original equilateral triangles ($Area = \\frac{\\sqrt{3}}{4} \\cdot 2^2 = \\sqrt{3}$).\n  3. **Lateral Area**: $4 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$.\n  4. **Total**: $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$.",
+            "summary_token_count": 320,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0013765999999577616
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "Established: Set up regular tetrahedron $ABCD$ ($s=2$) with midpoints of opposite edges $AB$ and $CD$ on $z$-axis at $\\pm\\frac{\\sqrt{2}}{2}$. Coordinates: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$. Cutting plane $z=0$ is midway between edges $AB$ and $CD$.\n\nRejected: No failures found.\n\nCorrection: Verified orthogonality of opposite edges ($AB \\perp CD$) and correct $z$-coordinates yielding distance $\\sqrt{2}$ between midpoints.\n\nNext: Determine intersection polygon on $z=0$. Intersects edges $AC, BC, AD, BD$ at midpoints ($t=1/2$). Shape is a square with side $s_{int} = \\sqrt{1^2+1^2} = \\sqrt{2}$. Calculate surface area of one piece: Sum of 3 original triangular faces (area $\\frac{\\sqrt{3}}{4}s^2$) and 1 new square face (area $(\\sqrt{2})^2=2$). Total = $3(\\sqrt{3}) + 2$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2263,
+              "completion_tokens": 316,
+              "total_tokens": 2579,
+              "elapsed_seconds": 2.9665403999999853,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "Established: Set up regular tetrahedron $ABCD$ ($s=2$) with midpoints of opposite edges $AB$ and $CD$ on $z$-axis at $\\pm\\frac{\\sqrt{2}}{2}$. Coordinates: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$. Cutting plane $z=0$ is midway between edges $AB$ and $CD$.\n\nRejected: No failures found.\n\nCorrection: Verified orthogonality of opposite edges ($AB \\perp CD$) and correct $z$-coordinates yielding distance $\\sqrt{2}$ between midpoints.\n\nNext: Determine intersection polygon on $z=0$. Intersects edges $AC, BC, AD, BD$ at midpoints ($t=1/2$). Shape is a square with side $s_{int} = \\sqrt{1^2+1^2} = \\sqrt{2}$. Calculate surface area of one piece: Sum of 3 original triangular faces (area $\\frac{\\sqrt{3}}{4}s^2$) and 1 new square face (area $(\\sqrt{2})^2=2$). Total = $3(\\sqrt{3}) + 2$."
+                    }
+                  }
+                ],
+                "created": 1795485634,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 316,
+                  "prompt_tokens": 2263,
+                  "total_tokens": 2579,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-jFoHY5yEstQ8IjbVkHNZqeEIYEb44Taw",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2263,
+                  "prompt_ms": 430.903,
+                  "prompt_per_token_ms": 0.19041228457799383,
+                  "prompt_per_second": 5251.761997479711,
+                  "predicted_n": 316,
+                  "predicted_ms": 2467.519,
+                  "predicted_per_token_ms": 7.83339365079365,
+                  "predicted_per_second": 127.65859148399669
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "Established: Set up regular tetrahedron $ABCD$ ($s=2$) with midpoints of opposite edges $AB$ and $CD$ on $z$-axis at $\\pm\\frac{\\sqrt{2}}{2}$. Coordinates: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$. Cutting plane $z=0$ is midway between edges $AB$ and $CD$.\n\nRejected: No failures found.\n\nCorrection: Verified orthogonality of opposite edges ($AB \\perp CD$) and correct $z$-coordinates yielding distance $\\sqrt{2}$ between midpoints.\n\nNext: Determine intersection polygon on $z=0$. Intersects edges $AC, BC, AD, BD$ at midpoints ($t=1/2$). Shape is a square with side $s_{int} = \\sqrt{1^2+1^2} = \\sqrt{2}$. Calculate surface area of one piece: Sum of 3 original triangular faces (area $\\frac{\\sqrt{3}}{4}s^2$) and 1 new square face (area $(\\sqrt{2})^2=2$). Total = $3(\\sqrt{3}) + 2$.",
+              "summary_token_count": 315,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0014685999999528576
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "### Established\n- **Geometry Setup**: Regular tetrahedron $ABCD$ (side $s=2$) with vertices $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cutting Plane**: Defined by $z=0$, parallel to skew edges $AB$ and $CD$ and exactly midway between them.\n- **Intersection Points**: The plane intersects edges $AC$ and $BD$ at their midpoints ($P_{AC}(-\\frac{1}{2}, -\\frac{1}{2}, 0)$ and $P_{BD}(\\frac{1}{2}, \\frac{1}{2}, 0)$).\n- **Cross-Section**: The intersection is a square with vertices $P_{AC}, P_{BD}$ and projections of $A,B$ onto $z=0$? No, the cross section connects midpoints of $AC, BC, BD, DA$.\n  - Midpoint of $AC$: $(-\\frac{1}{2}, -\\frac{1}{2}, 0)$.\n  - Midpoint of $BC$: $(\\frac{1}{2}, -\\frac{1}{2}, 0)$.\n  - Midpoint of $BD$: $(\\frac{1}{2}, \\frac{1}{2}, 0)$.\n  - Midpoint of $DA$: $(-\\frac{1}{2}, \\frac{1}{2}, 0)$.\n  - This forms a square of side length $1$ ($\\sqrt{1^2+0^2}=1$). Area of cross-section = $1^2 = 1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area Calculation**:\n  1. **Base Area**: Area of the square cross-section ($z=0$) is $1$.\n  2. **Lateral Faces**: Each lateral face is an isosceles triangle.\n     - Consider the lower piece (containing $C, D$). Its faces are bounded by the base square and segments from $C, D$ to the square vertices.\n     - Actually, the solid is composed of 4 triangular faces meeting at the base square.\n     - The vertices of the lower solid are $C, D$ and the four midpoints of the upper edges ($AC, BC, BD, DA$).\n     - Wait, the cut separates $A, B$ from $C, D$.\n     - The lower piece has vertices $C, D, P_{AC}, P_{BC}, P_{BD}, P_{DA}$.\n     - The faces are:\n       - Base: Square $P_{AC}P_{BC}P_{BD}P_{DA}$ (Area = 1).\n       - Side 1: $\\triangle C P_{AC} P_{BC}$. This is half of $\\triangle ABC$. Area = $\\frac{1}{2} \\times \\text{Area}(ABC)$.\n       - Side 2: $\\triangle C P_{AC} P_{DA}$. This is half of $\\triangle ADC$.\n       - Side 3: $\\triangle D P_{BD} P_{BC}$. Half of $\\triangle BCD$.\n       - Side 4: $\\triangle D P_{BD} P_{DA}$. Half of $\\triangle ABD$.\n     - Area of equilateral triangle with side 2: $\\frac{\\sqrt{3}}{4}(2^2) = \\sqrt{3}$.\n     - Area of each lateral triangle face in the new solid: $\\frac{1}{2} \\sqrt{3}$.\n     - There are 4 such faces. Total lateral area = $4 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$.\n  3. **Total Surface Area**: Base + Lateral = $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2263,
+              "completion_tokens": 920,
+              "total_tokens": 3183,
+              "elapsed_seconds": 7.2480299999999716,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "### Established\n- **Geometry Setup**: Regular tetrahedron $ABCD$ (side $s=2$) with vertices $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cutting Plane**: Defined by $z=0$, parallel to skew edges $AB$ and $CD$ and exactly midway between them.\n- **Intersection Points**: The plane intersects edges $AC$ and $BD$ at their midpoints ($P_{AC}(-\\frac{1}{2}, -\\frac{1}{2}, 0)$ and $P_{BD}(\\frac{1}{2}, \\frac{1}{2}, 0)$).\n- **Cross-Section**: The intersection is a square with vertices $P_{AC}, P_{BD}$ and projections of $A,B$ onto $z=0$? No, the cross section connects midpoints of $AC, BC, BD, DA$.\n  - Midpoint of $AC$: $(-\\frac{1}{2}, -\\frac{1}{2}, 0)$.\n  - Midpoint of $BC$: $(\\frac{1}{2}, -\\frac{1}{2}, 0)$.\n  - Midpoint of $BD$: $(\\frac{1}{2}, \\frac{1}{2}, 0)$.\n  - Midpoint of $DA$: $(-\\frac{1}{2}, \\frac{1}{2}, 0)$.\n  - This forms a square of side length $1$ ($\\sqrt{1^2+0^2}=1$). Area of cross-section = $1^2 = 1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area Calculation**:\n  1. **Base Area**: Area of the square cross-section ($z=0$) is $1$.\n  2. **Lateral Faces**: Each lateral face is an isosceles triangle.\n     - Consider the lower piece (containing $C, D$). Its faces are bounded by the base square and segments from $C, D$ to the square vertices.\n     - Actually, the solid is composed of 4 triangular faces meeting at the base square.\n     - The vertices of the lower solid are $C, D$ and the four midpoints of the upper edges ($AC, BC, BD, DA$).\n     - Wait, the cut separates $A, B$ from $C, D$.\n     - The lower piece has vertices $C, D, P_{AC}, P_{BC}, P_{BD}, P_{DA}$.\n     - The faces are:\n       - Base: Square $P_{AC}P_{BC}P_{BD}P_{DA}$ (Area = 1).\n       - Side 1: $\\triangle C P_{AC} P_{BC}$. This is half of $\\triangle ABC$. Area = $\\frac{1}{2} \\times \\text{Area}(ABC)$.\n       - Side 2: $\\triangle C P_{AC} P_{DA}$. This is half of $\\triangle ADC$.\n       - Side 3: $\\triangle D P_{BD} P_{BC}$. Half of $\\triangle BCD$.\n       - Side 4: $\\triangle D P_{BD} P_{DA}$. Half of $\\triangle ABD$.\n     - Area of equilateral triangle with side 2: $\\frac{\\sqrt{3}}{4}(2^2) = \\sqrt{3}$.\n     - Area of each lateral triangle face in the new solid: $\\frac{1}{2} \\sqrt{3}$.\n     - There are 4 such faces. Total lateral area = $4 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$.\n  3. **Total Surface Area**: Base + Lateral = $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$."
+                    }
+                  }
+                ],
+                "created": 1795485641,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 920,
+                  "prompt_tokens": 2263,
+                  "total_tokens": 3183,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2259
+                  }
+                },
+                "id": "chatcmpl-GJyX0xgMWCidW0nYOAUjIz6Tf8d4sS0Y",
+                "timings": {
+                  "cache_n": 2259,
+                  "prompt_n": 4,
+                  "prompt_ms": 34.073,
+                  "prompt_per_token_ms": 8.51825,
+                  "prompt_per_second": 117.39500484254395,
+                  "predicted_n": 920,
+                  "predicted_ms": 7209.202,
+                  "predicted_per_token_ms": 7.844615886833515,
+                  "predicted_per_second": 127.4759675203996
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "### Established\n- **Geometry Setup**: Regular tetrahedron $ABCD$ (side $s=2$) with vertices $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cutting Plane**: Defined by $z=0$, parallel to skew edges $AB$ and $CD$ and exactly midway between them.\n- **Intersection Points**: The plane intersects edges $AC$ and $BD$ at their midpoints ($P_{AC}(-\\frac{1}{2}, -\\frac{1}{2}, 0)$ and $P_{BD}(\\frac{1}{2}, \\frac{1}{2}, 0)$).\n- **Cross-Section**: The intersection is a square with vertices $P_{AC}, P_{BD}$ and projections of $A,B$ onto $z=0$? No, the cross section connects midpoints of $AC, BC, BD, DA$.\n  - Midpoint of $AC$: $(-\\frac{1}{2}, -\\frac{1}{2}, 0)$.\n  - Midpoint of $BC$: $(\\frac{1}{2}, -\\frac{1}{2}, 0)$.\n  - Midpoint of $BD$: $(\\frac{1}{2}, \\frac{1}{2}, 0)$.\n  - Midpoint of $DA$: $(-\\frac{1}{2}, \\frac{1}{2}, 0)$.\n  - This forms a square of side length $1$ ($\\sqrt{1^2+0^2}=1$). Area of cross-section = $1^2 = 1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area Calculation**:\n  1. **Base Area**: Area of the square cross-section ($z=0$) is $1$.\n  2. **Lateral Faces**: Each lateral face is an isosceles triangle.\n     - Consider the lower piece (containing $C, D$). Its faces are bounded by the base square and segments from $C, D$ to the square vertices.\n     - Actually, the solid is composed of 4 triangular faces meeting at the base square.\n     - The vertices of the lower solid are $C, D$ and the four midpoints of the upper edges ($AC, BC, BD, DA$).\n     - Wait, the cut separates $A, B$ from $C, D$.\n     - The lower piece has vertices $C, D, P_{AC}, P_{BC}, P_{BD}, P_{DA}$.\n     - The faces are:\n       - Base: Square $P_{AC}P_{BC}P_{BD}P_{DA}$ (Area = 1).\n       - Side 1: $\\triangle C P_{AC} P_{BC}$. This is half of $\\triangle ABC$. Area = $\\frac{1}{2} \\times \\text{Area}(ABC)$.\n       - Side 2: $\\triangle C P_{AC} P_{DA}$. This is half of $\\triangle ADC$.\n       - Side 3: $\\triangle D P_{BD} P_{BC}$. Half of $\\triangle BCD$.\n       - Side 4: $\\triangle D P_{BD} P_{DA}$. Half of $\\triangle ABD$.\n     - Area of equilateral triangle with side 2: $\\frac{\\sqrt{3}}{4}(2^2) = \\sqrt{3}$.\n     - Area of each lateral triangle face in the new solid: $\\frac{1}{2} \\sqrt{3}$.\n     - There are 4 such faces. Total lateral area = $4 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$.\n  3. **Total Surface Area**: Base + Lateral = $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$.",
+              "summary_token_count": 919,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0024932000001172128
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      },
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "### Established\n- **Geometry**: Regular tetrahedron $ABCD$ ($s=2$). Vertices: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cut**: Plane $z=0$ (midway between edges $AB$ and $CD$).\n- **Intersection**: Square cross-section connecting midpoints of $AC, BC, BD, DA$. Side length $=1$. Area $=1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area**:\n  1. **Base**: Square area $=1$.\n  2. **Lateral Faces**: 4 triangles (half-equilateral triangles of side 2). Area per triangle $= \\frac{1}{2}\\sqrt{3}$. Total lateral $= 2\\sqrt{3}$.\n  3. **Total**: $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 3269,
+              "completion_tokens": 276,
+              "total_tokens": 3545,
+              "elapsed_seconds": 2.8403770999998414,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "### Established\n- **Geometry**: Regular tetrahedron $ABCD$ ($s=2$). Vertices: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cut**: Plane $z=0$ (midway between edges $AB$ and $CD$).\n- **Intersection**: Square cross-section connecting midpoints of $AC, BC, BD, DA$. Side length $=1$. Area $=1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area**:\n  1. **Base**: Square area $=1$.\n  2. **Lateral Faces**: 4 triangles (half-equilateral triangles of side 2). Area per triangle $= \\frac{1}{2}\\sqrt{3}$. Total lateral $= 2\\sqrt{3}$.\n  3. **Total**: $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$."
+                    }
+                  }
+                ],
+                "created": 1795485644,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 276,
+                  "prompt_tokens": 3269,
+                  "total_tokens": 3545,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-AOybffaHJF4ZUJegcIhEUEy2U3BclHh0",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 3269,
+                  "prompt_ms": 606.292,
+                  "prompt_per_token_ms": 0.18546711532578772,
+                  "prompt_per_second": 5391.79141403812,
+                  "predicted_n": 276,
+                  "predicted_ms": 2170.245,
+                  "predicted_per_token_ms": 7.8918,
+                  "predicted_per_second": 126.71380420182976
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "### Established\n- **Geometry**: Regular tetrahedron $ABCD$ ($s=2$). Vertices: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cut**: Plane $z=0$ (midway between edges $AB$ and $CD$).\n- **Intersection**: Square cross-section connecting midpoints of $AC, BC, BD, DA$. Side length $=1$. Area $=1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area**:\n  1. **Base**: Square area $=1$.\n  2. **Lateral Faces**: 4 triangles (half-equilateral triangles of side 2). Area per triangle $= \\frac{1}{2}\\sqrt{3}$. Total lateral $= 2\\sqrt{3}$.\n  3. **Total**: $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$.",
+              "summary_token_count": 275,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0013215999999829364
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "### Established\n- **Geometry**: Regular tetrahedron $ABCD$ ($s=2$). Vertices: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cut**: Plane $z=0$ (midway between $AB$ and $CD$).\n- **Cross-Section**: Square with vertices at midpoints of $AC, BC, BD, DA$. Side length $=1$. Area $= 1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area**:\n  1. **Base**: Square area $= 1$.\n  2. **Lateral Faces**: Four triangles (e.g., $\\triangle C P_{AC} P_{BC}$) are half of original equilateral triangles ($Area = \\frac{\\sqrt{3}}{4} \\cdot 2^2 = \\sqrt{3}$).\n  3. **Lateral Area**: $4 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$.\n  4. **Total**: $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 3269,
+              "completion_tokens": 321,
+              "total_tokens": 3590,
+              "elapsed_seconds": 2.5702055000001565,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "### Established\n- **Geometry**: Regular tetrahedron $ABCD$ ($s=2$). Vertices: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cut**: Plane $z=0$ (midway between $AB$ and $CD$).\n- **Cross-Section**: Square with vertices at midpoints of $AC, BC, BD, DA$. Side length $=1$. Area $= 1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area**:\n  1. **Base**: Square area $= 1$.\n  2. **Lateral Faces**: Four triangles (e.g., $\\triangle C P_{AC} P_{BC}$) are half of original equilateral triangles ($Area = \\frac{\\sqrt{3}}{4} \\cdot 2^2 = \\sqrt{3}$).\n  3. **Lateral Area**: $4 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$.\n  4. **Total**: $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$."
+                    }
+                  }
+                ],
+                "created": 1795485646,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 321,
+                  "prompt_tokens": 3269,
+                  "total_tokens": 3590,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 3265
+                  }
+                },
+                "id": "chatcmpl-QPUTUeAMUbQTmTZeVrsI2Dxj7CEdNENW",
+                "timings": {
+                  "cache_n": 3265,
+                  "prompt_n": 4,
+                  "prompt_ms": 34.724,
+                  "prompt_per_token_ms": 8.681,
+                  "prompt_per_second": 115.19410206197443,
+                  "predicted_n": 321,
+                  "predicted_ms": 2530.15,
+                  "predicted_per_token_ms": 7.9067187500000005,
+                  "predicted_per_second": 126.47471493784954
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "### Established\n- **Geometry**: Regular tetrahedron $ABCD$ ($s=2$). Vertices: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cut**: Plane $z=0$ (midway between $AB$ and $CD$).\n- **Cross-Section**: Square with vertices at midpoints of $AC, BC, BD, DA$. Side length $=1$. Area $= 1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area**:\n  1. **Base**: Square area $= 1$.\n  2. **Lateral Faces**: Four triangles (e.g., $\\triangle C P_{AC} P_{BC}$) are half of original equilateral triangles ($Area = \\frac{\\sqrt{3}}{4} \\cdot 2^2 = \\sqrt{3}$).\n  3. **Lateral Area**: $4 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$.\n  4. **Total**: $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$.",
+              "summary_token_count": 320,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0013765999999577616
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 321,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "### Established\n- **Geometry**: Regular tetrahedron $ABCD$ ($s=2$). Vertices: $A(-1,0,\\frac{\\sqrt{2}}{2})$, $B(1,0,\\frac{\\sqrt{2}}{2})$, $C(0,-1,-\\frac{\\sqrt{2}}{2})$, $D(0,1,-\\frac{\\sqrt{2}}{2})$.\n- **Cut**: Plane $z=0$ (midway between $AB$ and $CD$).\n- **Cross-Section**: Square with vertices at midpoints of $AC, BC, BD, DA$. Side length $=1$. Area $= 1$.\n\n### Rejected\n- None.\n\n### Correction\n- None.\n\n### Next\n- **Surface Area**:\n  1. **Base**: Square area $= 1$.\n  2. **Lateral Faces**: Four triangles (e.g., $\\triangle C P_{AC} P_{BC}$) are half of original equilateral triangles ($Area = \\frac{\\sqrt{3}}{4} \\cdot 2^2 = \\sqrt{3}$).\n  3. **Lateral Area**: $4 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$.\n  4. **Total**: $1 + 2\\sqrt{3}$.\n\nFinal Answer: $1 + 2\\sqrt{3}$."
+          }
+        }
+      ],
+      "created": 1795485646,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 321,
+        "prompt_tokens": 3269,
+        "total_tokens": 3590,
+        "prompt_tokens_details": {
+          "cached_tokens": 3265
+        }
+      },
+      "id": "chatcmpl-QPUTUeAMUbQTmTZeVrsI2Dxj7CEdNENW",
+      "timings": {
+        "cache_n": 3265,
+        "prompt_n": 4,
+        "prompt_ms": 34.724,
+        "prompt_per_token_ms": 8.681,
+        "prompt_per_second": 115.19410206197443,
+        "predicted_n": 321,
+        "predicted_ms": 2530.15,
+        "predicted_per_token_ms": 7.9067187500000005,
+        "predicted_per_second": 126.47471493784954
+      }
+    }
+  }
+}

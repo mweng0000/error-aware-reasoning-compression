@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/number_theory/203.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T03:21:22.593933+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "correction_only",
+    "summary_source_fingerprint": "cd343866928650a742c769f972d11206665799c8dda1e9648ca65856acaed40d",
+    "prompt_version": "correction_only_compression_v3_bounded_budget_retry",
+    "prompt": "Prompt version: correction_only_compression_v3_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established progress, important intermediate results, corrected conclusions listed below, and unresolved next steps. Do not quote, describe, or explicitly retain the rejected erroneous steps. Present corrections only as the current valid mathematical state. Do not include unverified candidate claims and do not invent failures. Return only the summary.\n\nVerified corrected conclusions:\nNone. Do not invent corrections or failures.\n\nOriginal problem:\nThe product of a set of distinct positive integers is 84. What is the least possible sum of these integers?\n\nShared reasoning checkpoint:\nThe user wants me to solve a mathematics problem.\nThe prompt specifies the version as \"checkpoint_v2\", but the instructions are standard: \"Solve the mathematics problem carefully. Begin with concrete calculations and intermediate results, and proceed naturally.\"\n\n**Problem Statement:**\nThe product of a set of distinct positive integers is 84. What is the least possible sum of these integers?\n\n**Constraints:**\n1.  The integers must be distinct.\n2.  The integers must be positive (i.e., $\\ge 1$).\n3.  The product of these integers is 84.\n4.  We want to minimize the sum of these integers.\n\n**Step-by-step Plan:**\n1.  Find the prime factorization of 84.\n2.  Determine the factors of 84.\n3.  Identify possible sets of distinct positive integers whose product is 84.\n4.  Calculate the sum for each valid set.\n5.  Find the minimum sum.\n\n**Execution:**\n\n1.  **Prime Factorization of 84:**\n    $84 = 2 \\times 42 = 2 \\times 2 \\times 21 = 2 \\times 2 \\times 3 \\times 7$.\n    So, $84 = 2^2 \\times 3 \\times 7$.\n    Prime factors are $\\{2, 2, 3, 7\\}$.\n\n2.  **Understanding the Sets:**\n    Let the set of distinct positive integers be $S = \\{x_1, x_2, ..., x_k\\}$.\n    Condition: $\\prod_{i=1}^k x_i = 84$.\n    Condition: $x_i \\in \\mathbb{Z}^+$ and $x_i \\neq x_j$ for $i \\neq j$.\n    We want to minimize $\\sum_{i=1}^k x_i$.\n\n    Note: Since the integers must be distinct, we cannot have duplicate numbers. However, the prime factors themselves are not necessarily distinct in the set (e.g., if a factor is 4, it uses two 2s). But the numbers in the set must be unique.\n    Wait, usually \"distinct positive integers\" implies the set elements are unique.\n    Example: $\\{1, 2, 42\\}$ -> distinct. Product = 84.\n    Example: $\\{2, 3, 14\\}$ -> distinct. Product = 84.\n    Example: $\\{4, 3, 7\\}$ -> distinct. Product = 84.\n    Can we have $\\{2, 42\\}$? Yes.\n    Can we have $\\{6, 14\\}$? Yes.\n    Can we have $\\{1, 84\\}$? Yes.\n\n    Wait, there is a subtlety. The prime factorization gives us the building blocks.\n    $84 = 2 \\times 2 \\times 3 \\times 7$.\n    We can group these prime factors to form composite numbers.\n    Let the set be $S$.\n    If $1 \\in S$, it contributes 1 to the product but 1 to the sum. Since we want to minimize the sum, including 1 is generally good if it allows us to break down large numbers into smaller numbers, *unless* the constraint of distinctness forces us to include larger numbers.\n    Actually, adding 1 doesn't change the product. It increases the sum by 1.\n    However, if we have a set like $\\{2, 42\\}$, sum is 44.\n    If we add 1: $\\{1, 2, 42\\}$, sum is 45.\n    If we split 42 into $2 \\times 21$: $\\{2, 21, 2\\}$ -> Not distinct.\n    If we split 42 into $3 \\times 14$: $\\{3, 14, 2\\}$ -> Distinct. Sum = $3+14+2 = 19$.\n    If we split 42 into $6 \\times 7$: $\\{6, 7, 2\\}$ -> Distinct. Sum = $6+7+2 = 15$.\n    If we split 42 into $1 \\times 42$: $\\{1, 42, 2\\}$ -> Distinct. Sum = $45$.\n\n    Wait, what about the number 1?\n    Does the set have to contain *only* factors of 84? Yes, because the product is 84.\n    Does the set have to consist of prime factors? No, it can be composite factors.\n    Does the set have to contain 1?\n    If we have a set $\\{a, b\\}$ such that $ab=84$, sum is $a+b$.\n    If we have a set $\\{a, b, c\\}$ such that $abc=84$, sum is $a+b+c$.\n    Generally, for positive integers $x, y$ with $xy = P$, $x+y \\ge 2\\sqrt{P}$.\n    If we add a factor $z=1$, the sum increases by 1. The product stays the same.\n    However, if we add a factor $z > 1$, we must divide one of the existing numbers by $z$ to keep the product constant.\n    Let's check the logic:\n    We want to partition the prime factors $2, 2, 3, 7$ into groups such that the resulting numbers are distinct.\n    Let the numbers be $n_1, n_2, \\dots, n_k$.\n    $\\prod n_i = 84$.\n    $n_i \\ge 1$.\n    $n_i \\neq n_j$.\n    We want to minimize $\\sum n_i$.\n\n    If we include 1 in the set, say $\\{1, n_2, \\dots, n_k\\}$, the product is $1 \\cdot \\prod n_i = 84$.\n    The sum is $1 + \\sum n_i$.\n    If we don't include 1, the sum is $\\sum n_i$.\n    Is it ever beneficial to include 1?\n    Suppose we have a set $\\{n_1, \\dots, n_k\\}$ with no 1.\n    If we introduce 1, the sum increases.\n    However, we might be able to split a number $n_i$ into $a \\times b$ where $a \\times b = n_i$.\n    Then $n_i$ is removed, $a$ and $b$ are added.\n    The sum changes from $n_i$ to $a+b$.\n    Since $n_i = ab$, we compare $n_i$ vs $a+b$.\n    For positive integers $a, b \\ge 2$, $a+b > ab$ is false. Usually $ab \\ge a+b$ for $a,b \\ge 2$.\n    Example: $a=2, b=2 \\implies a+b=4, ab=4$.\n    But distinctness constraint. We cannot have $\\{2, 2\\}$.\n    So if we split a number $n_i$ into $a, b$, we must ensure $a, b$ are not already in the set.\n    Also, $a+b < ab$ holds for $a,b \\ge 2$ except $a=b=2$ where $a+b=ab$.\n    If $a+b < ab$, then splitting reduces the sum.\n    For $a, b \\ge 2$, $ab - (a+b) = (a-1)(b-1) - 1$.\n    If $a=2, b=3$, $ab=6, a+b=5$. $5 < 6$. Splitting reduces sum.\n    If $a=2, b=2$, $ab=4, a+b=4$. Sum doesn't change, but distinctness prevents $\\{2, 2\\}$.\n    So generally, we want to break numbers down into smaller factors to reduce the sum.\n    This suggests we should aim for prime factors if possible, or factors that are close to each other to minimize sum?\n    Wait, $a+b$ is minimized when $a, b$ are far apart?\n    Let's check.\n    Product fixed $P$. Minimize sum.\n    For $x+y=P$, $xy$ is max when $x \\approx y$.\n    Here product is fixed.\n    For $xy = P$, $x+y$ is minimized when $x$ and $y$ are as far apart as possible?\n    Let $P=12$. Pairs: $(1, 12) \\to 13$, $(2, 6) \\to 8$, $(3, 4) \\to 7$.\n    So for 2 numbers, we want them to be as close as possible.\n    But we are dealing with a set of numbers.\n    Let's consider the set of all prime factors of 84: $\\{2, 2, 3, 7\\}$.\n    Sum = $2+2+3+7 = ",
+    "summary_text": "The prime factorization of 84 is $2^2 \\times 3 \\times 7$. To minimize the sum of distinct positive integers with product 84, we partition the factors $\\{2, 2, 3, 7\\}$ into unique groups. Including 1 increases the sum, so we exclude it.\n\nValid distinct sets and their sums:\n- $\\{14, 3, 2\\}$: $14+3+2=19$\n- $\\{21, 4\\}$: $21+4=25$\n- $\\{42, 2\\}$: $42+2=44$\n- $\\{84\\}$: $84$\n\nThe minimum sum is 19.",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 168,
+    "initial_summary_token_count": 1546,
+    "final_summary_token_count": 168,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": true,
+    "summary_budget_retry_succeeded": true,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 1,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": "Prompt version: summary_regeneration_v2_budget_and_policy\nRegenerate the draft below at no more than 256 model tokens. Correct every listed validation issue while following the original information policy. Do not add new error history. Return only the regenerated summary.\n\nValidation issues:\n- The draft exceeds the 256-token limit.\n\nOriginal summary instructions and source:\nPrompt version: correction_only_compression_v3_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established progress, important intermediate results, corrected conclusions listed below, and unresolved next steps. Do not quote, describe, or explicitly retain the rejected erroneous steps. Present corrections only as the current valid mathematical state. Do not include unverified candidate claims and do not invent failures. Return only the summary.\n\nVerified corrected conclusions:\nNone. Do not invent corrections or failures.\n\nOriginal problem:\nThe product of a set of distinct positive integers is 84. What is the least possible sum of these integers?\n\nShared reasoning checkpoint:\nThe user wants me to solve a mathematics problem.\nThe prompt specifies the version as \"checkpoint_v2\", but the instructions are standard: \"Solve the mathematics problem carefully. Begin with concrete calculations and intermediate results, and proceed naturally.\"\n\n**Problem Statement:**\nThe product of a set of distinct positive integers is 84. What is the least possible sum of these integers?\n\n**Constraints:**\n1.  The integers must be distinct.\n2.  The integers must be positive (i.e., $\\ge 1$).\n3.  The product of these integers is 84.\n4.  We want to minimize the sum of these integers.\n\n**Step-by-step Plan:**\n1.  Find the prime factorization of 84.\n2.  Determine the factors of 84.\n3.  Identify possible sets of distinct positive integers whose product is 84.\n4.  Calculate the sum for each valid set.\n5.  Find the minimum sum.\n\n**Execution:**\n\n1.  **Prime Factorization of 84:**\n    $84 = 2 \\times 42 = 2 \\times 2 \\times 21 = 2 \\times 2 \\times 3 \\times 7$.\n    So, $84 = 2^2 \\times 3 \\times 7$.\n    Prime factors are $\\{2, 2, 3, 7\\}$.\n\n2.  **Understanding the Sets:**\n    Let the set of distinct positive integers be $S = \\{x_1, x_2, ..., x_k\\}$.\n    Condition: $\\prod_{i=1}^k x_i = 84$.\n    Condition: $x_i \\in \\mathbb{Z}^+$ and $x_i \\neq x_j$ for $i \\neq j$.\n    We want to minimize $\\sum_{i=1}^k x_i$.\n\n    Note: Since the integers must be distinct, we cannot have duplicate numbers. However, the prime factors themselves are not necessarily distinct in the set (e.g., if a factor is 4, it uses two 2s). But the numbers in the set must be unique.\n    Wait, usually \"distinct positive integers\" implies the set elements are unique.\n    Example: $\\{1, 2, 42\\}$ -> distinct. Product = 84.\n    Example: $\\{2, 3, 14\\}$ -> distinct. Product = 84.\n    Example: $\\{4, 3, 7\\}$ -> distinct. Product = 84.\n    Can we have $\\{2, 42\\}$? Yes.\n    Can we have $\\{6, 14\\}$? Yes.\n    Can we have $\\{1, 84\\}$? Yes.\n\n    Wait, there is a subtlety. The prime factorization gives us the building blocks.\n    $84 = 2 \\times 2 \\times 3 \\times 7$.\n    We can group these prime factors to form composite numbers.\n    Let the set be $S$.\n    If $1 \\in S$, it contributes 1 to the product but 1 to the sum. Since we want to minimize the sum, including 1 is generally good if it allows us to break down large numbers into smaller numbers, *unless* the constraint of distinctness forces us to include larger numbers.\n    Actually, adding 1 doesn't change the product. It increases the sum by 1.\n    However, if we have a set like $\\{2, 42\\}$, sum is 44.\n    If we add 1: $\\{1, 2, 42\\}$, sum is 45.\n    If we split 42 into $2 \\times 21$: $\\{2, 21, 2\\}$ -> Not distinct.\n    If we split 42 into $3 \\times 14$: $\\{3, 14, 2\\}$ -> Distinct. Sum = $3+14+2 = 19$.\n    If we split 42 into $6 \\times 7$: $\\{6, 7, 2\\}$ -> Distinct. Sum = $6+7+2 = 15$.\n    If we split 42 into $1 \\times 42$: $\\{1, 42, 2\\}$ -> Distinct. Sum = $45$.\n\n    Wait, what about the number 1?\n    Does the set have to contain *only* factors of 84? Yes, because the product is 84.\n    Does the set have to consist of prime factors? No, it can be composite factors.\n    Does the set have to contain 1?\n    If we have a set $\\{a, b\\}$ such that $ab=84$, sum is $a+b$.\n    If we have a set $\\{a, b, c\\}$ such that $abc=84$, sum is $a+b+c$.\n    Generally, for positive integers $x, y$ with $xy = P$, $x+y \\ge 2\\sqrt{P}$.\n    If we add a factor $z=1$, the sum increases by 1. The product stays the same.\n    However, if we add a factor $z > 1$, we must divide one of the existing numbers by $z$ to keep the product constant.\n    Let's check the logic:\n    We want to partition the prime factors $2, 2, 3, 7$ into groups such that the resulting numbers are distinct.\n    Let the numbers be $n_1, n_2, \\dots, n_k$.\n    $\\prod n_i = 84$.\n    $n_i \\ge 1$.\n    $n_i \\neq n_j$.\n    We want to minimize $\\sum n_i$.\n\n    If we include 1 in the set, say $\\{1, n_2, \\dots, n_k\\}$, the product is $1 \\cdot \\prod n_i = 84$.\n    The sum is $1 + \\sum n_i$.\n    If we don't include 1, the sum is $\\sum n_i$.\n    Is it ever beneficial to include 1?\n    Suppose we have a set $\\{n_1, \\dots, n_k\\}$ with no 1.\n    If we introduce 1, the sum increases.\n    However, we might be able to split a number $n_i$ into $a \\times b$ where $a \\times b = n_i$.\n    Then $n_i$ is removed, $a$ and $b$ are added.\n    The sum changes from $n_i$ to $a+b$.\n    Since $n_i = ab$, we compare $n_i$ vs $a+b$.\n    For positive integers $a, b \\ge 2$, $a+b > ab$ is false. Usually $ab \\ge a+b$ for $a,b \\ge 2$.\n    Example: $a=2, b=2 \\implies a+b=4, ab=4$.\n    But distinctness constraint. We cannot have $\\{2, 2\\}$.\n    So if we split a number $n_i$ into $a, b$, we must ensure $a, b$ are not already in the set.\n    Also, $a+b < ab$ holds for $a,b \\ge 2$ except $a=b=2$ where $a+b=ab$.\n    If $a+b < ab$, then splitting reduces the sum.\n    For $a, b \\ge 2$, $ab - (a+b) = (a-1)(b-1) - 1$.\n    If $a=2, b=3$, $ab=6, a+b=5$. $5 < 6$. Splitting reduces sum.\n    If $a=2, b=2$, $ab=4, a+b=4$. Sum doesn't change, but distinctness prevents $\\{2, 2\\}$.\n    So generally, we want to break numbers down into smaller factors to reduce the sum.\n    This suggests we should aim for prime factors if possible, or factors that are close to each other to minimize sum?\n    Wait, $a+b$ is minimized when $a, b$ are far apart?\n    Let's check.\n    Product fixed $P$. Minimize sum.\n    For $x+y=P$, $xy$ is max when $x \\approx y$.\n    Here product is fixed.\n    For $xy = P$, $x+y$ is minimized when $x$ and $y$ are as far apart as possible?\n    Let $P=12$. Pairs: $(1, 12) \\to 13$, $(2, 6) \\to 8$, $(3, 4) \\to 7$.\n    So for 2 numbers, we want them to be as close as possible.\n    But we are dealing with a set of numbers.\n    Let's consider the set of all prime factors of 84: $\\{2, 2, 3, 7\\}$.\n    Sum = $2+2+3+7 = \n\nRejected draft (preserved for audit):\nThe prime factorization of 84 is $2^2 \\times 3 \\times 7$. To minimize the sum of distinct positive integers whose product is 84, we should consider sets formed by grouping these prime factors.\n\nThe set of all prime factors $\\{2, 2, 3, 7\\}$ is invalid because the integers must be distinct. We must group them.\nPossible valid sets of distinct integers:\n1.  $\\{14, 3, 2\\}$ (Group $2 \\times 7=14$, keep $3, 2$). Sum: $14+3+2 = 19$.\n2.  $\\{21, 4\\}$ (Group $3 \\times 7=21$, group $2 \\times 2=4$). Sum: $21+4 = 25$.\n3.  $\\{42, 2\\}$ (Group $2 \\times 3 \\times 7=42$, keep $2$). Sum: $42+2 = 44$.\n4.  $\\{84\\}$. Sum: 84.\n5.  $\\{1, \\dots\\}$: Adding 1 increases the sum without reducing the product, so we exclude 1.\n\nComparing the sums, the minimum is 19.\n\nMinimum sum: 19.",
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.004920400000628433,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 2599,
+    "completion_tokens": 2020,
+    "total_attempt_prompt_tokens": 7017,
+    "auxiliary_attempt_count": 3,
+    "summary_generation_round_count": 2,
+    "total_tokens": 2768,
+    "elapsed_seconds": 16.88367069999913,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 0,
+      "fallback_attempted": false,
+      "fallback_succeeded": false,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "The prime factorization of 84 is $2^2 \\times 3 \\times 7$. To minimize the sum of distinct positive integers with product 84, we partition the factors $\\{2, 2, 3, 7\\}$ into unique groups. Including 1 increases the sum, so we exclude it.\n\nValid distinct sets and their sums:\n- $\\{14, 3, 2\\}$: $14+3+2=19$\n- $\\{21, 4\\}$: $21+4=25$\n- $\\{42, 2\\}$: $42+2=44$\n- $\\{84\\}$: $84$\n\nThe minimum sum is 19.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2599,
+            "completion_tokens": 169,
+            "total_tokens": 2768,
+            "elapsed_seconds": 1.8688696999997774,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "The prime factorization of 84 is $2^2 \\times 3 \\times 7$. To minimize the sum of distinct positive integers with product 84, we partition the factors $\\{2, 2, 3, 7\\}$ into unique groups. Including 1 increases the sum, so we exclude it.\n\nValid distinct sets and their sums:\n- $\\{14, 3, 2\\}$: $14+3+2=19$\n- $\\{21, 4\\}$: $21+4=25$\n- $\\{42, 2\\}$: $42+2=44$\n- $\\{84\\}$: $84$\n\nThe minimum sum is 19."
+                  }
+                }
+              ],
+              "created": 1795490482,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 169,
+                "prompt_tokens": 2599,
+                "total_tokens": 2768,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-61x4CeUfjlfz0crsoHHHURdWQ4SJozlb",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 2599,
+                "prompt_ms": 494.578,
+                "prompt_per_token_ms": 0.19029549826856482,
+                "prompt_per_second": 5254.985057968612,
+                "predicted_n": 169,
+                "predicted_ms": 1317.909,
+                "predicted_per_token_ms": 7.844696428571429,
+                "predicted_per_second": 127.47465872074625
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "The prime factorization of 84 is $2^2 \\times 3 \\times 7$. To minimize the sum of distinct positive integers with product 84, we partition the factors $\\{2, 2, 3, 7\\}$ into unique groups. Including 1 increases the sum, so we exclude it.\n\nValid distinct sets and their sums:\n- $\\{14, 3, 2\\}$: $14+3+2=19$\n- $\\{21, 4\\}$: $21+4=25$\n- $\\{42, 2\\}$: $42+2=44$\n- $\\{84\\}$: $84$\n\nThe minimum sum is 19.",
+            "summary_token_count": 168,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0011902000005648006
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The prime factorization of 84 is $2^2 \\times 3 \\times 7$. To minimize the sum of distinct positive integers whose product is 84, we must partition these prime factors into distinct composite or prime numbers. Generally, splitting numbers into smaller factors reduces the sum (e.g., $6 \\to 2+3$), but distinctness is the primary constraint.\n\nWe evaluate candidate sets based on grouping the factors $\\{2, 2, 3, 7\\}$:\n1.  **Two elements**: We need two distinct integers $a, b$ such that $ab=84$. To minimize $a+b$, $a$ and $b$ should be as close as possible.\n    *   $\\sqrt{84} \\approx 9.16$.\n    *   Factors near 9: $7$ and $12$ ($7 \\times 12 = 84$). Distinct? Yes. Sum: $7+12=19$.\n    *   Next closest: $6$ and $14$ ($6 \\times 14 = 84$). Sum: $20$.\n    *   Next: $4$ and $21$ ($4 \\times 21 = 84$). Sum: $25$.\n    *   Next: $3$ and $28$ ($3 \\times 28 = 84$). Sum: $31$.\n    *   Next: $2$ and $42$ ($2 \\times 42 = 84$). Sum: $44$.\n    *   Next: $1$ and $84$ ($1 \\times 84 = 84$). Sum: $85$.\n    Minimum sum for 2 elements is **19**.\n\n2.  **Three elements**: We need distinct $a, b, c$ such that $abc=84$.\n    *   Start with the most granular split: primes $\\{2, 2, 3, 7\\}$. We must merge at least one pair to make them distinct (since we have duplicate 2s).\n    *   Merge $2 \\times 2 = 4$. Set: $\\{4, 3, 7\\}$. Distinct? Yes. Product: $4 \\times 3 \\times 7 = 84$. Sum: $4+3+7=14$.\n    *   Merge $2 \\times 3 = 6$. Set: $\\{6, 2, 7\\}$. Distinct? Yes. Product: $6 \\times 2 \\times 7 = 84$. Sum: $6+2+7=15$.\n    *   Merge $2 \\times 7 = 14$. Set: $\\{14, 2, 3\\}$. Same as above.\n    *   Merge $3 \\times 7 = 21$. Set: $\\{21, 2, 2\\}$. Not distinct.\n    *   Try including 1? $\\{1, a, b\\}$. If $\\{1, 4, 21\\}$ sum is 26. If $\\{1, 6, 14\\}$ sum is 21. Adding 1 increases sum compared to the $\\{4,3,7\\}$ case ($14 \\to 15$).\n    *   Check other 3-element combinations: $\\{1, 2, 42\\}$ (45), $\\{1, 3, 28\\}$ (32), $\\{1, 4, 21\\}$ (26), $\\{1, 6, 14\\}$ (21), $\\{2, 3, 14\\}$ (19).\n    *   Is there a better 3-element set? $\\{2, 3, 7\\}$ product is 42. Need factor 2. Cannot add another 2. Must combine.\n    *   The set $\\{4, 3, 7\\}$ yields sum 14. Can we do better?\n    *   Consider $\\{2, 2, 3, 7\\}$ -> not distinct.\n    *   Consider $\\{2, 42\\}$ -> sum 44.\n    *   Consider $\\{3, 28\\}$ -> sum 31.\n    *   Consider $\\{4, 21\\}$ -> sum 25.\n    *   Consider $\\{6, 14\\}$ -> sum 20.\n    *   Consider $\\{7, 12\\}$ -> sum 19.\n    *   Consider $\\{84\\}$ -> sum 84.\n    *   Consider $\\{1, \\dots\\}$ -> sum always higher than the base minimal set without 1.\n\n    Let's re-verify the \"splitting\" logic.\n    Base: $\\{2, 2, 3, 7\\}$. Sum = 14. But not distinct.\n    We must merge the duplicate 2s.\n    Merge $2 \\times 2 \\to 4$. Set $\\{4, 3, 7\\}$. Sum = 14.\n    Merge $2 \\times 3 \\to 6$. Set $\\{6, 2, 7\\}$. Sum = 15.\n    Merge $2 \\times 7 \\to 14$. Set $\\{14, 2, 3\\}$. Sum = 19.\n    Merge $3 \\times 7 \\to 21$. Set $\\{21, 2, 2\\}$. Invalid.\n    Merge $2 \\times 2 \\times 3 \\to 12$. Set $\\{12, 7\\}$. Sum = 19.\n    Merge $2 \\times 2 \\times 7 \\to 28$. Set $\\{28, 3\\}$. Sum = 31.\n    Merge $2 \\times 3 \\times 7 \\to 42$. Set $\\{42, 2\\}$. Sum = 44.\n    Merge all $\\to 84$. Sum = 84.\n\n    Compare the valid sums:\n    - $\\{4, 3, 7\\}$: Sum = 14.\n    - $\\{6, 2, 7\\}$: Sum = 15.\n    - $\\{7, 12\\}$: Sum = 19.\n    - $\\{6, 14\\}$: Sum = 20.\n\n    The minimum sum is 14, achieved by the set $\\{3, 4, 7\\}$.\n    Verification: $3 \\times 4 \\times 7 = 84$. Distinct? Yes. Sum: $3+4+7=14$.\n\nFinal Answer: 14.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2209,
+              "completion_tokens": 1547,
+              "total_tokens": 3756,
+              "elapsed_seconds": 12.614578900000197,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The prime factorization of 84 is $2^2 \\times 3 \\times 7$. To minimize the sum of distinct positive integers whose product is 84, we must partition these prime factors into distinct composite or prime numbers. Generally, splitting numbers into smaller factors reduces the sum (e.g., $6 \\to 2+3$), but distinctness is the primary constraint.\n\nWe evaluate candidate sets based on grouping the factors $\\{2, 2, 3, 7\\}$:\n1.  **Two elements**: We need two distinct integers $a, b$ such that $ab=84$. To minimize $a+b$, $a$ and $b$ should be as close as possible.\n    *   $\\sqrt{84} \\approx 9.16$.\n    *   Factors near 9: $7$ and $12$ ($7 \\times 12 = 84$). Distinct? Yes. Sum: $7+12=19$.\n    *   Next closest: $6$ and $14$ ($6 \\times 14 = 84$). Sum: $20$.\n    *   Next: $4$ and $21$ ($4 \\times 21 = 84$). Sum: $25$.\n    *   Next: $3$ and $28$ ($3 \\times 28 = 84$). Sum: $31$.\n    *   Next: $2$ and $42$ ($2 \\times 42 = 84$). Sum: $44$.\n    *   Next: $1$ and $84$ ($1 \\times 84 = 84$). Sum: $85$.\n    Minimum sum for 2 elements is **19**.\n\n2.  **Three elements**: We need distinct $a, b, c$ such that $abc=84$.\n    *   Start with the most granular split: primes $\\{2, 2, 3, 7\\}$. We must merge at least one pair to make them distinct (since we have duplicate 2s).\n    *   Merge $2 \\times 2 = 4$. Set: $\\{4, 3, 7\\}$. Distinct? Yes. Product: $4 \\times 3 \\times 7 = 84$. Sum: $4+3+7=14$.\n    *   Merge $2 \\times 3 = 6$. Set: $\\{6, 2, 7\\}$. Distinct? Yes. Product: $6 \\times 2 \\times 7 = 84$. Sum: $6+2+7=15$.\n    *   Merge $2 \\times 7 = 14$. Set: $\\{14, 2, 3\\}$. Same as above.\n    *   Merge $3 \\times 7 = 21$. Set: $\\{21, 2, 2\\}$. Not distinct.\n    *   Try including 1? $\\{1, a, b\\}$. If $\\{1, 4, 21\\}$ sum is 26. If $\\{1, 6, 14\\}$ sum is 21. Adding 1 increases sum compared to the $\\{4,3,7\\}$ case ($14 \\to 15$).\n    *   Check other 3-element combinations: $\\{1, 2, 42\\}$ (45), $\\{1, 3, 28\\}$ (32), $\\{1, 4, 21\\}$ (26), $\\{1, 6, 14\\}$ (21), $\\{2, 3, 14\\}$ (19).\n    *   Is there a better 3-element set? $\\{2, 3, 7\\}$ product is 42. Need factor 2. Cannot add another 2. Must combine.\n    *   The set $\\{4, 3, 7\\}$ yields sum 14. Can we do better?\n    *   Consider $\\{2, 2, 3, 7\\}$ -> not distinct.\n    *   Consider $\\{2, 42\\}$ -> sum 44.\n    *   Consider $\\{3, 28\\}$ -> sum 31.\n    *   Consider $\\{4, 21\\}$ -> sum 25.\n    *   Consider $\\{6, 14\\}$ -> sum 20.\n    *   Consider $\\{7, 12\\}$ -> sum 19.\n    *   Consider $\\{84\\}$ -> sum 84.\n    *   Consider $\\{1, \\dots\\}$ -> sum always higher than the base minimal set without 1.\n\n    Let's re-verify the \"splitting\" logic.\n    Base: $\\{2, 2, 3, 7\\}$. Sum = 14. But not distinct.\n    We must merge the duplicate 2s.\n    Merge $2 \\times 2 \\to 4$. Set $\\{4, 3, 7\\}$. Sum = 14.\n    Merge $2 \\times 3 \\to 6$. Set $\\{6, 2, 7\\}$. Sum = 15.\n    Merge $2 \\times 7 \\to 14$. Set $\\{14, 2, 3\\}$. Sum = 19.\n    Merge $3 \\times 7 \\to 21$. Set $\\{21, 2, 2\\}$. Invalid.\n    Merge $2 \\times 2 \\times 3 \\to 12$. Set $\\{12, 7\\}$. Sum = 19.\n    Merge $2 \\times 2 \\times 7 \\to 28$. Set $\\{28, 3\\}$. Sum = 31.\n    Merge $2 \\times 3 \\times 7 \\to 42$. Set $\\{42, 2\\}$. Sum = 44.\n    Merge all $\\to 84$. Sum = 84.\n\n    Compare the valid sums:\n    - $\\{4, 3, 7\\}$: Sum = 14.\n    - $\\{6, 2, 7\\}$: Sum = 15.\n    - $\\{7, 12\\}$: Sum = 19.\n    - $\\{6, 14\\}$: Sum = 20.\n\n    The minimum sum is 14, achieved by the set $\\{3, 4, 7\\}$.\n    Verification: $3 \\times 4 \\times 7 = 84$. Distinct? Yes. Sum: $3+4+7=14$.\n\nFinal Answer: 14."
+                    }
+                  }
+                ],
+                "created": 1795490478,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 1547,
+                  "prompt_tokens": 2209,
+                  "total_tokens": 3756,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-1D8WyIM2dEhs4lS66IlLQycGUAjmY2DO",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2209,
+                  "prompt_ms": 429.216,
+                  "prompt_per_token_ms": 0.19430330466274331,
+                  "prompt_per_second": 5146.5928576753895,
+                  "predicted_n": 1547,
+                  "predicted_ms": 12115.789,
+                  "predicted_per_token_ms": 7.836862225097025,
+                  "predicted_per_second": 127.6020901321408
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "The prime factorization of 84 is $2^2 \\times 3 \\times 7$. To minimize the sum of distinct positive integers whose product is 84, we must partition these prime factors into distinct composite or prime numbers. Generally, splitting numbers into smaller factors reduces the sum (e.g., $6 \\to 2+3$), but distinctness is the primary constraint.\n\nWe evaluate candidate sets based on grouping the factors $\\{2, 2, 3, 7\\}$:\n1.  **Two elements**: We need two distinct integers $a, b$ such that $ab=84$. To minimize $a+b$, $a$ and $b$ should be as close as possible.\n    *   $\\sqrt{84} \\approx 9.16$.\n    *   Factors near 9: $7$ and $12$ ($7 \\times 12 = 84$). Distinct? Yes. Sum: $7+12=19$.\n    *   Next closest: $6$ and $14$ ($6 \\times 14 = 84$). Sum: $20$.\n    *   Next: $4$ and $21$ ($4 \\times 21 = 84$). Sum: $25$.\n    *   Next: $3$ and $28$ ($3 \\times 28 = 84$). Sum: $31$.\n    *   Next: $2$ and $42$ ($2 \\times 42 = 84$). Sum: $44$.\n    *   Next: $1$ and $84$ ($1 \\times 84 = 84$). Sum: $85$.\n    Minimum sum for 2 elements is **19**.\n\n2.  **Three elements**: We need distinct $a, b, c$ such that $abc=84$.\n    *   Start with the most granular split: primes $\\{2, 2, 3, 7\\}$. We must merge at least one pair to make them distinct (since we have duplicate 2s).\n    *   Merge $2 \\times 2 = 4$. Set: $\\{4, 3, 7\\}$. Distinct? Yes. Product: $4 \\times 3 \\times 7 = 84$. Sum: $4+3+7=14$.\n    *   Merge $2 \\times 3 = 6$. Set: $\\{6, 2, 7\\}$. Distinct? Yes. Product: $6 \\times 2 \\times 7 = 84$. Sum: $6+2+7=15$.\n    *   Merge $2 \\times 7 = 14$. Set: $\\{14, 2, 3\\}$. Same as above.\n    *   Merge $3 \\times 7 = 21$. Set: $\\{21, 2, 2\\}$. Not distinct.\n    *   Try including 1? $\\{1, a, b\\}$. If $\\{1, 4, 21\\}$ sum is 26. If $\\{1, 6, 14\\}$ sum is 21. Adding 1 increases sum compared to the $\\{4,3,7\\}$ case ($14 \\to 15$).\n    *   Check other 3-element combinations: $\\{1, 2, 42\\}$ (45), $\\{1, 3, 28\\}$ (32), $\\{1, 4, 21\\}$ (26), $\\{1, 6, 14\\}$ (21), $\\{2, 3, 14\\}$ (19).\n    *   Is there a better 3-element set? $\\{2, 3, 7\\}$ product is 42. Need factor 2. Cannot add another 2. Must combine.\n    *   The set $\\{4, 3, 7\\}$ yields sum 14. Can we do better?\n    *   Consider $\\{2, 2, 3, 7\\}$ -> not distinct.\n    *   Consider $\\{2, 42\\}$ -> sum 44.\n    *   Consider $\\{3, 28\\}$ -> sum 31.\n    *   Consider $\\{4, 21\\}$ -> sum 25.\n    *   Consider $\\{6, 14\\}$ -> sum 20.\n    *   Consider $\\{7, 12\\}$ -> sum 19.\n    *   Consider $\\{84\\}$ -> sum 84.\n    *   Consider $\\{1, \\dots\\}$ -> sum always higher than the base minimal set without 1.\n\n    Let's re-verify the \"splitting\" logic.\n    Base: $\\{2, 2, 3, 7\\}$. Sum = 14. But not distinct.\n    We must merge the duplicate 2s.\n    Merge $2 \\times 2 \\to 4$. Set $\\{4, 3, 7\\}$. Sum = 14.\n    Merge $2 \\times 3 \\to 6$. Set $\\{6, 2, 7\\}$. Sum = 15.\n    Merge $2 \\times 7 \\to 14$. Set $\\{14, 2, 3\\}$. Sum = 19.\n    Merge $3 \\times 7 \\to 21$. Set $\\{21, 2, 2\\}$. Invalid.\n    Merge $2 \\times 2 \\times 3 \\to 12$. Set $\\{12, 7\\}$. Sum = 19.\n    Merge $2 \\times 2 \\times 7 \\to 28$. Set $\\{28, 3\\}$. Sum = 31.\n    Merge $2 \\times 3 \\times 7 \\to 42$. Set $\\{42, 2\\}$. Sum = 44.\n    Merge all $\\to 84$. Sum = 84.\n\n    Compare the valid sums:\n    - $\\{4, 3, 7\\}$: Sum = 14.\n    - $\\{6, 2, 7\\}$: Sum = 15.\n    - $\\{7, 12\\}$: Sum = 19.\n    - $\\{6, 14\\}$: Sum = 20.\n\n    The minimum sum is 14, achieved by the set $\\{3, 4, 7\\}$.\n    Verification: $3 \\times 4 \\times 7 = 84$. Distinct? Yes. Sum: $3+4+7=14$.\n\nFinal Answer: 14.",
+              "summary_token_count": 1546,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0022616000005655224
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The prime factorization of 84 is $2^2 \\times 3 \\times 7$. To minimize the sum of distinct positive integers whose product is 84, we should consider sets formed by grouping these prime factors.\n\nThe set of all prime factors $\\{2, 2, 3, 7\\}$ is invalid because the integers must be distinct. We must group them.\nPossible valid sets of distinct integers:\n1.  $\\{14, 3, 2\\}$ (Group $2 \\times 7=14$, keep $3, 2$). Sum: $14+3+2 = 19$.\n2.  $\\{21, 4\\}$ (Group $3 \\times 7=21$, group $2 \\times 2=4$). Sum: $21+4 = 25$.\n3.  $\\{42, 2\\}$ (Group $2 \\times 3 \\times 7=42$, keep $2$). Sum: $42+2 = 44$.\n4.  $\\{84\\}$. Sum: 84.\n5.  $\\{1, \\dots\\}$: Adding 1 increases the sum without reducing the product, so we exclude 1.\n\nComparing the sums, the minimum is 19.\n\nMinimum sum: 19.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2209,
+              "completion_tokens": 304,
+              "total_tokens": 2513,
+              "elapsed_seconds": 2.400222099999155,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The prime factorization of 84 is $2^2 \\times 3 \\times 7$. To minimize the sum of distinct positive integers whose product is 84, we should consider sets formed by grouping these prime factors.\n\nThe set of all prime factors $\\{2, 2, 3, 7\\}$ is invalid because the integers must be distinct. We must group them.\nPossible valid sets of distinct integers:\n1.  $\\{14, 3, 2\\}$ (Group $2 \\times 7=14$, keep $3, 2$). Sum: $14+3+2 = 19$.\n2.  $\\{21, 4\\}$ (Group $3 \\times 7=21$, group $2 \\times 2=4$). Sum: $21+4 = 25$.\n3.  $\\{42, 2\\}$ (Group $2 \\times 3 \\times 7=42$, keep $2$). Sum: $42+2 = 44$.\n4.  $\\{84\\}$. Sum: 84.\n5.  $\\{1, \\dots\\}$: Adding 1 increases the sum without reducing the product, so we exclude 1.\n\nComparing the sums, the minimum is 19.\n\nMinimum sum: 19."
+                    }
+                  }
+                ],
+                "created": 1795490480,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 304,
+                  "prompt_tokens": 2209,
+                  "total_tokens": 2513,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2205
+                  }
+                },
+                "id": "chatcmpl-KNadlGFaWhkJxQBgnqq42H0GJPK3t8rj",
+                "timings": {
+                  "cache_n": 2205,
+                  "prompt_n": 4,
+                  "prompt_ms": 32.579,
+                  "prompt_per_token_ms": 8.14475,
+                  "prompt_per_second": 122.77847693299364,
+                  "predicted_n": 304,
+                  "predicted_ms": 2362.799,
+                  "predicted_per_token_ms": 7.798016501650165,
+                  "predicted_per_second": 128.2377383772382
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "The prime factorization of 84 is $2^2 \\times 3 \\times 7$. To minimize the sum of distinct positive integers whose product is 84, we should consider sets formed by grouping these prime factors.\n\nThe set of all prime factors $\\{2, 2, 3, 7\\}$ is invalid because the integers must be distinct. We must group them.\nPossible valid sets of distinct integers:\n1.  $\\{14, 3, 2\\}$ (Group $2 \\times 7=14$, keep $3, 2$). Sum: $14+3+2 = 19$.\n2.  $\\{21, 4\\}$ (Group $3 \\times 7=21$, group $2 \\times 2=4$). Sum: $21+4 = 25$.\n3.  $\\{42, 2\\}$ (Group $2 \\times 3 \\times 7=42$, keep $2$). Sum: $42+2 = 44$.\n4.  $\\{84\\}$. Sum: 84.\n5.  $\\{1, \\dots\\}$: Adding 1 increases the sum without reducing the product, so we exclude 1.\n\nComparing the sums, the minimum is 19.\n\nMinimum sum: 19.",
+              "summary_token_count": 303,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0014685999994981103
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      },
+      {
+        "succeeded": true,
+        "selected_attempt_index": 0,
+        "fallback_attempted": false,
+        "fallback_succeeded": false,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The prime factorization of 84 is $2^2 \\times 3 \\times 7$. To minimize the sum of distinct positive integers with product 84, we partition the factors $\\{2, 2, 3, 7\\}$ into unique groups. Including 1 increases the sum, so we exclude it.\n\nValid distinct sets and their sums:\n- $\\{14, 3, 2\\}$: $14+3+2=19$\n- $\\{21, 4\\}$: $21+4=25$\n- $\\{42, 2\\}$: $42+2=44$\n- $\\{84\\}$: $84$\n\nThe minimum sum is 19.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2599,
+              "completion_tokens": 169,
+              "total_tokens": 2768,
+              "elapsed_seconds": 1.8688696999997774,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The prime factorization of 84 is $2^2 \\times 3 \\times 7$. To minimize the sum of distinct positive integers with product 84, we partition the factors $\\{2, 2, 3, 7\\}$ into unique groups. Including 1 increases the sum, so we exclude it.\n\nValid distinct sets and their sums:\n- $\\{14, 3, 2\\}$: $14+3+2=19$\n- $\\{21, 4\\}$: $21+4=25$\n- $\\{42, 2\\}$: $42+2=44$\n- $\\{84\\}$: $84$\n\nThe minimum sum is 19."
+                    }
+                  }
+                ],
+                "created": 1795490482,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 169,
+                  "prompt_tokens": 2599,
+                  "total_tokens": 2768,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-61x4CeUfjlfz0crsoHHHURdWQ4SJozlb",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2599,
+                  "prompt_ms": 494.578,
+                  "prompt_per_token_ms": 0.19029549826856482,
+                  "prompt_per_second": 5254.985057968612,
+                  "predicted_n": 169,
+                  "predicted_ms": 1317.909,
+                  "predicted_per_token_ms": 7.844696428571429,
+                  "predicted_per_second": 127.47465872074625
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "The prime factorization of 84 is $2^2 \\times 3 \\times 7$. To minimize the sum of distinct positive integers with product 84, we partition the factors $\\{2, 2, 3, 7\\}$ into unique groups. Including 1 increases the sum, so we exclude it.\n\nValid distinct sets and their sums:\n- $\\{14, 3, 2\\}$: $14+3+2=19$\n- $\\{21, 4\\}$: $21+4=25$\n- $\\{42, 2\\}$: $42+2=44$\n- $\\{84\\}$: $84$\n\nThe minimum sum is 19.",
+              "summary_token_count": 168,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0011902000005648006
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 169,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The prime factorization of 84 is $2^2 \\times 3 \\times 7$. To minimize the sum of distinct positive integers with product 84, we partition the factors $\\{2, 2, 3, 7\\}$ into unique groups. Including 1 increases the sum, so we exclude it.\n\nValid distinct sets and their sums:\n- $\\{14, 3, 2\\}$: $14+3+2=19$\n- $\\{21, 4\\}$: $21+4=25$\n- $\\{42, 2\\}$: $42+2=44$\n- $\\{84\\}$: $84$\n\nThe minimum sum is 19."
+          }
+        }
+      ],
+      "created": 1795490482,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 169,
+        "prompt_tokens": 2599,
+        "total_tokens": 2768,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-61x4CeUfjlfz0crsoHHHURdWQ4SJozlb",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2599,
+        "prompt_ms": 494.578,
+        "prompt_per_token_ms": 0.19029549826856482,
+        "prompt_per_second": 5254.985057968612,
+        "predicted_n": 169,
+        "predicted_ms": 1317.909,
+        "predicted_per_token_ms": 7.844696428571429,
+        "predicted_per_second": 127.47465872074625
+      }
+    }
+  }
+}

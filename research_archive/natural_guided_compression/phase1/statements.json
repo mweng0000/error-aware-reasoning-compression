@@ -1,0 +1,101 @@
+[
+  {
+    "id": "S01",
+    "text": "Total distance driven: $12,000$ miles.",
+    "dependencies": [],
+    "role": "progress",
+    "order": 0,
+    "token_cost": 14
+  },
+  {
+    "id": "S02",
+    "text": "Efficiency of Hybrid car: $48$ miles per gallon (mpg).",
+    "dependencies": [],
+    "role": "progress",
+    "order": 1,
+    "token_cost": 17
+  },
+  {
+    "id": "S03",
+    "text": "Efficiency of SUV: $15$ miles per gallon (mpg).",
+    "dependencies": [],
+    "role": "progress",
+    "order": 2,
+    "token_cost": 16
+  },
+  {
+    "id": "S04",
+    "text": "Goal: Find the difference in gallons used between the two vehicles.",
+    "dependencies": [
+      "S01",
+      "S02",
+      "S03"
+    ],
+    "role": "progress",
+    "order": 3,
+    "token_cost": 13
+  },
+  {
+    "id": "S05",
+    "text": "Formula: $\\text{Gallons} = \\frac{\\text{Miles}}{\\text{Miles per Gallon}}$",
+    "dependencies": [],
+    "role": "progress",
+    "order": 4,
+    "token_cost": 28
+  },
+  {
+    "id": "S06",
+    "text": "Calculate the gallons used by the SUV: $12,000 / 15$.",
+    "dependencies": [
+      "S01",
+      "S03",
+      "S05"
+    ],
+    "role": "progress",
+    "order": 5,
+    "token_cost": 20
+  },
+  {
+    "id": "S07",
+    "text": "Calculate the gallons used by the Hybrid: $12,000 / 48$.",
+    "dependencies": [
+      "S01",
+      "S02",
+      "S05"
+    ],
+    "role": "progress",
+    "order": 6,
+    "token_cost": 20
+  },
+  {
+    "id": "S08",
+    "text": "Calculate the difference (savings): $\\text{Savings} = \\text{Gallons}_{\\text{SUV}} - \\text{Gallons}_{\\text{Hybrid}}$.",
+    "dependencies": [
+      "S06",
+      "S07"
+    ],
+    "role": "progress",
+    "order": 7,
+    "token_cost": 42
+  },
+  {
+    "id": "S09",
+    "text": "REJECTED MISTAKE (verbatim from the original reasoning):\nEfficiency difference: $48 - 15 = 33$ mpg.\nGallons saved per mile: $1/33$ gallons.\nTotal saved: $12,000 \\times (1/33)$.\nThe verified review identifies this alternative method as mathematically incorrect.",
+    "dependencies": [],
+    "role": "rejected_error",
+    "order": 8,
+    "token_cost": 81
+  },
+  {
+    "id": "S10",
+    "text": "VERIFIED CORRECTION (verbatim mathematical content from the review): Fuel efficiency is a rate, so fuel volume per mile must be compared. Use $\\frac{1}{15} - \\frac{1}{48}$ rather than subtracting MPG values directly.",
+    "dependencies": [
+      "S01",
+      "S02",
+      "S03"
+    ],
+    "role": "correction",
+    "order": 9,
+    "token_cost": 54
+  }
+]

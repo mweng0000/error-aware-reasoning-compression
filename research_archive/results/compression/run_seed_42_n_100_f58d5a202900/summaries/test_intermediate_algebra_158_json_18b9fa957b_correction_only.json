@@ -1,0 +1,662 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/intermediate_algebra/158.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T05:30:46.072329+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "correction_only",
+    "summary_source_fingerprint": "166473f6284630b5b6521831cd149bb16d340cad0a6c10d963a0e0809711883d",
+    "prompt_version": "correction_only_compression_v3_bounded_budget_retry",
+    "prompt": "Prompt version: correction_only_compression_v3_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established progress, important intermediate results, corrected conclusions listed below, and unresolved next steps. Do not quote, describe, or explicitly retain the rejected erroneous steps. Present corrections only as the current valid mathematical state. Do not include unverified candidate claims and do not invent failures. Return only the summary.\n\nVerified corrected conclusions:\nNone. Do not invent corrections or failures.\n\nOriginal problem:\nLet $a,$ $b,$ $c,$ and $d$ be positive real numbers such that $a + b + c + d = 10.$  Find the maximum value of $ab^2 c^3 d^4.$\n\nShared reasoning checkpoint:\nHere's a thinking process that leads to the solution:\n\n1.  **Analyze the Request:**\n    *   **Prompt Version:** `checkpoint_v2` (This suggests a preference for structured, step-by-step reasoning, clarity, and avoiding hallucinations or overly complex jargon without explanation).\n    *   **Task:** Solve a specific optimization problem.\n    *   **Problem:** Maximize $P = ab^2 c^3 d^4$ subject to $a, b, c, d > 0$ and $a + b + c + d = 10$.\n    *   **Requirements:** Begin with concrete calculations, proceed naturally.\n\n2.  **Identify the Mathematical Concept:**\n    *   The problem asks for the maximum of a product of terms subject to a sum constraint.\n    *   The terms are $a, b, b, c, c, c, d, d, d, d$ (counting multiplicities based on the exponents).\n    *   This screams **AM-GM Inequality** (Arithmetic Mean - Geometric Mean).\n\n3.  **Formulate the AM-GM Approach:**\n    *   We want to maximize $\\prod x_i$ given $\\sum x_i = S$.\n    *   The product is $a^1 b^2 c^3 d^4$.\n    *   To apply AM-GM effectively, we need the terms in the product to sum to the constraint $a+b+c+d=10$.\n    *   The exponents tell us how many times to split each variable.\n    *   Split $a$ into 1 part: $a$.\n    *   Split $b$ into 2 parts: $b/2, b/2$.\n    *   Split $c$ into 3 parts: $c/3, c/3, c/3$.\n    *   Split $d$ into 4 parts: $d/4, d/4, d/4, d/4$.\n    *   Total number of parts = $1 + 2 + 3 + 4 = 10$.\n    *   The sum of these parts is $a + 2(b/2) + 3(c/3) + 4(d/4) = a + b + c + d = 10$.\n\n4.  **Apply AM-GM:**\n    *   Let the set of numbers be $\\{a, \\frac{b}{2}, \\frac{b}{2}, \\frac{c}{3}, \\frac{c}{3}, \\frac{c}{3}, \\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}\\}$.\n    *   There are $n=10$ terms.\n    *   AM = $\\frac{\\text{Sum}}{10} = \\frac{10}{10} = 1$.\n    *   GM = $\\sqrt[10]{a \\cdot \\left(\\frac{b}{2}\\right)^2 \\cdot \\left(\\frac{c}{3}\\right)^3 \\cdot \\left(\\frac{d}{4}\\right)^4}$.\n    *   AM $\\ge$ GM $\\implies 1 \\ge \\sqrt[10]{a \\cdot \\frac{b^2}{4} \\cdot \\frac{c^3}{27} \\cdot \\frac{d^4}{256}}$.\n    *   Raise both sides to the 10th power: $1 \\ge a b^2 c^3 d^4 \\cdot \\frac{1}{4 \\cdot 27 \\cdot 256}$.\n    *   $1 \\ge P \\cdot \\frac{1}{4 \\cdot 27 \\cdot 256}$.\n    *   $P \\le 4 \\cdot 27 \\cdot 256$.\n\n5.  **Calculate the Maximum Value:**\n    *   $4 \\cdot 27 = 108$.\n    *   $256 \\cdot 108$.\n    *   Calculation: $256 \\cdot 100 = 25600$. $256 \\cdot 8 = 2048$. $25600 + 2048 = 27648$.\n    *   Wait, let's re-verify the constant factors.\n    *   GM term: $\\frac{b^2}{2^2 c^3}{3^3} \\frac{d^4}{4^4}$.\n    *   Denominator is $2^2 \\cdot 3^3 \\cdot 4^4$.\n    *   $2^2 = 4$.\n    *   $3^3 = 27$.\n    *   $4^4 = (2^2)^4 = 2^8 = 256$.\n    *   Product of denominators = $4 \\cdot 27 \\cdot 256$.\n    *   So $P \\le 4 \\cdot 27 \\cdot 256$.\n    *   Calculation check: $4 \\times 27 = 108$. $108 \\times 256$.\n    *   $108 \\times 256 = (100 + 8) \\times 256 = 25600 + 8 \\times 256$.\n    *   $8 \\times 256 = 2048$.\n    *   $25600 + 2048 = 27648$.\n\n6.  **Verify Equality Condition:**\n    *   Equality holds in AM-GM when all terms are equal.\n    *   $a = \\frac{b}{2} = \\frac{c}{3} = \\frac{d}{4}$.\n    *   Let this common value be $k$.\n    *   $a = k, b = 2k, c = 3k, d = 4k$.\n    *   Constraint: $a + b + c + d = 10$.\n    *   $k + 2k + 3k + 4k = 10$.\n    *   $10k = 10 \\implies k = 1$.\n    *   So $a=1, b=2, c=3, d=4$.\n    *   Are these positive real numbers? Yes.\n    *   Does this match the maximum? Yes.\n\n7.  **Structure the Output:**\n    *   State the problem clearly.\n    *   Identify the method (AM-GM).\n    *   Show the decomposition of terms to match the exponents.\n    *   Set up the inequality.\n    *   Solve for the maximum value.\n    *   Verify the condition for equality to ensure the maximum is attainable.\n    *   Final Answer.\n\n8.  **Refine the Steps (Self-Correction/Detail Check):**\n    *   Make sure to explicitly write out the terms in the GM part to avoid confusion.\n    *   Check the arithmetic one more time.\n    *   $4 \\cdot 27 \\cdot 256$.\n    *   $4 \\cdot 256 = 1024$.\n    *   $1024 \\cdot 27$.\n    *   $1000 \\cdot 27 = 27000$.\n    *   $24 \\cdot 27 = 24(25 + 2) = 600 + 48 = 648$.\n    *   $27000 + 648 = 27648$. Correct.\n    *   Alternatively, $27 \\cdot 256 = 27 \\cdot 2^8 = 3 \\cdot 3 \\cdot 2^8 = 3 \\cdot 3 \\cdot 256$.\n    *   Wait, $4 \\cdot 27 \\cdot 256 = 2^2 \\cdot 3^3 \\cdot 2^8 = 2^{10} \\cdot 3^3$.\n    *   $2^{10} = 1024$.\n    *   $3^3 = 27$.\n    *   $1024 \\cdot 27 = 27648$. Correct.\n\n9.  **Drafting the Response:**\n    *   Start by defining the product $P$.\n    *   Explain the strategy: Use AM-GM on the terms weighted by their exponents.\n    *   Show the split: $a$, $b/2, b/2$, $c/3, c/3, c/3$, $d/4, d/4, d/4, d/4$.\n    *   Sum is 10. Count is 10.\n    *   Apply inequality.\n    *   Solve for $P$.\n    *   Find $a,b,c,d$.\n    *   State final result.\n\n10. **Final Polish:** Ensure the tone is helpful and the steps are logical. (The prompt asks",
+    "summary_text": "To maximize $P = ab^2 c^3 d^4$ subject to $a+b+c+d=10$ ($a,b,c,d>0$), apply AM-GM to terms proportional to their exponents:\n$\\{a, b/2, b/2, c/3, c/3, c/3, d/4, d/4, d/4, d/4\\}$.\nThere are $n=10$ terms summing to $a+b+c+d=10$.\nAM = $1$.\nGM = $\\sqrt[10]{a(b/2)^2(c/3)^3(d/4)^4} = \\sqrt[10]{\\frac{P}{2^2 \\cdot 3^3 \\cdot 4^4}} = \\sqrt[10]{\\frac{P}{2^{10} \\cdot 27}}$.\n$1 \\ge \\frac{P^{1/10}}{2 \\cdot 27^{1/10}} \\implies P \\le 2^{10} \\cdot 27 = 1024 \\cdot 27 = 27648$.\nEquality holds when $a=b/2=c/3=d/4=k$.\n$k+2k+3k+4k=10 \\implies 10k=10 \\implies k=1$.\nSince $a=1, b=2, c=3, d=4$ are positive reals, the maximum is attainable.\nMaximum value is $27648$.",
+    "summary_valid": false,
+    "invalid_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+    "summary_failure_category": "summary_validation_failure",
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 349,
+    "initial_summary_token_count": 537,
+    "final_summary_token_count": 349,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": true,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": true,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 1,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": "Prompt version: summary_regeneration_v2_budget_and_policy\nRegenerate the draft below at no more than 256 model tokens. Correct every listed validation issue while following the original information policy. Do not add new error history. Return only the regenerated summary.\n\nValidation issues:\n- The draft exceeds the 256-token limit.\n\nOriginal summary instructions and source:\nPrompt version: correction_only_compression_v3_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established progress, important intermediate results, corrected conclusions listed below, and unresolved next steps. Do not quote, describe, or explicitly retain the rejected erroneous steps. Present corrections only as the current valid mathematical state. Do not include unverified candidate claims and do not invent failures. Return only the summary.\n\nVerified corrected conclusions:\nNone. Do not invent corrections or failures.\n\nOriginal problem:\nLet $a,$ $b,$ $c,$ and $d$ be positive real numbers such that $a + b + c + d = 10.$  Find the maximum value of $ab^2 c^3 d^4.$\n\nShared reasoning checkpoint:\nHere's a thinking process that leads to the solution:\n\n1.  **Analyze the Request:**\n    *   **Prompt Version:** `checkpoint_v2` (This suggests a preference for structured, step-by-step reasoning, clarity, and avoiding hallucinations or overly complex jargon without explanation).\n    *   **Task:** Solve a specific optimization problem.\n    *   **Problem:** Maximize $P = ab^2 c^3 d^4$ subject to $a, b, c, d > 0$ and $a + b + c + d = 10$.\n    *   **Requirements:** Begin with concrete calculations, proceed naturally.\n\n2.  **Identify the Mathematical Concept:**\n    *   The problem asks for the maximum of a product of terms subject to a sum constraint.\n    *   The terms are $a, b, b, c, c, c, d, d, d, d$ (counting multiplicities based on the exponents).\n    *   This screams **AM-GM Inequality** (Arithmetic Mean - Geometric Mean).\n\n3.  **Formulate the AM-GM Approach:**\n    *   We want to maximize $\\prod x_i$ given $\\sum x_i = S$.\n    *   The product is $a^1 b^2 c^3 d^4$.\n    *   To apply AM-GM effectively, we need the terms in the product to sum to the constraint $a+b+c+d=10$.\n    *   The exponents tell us how many times to split each variable.\n    *   Split $a$ into 1 part: $a$.\n    *   Split $b$ into 2 parts: $b/2, b/2$.\n    *   Split $c$ into 3 parts: $c/3, c/3, c/3$.\n    *   Split $d$ into 4 parts: $d/4, d/4, d/4, d/4$.\n    *   Total number of parts = $1 + 2 + 3 + 4 = 10$.\n    *   The sum of these parts is $a + 2(b/2) + 3(c/3) + 4(d/4) = a + b + c + d = 10$.\n\n4.  **Apply AM-GM:**\n    *   Let the set of numbers be $\\{a, \\frac{b}{2}, \\frac{b}{2}, \\frac{c}{3}, \\frac{c}{3}, \\frac{c}{3}, \\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}\\}$.\n    *   There are $n=10$ terms.\n    *   AM = $\\frac{\\text{Sum}}{10} = \\frac{10}{10} = 1$.\n    *   GM = $\\sqrt[10]{a \\cdot \\left(\\frac{b}{2}\\right)^2 \\cdot \\left(\\frac{c}{3}\\right)^3 \\cdot \\left(\\frac{d}{4}\\right)^4}$.\n    *   AM $\\ge$ GM $\\implies 1 \\ge \\sqrt[10]{a \\cdot \\frac{b^2}{4} \\cdot \\frac{c^3}{27} \\cdot \\frac{d^4}{256}}$.\n    *   Raise both sides to the 10th power: $1 \\ge a b^2 c^3 d^4 \\cdot \\frac{1}{4 \\cdot 27 \\cdot 256}$.\n    *   $1 \\ge P \\cdot \\frac{1}{4 \\cdot 27 \\cdot 256}$.\n    *   $P \\le 4 \\cdot 27 \\cdot 256$.\n\n5.  **Calculate the Maximum Value:**\n    *   $4 \\cdot 27 = 108$.\n    *   $256 \\cdot 108$.\n    *   Calculation: $256 \\cdot 100 = 25600$. $256 \\cdot 8 = 2048$. $25600 + 2048 = 27648$.\n    *   Wait, let's re-verify the constant factors.\n    *   GM term: $\\frac{b^2}{2^2 c^3}{3^3} \\frac{d^4}{4^4}$.\n    *   Denominator is $2^2 \\cdot 3^3 \\cdot 4^4$.\n    *   $2^2 = 4$.\n    *   $3^3 = 27$.\n    *   $4^4 = (2^2)^4 = 2^8 = 256$.\n    *   Product of denominators = $4 \\cdot 27 \\cdot 256$.\n    *   So $P \\le 4 \\cdot 27 \\cdot 256$.\n    *   Calculation check: $4 \\times 27 = 108$. $108 \\times 256$.\n    *   $108 \\times 256 = (100 + 8) \\times 256 = 25600 + 8 \\times 256$.\n    *   $8 \\times 256 = 2048$.\n    *   $25600 + 2048 = 27648$.\n\n6.  **Verify Equality Condition:**\n    *   Equality holds in AM-GM when all terms are equal.\n    *   $a = \\frac{b}{2} = \\frac{c}{3} = \\frac{d}{4}$.\n    *   Let this common value be $k$.\n    *   $a = k, b = 2k, c = 3k, d = 4k$.\n    *   Constraint: $a + b + c + d = 10$.\n    *   $k + 2k + 3k + 4k = 10$.\n    *   $10k = 10 \\implies k = 1$.\n    *   So $a=1, b=2, c=3, d=4$.\n    *   Are these positive real numbers? Yes.\n    *   Does this match the maximum? Yes.\n\n7.  **Structure the Output:**\n    *   State the problem clearly.\n    *   Identify the method (AM-GM).\n    *   Show the decomposition of terms to match the exponents.\n    *   Set up the inequality.\n    *   Solve for the maximum value.\n    *   Verify the condition for equality to ensure the maximum is attainable.\n    *   Final Answer.\n\n8.  **Refine the Steps (Self-Correction/Detail Check):**\n    *   Make sure to explicitly write out the terms in the GM part to avoid confusion.\n    *   Check the arithmetic one more time.\n    *   $4 \\cdot 27 \\cdot 256$.\n    *   $4 \\cdot 256 = 1024$.\n    *   $1024 \\cdot 27$.\n    *   $1000 \\cdot 27 = 27000$.\n    *   $24 \\cdot 27 = 24(25 + 2) = 600 + 48 = 648$.\n    *   $27000 + 648 = 27648$. Correct.\n    *   Alternatively, $27 \\cdot 256 = 27 \\cdot 2^8 = 3 \\cdot 3 \\cdot 2^8 = 3 \\cdot 3 \\cdot 256$.\n    *   Wait, $4 \\cdot 27 \\cdot 256 = 2^2 \\cdot 3^3 \\cdot 2^8 = 2^{10} \\cdot 3^3$.\n    *   $2^{10} = 1024$.\n    *   $3^3 = 27$.\n    *   $1024 \\cdot 27 = 27648$. Correct.\n\n9.  **Drafting the Response:**\n    *   Start by defining the product $P$.\n    *   Explain the strategy: Use AM-GM on the terms weighted by their exponents.\n    *   Show the split: $a$, $b/2, b/2$, $c/3, c/3, c/3$, $d/4, d/4, d/4, d/4$.\n    *   Sum is 10. Count is 10.\n    *   Apply inequality.\n    *   Solve for $P$.\n    *   Find $a,b,c,d$.\n    *   State final result.\n\n10. **Final Polish:** Ensure the tone is helpful and the steps are logical. (The prompt asks\n\nRejected draft (preserved for audit):\nTo maximize $P = ab^2 c^3 d^4$ subject to $a + b + c + d = 10$ with $a,b,c,d > 0$, we apply the AM-GM inequality. We decompose the variables into terms proportional to their exponents to match the sum constraint:\n$$ \\underbrace{a}_{1}, \\underbrace{\\frac{b}{2}, \\frac{b}{2}}_{2}, \\underbrace{\\frac{c}{3}, \\frac{c}{3}, \\frac{c}{3}}_{3}, \\underbrace{\\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}}_{4} $$\nThere are $n=10$ terms. Their sum is $a + b + c + d = 10$. Their product is:\n$$ a \\cdot \\left(\\frac{b}{2}\\right)^2 \\cdot \\left(\\frac{c}{3}\\right)^3 \\cdot \\left(\\frac{d}{4}\\right)^4 = \\frac{ab^2 c^3 d^4}{2^2 \\cdot 3^3 \\cdot 4^4} = \\frac{P}{4 \\cdot 27 \\cdot 256} $$\nBy AM-GM:\n$$ \\frac{10}{10} \\ge \\sqrt[10]{\\frac{P}{4 \\cdot 27 \\cdot 256}} $$\n$$ 1 \\ge \\frac{P}{2^2 \\cdot 3^3 \\cdot 2^8} = \\frac{P}{2^{10} \\cdot 27} $$\n$$ P \\le 2^{10} \\cdot 27 = 1024 \\cdot 27 = 27648 $$\nEquality holds when all terms are equal: $a = b/2 = c/3 = d/4$. Substituting into the constraint: $k + 2k + 3k + 4k = 10 \\implies 10k=10 \\implies k=1$. Thus, $a=1, b=2, c=3, d=4$, which are positive reals. The maximum value is 27648.",
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.006064600000172504,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 2833,
+    "completion_tokens": 1684,
+    "total_attempt_prompt_tokens": 10138,
+    "auxiliary_attempt_count": 4,
+    "summary_generation_round_count": 2,
+    "total_tokens": 3183,
+    "elapsed_seconds": 26.783561199999895,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": false,
+      "selected_attempt_index": null,
+      "fallback_attempted": true,
+      "fallback_succeeded": false,
+      "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "To maximize $P = ab^2 c^3 d^4$ subject to $a+b+c+d=10$, we apply the AM-GM inequality to terms proportional to the exponents: $a, b/2, b/2, c/3, c/3, c/3, d/4, d/4, d/4, d/4$. There are $n=10$ terms summing to 10.\nTheir product is $\\frac{P}{2^2 \\cdot 3^3 \\cdot 4^4} = \\frac{P}{2^{10} \\cdot 27}$.\nBy AM-GM: $\\frac{10}{10} \\ge \\sqrt[10]{\\frac{P}{2^{10} \\cdot 27}} \\implies 1 \\ge \\frac{P}{1024 \\cdot 27} \\implies P \\le 27648$.\nEquality holds when $a=b/2=c/3=d/4$. With $a+b+c+d=10$, we get $10k=10 \\implies k=1$, so $a=1, b=2, c=3, d=4$. The maximum value is 27648.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2833,
+            "completion_tokens": 285,
+            "total_tokens": 3118,
+            "elapsed_seconds": 5.507368900000074,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "To maximize $P = ab^2 c^3 d^4$ subject to $a+b+c+d=10$, we apply the AM-GM inequality to terms proportional to the exponents: $a, b/2, b/2, c/3, c/3, c/3, d/4, d/4, d/4, d/4$. There are $n=10$ terms summing to 10.\nTheir product is $\\frac{P}{2^2 \\cdot 3^3 \\cdot 4^4} = \\frac{P}{2^{10} \\cdot 27}$.\nBy AM-GM: $\\frac{10}{10} \\ge \\sqrt[10]{\\frac{P}{2^{10} \\cdot 27}} \\implies 1 \\ge \\frac{P}{1024 \\cdot 27} \\implies P \\le 27648$.\nEquality holds when $a=b/2=c/3=d/4$. With $a+b+c+d=10$, we get $10k=10 \\implies k=1$, so $a=1, b=2, c=3, d=4$. The maximum value is 27648."
+                  }
+                }
+              ],
+              "created": 1795498240,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 285,
+                "prompt_tokens": 2833,
+                "total_tokens": 3118,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-eJffUNHVEhsGg0IVlEZfy1h0HZq86OFL",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 2833,
+                "prompt_ms": 1067.619,
+                "prompt_per_token_ms": 0.37685104129897634,
+                "prompt_per_second": 2653.568360997697,
+                "predicted_n": 285,
+                "predicted_ms": 4383.043,
+                "predicted_per_token_ms": 15.43325,
+                "predicted_per_second": 64.79516628059548
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "To maximize $P = ab^2 c^3 d^4$ subject to $a+b+c+d=10$, we apply the AM-GM inequality to terms proportional to the exponents: $a, b/2, b/2, c/3, c/3, c/3, d/4, d/4, d/4, d/4$. There are $n=10$ terms summing to 10.\nTheir product is $\\frac{P}{2^2 \\cdot 3^3 \\cdot 4^4} = \\frac{P}{2^{10} \\cdot 27}$.\nBy AM-GM: $\\frac{10}{10} \\ge \\sqrt[10]{\\frac{P}{2^{10} \\cdot 27}} \\implies 1 \\ge \\frac{P}{1024 \\cdot 27} \\implies P \\le 27648$.\nEquality holds when $a=b/2=c/3=d/4$. With $a+b+c+d=10$, we get $10k=10 \\implies k=1$, so $a=1, b=2, c=3, d=4$. The maximum value is 27648.",
+            "summary_token_count": 284,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.001279199999771663
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        },
+        {
+          "attempt_index": 1,
+          "thinking_mode": {
+            "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "reasoning_effort": "none"
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "To maximize $P = ab^2 c^3 d^4$ subject to $a+b+c+d=10$ ($a,b,c,d>0$), apply AM-GM to terms proportional to their exponents:\n$\\{a, b/2, b/2, c/3, c/3, c/3, d/4, d/4, d/4, d/4\\}$.\nThere are $n=10$ terms summing to $a+b+c+d=10$.\nAM = $1$.\nGM = $\\sqrt[10]{a(b/2)^2(c/3)^3(d/4)^4} = \\sqrt[10]{\\frac{P}{2^2 \\cdot 3^3 \\cdot 4^4}} = \\sqrt[10]{\\frac{P}{2^{10} \\cdot 27}}$.\n$1 \\ge \\frac{P^{1/10}}{2 \\cdot 27^{1/10}} \\implies P \\le 2^{10} \\cdot 27 = 1024 \\cdot 27 = 27648$.\nEquality holds when $a=b/2=c/3=d/4=k$.\n$k+2k+3k+4k=10 \\implies 10k=10 \\implies k=1$.\nSince $a=1, b=2, c=3, d=4$ are positive reals, the maximum is attainable.\nMaximum value is $27648$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2833,
+            "completion_tokens": 350,
+            "total_tokens": 3183,
+            "elapsed_seconds": 5.278528599999845,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "To maximize $P = ab^2 c^3 d^4$ subject to $a+b+c+d=10$ ($a,b,c,d>0$), apply AM-GM to terms proportional to their exponents:\n$\\{a, b/2, b/2, c/3, c/3, c/3, d/4, d/4, d/4, d/4\\}$.\nThere are $n=10$ terms summing to $a+b+c+d=10$.\nAM = $1$.\nGM = $\\sqrt[10]{a(b/2)^2(c/3)^3(d/4)^4} = \\sqrt[10]{\\frac{P}{2^2 \\cdot 3^3 \\cdot 4^4}} = \\sqrt[10]{\\frac{P}{2^{10} \\cdot 27}}$.\n$1 \\ge \\frac{P^{1/10}}{2 \\cdot 27^{1/10}} \\implies P \\le 2^{10} \\cdot 27 = 1024 \\cdot 27 = 27648$.\nEquality holds when $a=b/2=c/3=d/4=k$.\n$k+2k+3k+4k=10 \\implies 10k=10 \\implies k=1$.\nSince $a=1, b=2, c=3, d=4$ are positive reals, the maximum is attainable.\nMaximum value is $27648$."
+                  }
+                }
+              ],
+              "created": 1795498246,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 350,
+                "prompt_tokens": 2833,
+                "total_tokens": 3183,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2829
+                }
+              },
+              "id": "chatcmpl-UsFHNZQf2HbTqIRdYTYTvXMiTqqs3Hts",
+              "timings": {
+                "cache_n": 2829,
+                "prompt_n": 4,
+                "prompt_ms": 42.275,
+                "prompt_per_token_ms": 10.56875,
+                "prompt_per_second": 94.61856889414548,
+                "predicted_n": 350,
+                "predicted_ms": 5231.387,
+                "predicted_per_token_ms": 14.989647564469914,
+                "predicted_per_second": 66.71270926811572
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "To maximize $P = ab^2 c^3 d^4$ subject to $a+b+c+d=10$ ($a,b,c,d>0$), apply AM-GM to terms proportional to their exponents:\n$\\{a, b/2, b/2, c/3, c/3, c/3, d/4, d/4, d/4, d/4\\}$.\nThere are $n=10$ terms summing to $a+b+c+d=10$.\nAM = $1$.\nGM = $\\sqrt[10]{a(b/2)^2(c/3)^3(d/4)^4} = \\sqrt[10]{\\frac{P}{2^2 \\cdot 3^3 \\cdot 4^4}} = \\sqrt[10]{\\frac{P}{2^{10} \\cdot 27}}$.\n$1 \\ge \\frac{P^{1/10}}{2 \\cdot 27^{1/10}} \\implies P \\le 2^{10} \\cdot 27 = 1024 \\cdot 27 = 27648$.\nEquality holds when $a=b/2=c/3=d/4=k$.\n$k+2k+3k+4k=10 \\implies 10k=10 \\implies k=1$.\nSince $a=1, b=2, c=3, d=4$ are positive reals, the maximum is attainable.\nMaximum value is $27648$.",
+            "summary_token_count": 349,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0016192000002774876
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "To maximize $P = ab^2 c^3 d^4$ subject to $a + b + c + d = 10$ with $a,b,c,d > 0$, we apply the AM-GM inequality to 10 terms constructed from the variables based on their exponents:\n$$ \\underbrace{a}_{1}, \\underbrace{\\frac{b}{2}, \\frac{b}{2}}_{2}, \\underbrace{\\frac{c}{3}, \\frac{c}{3}, \\frac{c}{3}}_{3}, \\underbrace{\\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}}_{4} $$\nThe sum of these 10 terms is:\n$$ a + 2\\left(\\frac{b}{2}\\right) + 3\\left(\\frac{c}{3}\\right) + 4\\left(\\frac{d}{4}\\right) = a + b + c + d = 10 $$\nBy the AM-GM inequality:\n$$ \\frac{a + b + c + d}{10} \\ge \\sqrt[10]{a \\cdot \\left(\\frac{b}{2}\\right)^2 \\cdot \\left(\\frac{c}{3}\\right)^3 \\cdot \\left(\\frac{d}{4}\\right)^4} $$\n$$ 1 \\ge \\sqrt[10]{P \\cdot \\frac{1}{2^2 \\cdot 3^3 \\cdot 4^4}} $$\n$$ 1 \\ge \\sqrt[10]{P \\cdot \\frac{1}{4 \\cdot 27 \\cdot 256}} $$\nRaising both sides to the 10th power:\n$$ 1 \\ge P \\cdot \\frac{1}{27648} \\implies P \\le 27648 $$\nEquality holds when all terms are equal: $a = \\frac{b}{2} = \\frac{c}{3} = \\frac{d}{4} = k$.\nSubstituting into the constraint $a+b+c+d=10$:\n$$ k + 2k + 3k + 4k = 10k = 10 \\implies k=1 $$\nThus, $a=1, b=2, c=3, d=4$ yields the maximum.\n\n**Maximum Value:** 27648",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2236,
+              "completion_tokens": 538,
+              "total_tokens": 2774,
+              "elapsed_seconds": 8.59095999999954,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "To maximize $P = ab^2 c^3 d^4$ subject to $a + b + c + d = 10$ with $a,b,c,d > 0$, we apply the AM-GM inequality to 10 terms constructed from the variables based on their exponents:\n$$ \\underbrace{a}_{1}, \\underbrace{\\frac{b}{2}, \\frac{b}{2}}_{2}, \\underbrace{\\frac{c}{3}, \\frac{c}{3}, \\frac{c}{3}}_{3}, \\underbrace{\\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}}_{4} $$\nThe sum of these 10 terms is:\n$$ a + 2\\left(\\frac{b}{2}\\right) + 3\\left(\\frac{c}{3}\\right) + 4\\left(\\frac{d}{4}\\right) = a + b + c + d = 10 $$\nBy the AM-GM inequality:\n$$ \\frac{a + b + c + d}{10} \\ge \\sqrt[10]{a \\cdot \\left(\\frac{b}{2}\\right)^2 \\cdot \\left(\\frac{c}{3}\\right)^3 \\cdot \\left(\\frac{d}{4}\\right)^4} $$\n$$ 1 \\ge \\sqrt[10]{P \\cdot \\frac{1}{2^2 \\cdot 3^3 \\cdot 4^4}} $$\n$$ 1 \\ge \\sqrt[10]{P \\cdot \\frac{1}{4 \\cdot 27 \\cdot 256}} $$\nRaising both sides to the 10th power:\n$$ 1 \\ge P \\cdot \\frac{1}{27648} \\implies P \\le 27648 $$\nEquality holds when all terms are equal: $a = \\frac{b}{2} = \\frac{c}{3} = \\frac{d}{4} = k$.\nSubstituting into the constraint $a+b+c+d=10$:\n$$ k + 2k + 3k + 4k = 10k = 10 \\implies k=1 $$\nThus, $a=1, b=2, c=3, d=4$ yields the maximum.\n\n**Maximum Value:** 27648"
+                    }
+                  }
+                ],
+                "created": 1795498227,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 538,
+                  "prompt_tokens": 2236,
+                  "total_tokens": 2774,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-9utz1MFPbJbGSItUJuR9Sy4spMVoG96F",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2236,
+                  "prompt_ms": 778.714,
+                  "prompt_per_token_ms": 0.3482620751341682,
+                  "prompt_per_second": 2871.4007966981458,
+                  "predicted_n": 538,
+                  "predicted_ms": 7750.878,
+                  "predicted_per_token_ms": 14.433664804469274,
+                  "predicted_per_second": 69.28247354686786
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "To maximize $P = ab^2 c^3 d^4$ subject to $a + b + c + d = 10$ with $a,b,c,d > 0$, we apply the AM-GM inequality to 10 terms constructed from the variables based on their exponents:\n$$ \\underbrace{a}_{1}, \\underbrace{\\frac{b}{2}, \\frac{b}{2}}_{2}, \\underbrace{\\frac{c}{3}, \\frac{c}{3}, \\frac{c}{3}}_{3}, \\underbrace{\\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}}_{4} $$\nThe sum of these 10 terms is:\n$$ a + 2\\left(\\frac{b}{2}\\right) + 3\\left(\\frac{c}{3}\\right) + 4\\left(\\frac{d}{4}\\right) = a + b + c + d = 10 $$\nBy the AM-GM inequality:\n$$ \\frac{a + b + c + d}{10} \\ge \\sqrt[10]{a \\cdot \\left(\\frac{b}{2}\\right)^2 \\cdot \\left(\\frac{c}{3}\\right)^3 \\cdot \\left(\\frac{d}{4}\\right)^4} $$\n$$ 1 \\ge \\sqrt[10]{P \\cdot \\frac{1}{2^2 \\cdot 3^3 \\cdot 4^4}} $$\n$$ 1 \\ge \\sqrt[10]{P \\cdot \\frac{1}{4 \\cdot 27 \\cdot 256}} $$\nRaising both sides to the 10th power:\n$$ 1 \\ge P \\cdot \\frac{1}{27648} \\implies P \\le 27648 $$\nEquality holds when all terms are equal: $a = \\frac{b}{2} = \\frac{c}{3} = \\frac{d}{4} = k$.\nSubstituting into the constraint $a+b+c+d=10$:\n$$ k + 2k + 3k + 4k = 10k = 10 \\implies k=1 $$\nThus, $a=1, b=2, c=3, d=4$ yields the maximum.\n\n**Maximum Value:** 27648",
+              "summary_token_count": 537,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0016579000002820976
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "To maximize $P = ab^2 c^3 d^4$ subject to $a + b + c + d = 10$ with $a,b,c,d > 0$, we apply the AM-GM inequality. We decompose the variables into terms proportional to their exponents to match the sum constraint:\n$$ \\underbrace{a}_{1}, \\underbrace{\\frac{b}{2}, \\frac{b}{2}}_{2}, \\underbrace{\\frac{c}{3}, \\frac{c}{3}, \\frac{c}{3}}_{3}, \\underbrace{\\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}}_{4} $$\nThere are $n=10$ terms. Their sum is $a + b + c + d = 10$. Their product is:\n$$ a \\cdot \\left(\\frac{b}{2}\\right)^2 \\cdot \\left(\\frac{c}{3}\\right)^3 \\cdot \\left(\\frac{d}{4}\\right)^4 = \\frac{ab^2 c^3 d^4}{2^2 \\cdot 3^3 \\cdot 4^4} = \\frac{P}{4 \\cdot 27 \\cdot 256} $$\nBy AM-GM:\n$$ \\frac{10}{10} \\ge \\sqrt[10]{\\frac{P}{4 \\cdot 27 \\cdot 256}} $$\n$$ 1 \\ge \\frac{P}{2^2 \\cdot 3^3 \\cdot 2^8} = \\frac{P}{2^{10} \\cdot 27} $$\n$$ P \\le 2^{10} \\cdot 27 = 1024 \\cdot 27 = 27648 $$\nEquality holds when all terms are equal: $a = b/2 = c/3 = d/4$. Substituting into the constraint: $k + 2k + 3k + 4k = 10 \\implies 10k=10 \\implies k=1$. Thus, $a=1, b=2, c=3, d=4$, which are positive reals. The maximum value is 27648.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2236,
+              "completion_tokens": 511,
+              "total_tokens": 2747,
+              "elapsed_seconds": 7.406703700000435,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "To maximize $P = ab^2 c^3 d^4$ subject to $a + b + c + d = 10$ with $a,b,c,d > 0$, we apply the AM-GM inequality. We decompose the variables into terms proportional to their exponents to match the sum constraint:\n$$ \\underbrace{a}_{1}, \\underbrace{\\frac{b}{2}, \\frac{b}{2}}_{2}, \\underbrace{\\frac{c}{3}, \\frac{c}{3}, \\frac{c}{3}}_{3}, \\underbrace{\\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}}_{4} $$\nThere are $n=10$ terms. Their sum is $a + b + c + d = 10$. Their product is:\n$$ a \\cdot \\left(\\frac{b}{2}\\right)^2 \\cdot \\left(\\frac{c}{3}\\right)^3 \\cdot \\left(\\frac{d}{4}\\right)^4 = \\frac{ab^2 c^3 d^4}{2^2 \\cdot 3^3 \\cdot 4^4} = \\frac{P}{4 \\cdot 27 \\cdot 256} $$\nBy AM-GM:\n$$ \\frac{10}{10} \\ge \\sqrt[10]{\\frac{P}{4 \\cdot 27 \\cdot 256}} $$\n$$ 1 \\ge \\frac{P}{2^2 \\cdot 3^3 \\cdot 2^8} = \\frac{P}{2^{10} \\cdot 27} $$\n$$ P \\le 2^{10} \\cdot 27 = 1024 \\cdot 27 = 27648 $$\nEquality holds when all terms are equal: $a = b/2 = c/3 = d/4$. Substituting into the constraint: $k + 2k + 3k + 4k = 10 \\implies 10k=10 \\implies k=1$. Thus, $a=1, b=2, c=3, d=4$, which are positive reals. The maximum value is 27648."
+                    }
+                  }
+                ],
+                "created": 1795498235,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 511,
+                  "prompt_tokens": 2236,
+                  "total_tokens": 2747,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2232
+                  }
+                },
+                "id": "chatcmpl-lDoRqeUAbfIhoQAQpg9bpuLT6ROLZw2v",
+                "timings": {
+                  "cache_n": 2232,
+                  "prompt_n": 4,
+                  "prompt_ms": 41.418,
+                  "prompt_per_token_ms": 10.3545,
+                  "prompt_per_second": 96.57636776280845,
+                  "predicted_n": 511,
+                  "predicted_ms": 7360.654,
+                  "predicted_per_token_ms": 14.432654901960785,
+                  "predicted_per_second": 69.28732147985762
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "To maximize $P = ab^2 c^3 d^4$ subject to $a + b + c + d = 10$ with $a,b,c,d > 0$, we apply the AM-GM inequality. We decompose the variables into terms proportional to their exponents to match the sum constraint:\n$$ \\underbrace{a}_{1}, \\underbrace{\\frac{b}{2}, \\frac{b}{2}}_{2}, \\underbrace{\\frac{c}{3}, \\frac{c}{3}, \\frac{c}{3}}_{3}, \\underbrace{\\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}, \\frac{d}{4}}_{4} $$\nThere are $n=10$ terms. Their sum is $a + b + c + d = 10$. Their product is:\n$$ a \\cdot \\left(\\frac{b}{2}\\right)^2 \\cdot \\left(\\frac{c}{3}\\right)^3 \\cdot \\left(\\frac{d}{4}\\right)^4 = \\frac{ab^2 c^3 d^4}{2^2 \\cdot 3^3 \\cdot 4^4} = \\frac{P}{4 \\cdot 27 \\cdot 256} $$\nBy AM-GM:\n$$ \\frac{10}{10} \\ge \\sqrt[10]{\\frac{P}{4 \\cdot 27 \\cdot 256}} $$\n$$ 1 \\ge \\frac{P}{2^2 \\cdot 3^3 \\cdot 2^8} = \\frac{P}{2^{10} \\cdot 27} $$\n$$ P \\le 2^{10} \\cdot 27 = 1024 \\cdot 27 = 27648 $$\nEquality holds when all terms are equal: $a = b/2 = c/3 = d/4$. Substituting into the constraint: $k + 2k + 3k + 4k = 10 \\implies 10k=10 \\implies k=1$. Thus, $a=1, b=2, c=3, d=4$, which are positive reals. The maximum value is 27648.",
+              "summary_token_count": 510,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.001508299999841256
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      },
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "To maximize $P = ab^2 c^3 d^4$ subject to $a+b+c+d=10$, we apply the AM-GM inequality to terms proportional to the exponents: $a, b/2, b/2, c/3, c/3, c/3, d/4, d/4, d/4, d/4$. There are $n=10$ terms summing to 10.\nTheir product is $\\frac{P}{2^2 \\cdot 3^3 \\cdot 4^4} = \\frac{P}{2^{10} \\cdot 27}$.\nBy AM-GM: $\\frac{10}{10} \\ge \\sqrt[10]{\\frac{P}{2^{10} \\cdot 27}} \\implies 1 \\ge \\frac{P}{1024 \\cdot 27} \\implies P \\le 27648$.\nEquality holds when $a=b/2=c/3=d/4$. With $a+b+c+d=10$, we get $10k=10 \\implies k=1$, so $a=1, b=2, c=3, d=4$. The maximum value is 27648.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2833,
+              "completion_tokens": 285,
+              "total_tokens": 3118,
+              "elapsed_seconds": 5.507368900000074,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "To maximize $P = ab^2 c^3 d^4$ subject to $a+b+c+d=10$, we apply the AM-GM inequality to terms proportional to the exponents: $a, b/2, b/2, c/3, c/3, c/3, d/4, d/4, d/4, d/4$. There are $n=10$ terms summing to 10.\nTheir product is $\\frac{P}{2^2 \\cdot 3^3 \\cdot 4^4} = \\frac{P}{2^{10} \\cdot 27}$.\nBy AM-GM: $\\frac{10}{10} \\ge \\sqrt[10]{\\frac{P}{2^{10} \\cdot 27}} \\implies 1 \\ge \\frac{P}{1024 \\cdot 27} \\implies P \\le 27648$.\nEquality holds when $a=b/2=c/3=d/4$. With $a+b+c+d=10$, we get $10k=10 \\implies k=1$, so $a=1, b=2, c=3, d=4$. The maximum value is 27648."
+                    }
+                  }
+                ],
+                "created": 1795498240,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 285,
+                  "prompt_tokens": 2833,
+                  "total_tokens": 3118,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-eJffUNHVEhsGg0IVlEZfy1h0HZq86OFL",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2833,
+                  "prompt_ms": 1067.619,
+                  "prompt_per_token_ms": 0.37685104129897634,
+                  "prompt_per_second": 2653.568360997697,
+                  "predicted_n": 285,
+                  "predicted_ms": 4383.043,
+                  "predicted_per_token_ms": 15.43325,
+                  "predicted_per_second": 64.79516628059548
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "To maximize $P = ab^2 c^3 d^4$ subject to $a+b+c+d=10$, we apply the AM-GM inequality to terms proportional to the exponents: $a, b/2, b/2, c/3, c/3, c/3, d/4, d/4, d/4, d/4$. There are $n=10$ terms summing to 10.\nTheir product is $\\frac{P}{2^2 \\cdot 3^3 \\cdot 4^4} = \\frac{P}{2^{10} \\cdot 27}$.\nBy AM-GM: $\\frac{10}{10} \\ge \\sqrt[10]{\\frac{P}{2^{10} \\cdot 27}} \\implies 1 \\ge \\frac{P}{1024 \\cdot 27} \\implies P \\le 27648$.\nEquality holds when $a=b/2=c/3=d/4$. With $a+b+c+d=10$, we get $10k=10 \\implies k=1$, so $a=1, b=2, c=3, d=4$. The maximum value is 27648.",
+              "summary_token_count": 284,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.001279199999771663
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "To maximize $P = ab^2 c^3 d^4$ subject to $a+b+c+d=10$ ($a,b,c,d>0$), apply AM-GM to terms proportional to their exponents:\n$\\{a, b/2, b/2, c/3, c/3, c/3, d/4, d/4, d/4, d/4\\}$.\nThere are $n=10$ terms summing to $a+b+c+d=10$.\nAM = $1$.\nGM = $\\sqrt[10]{a(b/2)^2(c/3)^3(d/4)^4} = \\sqrt[10]{\\frac{P}{2^2 \\cdot 3^3 \\cdot 4^4}} = \\sqrt[10]{\\frac{P}{2^{10} \\cdot 27}}$.\n$1 \\ge \\frac{P^{1/10}}{2 \\cdot 27^{1/10}} \\implies P \\le 2^{10} \\cdot 27 = 1024 \\cdot 27 = 27648$.\nEquality holds when $a=b/2=c/3=d/4=k$.\n$k+2k+3k+4k=10 \\implies 10k=10 \\implies k=1$.\nSince $a=1, b=2, c=3, d=4$ are positive reals, the maximum is attainable.\nMaximum value is $27648$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2833,
+              "completion_tokens": 350,
+              "total_tokens": 3183,
+              "elapsed_seconds": 5.278528599999845,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "To maximize $P = ab^2 c^3 d^4$ subject to $a+b+c+d=10$ ($a,b,c,d>0$), apply AM-GM to terms proportional to their exponents:\n$\\{a, b/2, b/2, c/3, c/3, c/3, d/4, d/4, d/4, d/4\\}$.\nThere are $n=10$ terms summing to $a+b+c+d=10$.\nAM = $1$.\nGM = $\\sqrt[10]{a(b/2)^2(c/3)^3(d/4)^4} = \\sqrt[10]{\\frac{P}{2^2 \\cdot 3^3 \\cdot 4^4}} = \\sqrt[10]{\\frac{P}{2^{10} \\cdot 27}}$.\n$1 \\ge \\frac{P^{1/10}}{2 \\cdot 27^{1/10}} \\implies P \\le 2^{10} \\cdot 27 = 1024 \\cdot 27 = 27648$.\nEquality holds when $a=b/2=c/3=d/4=k$.\n$k+2k+3k+4k=10 \\implies 10k=10 \\implies k=1$.\nSince $a=1, b=2, c=3, d=4$ are positive reals, the maximum is attainable.\nMaximum value is $27648$."
+                    }
+                  }
+                ],
+                "created": 1795498246,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 350,
+                  "prompt_tokens": 2833,
+                  "total_tokens": 3183,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2829
+                  }
+                },
+                "id": "chatcmpl-UsFHNZQf2HbTqIRdYTYTvXMiTqqs3Hts",
+                "timings": {
+                  "cache_n": 2829,
+                  "prompt_n": 4,
+                  "prompt_ms": 42.275,
+                  "prompt_per_token_ms": 10.56875,
+                  "prompt_per_second": 94.61856889414548,
+                  "predicted_n": 350,
+                  "predicted_ms": 5231.387,
+                  "predicted_per_token_ms": 14.989647564469914,
+                  "predicted_per_second": 66.71270926811572
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "To maximize $P = ab^2 c^3 d^4$ subject to $a+b+c+d=10$ ($a,b,c,d>0$), apply AM-GM to terms proportional to their exponents:\n$\\{a, b/2, b/2, c/3, c/3, c/3, d/4, d/4, d/4, d/4\\}$.\nThere are $n=10$ terms summing to $a+b+c+d=10$.\nAM = $1$.\nGM = $\\sqrt[10]{a(b/2)^2(c/3)^3(d/4)^4} = \\sqrt[10]{\\frac{P}{2^2 \\cdot 3^3 \\cdot 4^4}} = \\sqrt[10]{\\frac{P}{2^{10} \\cdot 27}}$.\n$1 \\ge \\frac{P^{1/10}}{2 \\cdot 27^{1/10}} \\implies P \\le 2^{10} \\cdot 27 = 1024 \\cdot 27 = 27648$.\nEquality holds when $a=b/2=c/3=d/4=k$.\n$k+2k+3k+4k=10 \\implies 10k=10 \\implies k=1$.\nSince $a=1, b=2, c=3, d=4$ are positive reals, the maximum is attainable.\nMaximum value is $27648$.",
+              "summary_token_count": 349,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0016192000002774876
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 350,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "To maximize $P = ab^2 c^3 d^4$ subject to $a+b+c+d=10$ ($a,b,c,d>0$), apply AM-GM to terms proportional to their exponents:\n$\\{a, b/2, b/2, c/3, c/3, c/3, d/4, d/4, d/4, d/4\\}$.\nThere are $n=10$ terms summing to $a+b+c+d=10$.\nAM = $1$.\nGM = $\\sqrt[10]{a(b/2)^2(c/3)^3(d/4)^4} = \\sqrt[10]{\\frac{P}{2^2 \\cdot 3^3 \\cdot 4^4}} = \\sqrt[10]{\\frac{P}{2^{10} \\cdot 27}}$.\n$1 \\ge \\frac{P^{1/10}}{2 \\cdot 27^{1/10}} \\implies P \\le 2^{10} \\cdot 27 = 1024 \\cdot 27 = 27648$.\nEquality holds when $a=b/2=c/3=d/4=k$.\n$k+2k+3k+4k=10 \\implies 10k=10 \\implies k=1$.\nSince $a=1, b=2, c=3, d=4$ are positive reals, the maximum is attainable.\nMaximum value is $27648$."
+          }
+        }
+      ],
+      "created": 1795498246,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 350,
+        "prompt_tokens": 2833,
+        "total_tokens": 3183,
+        "prompt_tokens_details": {
+          "cached_tokens": 2829
+        }
+      },
+      "id": "chatcmpl-UsFHNZQf2HbTqIRdYTYTvXMiTqqs3Hts",
+      "timings": {
+        "cache_n": 2829,
+        "prompt_n": 4,
+        "prompt_ms": 42.275,
+        "prompt_per_token_ms": 10.56875,
+        "prompt_per_second": 94.61856889414548,
+        "predicted_n": 350,
+        "predicted_ms": 5231.387,
+        "predicted_per_token_ms": 14.989647564469914,
+        "predicted_per_second": 66.71270926811572
+      }
+    }
+  }
+}

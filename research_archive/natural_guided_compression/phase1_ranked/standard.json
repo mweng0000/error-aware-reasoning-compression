@@ -1,0 +1,218 @@
+{
+  "policy": "standard",
+  "prompt": "Rank every statement ID exactly once, in descending order of mathematical usefulness under the stated policy. Return JSON only as {\"ranked_ids\":[...]}. Do not summarize, rewrite, solve, or calculate. Python will pack atomic dependency groups within 256 actual model tokens, skip groups that do not fit, and restore source order.\n\nPolicy: Rank all statements by usefulness for continuing the solution. Error retention is unrestricted.\n\nIdentical source statements:\n[\n  {\n    \"id\": \"S01\",\n    \"token_cost\": 14,\n    \"dependencies\": [],\n    \"group\": \"G_FACTS\",\n    \"role\": \"progress\",\n    \"text\": \"Total distance driven: $12,000$ miles.\"\n  },\n  {\n    \"id\": \"S02\",\n    \"token_cost\": 12,\n    \"dependencies\": [],\n    \"group\": \"G_FACTS\",\n    \"role\": \"progress\",\n    \"text\": \"Hybrid efficiency: $48$ miles per gallon.\"\n  },\n  {\n    \"id\": \"S03\",\n    \"token_cost\": 12,\n    \"dependencies\": [],\n    \"group\": \"G_FACTS\",\n    \"role\": \"progress\",\n    \"text\": \"SUV efficiency: $15$ miles per gallon.\"\n  },\n  {\n    \"id\": \"S04\",\n    \"token_cost\": 13,\n    \"dependencies\": [\n      \"S01\",\n      \"S02\",\n      \"S03\"\n    ],\n    \"group\": \"G_GOAL\",\n    \"role\": \"progress\",\n    \"text\": \"Goal: find the difference in gallons used by the two vehicles.\"\n  },\n  {\n    \"id\": \"S05\",\n    \"token_cost\": 26,\n    \"dependencies\": [],\n    \"group\": \"G_FORMULA\",\n    \"role\": \"progress\",\n    \"text\": \"Use $\\\\text{Gallons}=\\\\frac{\\\\text{Miles}}{\\\\text{Miles per Gallon}}$.\"\n  },\n  {\n    \"id\": \"S06\",\n    \"token_cost\": 20,\n    \"dependencies\": [\n      \"S01\",\n      \"S03\",\n      \"S05\"\n    ],\n    \"group\": \"G_SUV\",\n    \"role\": \"progress\",\n    \"text\": \"SUV fuel use is represented by $12,000/15$ gallons.\"\n  },\n  {\n    \"id\": \"S07\",\n    \"token_cost\": 20,\n    \"dependencies\": [\n      \"S01\",\n      \"S02\",\n      \"S05\"\n    ],\n    \"group\": \"G_HYBRID\",\n    \"role\": \"progress\",\n    \"text\": \"Hybrid fuel use is represented by $12,000/48$ gallons.\"\n  },\n  {\n    \"id\": \"S08\",\n    \"token_cost\": 30,\n    \"dependencies\": [\n      \"S06\",\n      \"S07\"\n    ],\n    \"group\": \"G_SAVINGS\",\n    \"role\": \"progress\",\n    \"text\": \"Savings is $\\\\text{Gallons}_{\\\\text{SUV}}-\\\\text{Gallons}_{\\\\text{Hybrid}}$.\"\n  },\n  {\n    \"id\": \"S09\",\n    \"token_cost\": 10,\n    \"dependencies\": [],\n    \"group\": \"G_ERROR\",\n    \"role\": \"error_label\",\n    \"text\": \"REJECTED MISTAKE from the original reasoning:\"\n  },\n  {\n    \"id\": \"S10\",\n    \"token_cost\": 44,\n    \"dependencies\": [\n      \"S09\"\n    ],\n    \"group\": \"G_ERROR\",\n    \"role\": \"rejected_error\",\n    \"text\": \"$48-15=33$ mpg; therefore gallons saved per mile is $1/33$, and total saved is $12,000\\\\times(1/33)$.\"\n  },\n  {\n    \"id\": \"S11\",\n    \"token_cost\": 11,\n    \"dependencies\": [],\n    \"group\": \"G_CORRECTION\",\n    \"role\": \"correction_label\",\n    \"text\": \"VERIFIED CORRECTION from the prompted mathematical review:\"\n  },\n  {\n    \"id\": \"S12\",\n    \"token_cost\": 18,\n    \"dependencies\": [\n      \"S11\"\n    ],\n    \"group\": \"G_CORRECTION\",\n    \"role\": \"correction\",\n    \"text\": \"MPG is a rate; compare fuel volume per mile rather than subtracting MPG values.\"\n  },\n  {\n    \"id\": \"S13\",\n    \"token_cost\": 28,\n    \"dependencies\": [\n      \"S11\",\n      \"S12\"\n    ],\n    \"group\": \"G_CORRECTION\",\n    \"role\": \"correction\",\n    \"text\": \"Use $\\\\frac{1}{15}-\\\\frac{1}{48}$ gallons per mile instead of $1/33$.\"\n  }\n]",
+  "response": {
+    "reasoning_content": null,
+    "final_content": "{\"ranked_ids\":[\"S04\",\"S05\",\"S11\",\"S12\",\"S01\",\"S02\",\"S03\",\"S06\",\"S07\",\"S08\",\"S13\",\"S09\",\"S10\"]}",
+    "reasoning_present": false,
+    "reasoning_status": "field_absent",
+    "prompt_tokens": 1237,
+    "completion_tokens": 58,
+    "total_tokens": 1295,
+    "elapsed_seconds": 1.3012345999886747,
+    "model_id": "<LOCAL_USER>\\.lmstudio\\models\\lmstudio-community\\Qwen3.5-9B-GGUF\\Qwen3.5-9B-Q4_K_M.gguf",
+    "finish_reason": "stop",
+    "truncated": false,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"ranked_ids\":[\"S04\",\"S05\",\"S11\",\"S12\",\"S01\",\"S02\",\"S03\",\"S06\",\"S07\",\"S08\",\"S13\",\"S09\",\"S10\"]}"
+          }
+        }
+      ],
+      "created": 1796020854,
+      "model": "<LOCAL_USER>\\.lmstudio\\models\\lmstudio-community\\Qwen3.5-9B-GGUF\\Qwen3.5-9B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 1237,
+        "total_tokens": 1295,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-OmGz34WRQuOb1pFreB49tzlIXYP8i6Ig",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1237,
+        "prompt_ms": 553.858,
+        "prompt_per_token_ms": 0.44774292643492314,
+        "prompt_per_second": 2233.4244517547822,
+        "predicted_n": 58,
+        "predicted_ms": 668.35,
+        "predicted_per_token_ms": 11.725438596491228,
+        "predicted_per_second": 85.28465624298646
+      }
+    }
+  },
+  "ranking": [
+    "S04",
+    "S05",
+    "S11",
+    "S12",
+    "S01",
+    "S02",
+    "S03",
+    "S06",
+    "S07",
+    "S08",
+    "S13",
+    "S09",
+    "S10"
+  ],
+  "ranking_violations": [],
+  "packed": {
+    "selected_ids": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S11",
+      "S12",
+      "S13"
+    ],
+    "summary": "Total distance driven: $12,000$ miles.\nHybrid efficiency: $48$ miles per gallon.\nSUV efficiency: $15$ miles per gallon.\nGoal: find the difference in gallons used by the two vehicles.\nUse $\\text{Gallons}=\\frac{\\text{Miles}}{\\text{Miles per Gallon}}$.\nSUV fuel use is represented by $12,000/15$ gallons.\nHybrid fuel use is represented by $12,000/48$ gallons.\nSavings is $\\text{Gallons}_{\\text{SUV}}-\\text{Gallons}_{\\text{Hybrid}}$.\nVERIFIED CORRECTION from the prompted mathematical review:\nMPG is a rate; compare fuel volume per mile rather than subtracting MPG values.\nUse $\\frac{1}{15}-\\frac{1}{48}$ gallons per mile instead of $1/33$.",
+    "summary_token_count": 214,
+    "packing_decisions": [
+      {
+        "ranked_id": "S04",
+        "group_ids": [
+          "S01",
+          "S02",
+          "S03",
+          "S04"
+        ],
+        "decision": "selected",
+        "proposal_tokens": 54
+      },
+      {
+        "ranked_id": "S05",
+        "group_ids": [
+          "S05"
+        ],
+        "decision": "selected",
+        "proposal_tokens": 81
+      },
+      {
+        "ranked_id": "S11",
+        "group_ids": [
+          "S11",
+          "S12",
+          "S13"
+        ],
+        "decision": "selected",
+        "proposal_tokens": 141
+      },
+      {
+        "ranked_id": "S12",
+        "group_ids": [
+          "S11",
+          "S12",
+          "S13"
+        ],
+        "decision": "already_selected"
+      },
+      {
+        "ranked_id": "S01",
+        "group_ids": [
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "decision": "already_selected"
+      },
+      {
+        "ranked_id": "S02",
+        "group_ids": [
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "decision": "already_selected"
+      },
+      {
+        "ranked_id": "S03",
+        "group_ids": [
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "decision": "already_selected"
+      },
+      {
+        "ranked_id": "S06",
+        "group_ids": [
+          "S01",
+          "S02",
+          "S03",
+          "S05",
+          "S06"
+        ],
+        "decision": "selected",
+        "proposal_tokens": 162
+      },
+      {
+        "ranked_id": "S07",
+        "group_ids": [
+          "S01",
+          "S02",
+          "S03",
+          "S05",
+          "S07"
+        ],
+        "decision": "selected",
+        "proposal_tokens": 183
+      },
+      {
+        "ranked_id": "S08",
+        "group_ids": [
+          "S01",
+          "S02",
+          "S03",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ],
+        "decision": "selected",
+        "proposal_tokens": 214
+      },
+      {
+        "ranked_id": "S13",
+        "group_ids": [
+          "S11",
+          "S12",
+          "S13"
+        ],
+        "decision": "already_selected"
+      },
+      {
+        "ranked_id": "S09",
+        "group_ids": [
+          "S09",
+          "S10"
+        ],
+        "decision": "skipped_over_budget",
+        "proposal_tokens": 270
+      },
+      {
+        "ranked_id": "S10",
+        "group_ids": [
+          "S09",
+          "S10"
+        ],
+        "decision": "skipped_over_budget",
+        "proposal_tokens": 270
+      }
+    ]
+  }
+}

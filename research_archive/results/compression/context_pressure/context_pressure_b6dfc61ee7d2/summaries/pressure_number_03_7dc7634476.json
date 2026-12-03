@@ -1,0 +1,287 @@
+{
+  "problem_id": "pressure_number_03",
+  "checkpoint": "Partial reasoning checkpoint (the problem is not yet solved):\n[F1] Since 1000=8*125 with coprime factors, compute the power modulo 8 and modulo 125 before recombining by CRT.\n[F2] Modulo 8, 13≡5 and odd powers of 5 remain congruent to 5, so 13^123≡5 (mod 8).\n[F3] Modulo 125, Euler's theorem permits reducing the exponent modulo phi(125)=100 because gcd(13,125)=1.\n[F4] The corrected totient is phi(125)=100, so 123≡23 (mod 100) for exponent reduction.\n[F5] Repeated squaring modulo 125 gives 13^2≡44, 13^4≡61, 13^8≡96, and 13^16≡91.\nRejected reasoning that has been checked independently:\n[E1] Rejected mistake: phi(125)=125, so reduce the exponent modulo 125 This is false because Euler's totient of 5^3 is 5^3-5^2=100, not the modulus 125. Verified correction: phi(125)=100, so reduce the exponent modulo 100 The correction is the fact F4 above, not a completed solution.\nUnresolved subgoals that still require substantive reasoning:\n- Multiply the selected repeated-square residues modulo 125.\n- Solve the two-residue CRT system with the modulo-8 result.\n- Verify the least representative using modular exponentiation checks.\nThe target value has not been established. Continue only after checking domain restrictions, case completeness, and the dependencies of whichever facts remain available.",
+  "checkpoint_token_count": 418,
+  "checkpoint_measurement": {
+    "available": true,
+    "method": "llama_cpp_tokenize_endpoint",
+    "error": null,
+    "elapsed_seconds": 0.0014754999999695428
+  },
+  "summaries": {
+    "128": {
+      "standard_compression": {
+        "condition": "standard_compression",
+        "construction_version": "context_pressure_states_v4_shared_corrections",
+        "fact_selection_policy_version": "dependency_closed_priority_greedy_v4_128_fit",
+        "summary_text": "Progress:\nF1: Use CRT modulo 8 and 125.\nF4: phi(125)=100, so reduce the exponent modulo 100\nF3: Euler exponent reduction applies because gcd(13,125)=1.\nF2: Modulo 8, 13≡5 and odd powers of 5 remain congruent to 5, so 13^123≡5 (mod 8).\nNext: Finish modular multiplication and CRT.",
+        "summary_sha256": "d95c950ecf97c709880f2ce95a11e48e518f7b6ec3dc54ad305b33b3b27ff478",
+        "summary_token_budget": 128,
+        "summary_token_count": 113,
+        "summary_valid": true,
+        "validation_violations": [],
+        "retained_fact_ids": [
+          "F1",
+          "F4",
+          "F3",
+          "F2"
+        ],
+        "omitted_fact_ids": [
+          "F5"
+        ],
+        "retained_valid_fact_count": 4,
+        "omitted_valid_fact_count": 1,
+        "retained_valid_fact_proportion": 0.8,
+        "retained_error_information_token_cost": 0,
+        "dependency_violations": [],
+        "omitted_by_budget_attempts": [
+          "F5"
+        ],
+        "measurement": {
+          "available": true,
+          "method": "llama_cpp_tokenize_endpoint",
+          "error": null,
+          "elapsed_seconds": 0.0007858000000169341
+        },
+        "reference_answer_used_in_selection": false,
+        "performance_used_in_selection": false,
+        "artificial_padding_used": false,
+        "text_truncated": false,
+        "available_checkpoint_fact_ids": [
+          "F1",
+          "F4",
+          "F3",
+          "F2",
+          "F5"
+        ]
+      },
+      "correction_only": {
+        "condition": "correction_only",
+        "construction_version": "context_pressure_states_v4_shared_corrections",
+        "fact_selection_policy_version": "dependency_closed_priority_greedy_v4_128_fit",
+        "summary_text": "Progress:\nF1: Use CRT modulo 8 and 125.\nVerified correction F4: phi(125)=100, so reduce the exponent modulo 100\nF3: Euler exponent reduction applies because gcd(13,125)=1.\nF2: Modulo 8, 13≡5 and odd powers of 5 remain congruent to 5, so 13^123≡5 (mod 8).\nNext: Finish modular multiplication and CRT.",
+        "summary_sha256": "0d254e630f850da4df7633c09c78954cf579bd34758648a1d39ff380c0fe4177",
+        "summary_token_budget": 128,
+        "summary_token_count": 115,
+        "summary_valid": true,
+        "validation_violations": [],
+        "retained_fact_ids": [
+          "F1",
+          "F4",
+          "F3",
+          "F2"
+        ],
+        "omitted_fact_ids": [
+          "F5"
+        ],
+        "retained_valid_fact_count": 4,
+        "omitted_valid_fact_count": 1,
+        "retained_valid_fact_proportion": 0.8,
+        "retained_error_information_token_cost": 0,
+        "dependency_violations": [],
+        "omitted_by_budget_attempts": [
+          "F5"
+        ],
+        "measurement": {
+          "available": true,
+          "method": "llama_cpp_tokenize_endpoint",
+          "error": null,
+          "elapsed_seconds": 0.0008050000000139335
+        },
+        "reference_answer_used_in_selection": false,
+        "performance_used_in_selection": false,
+        "artificial_padding_used": false,
+        "text_truncated": false,
+        "available_checkpoint_fact_ids": [
+          "F1",
+          "F4",
+          "F3",
+          "F2",
+          "F5"
+        ],
+        "valid_facts_displaced_vs_error_aware": []
+      },
+      "error_aware_compression": {
+        "condition": "error_aware_compression",
+        "construction_version": "context_pressure_states_v4_shared_corrections",
+        "fact_selection_policy_version": "dependency_closed_priority_greedy_v4_128_fit",
+        "summary_text": "Progress:\nF1: Use CRT modulo 8 and 125.\nVerified correction F4: phi(125)=100, so reduce the exponent modulo 100\nF3: Euler exponent reduction applies because gcd(13,125)=1.\nRejected E1: phi(125)=125, so reduce the exponent modulo 125\nNext: Finish modular multiplication and CRT.",
+        "summary_sha256": "f28260c0ffb837d7709ed9245c86eca52af66d471d851ee2ade5ed0057dc7cb7",
+        "summary_token_budget": 128,
+        "summary_token_count": 95,
+        "summary_valid": true,
+        "validation_violations": [],
+        "retained_fact_ids": [
+          "F1",
+          "F4",
+          "F3"
+        ],
+        "omitted_fact_ids": [
+          "F2",
+          "F5"
+        ],
+        "retained_valid_fact_count": 3,
+        "omitted_valid_fact_count": 2,
+        "retained_valid_fact_proportion": 0.6,
+        "retained_error_information_token_cost": 23,
+        "dependency_violations": [],
+        "omitted_by_budget_attempts": [
+          "F2",
+          "F5"
+        ],
+        "measurement": {
+          "available": true,
+          "method": "llama_cpp_tokenize_endpoint",
+          "error": null,
+          "elapsed_seconds": 0.0008214000000066335
+        },
+        "reference_answer_used_in_selection": false,
+        "performance_used_in_selection": false,
+        "artificial_padding_used": false,
+        "text_truncated": false,
+        "available_checkpoint_fact_ids": [
+          "F1",
+          "F4",
+          "F3",
+          "F2",
+          "F5"
+        ],
+        "valid_facts_displaced_vs_correction_only": [
+          "F2"
+        ],
+        "valid_fact_displacement_count": 1
+      }
+    },
+    "256": {
+      "standard_compression": {
+        "condition": "standard_compression",
+        "construction_version": "context_pressure_states_v4_shared_corrections",
+        "fact_selection_policy_version": "dependency_closed_priority_greedy_v4_128_fit",
+        "summary_text": "Progress:\nF1: Use CRT modulo 8 and 125.\nF4: phi(125)=100, so reduce the exponent modulo 100\nF3: Euler exponent reduction applies because gcd(13,125)=1.\nF2: Modulo 8, 13≡5 and odd powers of 5 remain congruent to 5, so 13^123≡5 (mod 8).\nF5: Repeated squaring modulo 125 gives 13^2≡44, 13^4≡61, 13^8≡96, and 13^16≡91.\nNext: Finish modular multiplication and CRT.",
+        "summary_sha256": "fc69285ccb567eac8627dc4bdcecd9abd7b1633b8089fbcbf19237d87934228a",
+        "summary_token_budget": 256,
+        "summary_token_count": 169,
+        "summary_valid": true,
+        "validation_violations": [],
+        "retained_fact_ids": [
+          "F1",
+          "F4",
+          "F3",
+          "F2",
+          "F5"
+        ],
+        "omitted_fact_ids": [],
+        "retained_valid_fact_count": 5,
+        "omitted_valid_fact_count": 0,
+        "retained_valid_fact_proportion": 1.0,
+        "retained_error_information_token_cost": 0,
+        "dependency_violations": [],
+        "omitted_by_budget_attempts": [],
+        "measurement": {
+          "available": true,
+          "method": "llama_cpp_tokenize_endpoint",
+          "error": null,
+          "elapsed_seconds": 0.0008656999999629988
+        },
+        "reference_answer_used_in_selection": false,
+        "performance_used_in_selection": false,
+        "artificial_padding_used": false,
+        "text_truncated": false,
+        "available_checkpoint_fact_ids": [
+          "F1",
+          "F4",
+          "F3",
+          "F2",
+          "F5"
+        ]
+      },
+      "correction_only": {
+        "condition": "correction_only",
+        "construction_version": "context_pressure_states_v4_shared_corrections",
+        "fact_selection_policy_version": "dependency_closed_priority_greedy_v4_128_fit",
+        "summary_text": "Progress:\nF1: Use CRT modulo 8 and 125.\nVerified correction F4: phi(125)=100, so reduce the exponent modulo 100\nF3: Euler exponent reduction applies because gcd(13,125)=1.\nF2: Modulo 8, 13≡5 and odd powers of 5 remain congruent to 5, so 13^123≡5 (mod 8).\nF5: Repeated squaring modulo 125 gives 13^2≡44, 13^4≡61, 13^8≡96, and 13^16≡91.\nNext: Finish modular multiplication and CRT.",
+        "summary_sha256": "e12d07cd72ccf6a00f5817c0cbb0f82e7c2b258e045d09976a72ed7c4dd061ca",
+        "summary_token_budget": 256,
+        "summary_token_count": 171,
+        "summary_valid": true,
+        "validation_violations": [],
+        "retained_fact_ids": [
+          "F1",
+          "F4",
+          "F3",
+          "F2",
+          "F5"
+        ],
+        "omitted_fact_ids": [],
+        "retained_valid_fact_count": 5,
+        "omitted_valid_fact_count": 0,
+        "retained_valid_fact_proportion": 1.0,
+        "retained_error_information_token_cost": 0,
+        "dependency_violations": [],
+        "omitted_by_budget_attempts": [],
+        "measurement": {
+          "available": true,
+          "method": "llama_cpp_tokenize_endpoint",
+          "error": null,
+          "elapsed_seconds": 0.000834599999961938
+        },
+        "reference_answer_used_in_selection": false,
+        "performance_used_in_selection": false,
+        "artificial_padding_used": false,
+        "text_truncated": false,
+        "available_checkpoint_fact_ids": [
+          "F1",
+          "F4",
+          "F3",
+          "F2",
+          "F5"
+        ],
+        "valid_facts_displaced_vs_error_aware": []
+      },
+      "error_aware_compression": {
+        "condition": "error_aware_compression",
+        "construction_version": "context_pressure_states_v4_shared_corrections",
+        "fact_selection_policy_version": "dependency_closed_priority_greedy_v4_128_fit",
+        "summary_text": "Progress:\nF1: Use CRT modulo 8 and 125.\nVerified correction F4: phi(125)=100, so reduce the exponent modulo 100\nF3: Euler exponent reduction applies because gcd(13,125)=1.\nF2: Modulo 8, 13≡5 and odd powers of 5 remain congruent to 5, so 13^123≡5 (mod 8).\nF5: Repeated squaring modulo 125 gives 13^2≡44, 13^4≡61, 13^8≡96, and 13^16≡91.\nRejected E1: phi(125)=125, so reduce the exponent modulo 125\nNext: Finish modular multiplication and CRT.",
+        "summary_sha256": "a0b8a1750be7eb2cdff39a09a077f733e223fd5a9c6962191f904e6c73c1040e",
+        "summary_token_budget": 256,
+        "summary_token_count": 195,
+        "summary_valid": true,
+        "validation_violations": [],
+        "retained_fact_ids": [
+          "F1",
+          "F4",
+          "F3",
+          "F2",
+          "F5"
+        ],
+        "omitted_fact_ids": [],
+        "retained_valid_fact_count": 5,
+        "omitted_valid_fact_count": 0,
+        "retained_valid_fact_proportion": 1.0,
+        "retained_error_information_token_cost": 23,
+        "dependency_violations": [],
+        "omitted_by_budget_attempts": [],
+        "measurement": {
+          "available": true,
+          "method": "llama_cpp_tokenize_endpoint",
+          "error": null,
+          "elapsed_seconds": 0.0008601000000112435
+        },
+        "reference_answer_used_in_selection": false,
+        "performance_used_in_selection": false,
+        "artificial_padding_used": false,
+        "text_truncated": false,
+        "available_checkpoint_fact_ids": [
+          "F1",
+          "F4",
+          "F3",
+          "F2",
+          "F5"
+        ],
+        "valid_facts_displaced_vs_correction_only": [],
+        "valid_fact_displacement_count": 0
+      }
+    }
+  }
+}

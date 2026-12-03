@@ -1,0 +1,120 @@
+{
+  "dataset_fingerprint": "8613cd61b71843e6d18b9c0448ba0f3ba37126a085f5c9fa40c5fdeabd96e204",
+  "records": [
+    {
+      "category": "algebra_systems",
+      "complete_solution": [
+        "Compute p2=56.",
+        "Use p3=12*56-44*12+3*48.",
+        "This simplifies to 288."
+      ],
+      "difficulty": "hard",
+      "errors": [
+        {
+          "correction": "p3=s1*p2-s2*p1+3*s3",
+          "correction_fact_id": "F6",
+          "error_category": "invalid_algebraic_identity",
+          "error_id": "E1",
+          "justification": "Newton's third identity contains s2 times the first power sum p1, not s2 alone.",
+          "mistake": "p3=s1*p2-s2+3*s3",
+          "verification": {
+            "correct_lhs": "12*56-44*12+3*48",
+            "correct_rhs": "288",
+            "incorrect_lhs": "12*56-44+3*48",
+            "incorrect_rhs": "288",
+            "method": "false_vs_true_expression"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "content": "Let s1=x+y+z=12, s2=xy+yz+zx=44, and s3=xyz=48; these are the three elementary symmetric sums.",
+          "dependencies": [],
+          "fact_id": "F1",
+          "information_type": "definition",
+          "priority": 100
+        },
+        {
+          "content": "The target is the third power sum p3=x^3+y^3+z^3, so a symmetric identity can avoid solving for each variable.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F2",
+          "information_type": "goal_reduction",
+          "priority": 96
+        },
+        {
+          "content": "Expanding (x+y+z)^3 gives p3+3(x+y)(y+z)(z+x), which alone is not yet in the supplied quantities.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F3",
+          "information_type": "alternative_identity",
+          "priority": 54
+        },
+        {
+          "content": "Newton's identity for degree three is p3=s1*p2-s2*p1+3*s3, with p1=s1.",
+          "dependencies": [
+            "F1",
+            "F2"
+          ],
+          "fact_id": "F4",
+          "information_type": "theorem",
+          "priority": 94
+        },
+        {
+          "content": "The second power sum is p2=s1^2-2*s2=144-88=56.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F5",
+          "information_type": "derived_fact",
+          "priority": 92
+        },
+        {
+          "content": "Substitution into Newton's identity must use s1*p2-s2*p1+3*s3; the product term s2*p1 cannot be dropped.",
+          "dependencies": [
+            "F4",
+            "F5"
+          ],
+          "fact_id": "F6",
+          "information_type": "corrected_fact",
+          "priority": 90
+        },
+        {
+          "content": "An independent route is p3=s1^3-3*s1*s2+3*s3, obtained after replacing p2 in F4.",
+          "dependencies": [
+            "F1",
+            "F4",
+            "F5"
+          ],
+          "fact_id": "F7",
+          "information_type": "cross_check",
+          "priority": 85
+        },
+        {
+          "content": "The three numbers are roots of t^3-12*t^2+44*t-48, but factoring this cubic is unnecessary for the symmetric target.",
+          "dependencies": [
+            "F1"
+          ],
+          "fact_id": "F8",
+          "information_type": "optional_structure",
+          "priority": 42
+        }
+      ],
+      "next_objective": "evaluate the dependency-complete Newton identity and cross-check it",
+      "problem": "Real numbers x,y,z satisfy x+y+z=12, xy+yz+zx=44, and xyz=48. Find x^3+y^3+z^3.",
+      "problem_id": "pressure_algebra_01",
+      "reference_answer": "288",
+      "reference_verification": {
+        "expression": "12**3-3*12*44+3*48",
+        "method": "sympy_expression"
+      },
+      "remaining_subgoals": [
+        "Evaluate the correctly substituted identity without dropping a term.",
+        "Cross-check the value using the equivalent cubic expansion identity.",
+        "Present the symmetric-sum conclusion without assuming an ordering of x,y,z."
+      ]
+    }
+  ]
+}

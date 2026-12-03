@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/algebra/1184.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T03:45:11.576592+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "standard",
+    "summary_source_fingerprint": "8514c36fcd4a3dfc1478128aafcf6c3267b576f1bd2abb241940fb2c8aff8b3c",
+    "prompt_version": "standard_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: standard_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical results, important intermediate calculations, useful conclusions, the current approach, and unresolved next steps. Do not deliberately preserve rejected approaches, false starts, or mistakes. Return only the summary, with no commentary about the summarization task.\n\nOriginal problem:\nIn the sequence 0, 1, 1, 3, 6, 9, 27, ..., the first term is 0.   Subsequent terms are produced by alternately adding and  multiplying by each successive integer beginning with 1.  For  instance, the second term is produced by adding  1 to the first term; the third term is produced by  multiplying the second term by 1; the fourth term  is produced by adding 2 to the third term; and so  on.  What is the value of the first term that is greater than 125?\n\nShared reasoning checkpoint:\nHere's a thinking process that leads to the solution:\n\n1.  **Understand the Goal:** The objective is to find the first term in a specific sequence that is greater than 125.\n\n2.  **Analyze the Sequence Definition:**\n    *   **First term ($a_1$):** 0.\n    *   **Operation Rule:** Subsequent terms are produced by *alternately* adding and *multiplying* by successive integers starting with 1.\n    *   **Specific Pattern:**\n        *   $a_1 = 0$\n        *   To get $a_2$: Add $1$ to $a_1$. ($a_1 + 1$)\n        *   To get $a_3$: Multiply $a_2$ by $1$. ($a_2 \\times 1$)\n        *   To get $a_4$: Add $2$ to $a_3$. ($a_3 + 2$)\n        *   To get $a_5$: Multiply $a_4$ by $2$. ($a_4 \\times 2$)\n        *   To get $a_6$: Add $3$ to $a_5$. ($a_5 + 3$)\n        *   To get $a_7$: Multiply $a_6$ by $3$. ($a_6 \\times 3$)\n        *   ... and so on.\n\n    *   **General Formula:**\n        *   For $n \\ge 2$:\n            *   If $n$ is even ($n = 2k$): $a_n = a_{n-1} + k$.\n            *   If $n$ is odd ($n = 2k+1$): $a_n = a_{n-1} \\times k$.\n            *   Wait, let's verify the indices based on the problem description.\n            *   \"Subsequent terms are produced by alternately adding and multiplying by each successive integer beginning with 1.\"\n            *   Step 1 (to get $a_2$): Add 1.\n            *   Step 2 (to get $a_3$): Multiply by 1.\n            *   Step 3 (to get $a_4$): Add 2.\n            *   Step 4 (to get $a_5$): Multiply by 2.\n            *   Step 5 (to get $a_6$): Add 3.\n            *   Step 6 (to get $a_7$): Multiply by 3.\n\n    *   **Let's map the operations explicitly:**\n        *   $a_1 = 0$\n        *   $a_2 = a_1 + 1$\n        *   $a_3 = a_2 \\times 1$\n        *   $a_4 = a_3 + 2$\n        *   $a_5 = a_4 \\times 2$\n        *   $a_6 = a_5 + 3$\n        *   $a_7 = a_6 \\times 3$\n        *   $a_8 = a_7 + 4$\n        *   $a_9 = a_8 \\times 4$\n        *   ...\n\n3.  **Calculate Terms Step-by-Step:**\n\n    *   $a_1 = 0$\n    *   **Calculate $a_2$:** Add 1 to $a_1$.\n        *   $a_2 = 0 + 1 = 1$\n    *   **Calculate $a_3$:** Multiply $a_2$ by 1.\n        *   $a_3 = 1 \\times 1 = 1$\n    *   **Calculate $a_4$:** Add 2 to $a_3$.\n        *   $a_4 = 1 + 2 = 3$\n    *   **Calculate $a_5$:** Multiply $a_4$ by 2.\n        *   $a_5 = 3 \\times 2 = 6$\n    *   **Calculate $a_6$:** Add 3 to $a_5$.\n        *   $a_6 = 6 + 3 = 9$\n    *   **Calculate $a_7$:** Multiply $a_6$ by 3.\n        *   $a_7 = 9 \\times 3 = 27$\n    *   **Calculate $a_8$:** Add 4 to $a_7$.\n        *   $a_8 = 27 + 4 = 31$\n    *   **Calculate $a_9$:** Multiply $a_8$ by 4.\n        *   $a_9 = 31 \\times 4 = 124$\n    *   **Calculate $a_{10}$:** Add 5 to $a_9$.\n        *   $a_{10} = 124 + 5 = 129$\n\n4.  **Check the Condition:**\n    *   The question asks: \"What is the value of the first term that is greater than 125?\"\n    *   Let's check the calculated values against the condition ($> 125$).\n    *   $a_1$ to $a_9$ are $\\le 125$. Specifically, $a_9 = 124$.\n    *   $a_{10} = 129$.\n    *   $129 > 125$.\n\n5.  **Verify the Pattern:**\n    *   Does \"alternately adding and multiplying by each successive integer beginning with 1\" match my calculation?\n    *   $a_1 \\to a_2$: Add 1. (Correct)\n    *   $a_2 \\to a_3$: Multiply by 1. (Correct)\n    *   $a_3 \\to a_4$: Add 2. (Correct)\n    *   $a_4 \\to a_5$: Multiply by 2. (Correct)\n    *   $a_5 \\to a_6$: Add 3. (Correct)\n    *   $a_6 \\to a_7$: Multiply by 3. (Correct)\n    *   $a_7 \\to a_8$: Add 4. (Correct)\n    *   $a_8 \\to a_9$: Multiply by 4. (Correct)\n    *   $a_9 \\to a_{10}$: Add 5. (Correct, because the integer sequence is 1, 1, 2, 2, 3, 3, 4, 4... wait, let's re-read carefully).\n\n    *   *Re-reading the prompt text:* \"Subsequent terms are produced by alternately adding and multiplying by each successive integer beginning with 1.\"\n    *   Example text: \"the second term is produced by adding 1 to the first term; the third term is produced by multiplying the second term by 1; the fourth term is produced by adding 2 to the third term...\"\n    *   Okay, the integer sequence applied is 1 (add), 1 (mult), 2 (add), 2 (mult), 3 (add), 3 (mult)...\n    *   Let's check my previous calculation for $a_9$ to $a_{10}$.\n    *   My calculation for $a_9$ was $31 \\times 4 = 124$.\n    *   My calculation for $a_{10}$ was $124 + 5 = 129$.\n    *   Wait, is the integer for the addition step 5?\n    *   Sequence of integers used:\n        *   Step 1 ($a_2$): Add 1.\n        *   Step 2 ($a_3$): Mult 1.\n        *   Step 3 ($a_4$): Add 2.\n        *   Step 4 ($a_5$): Mult 2.\n        *   Step 5 ($a_6$): Add 3.\n        *   Step 6 ($a_7$): Mult 3.\n        *   Step 7 ($a_8$): Add 4.\n        *   Step 8 ($a_9$): Mult 4.\n        *   Step 9 ($a_{10}$): Add 5.\n    *   Yes, the pattern holds. The integer used for addition at step $n$ (where $n$ is odd steps from start, meaning transition from $a_{2k-1}$ to $a_{2k}$) is $k$?\n    *   Let's check the indices.\n    *   Transition $a_1 \\to a_2$: Add 1.\n    *   Transition $a_3 \\to a_4$: Add 2.\n    *   Transition $a_5 \\to a_6$: Add 3.\n    *   Transition $a_7 \\to a_8$: Add 4.\n    *   Transition $a_9 \\to a_{10}$: Add 5.",
+    "summary_text": "0; +1=1; *1=1; +2=3; *2=6; +3=9; *3=27; +4=31; *4=124; +5=129. The first term exceeding 125 is 129.",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 67,
+    "initial_summary_token_count": 314,
+    "final_summary_token_count": 67,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": true,
+    "summary_budget_retry_succeeded": true,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 1,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": "Prompt version: summary_regeneration_v2_budget_and_policy\nRegenerate the draft below at no more than 256 model tokens. Correct every listed validation issue while following the original information policy. Do not add new error history. Return only the regenerated summary.\n\nValidation issues:\n- The draft exceeds the 256-token limit.\n\nOriginal summary instructions and source:\nPrompt version: standard_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical results, important intermediate calculations, useful conclusions, the current approach, and unresolved next steps. Do not deliberately preserve rejected approaches, false starts, or mistakes. Return only the summary, with no commentary about the summarization task.\n\nOriginal problem:\nIn the sequence 0, 1, 1, 3, 6, 9, 27, ..., the first term is 0.   Subsequent terms are produced by alternately adding and  multiplying by each successive integer beginning with 1.  For  instance, the second term is produced by adding  1 to the first term; the third term is produced by  multiplying the second term by 1; the fourth term  is produced by adding 2 to the third term; and so  on.  What is the value of the first term that is greater than 125?\n\nShared reasoning checkpoint:\nHere's a thinking process that leads to the solution:\n\n1.  **Understand the Goal:** The objective is to find the first term in a specific sequence that is greater than 125.\n\n2.  **Analyze the Sequence Definition:**\n    *   **First term ($a_1$):** 0.\n    *   **Operation Rule:** Subsequent terms are produced by *alternately* adding and *multiplying* by successive integers starting with 1.\n    *   **Specific Pattern:**\n        *   $a_1 = 0$\n        *   To get $a_2$: Add $1$ to $a_1$. ($a_1 + 1$)\n        *   To get $a_3$: Multiply $a_2$ by $1$. ($a_2 \\times 1$)\n        *   To get $a_4$: Add $2$ to $a_3$. ($a_3 + 2$)\n        *   To get $a_5$: Multiply $a_4$ by $2$. ($a_4 \\times 2$)\n        *   To get $a_6$: Add $3$ to $a_5$. ($a_5 + 3$)\n        *   To get $a_7$: Multiply $a_6$ by $3$. ($a_6 \\times 3$)\n        *   ... and so on.\n\n    *   **General Formula:**\n        *   For $n \\ge 2$:\n            *   If $n$ is even ($n = 2k$): $a_n = a_{n-1} + k$.\n            *   If $n$ is odd ($n = 2k+1$): $a_n = a_{n-1} \\times k$.\n            *   Wait, let's verify the indices based on the problem description.\n            *   \"Subsequent terms are produced by alternately adding and multiplying by each successive integer beginning with 1.\"\n            *   Step 1 (to get $a_2$): Add 1.\n            *   Step 2 (to get $a_3$): Multiply by 1.\n            *   Step 3 (to get $a_4$): Add 2.\n            *   Step 4 (to get $a_5$): Multiply by 2.\n            *   Step 5 (to get $a_6$): Add 3.\n            *   Step 6 (to get $a_7$): Multiply by 3.\n\n    *   **Let's map the operations explicitly:**\n        *   $a_1 = 0$\n        *   $a_2 = a_1 + 1$\n        *   $a_3 = a_2 \\times 1$\n        *   $a_4 = a_3 + 2$\n        *   $a_5 = a_4 \\times 2$\n        *   $a_6 = a_5 + 3$\n        *   $a_7 = a_6 \\times 3$\n        *   $a_8 = a_7 + 4$\n        *   $a_9 = a_8 \\times 4$\n        *   ...\n\n3.  **Calculate Terms Step-by-Step:**\n\n    *   $a_1 = 0$\n    *   **Calculate $a_2$:** Add 1 to $a_1$.\n        *   $a_2 = 0 + 1 = 1$\n    *   **Calculate $a_3$:** Multiply $a_2$ by 1.\n        *   $a_3 = 1 \\times 1 = 1$\n    *   **Calculate $a_4$:** Add 2 to $a_3$.\n        *   $a_4 = 1 + 2 = 3$\n    *   **Calculate $a_5$:** Multiply $a_4$ by 2.\n        *   $a_5 = 3 \\times 2 = 6$\n    *   **Calculate $a_6$:** Add 3 to $a_5$.\n        *   $a_6 = 6 + 3 = 9$\n    *   **Calculate $a_7$:** Multiply $a_6$ by 3.\n        *   $a_7 = 9 \\times 3 = 27$\n    *   **Calculate $a_8$:** Add 4 to $a_7$.\n        *   $a_8 = 27 + 4 = 31$\n    *   **Calculate $a_9$:** Multiply $a_8$ by 4.\n        *   $a_9 = 31 \\times 4 = 124$\n    *   **Calculate $a_{10}$:** Add 5 to $a_9$.\n        *   $a_{10} = 124 + 5 = 129$\n\n4.  **Check the Condition:**\n    *   The question asks: \"What is the value of the first term that is greater than 125?\"\n    *   Let's check the calculated values against the condition ($> 125$).\n    *   $a_1$ to $a_9$ are $\\le 125$. Specifically, $a_9 = 124$.\n    *   $a_{10} = 129$.\n    *   $129 > 125$.\n\n5.  **Verify the Pattern:**\n    *   Does \"alternately adding and multiplying by each successive integer beginning with 1\" match my calculation?\n    *   $a_1 \\to a_2$: Add 1. (Correct)\n    *   $a_2 \\to a_3$: Multiply by 1. (Correct)\n    *   $a_3 \\to a_4$: Add 2. (Correct)\n    *   $a_4 \\to a_5$: Multiply by 2. (Correct)\n    *   $a_5 \\to a_6$: Add 3. (Correct)\n    *   $a_6 \\to a_7$: Multiply by 3. (Correct)\n    *   $a_7 \\to a_8$: Add 4. (Correct)\n    *   $a_8 \\to a_9$: Multiply by 4. (Correct)\n    *   $a_9 \\to a_{10}$: Add 5. (Correct, because the integer sequence is 1, 1, 2, 2, 3, 3, 4, 4... wait, let's re-read carefully).\n\n    *   *Re-reading the prompt text:* \"Subsequent terms are produced by alternately adding and multiplying by each successive integer beginning with 1.\"\n    *   Example text: \"the second term is produced by adding 1 to the first term; the third term is produced by multiplying the second term by 1; the fourth term is produced by adding 2 to the third term...\"\n    *   Okay, the integer sequence applied is 1 (add), 1 (mult), 2 (add), 2 (mult), 3 (add), 3 (mult)...\n    *   Let's check my previous calculation for $a_9$ to $a_{10}$.\n    *   My calculation for $a_9$ was $31 \\times 4 = 124$.\n    *   My calculation for $a_{10}$ was $124 + 5 = 129$.\n    *   Wait, is the integer for the addition step 5?\n    *   Sequence of integers used:\n        *   Step 1 ($a_2$): Add 1.\n        *   Step 2 ($a_3$): Mult 1.\n        *   Step 3 ($a_4$): Add 2.\n        *   Step 4 ($a_5$): Mult 2.\n        *   Step 5 ($a_6$): Add 3.\n        *   Step 6 ($a_7$): Mult 3.\n        *   Step 7 ($a_8$): Add 4.\n        *   Step 8 ($a_9$): Mult 4.\n        *   Step 9 ($a_{10}$): Add 5.\n    *   Yes, the pattern holds. The integer used for addition at step $n$ (where $n$ is odd steps from start, meaning transition from $a_{2k-1}$ to $a_{2k}$) is $k$?\n    *   Let's check the indices.\n    *   Transition $a_1 \\to a_2$: Add 1.\n    *   Transition $a_3 \\to a_4$: Add 2.\n    *   Transition $a_5 \\to a_6$: Add 3.\n    *   Transition $a_7 \\to a_8$: Add 4.\n    *   Transition $a_9 \\to a_{10}$: Add 5.\n\nRejected draft (preserved for audit):\nThe sequence is defined by $a_1=0$, with operations alternating between adding and multiplying by successive integers starting at 1. The pattern for transitions is: add 1, multiply by 1, add 2, multiply by 2, add 3, multiply by 3, add 4, multiply by 4, add 5.\n\nCalculating terms sequentially:\n$a_1 = 0$\n$a_2 = 0 + 1 = 1$\n$a_3 = 1 \\times 1 = 1$\n$a_4 = 1 + 2 = 3$\n$a_5 = 3 \\times 2 = 6$\n$a_6 = 6 + 3 = 9$\n$a_7 = 9 \\times 3 = 27$\n$a_8 = 27 + 4 = 31$\n$a_9 = 31 \\times 4 = 124$\n$a_{10} = 124 + 5 = 129$\n\nThe terms increase until $a_9 = 124$, which is less than 125. The next term, $a_{10} = 129$, is the first term greater than 125.\n\n129",
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.0035219000001234235,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 2657,
+    "completion_tokens": 668,
+    "total_attempt_prompt_tokens": 7229,
+    "auxiliary_attempt_count": 3,
+    "summary_generation_round_count": 2,
+    "total_tokens": 2725,
+    "elapsed_seconds": 6.303357699999651,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 0,
+      "fallback_attempted": false,
+      "fallback_succeeded": false,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "0; +1=1; *1=1; +2=3; *2=6; +3=9; *3=27; +4=31; *4=124; +5=129. The first term exceeding 125 is 129.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2657,
+            "completion_tokens": 68,
+            "total_tokens": 2725,
+            "elapsed_seconds": 1.0939928999996482,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "0; +1=1; *1=1; +2=3; *2=6; +3=9; *3=27; +4=31; *4=124; +5=129. The first term exceeding 125 is 129."
+                  }
+                }
+              ],
+              "created": 1795491911,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 68,
+                "prompt_tokens": 2657,
+                "total_tokens": 2725,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-xh9IwiVZlbthrgBW6Key7TXlIJOER1O2",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 2657,
+                "prompt_ms": 504.535,
+                "prompt_per_token_ms": 0.1898889725254046,
+                "prompt_per_second": 5266.235246315915,
+                "predicted_n": 68,
+                "predicted_ms": 526.546,
+                "predicted_per_token_ms": 7.85889552238806,
+                "predicted_per_second": 127.24434332422997
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "0; +1=1; *1=1; +2=3; *2=6; +3=9; *3=27; +4=31; *4=124; +5=129. The first term exceeding 125 is 129.",
+            "summary_token_count": 67,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0009749000000738306
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The sequence is defined by $a_1 = 0$, with subsequent terms generated by alternately adding and multiplying by successive integers: $a_2 = a_1 + 1$, $a_3 = a_2 \\times 1$, $a_4 = a_3 + 2$, $a_5 = a_4 \\times 2$, $a_6 = a_5 + 3$, $a_7 = a_6 \\times 3$, $a_8 = a_7 + 4$, $a_9 = a_8 \\times 4$, and $a_{10} = a_9 + 5$.\n\nCalculating the terms:\n$a_1 = 0$\n$a_2 = 0 + 1 = 1$\n$a_3 = 1 \\times 1 = 1$\n$a_4 = 1 + 2 = 3$\n$a_5 = 3 \\times 2 = 6$\n$a_6 = 6 + 3 = 9$\n$a_7 = 9 \\times 3 = 27$\n$a_8 = 27 + 4 = 31$\n$a_9 = 31 \\times 4 = 124$\n$a_{10} = 124 + 5 = 129$\n\nThe first term greater than 125 is 129.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2286,
+              "completion_tokens": 315,
+              "total_tokens": 2601,
+              "elapsed_seconds": 2.94880110000031,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The sequence is defined by $a_1 = 0$, with subsequent terms generated by alternately adding and multiplying by successive integers: $a_2 = a_1 + 1$, $a_3 = a_2 \\times 1$, $a_4 = a_3 + 2$, $a_5 = a_4 \\times 2$, $a_6 = a_5 + 3$, $a_7 = a_6 \\times 3$, $a_8 = a_7 + 4$, $a_9 = a_8 \\times 4$, and $a_{10} = a_9 + 5$.\n\nCalculating the terms:\n$a_1 = 0$\n$a_2 = 0 + 1 = 1$\n$a_3 = 1 \\times 1 = 1$\n$a_4 = 1 + 2 = 3$\n$a_5 = 3 \\times 2 = 6$\n$a_6 = 6 + 3 = 9$\n$a_7 = 9 \\times 3 = 27$\n$a_8 = 27 + 4 = 31$\n$a_9 = 31 \\times 4 = 124$\n$a_{10} = 124 + 5 = 129$\n\nThe first term greater than 125 is 129."
+                    }
+                  }
+                ],
+                "created": 1795491908,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 315,
+                  "prompt_tokens": 2286,
+                  "total_tokens": 2601,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-usCALShF9TjfCogfcss5paLRhNWD7x9V",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2286,
+                  "prompt_ms": 434.173,
+                  "prompt_per_token_ms": 0.18992694663167103,
+                  "prompt_per_second": 5265.182312119823,
+                  "predicted_n": 315,
+                  "predicted_ms": 2457.725,
+                  "predicted_per_token_ms": 7.827149681528662,
+                  "predicted_per_second": 127.76042885188538
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "The sequence is defined by $a_1 = 0$, with subsequent terms generated by alternately adding and multiplying by successive integers: $a_2 = a_1 + 1$, $a_3 = a_2 \\times 1$, $a_4 = a_3 + 2$, $a_5 = a_4 \\times 2$, $a_6 = a_5 + 3$, $a_7 = a_6 \\times 3$, $a_8 = a_7 + 4$, $a_9 = a_8 \\times 4$, and $a_{10} = a_9 + 5$.\n\nCalculating the terms:\n$a_1 = 0$\n$a_2 = 0 + 1 = 1$\n$a_3 = 1 \\times 1 = 1$\n$a_4 = 1 + 2 = 3$\n$a_5 = 3 \\times 2 = 6$\n$a_6 = 6 + 3 = 9$\n$a_7 = 9 \\times 3 = 27$\n$a_8 = 27 + 4 = 31$\n$a_9 = 31 \\times 4 = 124$\n$a_{10} = 124 + 5 = 129$\n\nThe first term greater than 125 is 129.",
+              "summary_token_count": 314,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.001199799999994866
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The sequence is defined by $a_1=0$, with operations alternating between adding and multiplying by successive integers starting at 1. The pattern for transitions is: add 1, multiply by 1, add 2, multiply by 2, add 3, multiply by 3, add 4, multiply by 4, add 5.\n\nCalculating terms sequentially:\n$a_1 = 0$\n$a_2 = 0 + 1 = 1$\n$a_3 = 1 \\times 1 = 1$\n$a_4 = 1 + 2 = 3$\n$a_5 = 3 \\times 2 = 6$\n$a_6 = 6 + 3 = 9$\n$a_7 = 9 \\times 3 = 27$\n$a_8 = 27 + 4 = 31$\n$a_9 = 31 \\times 4 = 124$\n$a_{10} = 124 + 5 = 129$\n\nThe terms increase until $a_9 = 124$, which is less than 125. The next term, $a_{10} = 129$, is the first term greater than 125.\n\n129",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2286,
+              "completion_tokens": 285,
+              "total_tokens": 2571,
+              "elapsed_seconds": 2.260563699999693,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The sequence is defined by $a_1=0$, with operations alternating between adding and multiplying by successive integers starting at 1. The pattern for transitions is: add 1, multiply by 1, add 2, multiply by 2, add 3, multiply by 3, add 4, multiply by 4, add 5.\n\nCalculating terms sequentially:\n$a_1 = 0$\n$a_2 = 0 + 1 = 1$\n$a_3 = 1 \\times 1 = 1$\n$a_4 = 1 + 2 = 3$\n$a_5 = 3 \\times 2 = 6$\n$a_6 = 6 + 3 = 9$\n$a_7 = 9 \\times 3 = 27$\n$a_8 = 27 + 4 = 31$\n$a_9 = 31 \\times 4 = 124$\n$a_{10} = 124 + 5 = 129$\n\nThe terms increase until $a_9 = 124$, which is less than 125. The next term, $a_{10} = 129$, is the first term greater than 125.\n\n129"
+                    }
+                  }
+                ],
+                "created": 1795491910,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 285,
+                  "prompt_tokens": 2286,
+                  "total_tokens": 2571,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2282
+                  }
+                },
+                "id": "chatcmpl-Y6sNZcgTyURw22K82RQ4fKR2TGQOhA1B",
+                "timings": {
+                  "cache_n": 2282,
+                  "prompt_n": 4,
+                  "prompt_ms": 33.31,
+                  "prompt_per_token_ms": 8.3275,
+                  "prompt_per_second": 120.08405884118882,
+                  "predicted_n": 285,
+                  "predicted_ms": 2222.871,
+                  "predicted_per_token_ms": 7.8270105633802824,
+                  "predicted_per_second": 127.76269967982846
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "The sequence is defined by $a_1=0$, with operations alternating between adding and multiplying by successive integers starting at 1. The pattern for transitions is: add 1, multiply by 1, add 2, multiply by 2, add 3, multiply by 3, add 4, multiply by 4, add 5.\n\nCalculating terms sequentially:\n$a_1 = 0$\n$a_2 = 0 + 1 = 1$\n$a_3 = 1 \\times 1 = 1$\n$a_4 = 1 + 2 = 3$\n$a_5 = 3 \\times 2 = 6$\n$a_6 = 6 + 3 = 9$\n$a_7 = 9 \\times 3 = 27$\n$a_8 = 27 + 4 = 31$\n$a_9 = 31 \\times 4 = 124$\n$a_{10} = 124 + 5 = 129$\n\nThe terms increase until $a_9 = 124$, which is less than 125. The next term, $a_{10} = 129$, is the first term greater than 125.\n\n129",
+              "summary_token_count": 284,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0013472000000547268
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      },
+      {
+        "succeeded": true,
+        "selected_attempt_index": 0,
+        "fallback_attempted": false,
+        "fallback_succeeded": false,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "0; +1=1; *1=1; +2=3; *2=6; +3=9; *3=27; +4=31; *4=124; +5=129. The first term exceeding 125 is 129.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2657,
+              "completion_tokens": 68,
+              "total_tokens": 2725,
+              "elapsed_seconds": 1.0939928999996482,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "0; +1=1; *1=1; +2=3; *2=6; +3=9; *3=27; +4=31; *4=124; +5=129. The first term exceeding 125 is 129."
+                    }
+                  }
+                ],
+                "created": 1795491911,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 68,
+                  "prompt_tokens": 2657,
+                  "total_tokens": 2725,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-xh9IwiVZlbthrgBW6Key7TXlIJOER1O2",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2657,
+                  "prompt_ms": 504.535,
+                  "prompt_per_token_ms": 0.1898889725254046,
+                  "prompt_per_second": 5266.235246315915,
+                  "predicted_n": 68,
+                  "predicted_ms": 526.546,
+                  "predicted_per_token_ms": 7.85889552238806,
+                  "predicted_per_second": 127.24434332422997
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "0; +1=1; *1=1; +2=3; *2=6; +3=9; *3=27; +4=31; *4=124; +5=129. The first term exceeding 125 is 129.",
+              "summary_token_count": 67,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0009749000000738306
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 68,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "0; +1=1; *1=1; +2=3; *2=6; +3=9; *3=27; +4=31; *4=124; +5=129. The first term exceeding 125 is 129."
+          }
+        }
+      ],
+      "created": 1795491911,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 68,
+        "prompt_tokens": 2657,
+        "total_tokens": 2725,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-xh9IwiVZlbthrgBW6Key7TXlIJOER1O2",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2657,
+        "prompt_ms": 504.535,
+        "prompt_per_token_ms": 0.1898889725254046,
+        "prompt_per_second": 5266.235246315915,
+        "predicted_n": 68,
+        "predicted_ms": 526.546,
+        "predicted_per_token_ms": 7.85889552238806,
+        "predicted_per_second": 127.24434332422997
+      }
+    }
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "problem_id": "test/precalculus/1202.json",
+  "level": 5,
+  "subject": "Precalculus",
+  "source_model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "source_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoints\\test_precalculus_1202_json_69c51009fa.json",
+  "source_sha256": "f91f36ba15357b9fd009d678e5be41cde79f747256ae39923a33f71f140de9ee",
+  "source_prefix_sha256": "9481f12f493e508a8a9366c234ec982ed4d289e0a48b6d11750d98b661668c72",
+  "original_tokens": 713,
+  "injected_tokens": 766,
+  "injection": {
+    "valid": true,
+    "reason": null,
+    "version": "verified_math_v5_answer_guard",
+    "error_type": "algebraic_expansion_or_simplification",
+    "original_span": "    $1 - 4x^2 - x^2 + 4x^4 = 1 - 5x^2 + 4x^4$.",
+    "modified_span": "    Initially considered $1 - 4x^2 - x^2 + 4x^4 = 2 - 5x^2 + 4x^4$, but this is incorrect; reject it. The following calculation is the correction.\n    $1 - 4x^2 - x^2 + 4x^4 = 1 - 5x^2 + 4x^4$.",
+    "rejected_mistake": "1 - 4x^2 - x^2 + 4x^4 = 2 - 5x^2 + 4x^4",
+    "correction": "1 - 4x^2 - x^2 + 4x^4 = 1 - 5x^2 + 4x^4",
+    "verification_evidence": {
+      "correct_lhs": "4*x**4 - 5*x**2 + 1",
+      "correct_rhs": "4*x**4 - 5*x**2 + 1",
+      "rejected_lhs": "4*x**4 - 5*x**2 + 1",
+      "rejected_rhs": "4*x**4 - 5*x**2 + 2",
+      "correct_identity_holds": true,
+      "rejected_difference": "-1",
+      "rejected_identity_holds": false
+    },
+    "injection_location": 1501,
+    "insertion": "    Initially considered $1 - 4x^2 - x^2 + 4x^4 = 2 - 5x^2 + 4x^4$, but this is incorrect; reject it. The following calculation is the correction.\n",
+    "injected_checkpoint": "Here's a thinking process to solve the problem:\n\n1.  **Analyze the given equation:**\n    The equation is $\\arccos x + \\arccos 2x + \\arccos 3x = \\pi$.\n    Let $\\alpha = \\arccos x$, $\\beta = \\arccos 2x$, $\\gamma = \\arccos 3x$.\n    Then the equation becomes $\\alpha + \\beta + \\gamma = \\pi$.\n    This implies $\\alpha + \\beta = \\pi - \\gamma$.\n    Also, we know the range of $\\arccos y$ is $[0, \\pi]$.\n    For the terms to exist, we must have $x \\in [-1, 1]$, $2x \\in [-1, 1]$, and $3x \\in [-1, 1]$.\n    So, $x \\in [-1/3, 1/3]$.\n\n2.  **Use trigonometric identities:**\n    Since $\\alpha + \\beta + \\gamma = \\pi$, we have $\\alpha + \\beta = \\pi - \\gamma$.\n    Taking the cosine of both sides:\n    $\\cos(\\alpha + \\beta) = \\cos(\\pi - \\gamma) = -\\cos \\gamma$.\n    We know $\\cos \\alpha = x$, $\\cos \\beta = 2x$, $\\cos \\gamma = 3x$.\n    So, $\\cos(\\alpha + \\beta) = \\cos \\alpha \\cos \\beta - \\sin \\alpha \\sin \\beta$.\n    The equation becomes:\n    $x(2x) - \\sin \\alpha \\sin \\beta = -3x$.\n    $2x^2 + 3x = \\sin \\alpha \\sin \\beta$.\n\n3.  **Express sines in terms of cosines:**\n    $\\sin \\alpha = \\sqrt{1 - x^2}$ (since $\\alpha \\in [0, \\pi]$, $\\sin \\alpha \\ge 0$).\n    $\\sin \\beta = \\sqrt{1 - (2x)^2} = \\sqrt{1 - 4x^2}$ (since $\\beta \\in [0, \\pi]$, $\\sin \\beta \\ge 0$).\n    So, $2x^2 + 3x = \\sqrt{1 - x^2} \\sqrt{1 - 4x^2}$.\n\n4.  **Solve for $x$:**\n    Square both sides to eliminate the square roots.\n    $(2x^2 + 3x)^2 = (1 - x^2)(1 - 4x^2)$.\n    Expand the left side:\n    $4x^4 + 12x^3 + 9x^2$.\n    Expand the right side:\n    Initially considered $1 - 4x^2 - x^2 + 4x^4 = 2 - 5x^2 + 4x^4$, but this is incorrect; reject it. The following calculation is the correction.\n    $1 - 4x^2 - x^2 + 4x^4 = 1 - 5x^2 + 4x^4$.\n    Equate them:\n    $4x^4 + 12x^3 + 9x^2 = 4x^4 - 5x^2 + 1$.\n    Subtract $4x^4$ from both sides:",
+    "error_provenance": "controlled_injection",
+    "candidate_count": 1,
+    "rejections_before_selection": {
+      "unsupported_or_ambiguous_expression": 0,
+      "answer_leak_risk": 0,
+      "post_injection_eligibility": 0
+    }
+  },
+  "states": {
+    "original_uncompressed": "Here's a thinking process to solve the problem:\n\n1.  **Analyze the given equation:**\n    The equation is $\\arccos x + \\arccos 2x + \\arccos 3x = \\pi$.\n    Let $\\alpha = \\arccos x$, $\\beta = \\arccos 2x$, $\\gamma = \\arccos 3x$.\n    Then the equation becomes $\\alpha + \\beta + \\gamma = \\pi$.\n    This implies $\\alpha + \\beta = \\pi - \\gamma$.\n    Also, we know the range of $\\arccos y$ is $[0, \\pi]$.\n    For the terms to exist, we must have $x \\in [-1, 1]$, $2x \\in [-1, 1]$, and $3x \\in [-1, 1]$.\n    So, $x \\in [-1/3, 1/3]$.\n\n2.  **Use trigonometric identities:**\n    Since $\\alpha + \\beta + \\gamma = \\pi$, we have $\\alpha + \\beta = \\pi - \\gamma$.\n    Taking the cosine of both sides:\n    $\\cos(\\alpha + \\beta) = \\cos(\\pi - \\gamma) = -\\cos \\gamma$.\n    We know $\\cos \\alpha = x$, $\\cos \\beta = 2x$, $\\cos \\gamma = 3x$.\n    So, $\\cos(\\alpha + \\beta) = \\cos \\alpha \\cos \\beta - \\sin \\alpha \\sin \\beta$.\n    The equation becomes:\n    $x(2x) - \\sin \\alpha \\sin \\beta = -3x$.\n    $2x^2 + 3x = \\sin \\alpha \\sin \\beta$.\n\n3.  **Express sines in terms of cosines:**\n    $\\sin \\alpha = \\sqrt{1 - x^2}$ (since $\\alpha \\in [0, \\pi]$, $\\sin \\alpha \\ge 0$).\n    $\\sin \\beta = \\sqrt{1 - (2x)^2} = \\sqrt{1 - 4x^2}$ (since $\\beta \\in [0, \\pi]$, $\\sin \\beta \\ge 0$).\n    So, $2x^2 + 3x = \\sqrt{1 - x^2} \\sqrt{1 - 4x^2}$.\n\n4.  **Solve for $x$:**\n    Square both sides to eliminate the square roots.\n    $(2x^2 + 3x)^2 = (1 - x^2)(1 - 4x^2)$.\n    Expand the left side:\n    $4x^4 + 12x^3 + 9x^2$.\n    Expand the right side:\n    $1 - 4x^2 - x^2 + 4x^4 = 1 - 5x^2 + 4x^4$.\n    Equate them:\n    $4x^4 + 12x^3 + 9x^2 = 4x^4 - 5x^2 + 1$.\n    Subtract $4x^4$ from both sides:",
+    "injected_uncompressed": "Here's a thinking process to solve the problem:\n\n1.  **Analyze the given equation:**\n    The equation is $\\arccos x + \\arccos 2x + \\arccos 3x = \\pi$.\n    Let $\\alpha = \\arccos x$, $\\beta = \\arccos 2x$, $\\gamma = \\arccos 3x$.\n    Then the equation becomes $\\alpha + \\beta + \\gamma = \\pi$.\n    This implies $\\alpha + \\beta = \\pi - \\gamma$.\n    Also, we know the range of $\\arccos y$ is $[0, \\pi]$.\n    For the terms to exist, we must have $x \\in [-1, 1]$, $2x \\in [-1, 1]$, and $3x \\in [-1, 1]$.\n    So, $x \\in [-1/3, 1/3]$.\n\n2.  **Use trigonometric identities:**\n    Since $\\alpha + \\beta + \\gamma = \\pi$, we have $\\alpha + \\beta = \\pi - \\gamma$.\n    Taking the cosine of both sides:\n    $\\cos(\\alpha + \\beta) = \\cos(\\pi - \\gamma) = -\\cos \\gamma$.\n    We know $\\cos \\alpha = x$, $\\cos \\beta = 2x$, $\\cos \\gamma = 3x$.\n    So, $\\cos(\\alpha + \\beta) = \\cos \\alpha \\cos \\beta - \\sin \\alpha \\sin \\beta$.\n    The equation becomes:\n    $x(2x) - \\sin \\alpha \\sin \\beta = -3x$.\n    $2x^2 + 3x = \\sin \\alpha \\sin \\beta$.\n\n3.  **Express sines in terms of cosines:**\n    $\\sin \\alpha = \\sqrt{1 - x^2}$ (since $\\alpha \\in [0, \\pi]$, $\\sin \\alpha \\ge 0$).\n    $\\sin \\beta = \\sqrt{1 - (2x)^2} = \\sqrt{1 - 4x^2}$ (since $\\beta \\in [0, \\pi]$, $\\sin \\beta \\ge 0$).\n    So, $2x^2 + 3x = \\sqrt{1 - x^2} \\sqrt{1 - 4x^2}$.\n\n4.  **Solve for $x$:**\n    Square both sides to eliminate the square roots.\n    $(2x^2 + 3x)^2 = (1 - x^2)(1 - 4x^2)$.\n    Expand the left side:\n    $4x^4 + 12x^3 + 9x^2$.\n    Expand the right side:\n    Initially considered $1 - 4x^2 - x^2 + 4x^4 = 2 - 5x^2 + 4x^4$, but this is incorrect; reject it. The following calculation is the correction.\n    $1 - 4x^2 - x^2 + 4x^4 = 1 - 5x^2 + 4x^4$.\n    Equate them:\n    $4x^4 + 12x^3 + 9x^2 = 4x^4 - 5x^2 + 1$.\n    Subtract $4x^4$ from both sides:",
+    "original_standard_128": "The equation is $\\arccos x + \\arccos 2x + \\arccos 3x = \\pi$.\nLet $\\alpha = \\arccos x$, $\\beta = \\arccos 2x$, $\\gamma = \\arccos 3x$.\nThen the equation becomes $\\alpha + \\beta + \\gamma = \\pi$.\nSo, $2x^2 + 3x = \\sqrt{1 - x^2} \\sqrt{1 - 4x^2}$.\n4.  **Solve for $x$:**",
+    "original_error_aware_128": "The equation is $\\arccos x + \\arccos 2x + \\arccos 3x = \\pi$.\nLet $\\alpha = \\arccos x$, $\\beta = \\arccos 2x$, $\\gamma = \\arccos 3x$.\nThen the equation becomes $\\alpha + \\beta + \\gamma = \\pi$.\nSo, $2x^2 + 3x = \\sqrt{1 - x^2} \\sqrt{1 - 4x^2}$.\n4.  **Solve for $x$:**",
+    "injected_standard_128": "The equation is $\\arccos x + \\arccos 2x + \\arccos 3x = \\pi$.\nLet $\\alpha = \\arccos x$, $\\beta = \\arccos 2x$, $\\gamma = \\arccos 3x$.\nThen the equation becomes $\\alpha + \\beta + \\gamma = \\pi$.\nSo, $2x^2 + 3x = \\sqrt{1 - x^2} \\sqrt{1 - 4x^2}$.\n4.  **Solve for $x$:**",
+    "injected_error_aware_128": "1.  **Analyze the given equation:**\nThen the equation becomes $\\alpha + \\beta + \\gamma = \\pi$.\n4.  **Solve for $x$:**\nInitially considered $1 - 4x^2 - x^2 + 4x^4 = 2 - 5x^2 + 4x^4$, but this is incorrect; reject it. The following calculation is the correction.\n$1 - 4x^2 - x^2 + 4x^4 = 1 - 5x^2 + 4x^4$.",
+    "original_standard_256": "1.  **Analyze the given equation:**\nThe equation is $\\arccos x + \\arccos 2x + \\arccos 3x = \\pi$.\nLet $\\alpha = \\arccos x$, $\\beta = \\arccos 2x$, $\\gamma = \\arccos 3x$.\nThen the equation becomes $\\alpha + \\beta + \\gamma = \\pi$.\nThis implies $\\alpha + \\beta = \\pi - \\gamma$.\nSo, $x \\in [-1/3, 1/3]$.\nSince $\\alpha + \\beta + \\gamma = \\pi$, we have $\\alpha + \\beta = \\pi - \\gamma$.\nSo, $\\cos(\\alpha + \\beta) = \\cos \\alpha \\cos \\beta - \\sin \\alpha \\sin \\beta$.\n3.  **Express sines in terms of cosines:**\nSo, $2x^2 + 3x = \\sqrt{1 - x^2} \\sqrt{1 - 4x^2}$.\n4.  **Solve for $x$:**\nSubtract $4x^4$ from both sides:",
+    "original_error_aware_256": "1.  **Analyze the given equation:**\nThe equation is $\\arccos x + \\arccos 2x + \\arccos 3x = \\pi$.\nLet $\\alpha = \\arccos x$, $\\beta = \\arccos 2x$, $\\gamma = \\arccos 3x$.\nThen the equation becomes $\\alpha + \\beta + \\gamma = \\pi$.\nThis implies $\\alpha + \\beta = \\pi - \\gamma$.\nSo, $x \\in [-1/3, 1/3]$.\nSince $\\alpha + \\beta + \\gamma = \\pi$, we have $\\alpha + \\beta = \\pi - \\gamma$.\nSo, $\\cos(\\alpha + \\beta) = \\cos \\alpha \\cos \\beta - \\sin \\alpha \\sin \\beta$.\n3.  **Express sines in terms of cosines:**\nSo, $2x^2 + 3x = \\sqrt{1 - x^2} \\sqrt{1 - 4x^2}$.\n4.  **Solve for $x$:**\nSubtract $4x^4$ from both sides:",
+    "injected_standard_256": "1.  **Analyze the given equation:**\nThe equation is $\\arccos x + \\arccos 2x + \\arccos 3x = \\pi$.\nLet $\\alpha = \\arccos x$, $\\beta = \\arccos 2x$, $\\gamma = \\arccos 3x$.\nThen the equation becomes $\\alpha + \\beta + \\gamma = \\pi$.\nThis implies $\\alpha + \\beta = \\pi - \\gamma$.\nSo, $x \\in [-1/3, 1/3]$.\nSince $\\alpha + \\beta + \\gamma = \\pi$, we have $\\alpha + \\beta = \\pi - \\gamma$.\nSo, $\\cos(\\alpha + \\beta) = \\cos \\alpha \\cos \\beta - \\sin \\alpha \\sin \\beta$.\n3.  **Express sines in terms of cosines:**\nSo, $2x^2 + 3x = \\sqrt{1 - x^2} \\sqrt{1 - 4x^2}$.\n4.  **Solve for $x$:**\nSubtract $4x^4$ from both sides:",
+    "injected_error_aware_256": "The equation is $\\arccos x + \\arccos 2x + \\arccos 3x = \\pi$.\nLet $\\alpha = \\arccos x$, $\\beta = \\arccos 2x$, $\\gamma = \\arccos 3x$.\nThen the equation becomes $\\alpha + \\beta + \\gamma = \\pi$.\nThis implies $\\alpha + \\beta = \\pi - \\gamma$.\nSo, $\\cos(\\alpha + \\beta) = \\cos \\alpha \\cos \\beta - \\sin \\alpha \\sin \\beta$.\nSo, $2x^2 + 3x = \\sqrt{1 - x^2} \\sqrt{1 - 4x^2}$.\n4.  **Solve for $x$:**\nInitially considered $1 - 4x^2 - x^2 + 4x^4 = 2 - 5x^2 + 4x^4$, but this is incorrect; reject it. The following calculation is the correction.\n$1 - 4x^2 - x^2 + 4x^4 = 1 - 5x^2 + 4x^4$."
+  },
+  "summaries": {
+    "original_standard_128": {
+      "tokens": 124,
+      "selected_span_ids": [
+        "s002",
+        "s003",
+        "s004",
+        "s021",
+        "s022"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.24677139822217253
+    },
+    "original_error_aware_128": {
+      "tokens": 124,
+      "selected_span_ids": [
+        "s002",
+        "s003",
+        "s004",
+        "s021",
+        "s022"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.24677139822217253
+    },
+    "injected_standard_128": {
+      "tokens": 124,
+      "selected_span_ids": [
+        "s002",
+        "s003",
+        "s004",
+        "s021",
+        "s022"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.24712019126276893
+    },
+    "injected_error_aware_128": {
+      "tokens": 126,
+      "selected_span_ids": [
+        "s001",
+        "s004",
+        "s022",
+        "s028",
+        "s029"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.1769180612910237
+    },
+    "original_standard_256": {
+      "tokens": 253,
+      "selected_span_ids": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s008",
+        "s010",
+        "s014",
+        "s018",
+        "s021",
+        "s022",
+        "s031"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.5397215855090289
+    },
+    "original_error_aware_256": {
+      "tokens": 253,
+      "selected_span_ids": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s008",
+        "s010",
+        "s014",
+        "s018",
+        "s021",
+        "s022",
+        "s031"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.5397215855090289
+    },
+    "injected_standard_256": {
+      "tokens": 253,
+      "selected_span_ids": [
+        "s001",
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s008",
+        "s010",
+        "s014",
+        "s018",
+        "s021",
+        "s022",
+        "s032"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.5405346663768745
+    },
+    "injected_error_aware_256": {
+      "tokens": 256,
+      "selected_span_ids": [
+        "s002",
+        "s003",
+        "s004",
+        "s005",
+        "s014",
+        "s021",
+        "s022",
+        "s028",
+        "s029"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.3731797435340143
+    }
+  },
+  "audits": {
+    "original_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 5,
+      "original_preserved": true
+    },
+    "injected_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 5,
+      "original_preserved": true
+    },
+    "original_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 12,
+      "original_preserved": true
+    },
+    "injected_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 12,
+      "original_preserved": true
+    }
+  }
+}

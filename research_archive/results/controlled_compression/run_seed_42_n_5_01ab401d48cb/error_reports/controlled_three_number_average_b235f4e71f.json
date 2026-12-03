@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "controlled_three_number_average",
+  "experiment_fingerprint": "01ab401d48cb57efd56ea733aab2af03f47cbb4584dbd853a8f9008e70690143",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-23T01:58:36.489810+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "controlled_error_report",
+    "prompt_version": "controlled_arithmetic_errors_v1_declared_candidates",
+    "detection_source": "preauthored_candidate_then_deterministic_verification",
+    "detection_succeeded": true,
+    "detection_failure_reason": null,
+    "json_parse_succeeded": true,
+    "candidates": [
+      {
+        "candidate_error_id": "E1",
+        "relevant_reasoning_excerpt": "12+15+18=44",
+        "claimed_incorrect_step": "12+15+18=44",
+        "proposed_correction": "12+15+18=45",
+        "explanation": "The checkpoint states a false arithmetic equality.",
+        "error_type": "Arithmetic error"
+      }
+    ],
+    "candidate_count": 1,
+    "verification": {
+      "verification_version": "deterministic_sympy_verification_v2",
+      "verification_runtime_seconds": 0.00045060000047669746,
+      "outcomes": [
+        {
+          "candidate_error_id": "E1",
+          "relevant_reasoning_excerpt": "12+15+18=44",
+          "claimed_incorrect_step": "12+15+18=44",
+          "proposed_correction": "12+15+18=45",
+          "explanation": "The checkpoint states a false arithmetic equality.",
+          "error_type": "Arithmetic error",
+          "verification_status": "verified",
+          "verification_method": "sympy_numeric_equality",
+          "verification_reason": "The checkpoint contains a false numeric equality and the proposed numeric correction is true",
+          "verification_details": {
+            "incorrect_lhs": "45",
+            "incorrect_rhs": "44",
+            "correction_lhs": "45",
+            "correction_rhs": "45",
+            "incorrect_equality_truth": false,
+            "correction_equality_truth": true
+          }
+        }
+      ],
+      "verified_errors": [
+        {
+          "candidate_error_id": "E1",
+          "relevant_reasoning_excerpt": "12+15+18=44",
+          "claimed_incorrect_step": "12+15+18=44",
+          "proposed_correction": "12+15+18=45",
+          "explanation": "The checkpoint states a false arithmetic equality.",
+          "error_type": "Arithmetic error",
+          "verification_status": "verified",
+          "verification_method": "sympy_numeric_equality",
+          "verification_reason": "The checkpoint contains a false numeric equality and the proposed numeric correction is true",
+          "verification_details": {
+            "incorrect_lhs": "45",
+            "incorrect_rhs": "44",
+            "correction_lhs": "45",
+            "correction_rhs": "45",
+            "incorrect_equality_truth": false,
+            "correction_equality_truth": true
+          }
+        }
+      ],
+      "verified_count": 1,
+      "unverified_count": 0,
+      "rejected_count": 0,
+      "verification_performed": true,
+      "verification_skipped_reason": null
+    },
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_attempt_prompt_tokens": 0,
+    "elapsed_seconds": 0.0,
+    "controlled_fixture_note": "Candidate identification is controlled, but verified status is assigned only by the unchanged deterministic verifier."
+  }
+}

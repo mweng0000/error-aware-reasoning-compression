@@ -1,0 +1,488 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/intermediate_algebra/117.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T01:51:32.289416+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "standard",
+    "summary_source_fingerprint": "9fc0fde6179c6bb1016fea08ad73d700f6a5e832c3ff417ee099a23b67f34586",
+    "prompt_version": "standard_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: standard_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical results, important intermediate calculations, useful conclusions, the current approach, and unresolved next steps. Do not deliberately preserve rejected approaches, false starts, or mistakes. Return only the summary, with no commentary about the summarization task.\n\nOriginal problem:\nLet $P(x)$ be a monic polynomial of degree 3.  Suppose that $P(x)$ has remainder $R(x)$ when it is divided by $(x - 1)(x - 4),$ and remainder $2R(x)$ when it is divided by $(x - 2)(x - 3).$  Given that $P(0) = 5,$ find $P(5).$\n\nShared reasoning checkpoint:\nHere's a thinking process to solve the problem:\n\n1.  **Understand the Goal:** The objective is to find the value of $P(5)$ given a monic cubic polynomial $P(x)$ with specific remainder properties when divided by two specific quadratic polynomials, and a known value $P(0)$.\n\n2.  **Analyze the Given Information:**\n    *   $P(x)$ is a monic polynomial of degree 3. This means $P(x) = x^3 + ax^2 + bx + c$.\n    *   Remainder when divided by $(x-1)(x-4)$ is $R(x)$.\n        *   This implies $P(x) = Q_1(x)(x-1)(x-4) + R(x)$.\n        *   The degree of $R(x)$ must be less than the degree of the divisor $(x-1)(x-4)$, which is 2. So, $R(x)$ is linear or constant. Let $R(x) = mx + k$.\n    *   Remainder when divided by $(x-2)(x-3)$ is $2R(x)$.\n        *   This implies $P(x) = Q_2(x)(x-2)(x-3) + 2R(x)$.\n        *   The degree of $2R(x)$ is also less than 2.\n    *   $P(0) = 5$.\n\n3.  **Formulate Equations based on Remainder Theorem:**\n    *   Since $P(x) = Q_1(x)(x-1)(x-4) + R(x)$, we can evaluate $P(x)$ at the roots of the divisor $(x-1)(x-4)$.\n    *   At $x = 1$: $P(1) = R(1)$.\n    *   At $x = 4$: $P(4) = R(4)$.\n    *   Similarly, since $P(x) = Q_2(x)(x-2)(x-3) + 2R(x)$, we evaluate at the roots $(x-2)(x-3)$.\n    *   At $x = 2$: $P(2) = 2R(2)$.\n    *   At $x = 3$: $P(3) = 2R(3)$.\n\n4.  **Define $R(x)$:**\n    *   Let $R(x) = \\alpha x + \\beta$.\n    *   Then $2R(x) = 2\\alpha x + 2\\beta$.\n\n5.  **Substitute into the Equations:**\n    *   $P(1) = \\alpha(1) + \\beta = \\alpha + \\beta$.\n    *   $P(4) = \\alpha(4) + \\beta = 4\\alpha + \\beta$.\n    *   $P(2) = 2(\\alpha(2) + \\beta) = 4\\alpha + 2\\beta$.\n    *   $P(3) = 2(\\alpha(3) + \\beta) = 6\\alpha + 2\\beta$.\n    *   $P(0) = 5$.\n\n6.  **Use the Monic Property:**\n    *   $P(x) = x^3 + ax^2 + bx + c$.\n    *   We need to find the coefficients $a, b, c$.\n    *   We have the value $P(0) = c = 5$.\n    *   So $P(x) = x^3 + ax^2 + bx + 5$.\n    *   We need to find $a$ and $b$.\n\n7.  **Construct the Polynomial using Lagrange Interpolation or System of Equations:**\n    *   We have values for $P(x)$ at $x=0, 1, 2, 3, 4$.\n    *   $P(0) = 5$.\n    *   $P(1) = \\alpha + \\beta$.\n    *   $P(2) = 4\\alpha + 2\\beta$.\n    *   $P(3) = 6\\alpha + 2\\beta$.\n    *   $P(4) = 4\\alpha + \\beta$.\n    *   Wait, $P(x)$ is degree 3. We have 5 points (0, 1, 2, 3, 4). A cubic polynomial is determined by 4 points. We have 5 constraints. This suggests the constraints are consistent, or we need to find $\\alpha$ and $\\beta$ such that the polynomial formed by these values is monic cubic.\n    *   Alternatively, we can express $P(x)$ in terms of $R(x)$ directly.\n    *   Since $P(x) \\equiv R(x) \\pmod{(x-1)(x-4)}$, we have $P(1) = R(1)$ and $P(4) = R(4)$.\n    *   Since $P(x) \\equiv 2R(x) \\pmod{(x-2)(x-3)}$, we have $P(2) = 2R(2)$ and $P(3) = 2R(3)$.\n    *   Let's look at the structure of $P(x)$.\n    *   $P(x)$ is monic cubic.\n    *   $P(x) = x^3 + ax^2 + bx + 5$.\n    *   Let's check the relationship between $P(1)$ and $P(4)$.\n        $P(1) = 1 + a + b + 5 = 6 + a + b$.\n        $P(4) = 64 + 16a + 4b + 5 = 69 + 16a + 4b$.\n    *   Let's check the relationship between $P(2)$ and $P(3)$.\n        $P(2) = 8 + 4a + 2b + 5 = 13 + 4a + 2b$.\n        $P(3) = 27 + 9a + 3b + 5 = 32 + 9a + 3b$.\n\n    *   We also have the linear relations derived from $R(x)$.\n        1. $P(1) = \\alpha + \\beta$\n        2. $P(4) = 4\\alpha + \\beta$\n           Subtracting (1) from (2): $P(4) - P(1) = 3\\alpha$.\n           So $\\alpha = \\frac{P(4) - P(1)}{3}$.\n        3. $P(2) = 4\\alpha + 2\\beta$\n           From (1), $\\beta = P(1) - \\alpha$.\n           Substitute into (3): $P(2) = 4\\alpha + 2(P(1) - \\alpha) = 2\\alpha + 2P(1)$.\n           So $\\alpha = \\frac{P(2) - 2P(1)}{2} = \\frac{P(2)}{2} - P(1)$.\n           Equating the expressions for $\\alpha$:\n           $\\frac{P(4) - P(1)}{3} = \\frac{P(2)}{2} - P(1)$.\n           $2(P(4) - P(1)) = 3(P(2) - 2P(1))$.\n           $2P(4) - 2P(1) = 3P(2) - 6P(1)$.\n           $2P(4) = 3P(2) - 4P(1)$.\n           This gives us a constraint on the values of $P$ at these points.\n\n    *   Similarly for $P(3)$ and $P(2)$ using $2R(x)$.\n        $P(2) = 2R(2) = 2(2\\alpha + \\beta) = 4\\alpha + 2\\beta$.\n        $P(3) = 2R(3) = 2(3\\alpha + \\beta) = 6\\alpha + 2\\beta$.\n        Subtracting: $P(3) - P(2) = 2\\alpha$.\n        So $\\alpha = \\frac{P(3) - P(2)}{2}$.\n        Also $P(2) = 4\\alpha + 2\\beta \\implies \\beta = \\frac{P(2) - 4\\alpha}{2}$.\n        From $P(1) = \\alpha + \\beta$, we have $\\beta = P(1) - \\alpha$.\n        So $P(1) - \\alpha = \\frac{P(2) - 4\\alpha}{2}$.\n        $2P(1) - 2\\alpha = P(2) - 4\\alpha$.\n        $2\\alpha = P(2) - 2P(1)$.\n        $\\alpha = \\frac{P(2) - 2P(",
+    "summary_text": "-10",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 3,
+    "initial_summary_token_count": 3,
+    "final_summary_token_count": 3,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": true,
+    "summary_budget_retry_succeeded": true,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 1,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": "Prompt version: summary_regeneration_v2_budget_and_policy\nRegenerate the draft below at no more than 256 model tokens. Correct every listed validation issue while following the original information policy. Do not add new error history. Return only the regenerated summary.\n\nValidation issues:\n- The draft exceeds the 256-token limit.\n\nOriginal summary instructions and source:\nPrompt version: standard_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical results, important intermediate calculations, useful conclusions, the current approach, and unresolved next steps. Do not deliberately preserve rejected approaches, false starts, or mistakes. Return only the summary, with no commentary about the summarization task.\n\nOriginal problem:\nLet $P(x)$ be a monic polynomial of degree 3.  Suppose that $P(x)$ has remainder $R(x)$ when it is divided by $(x - 1)(x - 4),$ and remainder $2R(x)$ when it is divided by $(x - 2)(x - 3).$  Given that $P(0) = 5,$ find $P(5).$\n\nShared reasoning checkpoint:\nHere's a thinking process to solve the problem:\n\n1.  **Understand the Goal:** The objective is to find the value of $P(5)$ given a monic cubic polynomial $P(x)$ with specific remainder properties when divided by two specific quadratic polynomials, and a known value $P(0)$.\n\n2.  **Analyze the Given Information:**\n    *   $P(x)$ is a monic polynomial of degree 3. This means $P(x) = x^3 + ax^2 + bx + c$.\n    *   Remainder when divided by $(x-1)(x-4)$ is $R(x)$.\n        *   This implies $P(x) = Q_1(x)(x-1)(x-4) + R(x)$.\n        *   The degree of $R(x)$ must be less than the degree of the divisor $(x-1)(x-4)$, which is 2. So, $R(x)$ is linear or constant. Let $R(x) = mx + k$.\n    *   Remainder when divided by $(x-2)(x-3)$ is $2R(x)$.\n        *   This implies $P(x) = Q_2(x)(x-2)(x-3) + 2R(x)$.\n        *   The degree of $2R(x)$ is also less than 2.\n    *   $P(0) = 5$.\n\n3.  **Formulate Equations based on Remainder Theorem:**\n    *   Since $P(x) = Q_1(x)(x-1)(x-4) + R(x)$, we can evaluate $P(x)$ at the roots of the divisor $(x-1)(x-4)$.\n    *   At $x = 1$: $P(1) = R(1)$.\n    *   At $x = 4$: $P(4) = R(4)$.\n    *   Similarly, since $P(x) = Q_2(x)(x-2)(x-3) + 2R(x)$, we evaluate at the roots $(x-2)(x-3)$.\n    *   At $x = 2$: $P(2) = 2R(2)$.\n    *   At $x = 3$: $P(3) = 2R(3)$.\n\n4.  **Define $R(x)$:**\n    *   Let $R(x) = \\alpha x + \\beta$.\n    *   Then $2R(x) = 2\\alpha x + 2\\beta$.\n\n5.  **Substitute into the Equations:**\n    *   $P(1) = \\alpha(1) + \\beta = \\alpha + \\beta$.\n    *   $P(4) = \\alpha(4) + \\beta = 4\\alpha + \\beta$.\n    *   $P(2) = 2(\\alpha(2) + \\beta) = 4\\alpha + 2\\beta$.\n    *   $P(3) = 2(\\alpha(3) + \\beta) = 6\\alpha + 2\\beta$.\n    *   $P(0) = 5$.\n\n6.  **Use the Monic Property:**\n    *   $P(x) = x^3 + ax^2 + bx + c$.\n    *   We need to find the coefficients $a, b, c$.\n    *   We have the value $P(0) = c = 5$.\n    *   So $P(x) = x^3 + ax^2 + bx + 5$.\n    *   We need to find $a$ and $b$.\n\n7.  **Construct the Polynomial using Lagrange Interpolation or System of Equations:**\n    *   We have values for $P(x)$ at $x=0, 1, 2, 3, 4$.\n    *   $P(0) = 5$.\n    *   $P(1) = \\alpha + \\beta$.\n    *   $P(2) = 4\\alpha + 2\\beta$.\n    *   $P(3) = 6\\alpha + 2\\beta$.\n    *   $P(4) = 4\\alpha + \\beta$.\n    *   Wait, $P(x)$ is degree 3. We have 5 points (0, 1, 2, 3, 4). A cubic polynomial is determined by 4 points. We have 5 constraints. This suggests the constraints are consistent, or we need to find $\\alpha$ and $\\beta$ such that the polynomial formed by these values is monic cubic.\n    *   Alternatively, we can express $P(x)$ in terms of $R(x)$ directly.\n    *   Since $P(x) \\equiv R(x) \\pmod{(x-1)(x-4)}$, we have $P(1) = R(1)$ and $P(4) = R(4)$.\n    *   Since $P(x) \\equiv 2R(x) \\pmod{(x-2)(x-3)}$, we have $P(2) = 2R(2)$ and $P(3) = 2R(3)$.\n    *   Let's look at the structure of $P(x)$.\n    *   $P(x)$ is monic cubic.\n    *   $P(x) = x^3 + ax^2 + bx + 5$.\n    *   Let's check the relationship between $P(1)$ and $P(4)$.\n        $P(1) = 1 + a + b + 5 = 6 + a + b$.\n        $P(4) = 64 + 16a + 4b + 5 = 69 + 16a + 4b$.\n    *   Let's check the relationship between $P(2)$ and $P(3)$.\n        $P(2) = 8 + 4a + 2b + 5 = 13 + 4a + 2b$.\n        $P(3) = 27 + 9a + 3b + 5 = 32 + 9a + 3b$.\n\n    *   We also have the linear relations derived from $R(x)$.\n        1. $P(1) = \\alpha + \\beta$\n        2. $P(4) = 4\\alpha + \\beta$\n           Subtracting (1) from (2): $P(4) - P(1) = 3\\alpha$.\n           So $\\alpha = \\frac{P(4) - P(1)}{3}$.\n        3. $P(2) = 4\\alpha + 2\\beta$\n           From (1), $\\beta = P(1) - \\alpha$.\n           Substitute into (3): $P(2) = 4\\alpha + 2(P(1) - \\alpha) = 2\\alpha + 2P(1)$.\n           So $\\alpha = \\frac{P(2) - 2P(1)}{2} = \\frac{P(2)}{2} - P(1)$.\n           Equating the expressions for $\\alpha$:\n           $\\frac{P(4) - P(1)}{3} = \\frac{P(2)}{2} - P(1)$.\n           $2(P(4) - P(1)) = 3(P(2) - 2P(1))$.\n           $2P(4) - 2P(1) = 3P(2) - 6P(1)$.\n           $2P(4) = 3P(2) - 4P(1)$.\n           This gives us a constraint on the values of $P$ at these points.\n\n    *   Similarly for $P(3)$ and $P(2)$ using $2R(x)$.\n        $P(2) = 2R(2) = 2(2\\alpha + \\beta) = 4\\alpha + 2\\beta$.\n        $P(3) = 2R(3) = 2(3\\alpha + \\beta) = 6\\alpha + 2\\beta$.\n        Subtracting: $P(3) - P(2) = 2\\alpha$.\n        So $\\alpha = \\frac{P(3) - P(2)}{2}$.\n        Also $P(2) = 4\\alpha + 2\\beta \\implies \\beta = \\frac{P(2) - 4\\alpha}{2}$.\n        From $P(1) = \\alpha + \\beta$, we have $\\beta = P(1) - \\alpha$.\n        So $P(1) - \\alpha = \\frac{P(2) - 4\\alpha}{2}$.\n        $2P(1) - 2\\alpha = P(2) - 4\\alpha$.\n        $2\\alpha = P(2) - 2P(1)$.\n        $\\alpha = \\frac{P(2) - 2P(\n\nRejected draft (preserved for audit):\nSince $P(x)$ is monic cubic, $P(x) = x^3 + ax^2 + bx + c$ with $c=P(0)=5$.\nFrom remainder conditions:\n1. $P(1) = R(1) = \\alpha + \\beta$, $P(4) = R(4) = 4\\alpha + \\beta$.\n2. $P(2) = 2R(2) = 4\\alpha + 2\\beta$, $P(3) = 2R(3) = 6\\alpha + 2\\beta$.\n\nEliminating $\\alpha, \\beta$:\n$P(4) - P(1) = 3\\alpha \\implies \\alpha = \\frac{P(4)-P(1)}{3}$.\n$P(3) - P(2) = 2\\alpha \\implies \\alpha = \\frac{P(3)-P(2)}{2}$.\nEquating $\\alpha$: $\\frac{P(4)-P(1)}{3} = \\frac{P(3)-P(2)}{2} \\implies 2P(4) - 2P(1) = 3P(3) - 3P(2)$.\n\nAlso, $P(2) - P(3) = (4\\alpha+2\\beta) - (6\\alpha+2\\beta) = -2\\alpha$.\n$P(4) - P(1) = 3\\alpha$.\nThus $P(2) - P(3) = -\\frac{2}{3}(P(4) - P(1)) \\implies 3P(2) - 3P(3) = -2P(4) + 2P(1) \\implies 2P(4) + 3P(2) - 3P(3) - 2P(1) = 0$.\n\nSubstitute $P(x) = x^3 + ax^2 + bx + 5$:\n$P(0)=5$ is fixed.\nThe monic condition implies the leading coefficient is 1.\nConsider the polynomial $Q(x) = P(x) - x^3 = ax^2 + bx + 5$.\nThe constraints on $P(x)$ values impose linear relations on $a$ and $b$.\nUsing $P(1), P(2), P(3), P(4)$ in the relation $2P(4) + 3P(2) - 3P(3) - 2P(1) = 0$:\nCalculate $P(k) - k^3$:\n$P(1)-1 = a+b+4$\n$P(2)-8 = 4a+2b-3$\n$P(3)-27 = 9a+3b-22$\n$P(4)-64 = 16a+4b-59$\n\nSubstitute into the linear constraint (which holds for any $R(x)$):\n$2(P(4)) + 3(P(2)) - 3(P(3)) - 2(P(1)) = 0$\n$2(64+16a+4b+5) + 3(8+4a+2b+5) - 3(27+9a+3b+5) - 2(1+a+b+5) = 0$\n$138 + 32a + 8b + 24 + 12a + 6b - 81 - 27a - 9b - 12 - 2a - 2b = 0$\n$(32+12-27-2)a + (8+6-9-2)b + (138+24-81-12) = 0$\n$13a + 3b + 69 = 0 \\implies 13a + 3b = -69$.\n\nWe need $P(5) = 125 + 25a + 5b + 5 = 130 + 25a + 5b = 130 + 5(5a+b)$.\nWe have $13a + 3b = -69$. We need another relation.\nRe-evaluate $R(x)$ consistency.\n$P(1) = \\alpha+\\beta$, $P(2) = 4\\alpha+2\\beta$.\n$P(2) - 2P(1) = (4\\alpha+2\\beta) - (2\\alpha+2\\beta) = 2\\alpha$.\nAlso $P(3) - P(2) = 2\\alpha$.\nSo $P(2) - 2P(1) = P(3) - P(2) \\implies 2P(2) - P(3) - 2P(1) = 0$.\nCheck if this is independent.\nPrevious: $2P(4) + 3P(2) - 3P(3) - 2P(1) = 0$.\nNew: $2P(2) - P(3) - 2P(1) = 0 \\implies P(3) = 2P(2) - 2P(1)$.\nSubstitute $P(3)$ into previous:\n$2P(4) + 3P(2) - 3(2P(2) - 2P(1)) - 2P(1) = 0$\n$2P(4) + 3P(2) - 6P(2) + 6P(1) - 2P(1) = 0$\n$2P(4) - 3P(2) + 4P(1) = 0$.\n\nLet's verify with expressions in $a,b$:\n$P(1) = 6+a+b$\n$P(2) = 13+4a+2b$\n$P(4) = 69+16a+4b$\n$2(69+16a+4b) - 3(13+4a+2b) + 4(6+a+b) = 0$\n$138 + 32a + 8b - 39 - 12a - 6b + 24 + 4a + 4b = 0$\n$(32-12+4)a + (8-6+4)b + (138-39+24) = 0$\n$24a + 6b + 123 = 0 \\implies 8a + 2b = -41$.\n\nNow solve system:\n1) $13a + 3b = -69$\n2) $8a + 2b = -41 \\implies 4a + b = -20.5 \\implies b = -20.5 - 4a$.\nSubstitute into (1):\n$13a + 3(-20.5 - 4a) = -69$\n$13a - 61.5 - 12a = -69$\n$a - 61.5 = -69 \\implies a = -7.5$.\nThen $b = -20.5 - 4(-7.5) = -20.5 + 30 = 9.5$.\n\nCheck $P(5) = 130 + 5(5a+b) = 130 + 5(5(-7.5) + 9.5) = 130 + 5(-37.5 + 9.5) = 130 + 5(-28) = 130 - 140 = -10$.\n\nFinal Answer: -10.",
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.0017127999999502208,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 4114,
+    "completion_tokens": 3095,
+    "total_attempt_prompt_tokens": 8604,
+    "auxiliary_attempt_count": 3,
+    "summary_generation_round_count": 2,
+    "total_tokens": 4118,
+    "elapsed_seconds": 25.598284700005024,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 0,
+      "fallback_attempted": false,
+      "fallback_succeeded": false,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "-10",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 4114,
+            "completion_tokens": 4,
+            "total_tokens": 4118,
+            "elapsed_seconds": 0.8458552000010968,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "-10"
+                  }
+                }
+              ],
+              "created": 1795400673,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 4,
+                "prompt_tokens": 4114,
+                "total_tokens": 4118,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-R7KQSGu6othsojaDp0TeuiMkyZ18hNLq",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 4114,
+                "prompt_ms": 763.501,
+                "prompt_per_token_ms": 0.18558604764219738,
+                "prompt_per_second": 5388.336099101376,
+                "predicted_n": 4,
+                "predicted_ms": 26.026,
+                "predicted_per_token_ms": 8.675333333333333,
+                "predicted_per_second": 115.2693460385768
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "-10",
+            "summary_token_count": 3,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0012840000017604325
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "$P(x) = x^3 + ax^2 + bx + 5$. From remainder conditions: $P(1)=\\alpha+\\beta$, $P(4)=4\\alpha+\\beta$, $P(2)=4\\alpha+2\\beta$, $P(3)=6\\alpha+2\\beta$.\nEliminating $\\alpha, \\beta$ yields constraints: $2P(4) = 3P(2) - 4P(1)$ and $2P(3) = P(2) + 2P(1)$.\nSubstituting $P(k) = k^3 + ak^2 + bk + 5$:\n1) $2(69+16a+4b) = 3(13+4a+2b) - 4(6+a+b) \\implies 138+32a+8b = 39+12a+6b - 24-4a-4b \\implies 75 + 24a + 6b = 0 \\implies 25a + 2b = -25$.\n2) $2(32+9a+3b) = (13+4a+2b) + 2(6+a+b) \\implies 64+18a+6b = 13+4a+2b + 12+2a+2b \\implies 64+18a+6b = 25+6a+4b \\implies 39 + 12a + 2b = 0 \\implies 6a + b = -19.5$.\nSolving the system: $b = -6a - 19.5$.\n$25a + 2(-6a - 19.5) = -25 \\implies 25a - 12a - 39 = -25 \\implies 13a = 14 \\implies a = 14/13$.\n$b = -6(14/13) - 39/2 = (-84 - 255.5)/26 = -339.5/26 = -679/52$.\n$P(5) = 5^3 + \\frac{14}{13}(25) + \\frac{-679}{52}(5) + 5 = 125 + \\frac{350}{13} - \\frac{3395}{52} + 5$.\n$P(5) = 130 + \\frac{1400 - 3395}{52} = 130 - \\frac{1995}{52} = \\frac{6760 - 1995}{52} = \\frac{4765}{52}$.\nWait, re-evaluating calculation precision.\n$P(2) = 13+4a+2b$. $P(3) = 32+9a+3b$. $2P(3) = 64+18a+6b$. $P(2)+2P(1) = 13+4a+2b + 12+2a+2b = 25+6a+4b$.\nEq2: $64+18a+6b = 25+6a+4b \\implies 39+12a+2b=0$.\n$P(1)=6+a+b$. $P(4)=69+16a+4b$. $2P(4) = 138+32a+8b$. $3P(2) = 39+12a+6b$. $4P(1) = 24+4a+4b$.\nEq1: $138+32a+8b = 39+12a+6b - (24+4a+4b) = 15+8a+2b$.\n$123 + 24a + 6b = 0 \\implies 25a + \\frac{15}{2}b = 0$? No. $138-15=123$. $32-12-4=16$. $8-6-4=-2$.\n$138+32a+8b = 15+8a+2b \\implies 123 + 24a + 6b = 0 \\implies 41 + 8a + 2b = 0$.\nSystem:\n1) $41 + 8a + 2b = 0 \\implies 2b = -41 - 8a$.\n2) $39 + 12a + 2b = 0$.\nSubstitute: $39 + 12a + (-41 - 8a) = 0 \\implies -2 + 4a = 0 \\implies a = 1/2$.\nThen $2b = -41 - 4 = -45 \\implies b = -22.5 = -45/2$.\nCheck $P(0)=5$. $P(x) = x^3 + 0.5x^2 - 22.5x + 5$.\n$P(5) = 125 + 0.5(25) - 22.5(5) + 5 = 125 + 12.5 - 112.5 + 5 = 137.5 - 112.5 = 25$.\nFinal Answer: 25.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2245,
+              "completion_tokens": 1308,
+              "total_tokens": 3553,
+              "elapsed_seconds": 10.736768000002485,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "$P(x) = x^3 + ax^2 + bx + 5$. From remainder conditions: $P(1)=\\alpha+\\beta$, $P(4)=4\\alpha+\\beta$, $P(2)=4\\alpha+2\\beta$, $P(3)=6\\alpha+2\\beta$.\nEliminating $\\alpha, \\beta$ yields constraints: $2P(4) = 3P(2) - 4P(1)$ and $2P(3) = P(2) + 2P(1)$.\nSubstituting $P(k) = k^3 + ak^2 + bk + 5$:\n1) $2(69+16a+4b) = 3(13+4a+2b) - 4(6+a+b) \\implies 138+32a+8b = 39+12a+6b - 24-4a-4b \\implies 75 + 24a + 6b = 0 \\implies 25a + 2b = -25$.\n2) $2(32+9a+3b) = (13+4a+2b) + 2(6+a+b) \\implies 64+18a+6b = 13+4a+2b + 12+2a+2b \\implies 64+18a+6b = 25+6a+4b \\implies 39 + 12a + 2b = 0 \\implies 6a + b = -19.5$.\nSolving the system: $b = -6a - 19.5$.\n$25a + 2(-6a - 19.5) = -25 \\implies 25a - 12a - 39 = -25 \\implies 13a = 14 \\implies a = 14/13$.\n$b = -6(14/13) - 39/2 = (-84 - 255.5)/26 = -339.5/26 = -679/52$.\n$P(5) = 5^3 + \\frac{14}{13}(25) + \\frac{-679}{52}(5) + 5 = 125 + \\frac{350}{13} - \\frac{3395}{52} + 5$.\n$P(5) = 130 + \\frac{1400 - 3395}{52} = 130 - \\frac{1995}{52} = \\frac{6760 - 1995}{52} = \\frac{4765}{52}$.\nWait, re-evaluating calculation precision.\n$P(2) = 13+4a+2b$. $P(3) = 32+9a+3b$. $2P(3) = 64+18a+6b$. $P(2)+2P(1) = 13+4a+2b + 12+2a+2b = 25+6a+4b$.\nEq2: $64+18a+6b = 25+6a+4b \\implies 39+12a+2b=0$.\n$P(1)=6+a+b$. $P(4)=69+16a+4b$. $2P(4) = 138+32a+8b$. $3P(2) = 39+12a+6b$. $4P(1) = 24+4a+4b$.\nEq1: $138+32a+8b = 39+12a+6b - (24+4a+4b) = 15+8a+2b$.\n$123 + 24a + 6b = 0 \\implies 25a + \\frac{15}{2}b = 0$? No. $138-15=123$. $32-12-4=16$. $8-6-4=-2$.\n$138+32a+8b = 15+8a+2b \\implies 123 + 24a + 6b = 0 \\implies 41 + 8a + 2b = 0$.\nSystem:\n1) $41 + 8a + 2b = 0 \\implies 2b = -41 - 8a$.\n2) $39 + 12a + 2b = 0$.\nSubstitute: $39 + 12a + (-41 - 8a) = 0 \\implies -2 + 4a = 0 \\implies a = 1/2$.\nThen $2b = -41 - 4 = -45 \\implies b = -22.5 = -45/2$.\nCheck $P(0)=5$. $P(x) = x^3 + 0.5x^2 - 22.5x + 5$.\n$P(5) = 125 + 0.5(25) - 22.5(5) + 5 = 125 + 12.5 - 112.5 + 5 = 137.5 - 112.5 = 25$.\nFinal Answer: 25."
+                    }
+                  }
+                ],
+                "created": 1795400658,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 1308,
+                  "prompt_tokens": 2245,
+                  "total_tokens": 3553,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-2LXXSWguqJl6CBUgDuLQJn0jGkHPmxQZ",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2245,
+                  "prompt_ms": 432.041,
+                  "prompt_per_token_ms": 0.1924458797327394,
+                  "prompt_per_second": 5196.266095115972,
+                  "predicted_n": 1308,
+                  "predicted_ms": 10244.091,
+                  "predicted_per_token_ms": 7.83786610558531,
+                  "predicted_per_second": 127.58574674902829
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "$P(x) = x^3 + ax^2 + bx + 5$. From remainder conditions: $P(1)=\\alpha+\\beta$, $P(4)=4\\alpha+\\beta$, $P(2)=4\\alpha+2\\beta$, $P(3)=6\\alpha+2\\beta$.\nEliminating $\\alpha, \\beta$ yields constraints: $2P(4) = 3P(2) - 4P(1)$ and $2P(3) = P(2) + 2P(1)$.\nSubstituting $P(k) = k^3 + ak^2 + bk + 5$:\n1) $2(69+16a+4b) = 3(13+4a+2b) - 4(6+a+b) \\implies 138+32a+8b = 39+12a+6b - 24-4a-4b \\implies 75 + 24a + 6b = 0 \\implies 25a + 2b = -25$.\n2) $2(32+9a+3b) = (13+4a+2b) + 2(6+a+b) \\implies 64+18a+6b = 13+4a+2b + 12+2a+2b \\implies 64+18a+6b = 25+6a+4b \\implies 39 + 12a + 2b = 0 \\implies 6a + b = -19.5$.\nSolving the system: $b = -6a - 19.5$.\n$25a + 2(-6a - 19.5) = -25 \\implies 25a - 12a - 39 = -25 \\implies 13a = 14 \\implies a = 14/13$.\n$b = -6(14/13) - 39/2 = (-84 - 255.5)/26 = -339.5/26 = -679/52$.\n$P(5) = 5^3 + \\frac{14}{13}(25) + \\frac{-679}{52}(5) + 5 = 125 + \\frac{350}{13} - \\frac{3395}{52} + 5$.\n$P(5) = 130 + \\frac{1400 - 3395}{52} = 130 - \\frac{1995}{52} = \\frac{6760 - 1995}{52} = \\frac{4765}{52}$.\nWait, re-evaluating calculation precision.\n$P(2) = 13+4a+2b$. $P(3) = 32+9a+3b$. $2P(3) = 64+18a+6b$. $P(2)+2P(1) = 13+4a+2b + 12+2a+2b = 25+6a+4b$.\nEq2: $64+18a+6b = 25+6a+4b \\implies 39+12a+2b=0$.\n$P(1)=6+a+b$. $P(4)=69+16a+4b$. $2P(4) = 138+32a+8b$. $3P(2) = 39+12a+6b$. $4P(1) = 24+4a+4b$.\nEq1: $138+32a+8b = 39+12a+6b - (24+4a+4b) = 15+8a+2b$.\n$123 + 24a + 6b = 0 \\implies 25a + \\frac{15}{2}b = 0$? No. $138-15=123$. $32-12-4=16$. $8-6-4=-2$.\n$138+32a+8b = 15+8a+2b \\implies 123 + 24a + 6b = 0 \\implies 41 + 8a + 2b = 0$.\nSystem:\n1) $41 + 8a + 2b = 0 \\implies 2b = -41 - 8a$.\n2) $39 + 12a + 2b = 0$.\nSubstitute: $39 + 12a + (-41 - 8a) = 0 \\implies -2 + 4a = 0 \\implies a = 1/2$.\nThen $2b = -41 - 4 = -45 \\implies b = -22.5 = -45/2$.\nCheck $P(0)=5$. $P(x) = x^3 + 0.5x^2 - 22.5x + 5$.\n$P(5) = 125 + 0.5(25) - 22.5(5) + 5 = 125 + 12.5 - 112.5 + 5 = 137.5 - 112.5 = 25$.\nFinal Answer: 25.",
+              "summary_token_count": 1307,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0018221999998786487
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "Since $P(x)$ is monic cubic, $P(x) = x^3 + ax^2 + bx + c$ with $c=P(0)=5$.\nFrom remainder conditions:\n1. $P(1) = R(1) = \\alpha + \\beta$, $P(4) = R(4) = 4\\alpha + \\beta$.\n2. $P(2) = 2R(2) = 4\\alpha + 2\\beta$, $P(3) = 2R(3) = 6\\alpha + 2\\beta$.\n\nEliminating $\\alpha, \\beta$:\n$P(4) - P(1) = 3\\alpha \\implies \\alpha = \\frac{P(4)-P(1)}{3}$.\n$P(3) - P(2) = 2\\alpha \\implies \\alpha = \\frac{P(3)-P(2)}{2}$.\nEquating $\\alpha$: $\\frac{P(4)-P(1)}{3} = \\frac{P(3)-P(2)}{2} \\implies 2P(4) - 2P(1) = 3P(3) - 3P(2)$.\n\nAlso, $P(2) - P(3) = (4\\alpha+2\\beta) - (6\\alpha+2\\beta) = -2\\alpha$.\n$P(4) - P(1) = 3\\alpha$.\nThus $P(2) - P(3) = -\\frac{2}{3}(P(4) - P(1)) \\implies 3P(2) - 3P(3) = -2P(4) + 2P(1) \\implies 2P(4) + 3P(2) - 3P(3) - 2P(1) = 0$.\n\nSubstitute $P(x) = x^3 + ax^2 + bx + 5$:\n$P(0)=5$ is fixed.\nThe monic condition implies the leading coefficient is 1.\nConsider the polynomial $Q(x) = P(x) - x^3 = ax^2 + bx + 5$.\nThe constraints on $P(x)$ values impose linear relations on $a$ and $b$.\nUsing $P(1), P(2), P(3), P(4)$ in the relation $2P(4) + 3P(2) - 3P(3) - 2P(1) = 0$:\nCalculate $P(k) - k^3$:\n$P(1)-1 = a+b+4$\n$P(2)-8 = 4a+2b-3$\n$P(3)-27 = 9a+3b-22$\n$P(4)-64 = 16a+4b-59$\n\nSubstitute into the linear constraint (which holds for any $R(x)$):\n$2(P(4)) + 3(P(2)) - 3(P(3)) - 2(P(1)) = 0$\n$2(64+16a+4b+5) + 3(8+4a+2b+5) - 3(27+9a+3b+5) - 2(1+a+b+5) = 0$\n$138 + 32a + 8b + 24 + 12a + 6b - 81 - 27a - 9b - 12 - 2a - 2b = 0$\n$(32+12-27-2)a + (8+6-9-2)b + (138+24-81-12) = 0$\n$13a + 3b + 69 = 0 \\implies 13a + 3b = -69$.\n\nWe need $P(5) = 125 + 25a + 5b + 5 = 130 + 25a + 5b = 130 + 5(5a+b)$.\nWe have $13a + 3b = -69$. We need another relation.\nRe-evaluate $R(x)$ consistency.\n$P(1) = \\alpha+\\beta$, $P(2) = 4\\alpha+2\\beta$.\n$P(2) - 2P(1) = (4\\alpha+2\\beta) - (2\\alpha+2\\beta) = 2\\alpha$.\nAlso $P(3) - P(2) = 2\\alpha$.\nSo $P(2) - 2P(1) = P(3) - P(2) \\implies 2P(2) - P(3) - 2P(1) = 0$.\nCheck if this is independent.\nPrevious: $2P(4) + 3P(2) - 3P(3) - 2P(1) = 0$.\nNew: $2P(2) - P(3) - 2P(1) = 0 \\implies P(3) = 2P(2) - 2P(1)$.\nSubstitute $P(3)$ into previous:\n$2P(4) + 3P(2) - 3(2P(2) - 2P(1)) - 2P(1) = 0$\n$2P(4) + 3P(2) - 6P(2) + 6P(1) - 2P(1) = 0$\n$2P(4) - 3P(2) + 4P(1) = 0$.\n\nLet's verify with expressions in $a,b$:\n$P(1) = 6+a+b$\n$P(2) = 13+4a+2b$\n$P(4) = 69+16a+4b$\n$2(69+16a+4b) - 3(13+4a+2b) + 4(6+a+b) = 0$\n$138 + 32a + 8b - 39 - 12a - 6b + 24 + 4a + 4b = 0$\n$(32-12+4)a + (8-6+4)b + (138-39+24) = 0$\n$24a + 6b + 123 = 0 \\implies 8a + 2b = -41$.\n\nNow solve system:\n1) $13a + 3b = -69$\n2) $8a + 2b = -41 \\implies 4a + b = -20.5 \\implies b = -20.5 - 4a$.\nSubstitute into (1):\n$13a + 3(-20.5 - 4a) = -69$\n$13a - 61.5 - 12a = -69$\n$a - 61.5 = -69 \\implies a = -7.5$.\nThen $b = -20.5 - 4(-7.5) = -20.5 + 30 = 9.5$.\n\nCheck $P(5) = 130 + 5(5a+b) = 130 + 5(5(-7.5) + 9.5) = 130 + 5(-37.5 + 9.5) = 130 + 5(-28) = 130 - 140 = -10$.\n\nFinal Answer: -10.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2245,
+              "completion_tokens": 1783,
+              "total_tokens": 4028,
+              "elapsed_seconds": 14.015661500001443,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "Since $P(x)$ is monic cubic, $P(x) = x^3 + ax^2 + bx + c$ with $c=P(0)=5$.\nFrom remainder conditions:\n1. $P(1) = R(1) = \\alpha + \\beta$, $P(4) = R(4) = 4\\alpha + \\beta$.\n2. $P(2) = 2R(2) = 4\\alpha + 2\\beta$, $P(3) = 2R(3) = 6\\alpha + 2\\beta$.\n\nEliminating $\\alpha, \\beta$:\n$P(4) - P(1) = 3\\alpha \\implies \\alpha = \\frac{P(4)-P(1)}{3}$.\n$P(3) - P(2) = 2\\alpha \\implies \\alpha = \\frac{P(3)-P(2)}{2}$.\nEquating $\\alpha$: $\\frac{P(4)-P(1)}{3} = \\frac{P(3)-P(2)}{2} \\implies 2P(4) - 2P(1) = 3P(3) - 3P(2)$.\n\nAlso, $P(2) - P(3) = (4\\alpha+2\\beta) - (6\\alpha+2\\beta) = -2\\alpha$.\n$P(4) - P(1) = 3\\alpha$.\nThus $P(2) - P(3) = -\\frac{2}{3}(P(4) - P(1)) \\implies 3P(2) - 3P(3) = -2P(4) + 2P(1) \\implies 2P(4) + 3P(2) - 3P(3) - 2P(1) = 0$.\n\nSubstitute $P(x) = x^3 + ax^2 + bx + 5$:\n$P(0)=5$ is fixed.\nThe monic condition implies the leading coefficient is 1.\nConsider the polynomial $Q(x) = P(x) - x^3 = ax^2 + bx + 5$.\nThe constraints on $P(x)$ values impose linear relations on $a$ and $b$.\nUsing $P(1), P(2), P(3), P(4)$ in the relation $2P(4) + 3P(2) - 3P(3) - 2P(1) = 0$:\nCalculate $P(k) - k^3$:\n$P(1)-1 = a+b+4$\n$P(2)-8 = 4a+2b-3$\n$P(3)-27 = 9a+3b-22$\n$P(4)-64 = 16a+4b-59$\n\nSubstitute into the linear constraint (which holds for any $R(x)$):\n$2(P(4)) + 3(P(2)) - 3(P(3)) - 2(P(1)) = 0$\n$2(64+16a+4b+5) + 3(8+4a+2b+5) - 3(27+9a+3b+5) - 2(1+a+b+5) = 0$\n$138 + 32a + 8b + 24 + 12a + 6b - 81 - 27a - 9b - 12 - 2a - 2b = 0$\n$(32+12-27-2)a + (8+6-9-2)b + (138+24-81-12) = 0$\n$13a + 3b + 69 = 0 \\implies 13a + 3b = -69$.\n\nWe need $P(5) = 125 + 25a + 5b + 5 = 130 + 25a + 5b = 130 + 5(5a+b)$.\nWe have $13a + 3b = -69$. We need another relation.\nRe-evaluate $R(x)$ consistency.\n$P(1) = \\alpha+\\beta$, $P(2) = 4\\alpha+2\\beta$.\n$P(2) - 2P(1) = (4\\alpha+2\\beta) - (2\\alpha+2\\beta) = 2\\alpha$.\nAlso $P(3) - P(2) = 2\\alpha$.\nSo $P(2) - 2P(1) = P(3) - P(2) \\implies 2P(2) - P(3) - 2P(1) = 0$.\nCheck if this is independent.\nPrevious: $2P(4) + 3P(2) - 3P(3) - 2P(1) = 0$.\nNew: $2P(2) - P(3) - 2P(1) = 0 \\implies P(3) = 2P(2) - 2P(1)$.\nSubstitute $P(3)$ into previous:\n$2P(4) + 3P(2) - 3(2P(2) - 2P(1)) - 2P(1) = 0$\n$2P(4) + 3P(2) - 6P(2) + 6P(1) - 2P(1) = 0$\n$2P(4) - 3P(2) + 4P(1) = 0$.\n\nLet's verify with expressions in $a,b$:\n$P(1) = 6+a+b$\n$P(2) = 13+4a+2b$\n$P(4) = 69+16a+4b$\n$2(69+16a+4b) - 3(13+4a+2b) + 4(6+a+b) = 0$\n$138 + 32a + 8b - 39 - 12a - 6b + 24 + 4a + 4b = 0$\n$(32-12+4)a + (8-6+4)b + (138-39+24) = 0$\n$24a + 6b + 123 = 0 \\implies 8a + 2b = -41$.\n\nNow solve system:\n1) $13a + 3b = -69$\n2) $8a + 2b = -41 \\implies 4a + b = -20.5 \\implies b = -20.5 - 4a$.\nSubstitute into (1):\n$13a + 3(-20.5 - 4a) = -69$\n$13a - 61.5 - 12a = -69$\n$a - 61.5 = -69 \\implies a = -7.5$.\nThen $b = -20.5 - 4(-7.5) = -20.5 + 30 = 9.5$.\n\nCheck $P(5) = 130 + 5(5a+b) = 130 + 5(5(-7.5) + 9.5) = 130 + 5(-37.5 + 9.5) = 130 + 5(-28) = 130 - 140 = -10$.\n\nFinal Answer: -10."
+                    }
+                  }
+                ],
+                "created": 1795400672,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 1783,
+                  "prompt_tokens": 2245,
+                  "total_tokens": 4028,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2241
+                  }
+                },
+                "id": "chatcmpl-coNiJzIfazK1Cka6yelVfTnKPfcaff4J",
+                "timings": {
+                  "cache_n": 2241,
+                  "prompt_n": 4,
+                  "prompt_ms": 33.689,
+                  "prompt_per_token_ms": 8.42225,
+                  "prompt_per_second": 118.73311763483629,
+                  "predicted_n": 1783,
+                  "predicted_ms": 13977.215,
+                  "predicted_per_token_ms": 7.843554994388327,
+                  "predicted_per_second": 127.49320948414974
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "Since $P(x)$ is monic cubic, $P(x) = x^3 + ax^2 + bx + c$ with $c=P(0)=5$.\nFrom remainder conditions:\n1. $P(1) = R(1) = \\alpha + \\beta$, $P(4) = R(4) = 4\\alpha + \\beta$.\n2. $P(2) = 2R(2) = 4\\alpha + 2\\beta$, $P(3) = 2R(3) = 6\\alpha + 2\\beta$.\n\nEliminating $\\alpha, \\beta$:\n$P(4) - P(1) = 3\\alpha \\implies \\alpha = \\frac{P(4)-P(1)}{3}$.\n$P(3) - P(2) = 2\\alpha \\implies \\alpha = \\frac{P(3)-P(2)}{2}$.\nEquating $\\alpha$: $\\frac{P(4)-P(1)}{3} = \\frac{P(3)-P(2)}{2} \\implies 2P(4) - 2P(1) = 3P(3) - 3P(2)$.\n\nAlso, $P(2) - P(3) = (4\\alpha+2\\beta) - (6\\alpha+2\\beta) = -2\\alpha$.\n$P(4) - P(1) = 3\\alpha$.\nThus $P(2) - P(3) = -\\frac{2}{3}(P(4) - P(1)) \\implies 3P(2) - 3P(3) = -2P(4) + 2P(1) \\implies 2P(4) + 3P(2) - 3P(3) - 2P(1) = 0$.\n\nSubstitute $P(x) = x^3 + ax^2 + bx + 5$:\n$P(0)=5$ is fixed.\nThe monic condition implies the leading coefficient is 1.\nConsider the polynomial $Q(x) = P(x) - x^3 = ax^2 + bx + 5$.\nThe constraints on $P(x)$ values impose linear relations on $a$ and $b$.\nUsing $P(1), P(2), P(3), P(4)$ in the relation $2P(4) + 3P(2) - 3P(3) - 2P(1) = 0$:\nCalculate $P(k) - k^3$:\n$P(1)-1 = a+b+4$\n$P(2)-8 = 4a+2b-3$\n$P(3)-27 = 9a+3b-22$\n$P(4)-64 = 16a+4b-59$\n\nSubstitute into the linear constraint (which holds for any $R(x)$):\n$2(P(4)) + 3(P(2)) - 3(P(3)) - 2(P(1)) = 0$\n$2(64+16a+4b+5) + 3(8+4a+2b+5) - 3(27+9a+3b+5) - 2(1+a+b+5) = 0$\n$138 + 32a + 8b + 24 + 12a + 6b - 81 - 27a - 9b - 12 - 2a - 2b = 0$\n$(32+12-27-2)a + (8+6-9-2)b + (138+24-81-12) = 0$\n$13a + 3b + 69 = 0 \\implies 13a + 3b = -69$.\n\nWe need $P(5) = 125 + 25a + 5b + 5 = 130 + 25a + 5b = 130 + 5(5a+b)$.\nWe have $13a + 3b = -69$. We need another relation.\nRe-evaluate $R(x)$ consistency.\n$P(1) = \\alpha+\\beta$, $P(2) = 4\\alpha+2\\beta$.\n$P(2) - 2P(1) = (4\\alpha+2\\beta) - (2\\alpha+2\\beta) = 2\\alpha$.\nAlso $P(3) - P(2) = 2\\alpha$.\nSo $P(2) - 2P(1) = P(3) - P(2) \\implies 2P(2) - P(3) - 2P(1) = 0$.\nCheck if this is independent.\nPrevious: $2P(4) + 3P(2) - 3P(3) - 2P(1) = 0$.\nNew: $2P(2) - P(3) - 2P(1) = 0 \\implies P(3) = 2P(2) - 2P(1)$.\nSubstitute $P(3)$ into previous:\n$2P(4) + 3P(2) - 3(2P(2) - 2P(1)) - 2P(1) = 0$\n$2P(4) + 3P(2) - 6P(2) + 6P(1) - 2P(1) = 0$\n$2P(4) - 3P(2) + 4P(1) = 0$.\n\nLet's verify with expressions in $a,b$:\n$P(1) = 6+a+b$\n$P(2) = 13+4a+2b$\n$P(4) = 69+16a+4b$\n$2(69+16a+4b) - 3(13+4a+2b) + 4(6+a+b) = 0$\n$138 + 32a + 8b - 39 - 12a - 6b + 24 + 4a + 4b = 0$\n$(32-12+4)a + (8-6+4)b + (138-39+24) = 0$\n$24a + 6b + 123 = 0 \\implies 8a + 2b = -41$.\n\nNow solve system:\n1) $13a + 3b = -69$\n2) $8a + 2b = -41 \\implies 4a + b = -20.5 \\implies b = -20.5 - 4a$.\nSubstitute into (1):\n$13a + 3(-20.5 - 4a) = -69$\n$13a - 61.5 - 12a = -69$\n$a - 61.5 = -69 \\implies a = -7.5$.\nThen $b = -20.5 - 4(-7.5) = -20.5 + 30 = 9.5$.\n\nCheck $P(5) = 130 + 5(5a+b) = 130 + 5(5(-7.5) + 9.5) = 130 + 5(-37.5 + 9.5) = 130 + 5(-28) = 130 - 140 = -10$.\n\nFinal Answer: -10.",
+              "summary_token_count": 1782,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0021569000018644147
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      },
+      {
+        "succeeded": true,
+        "selected_attempt_index": 0,
+        "fallback_attempted": false,
+        "fallback_succeeded": false,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "-10",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 4114,
+              "completion_tokens": 4,
+              "total_tokens": 4118,
+              "elapsed_seconds": 0.8458552000010968,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "-10"
+                    }
+                  }
+                ],
+                "created": 1795400673,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 4,
+                  "prompt_tokens": 4114,
+                  "total_tokens": 4118,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-R7KQSGu6othsojaDp0TeuiMkyZ18hNLq",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 4114,
+                  "prompt_ms": 763.501,
+                  "prompt_per_token_ms": 0.18558604764219738,
+                  "prompt_per_second": 5388.336099101376,
+                  "predicted_n": 4,
+                  "predicted_ms": 26.026,
+                  "predicted_per_token_ms": 8.675333333333333,
+                  "predicted_per_second": 115.2693460385768
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "-10",
+              "summary_token_count": 3,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0012840000017604325
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 4,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "-10"
+          }
+        }
+      ],
+      "created": 1795400673,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 4114,
+        "total_tokens": 4118,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-R7KQSGu6othsojaDp0TeuiMkyZ18hNLq",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 4114,
+        "prompt_ms": 763.501,
+        "prompt_per_token_ms": 0.18558604764219738,
+        "prompt_per_second": 5388.336099101376,
+        "predicted_n": 4,
+        "predicted_ms": 26.026,
+        "predicted_per_token_ms": 8.675333333333333,
+        "predicted_per_second": 115.2693460385768
+      }
+    },
+    "revalidated_from_saved_raw_response": true,
+    "revalidation_source_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\compression\\run_seed_42_n_20_6c7cc8c3a1bc\\summaries\\test_intermediate_algebra_117_json_877595bf2f_standard.json",
+    "revalidation_version": "summary_policy_v3_equivalent_facts",
+    "raw_generation_reused_after_revalidation": true
+  }
+}

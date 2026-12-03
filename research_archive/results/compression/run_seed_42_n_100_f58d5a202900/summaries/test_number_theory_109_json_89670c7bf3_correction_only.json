@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/number_theory/109.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T02:08:03.312872+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "correction_only",
+    "summary_source_fingerprint": "d1ec696f55f3bd701105347504857696ae3dc2d55103f5b3fc6d1fccb1ac475c",
+    "prompt_version": "correction_only_compression_v3_bounded_budget_retry",
+    "prompt": "Prompt version: correction_only_compression_v3_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established progress, important intermediate results, corrected conclusions listed below, and unresolved next steps. Do not quote, describe, or explicitly retain the rejected erroneous steps. Present corrections only as the current valid mathematical state. Do not include unverified candidate claims and do not invent failures. Return only the summary.\n\nVerified corrected conclusions:\nNone. Do not invent corrections or failures.\n\nOriginal problem:\nFind the modulo $7$ remainder of the sum $1+3+5+7+9+\\dots+195+197+199.$\n\nShared reasoning checkpoint:\nThe user wants me to find the remainder when the sum of the odd numbers from 1 to 199 is divided by 7.\n\n**1. Identify the sequence:**\nThe sequence is $1, 3, 5, 7, \\dots, 199$.\nThis is an arithmetic progression where:\n- First term $a_1 = 1$\n- Common difference $d = 2$\n- Last term $a_n = 199$\n\n**2. Determine the number of terms:**\nThe formula for the $n$-th term of an arithmetic progression is $a_n = a_1 + (n-1)d$.\nSo, $199 = 1 + (n-1)2$.\n$198 = (n-1)2$.\n$99 = n-1$.\n$n = 100$.\nThere are 100 terms in the sum.\n\n**3. Calculate the sum:**\nThe sum of an arithmetic progression is given by $S_n = \\frac{n}{2}(a_1 + a_n)$.\n$S_{100} = \\frac{100}{2}(1 + 199)$.\n$S_{100} = 50 \\times 200$.\n$S_{100} = 10000$.\n\n**4. Find the remainder modulo 7:**\nI need to find $10000 \\pmod 7$.\nLet's perform the division.\n$100 \\div 7$:\n$100 = 7 \\times 14 + 2$.\nSo $100 \\equiv 2 \\pmod 7$.\nTherefore, $10000 = 100 \\times 100$.\n$10000 \\equiv 2 \\times 2 \\pmod 7$.\n$10000 \\equiv 4 \\pmod 7$.\n\n**Alternative method: Summing terms modulo 7**\nThe terms are $2k - 1$ for $k = 1, 2, \\dots, 100$.\nWe want $\\sum_{k=1}^{100} (2k - 1) \\pmod 7$.\n$\\sum_{k=1}^{100} 2k - \\sum_{k=1}^{100} 1 = 2 \\sum_{k=1}^{100} k - 100$.\n$\\sum_{k=1}^{100} k = \\frac{100 \\times 101}{2} = 5050$.\nSo the sum is $2(5050) - 100 = 10100 - 100 = 10000$.\nThis confirms the previous calculation.\n\nNow, calculate $10000 \\pmod 7$.\n$10000 = 100 \\times 100$.\n$100 = 7 \\times 14 + 2 \\implies 100 \\equiv 2 \\pmod 7$.\n$10000 \\equiv 2 \\times 2 \\equiv 4 \\pmod 7$.\n\n**Let's double check the number of terms.**\n$1, 3, 5, \\dots, 199$.\n$199 = 1 + 2(n-1) \\implies 198 = 2(n-1) \\implies 99 = n-1 \\implies n = 100$. Correct.\n\n**Let's double check the sum formula.**\nSum = $\\frac{n}{2}(a_1 + a_n)$.\nSum = $\\frac{100}{2}(1 + 199) = 50 \\times 200 = 10000$. Correct.\n\n**Let's double check the modulo arithmetic.**\n$10000 / 7$:\n$7000$ (1000)\n$3000$\n$2800$ (400)\n$200$\n$140$ (20)\n$60$\n$56$ (8)\nSo $10000 = 1428 \\times 7 + 4$.\nRemainder is 4.\n\n**Let's try another way to verify.**\nThe terms are $1, 3, 5, 7, 9, 11, 13, 15, 17, 19, \\dots$\nModulo 7:\n$1 \\equiv 1$\n$3 \\equiv 3$\n$5 \\equiv 5$\n$7 \\equiv 0$\n$9 \\equiv 2$\n$11 \\equiv 4$\n$13 \\equiv 6$\n$15 \\equiv 1$\n$17 \\equiv 3$\n$19 \\equiv 5$\n$21 \\equiv 0$\n\nThe sequence of residues modulo 7 repeats every 7 terms: $1, 3, 5, 0, 2, 4, 6$.\nSum of one period: $1 + 3 + 5 + 0 + 2 + 4 + 6 = 21$.\n$21 \\equiv 0 \\pmod 7$.\nSo the sum of any 7 consecutive terms in this sequence is divisible by 7.\nWe have 100 terms.\n$100 = 14 \\times 7 + 2$.\nSo we have 14 full periods.\nThe sum of the 14 periods is $14 \\times 21 = 294 \\equiv 0 \\pmod 7$.\nWe are left with the first 2 terms of the next period.\nThe first two terms are 1 and 3.\nTheir sum is $1 + 3 = 4$.\nSo the total sum is $0 + 4 \\equiv 4 \\pmod 7$.\n\nBoth methods yield the same result: 4.\nThe prompt asks to \"Begin with concrete calculations and intermediate results, and proceed naturally.\"\nI will write down the steps clearly.\n1. Identify the series as an arithmetic progression.\n2. Find the number of terms.\n3. Calculate the sum.\n4. Compute the remainder modulo 7.\nOr use the periodicity method. The sum method is more direct and standard. The periodicity method is a good check. I will present the sum method primarily as it is more straightforward calculation-wise, but maybe mention the periodicity check or just stick to the calculation. The prompt says \"Begin with concrete calculations\".\nCalculating $10000 \\pmod 7$ is a concrete calculation.\nI'll stick to the sum calculation method.\n\nSteps:\n1. Identify $a_1 = 1$, $d = 2$, $a_n = 199$.\n2. Find $n$.\n3. Calculate sum $S$.\n4. Calculate $S \\pmod 7$.\n\nLet's verify the \"Prompt version: checkpoint_v2\". This usually implies a specific style of response, often structured and detailed. I should ensure the explanation is clear.\n\nWait, check the prompt instructions again.\n\"Begin with concrete calculations and intermediate results, and proceed naturally.\"\nSo I should show the steps of finding $n$, then the sum, then the modulo.\n\nCalculation:\n$n = \\frac{199-1}{2} + 1 = \\frac{198}{2} + 1 = 99 + 1 = 100$.\nSum $= \\frac{100}{2}(1 + 199) = 50(200) = 10000$.\n$10000 \\div 7$:\n$10000 = 7000 + 3000$\n$3000 = 2800 + 200$\n$200 = 140 + 60$\n$60 = 56 + 4$\nRemainder is 4.\n\nOr $100 \\equiv 2 \\pmod 7$, so $10000 \\equiv 2^2 = 4 \\pmod 7$.\nThis is cleaner.\n\nLet's write it out.\nThe sequence is $1, 3, 5, \\dots, 199$.\nThis is an arithmetic progression with first term $a=1$ and common difference $d=2$.\nThe last term is $l=199$.\nNumber of terms $n$:\n$199 = 1 + (n-1)2 \\Rightarrow 198 = 2(n-1) \\Rightarrow 99 = n-1 \\Rightarrow n = 100$.\nSum of the series $S$:\n$S = \\frac{n}{2}(a+l) = \\frac{100}{2}(1+199) = 50 \\times",
+    "summary_text": "The sum of the arithmetic progression $1, 3, \\dots, 199$ has $n=100$ terms. Using the sum formula $S = \\frac{n}{2}(a_1 + a_n)$, we calculate $S = \\frac{100}{2}(1 + 199) = 50 \\times 200 = 10000$. To find $10000 \\pmod 7$, note that $100 \\equiv 2 \\pmod 7$. Thus, $10000 = 100^2 \\equiv 2^2 \\equiv 4 \\pmod 7$. Verification via periodicity of residues modulo 7 (period sum 21) confirms the result for 100 terms ($14$ full periods plus first two terms $1+3=4$). The remainder is 4.",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 200,
+    "initial_summary_token_count": 200,
+    "final_summary_token_count": 200,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": false,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": false,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 0,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": null,
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.0016376999997191888,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 2221,
+    "completion_tokens": 201,
+    "total_attempt_prompt_tokens": 2221,
+    "auxiliary_attempt_count": 1,
+    "summary_generation_round_count": 1,
+    "total_tokens": 2422,
+    "elapsed_seconds": 2.0592376999998123,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 0,
+      "fallback_attempted": false,
+      "fallback_succeeded": false,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "The sum of the arithmetic progression $1, 3, \\dots, 199$ has $n=100$ terms. Using the sum formula $S = \\frac{n}{2}(a_1 + a_n)$, we calculate $S = \\frac{100}{2}(1 + 199) = 50 \\times 200 = 10000$. To find $10000 \\pmod 7$, note that $100 \\equiv 2 \\pmod 7$. Thus, $10000 = 100^2 \\equiv 2^2 \\equiv 4 \\pmod 7$. Verification via periodicity of residues modulo 7 (period sum 21) confirms the result for 100 terms ($14$ full periods plus first two terms $1+3=4$). The remainder is 4.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2221,
+            "completion_tokens": 201,
+            "total_tokens": 2422,
+            "elapsed_seconds": 2.0592376999998123,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "The sum of the arithmetic progression $1, 3, \\dots, 199$ has $n=100$ terms. Using the sum formula $S = \\frac{n}{2}(a_1 + a_n)$, we calculate $S = \\frac{100}{2}(1 + 199) = 50 \\times 200 = 10000$. To find $10000 \\pmod 7$, note that $100 \\equiv 2 \\pmod 7$. Thus, $10000 = 100^2 \\equiv 2^2 \\equiv 4 \\pmod 7$. Verification via periodicity of residues modulo 7 (period sum 21) confirms the result for 100 terms ($14$ full periods plus first two terms $1+3=4$). The remainder is 4."
+                  }
+                }
+              ],
+              "created": 1795486083,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 201,
+                "prompt_tokens": 2221,
+                "total_tokens": 2422,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-JTpLylFo2NrLMmTA8aE5YKo7ynWIoN53",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 2221,
+                "prompt_ms": 431.102,
+                "prompt_per_token_ms": 0.19410265646105357,
+                "prompt_per_second": 5151.9130043469995,
+                "predicted_n": 201,
+                "predicted_ms": 1564.384,
+                "predicted_per_token_ms": 7.82192,
+                "predicted_per_second": 127.8458485896046
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "The sum of the arithmetic progression $1, 3, \\dots, 199$ has $n=100$ terms. Using the sum formula $S = \\frac{n}{2}(a_1 + a_n)$, we calculate $S = \\frac{100}{2}(1 + 199) = 50 \\times 200 = 10000$. To find $10000 \\pmod 7$, note that $100 \\equiv 2 \\pmod 7$. Thus, $10000 = 100^2 \\equiv 2^2 \\equiv 4 \\pmod 7$. Verification via periodicity of residues modulo 7 (period sum 21) confirms the result for 100 terms ($14$ full periods plus first two terms $1+3=4$). The remainder is 4.",
+            "summary_token_count": 200,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0016376999997191888
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": true,
+        "selected_attempt_index": 0,
+        "fallback_attempted": false,
+        "fallback_succeeded": false,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The sum of the arithmetic progression $1, 3, \\dots, 199$ has $n=100$ terms. Using the sum formula $S = \\frac{n}{2}(a_1 + a_n)$, we calculate $S = \\frac{100}{2}(1 + 199) = 50 \\times 200 = 10000$. To find $10000 \\pmod 7$, note that $100 \\equiv 2 \\pmod 7$. Thus, $10000 = 100^2 \\equiv 2^2 \\equiv 4 \\pmod 7$. Verification via periodicity of residues modulo 7 (period sum 21) confirms the result for 100 terms ($14$ full periods plus first two terms $1+3=4$). The remainder is 4.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2221,
+              "completion_tokens": 201,
+              "total_tokens": 2422,
+              "elapsed_seconds": 2.0592376999998123,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The sum of the arithmetic progression $1, 3, \\dots, 199$ has $n=100$ terms. Using the sum formula $S = \\frac{n}{2}(a_1 + a_n)$, we calculate $S = \\frac{100}{2}(1 + 199) = 50 \\times 200 = 10000$. To find $10000 \\pmod 7$, note that $100 \\equiv 2 \\pmod 7$. Thus, $10000 = 100^2 \\equiv 2^2 \\equiv 4 \\pmod 7$. Verification via periodicity of residues modulo 7 (period sum 21) confirms the result for 100 terms ($14$ full periods plus first two terms $1+3=4$). The remainder is 4."
+                    }
+                  }
+                ],
+                "created": 1795486083,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 201,
+                  "prompt_tokens": 2221,
+                  "total_tokens": 2422,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-JTpLylFo2NrLMmTA8aE5YKo7ynWIoN53",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2221,
+                  "prompt_ms": 431.102,
+                  "prompt_per_token_ms": 0.19410265646105357,
+                  "prompt_per_second": 5151.9130043469995,
+                  "predicted_n": 201,
+                  "predicted_ms": 1564.384,
+                  "predicted_per_token_ms": 7.82192,
+                  "predicted_per_second": 127.8458485896046
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "The sum of the arithmetic progression $1, 3, \\dots, 199$ has $n=100$ terms. Using the sum formula $S = \\frac{n}{2}(a_1 + a_n)$, we calculate $S = \\frac{100}{2}(1 + 199) = 50 \\times 200 = 10000$. To find $10000 \\pmod 7$, note that $100 \\equiv 2 \\pmod 7$. Thus, $10000 = 100^2 \\equiv 2^2 \\equiv 4 \\pmod 7$. Verification via periodicity of residues modulo 7 (period sum 21) confirms the result for 100 terms ($14$ full periods plus first two terms $1+3=4$). The remainder is 4.",
+              "summary_token_count": 200,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0016376999997191888
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 201,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The sum of the arithmetic progression $1, 3, \\dots, 199$ has $n=100$ terms. Using the sum formula $S = \\frac{n}{2}(a_1 + a_n)$, we calculate $S = \\frac{100}{2}(1 + 199) = 50 \\times 200 = 10000$. To find $10000 \\pmod 7$, note that $100 \\equiv 2 \\pmod 7$. Thus, $10000 = 100^2 \\equiv 2^2 \\equiv 4 \\pmod 7$. Verification via periodicity of residues modulo 7 (period sum 21) confirms the result for 100 terms ($14$ full periods plus first two terms $1+3=4$). The remainder is 4."
+          }
+        }
+      ],
+      "created": 1795486083,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 201,
+        "prompt_tokens": 2221,
+        "total_tokens": 2422,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-JTpLylFo2NrLMmTA8aE5YKo7ynWIoN53",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2221,
+        "prompt_ms": 431.102,
+        "prompt_per_token_ms": 0.19410265646105357,
+        "prompt_per_second": 5151.9130043469995,
+        "predicted_n": 201,
+        "predicted_ms": 1564.384,
+        "predicted_per_token_ms": 7.82192,
+        "predicted_per_second": 127.8458485896046
+      }
+    }
+  }
+}

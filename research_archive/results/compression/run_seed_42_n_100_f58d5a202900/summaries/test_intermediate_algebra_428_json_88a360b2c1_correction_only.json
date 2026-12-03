@@ -1,0 +1,662 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/intermediate_algebra/428.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T05:41:00.687070+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "correction_only",
+    "summary_source_fingerprint": "7aa1b317a29424a3687fe81907b2190efd7a5821556a8e7d4d0f5e8d51f0c9de",
+    "prompt_version": "correction_only_compression_v3_bounded_budget_retry",
+    "prompt": "Prompt version: correction_only_compression_v3_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established progress, important intermediate results, corrected conclusions listed below, and unresolved next steps. Do not quote, describe, or explicitly retain the rejected erroneous steps. Present corrections only as the current valid mathematical state. Do not include unverified candidate claims and do not invent failures. Return only the summary.\n\nVerified corrected conclusions:\nNone. Do not invent corrections or failures.\n\nOriginal problem:\nFind the roots of $(x - 3)^3 + (x -7)^3 = (2x - 10)^3.$\n\nShared reasoning checkpoint:\nHere's a thinking process that leads to the solution:\n\n1.  **Analyze the Request:**\n    *   **Task:** Solve a specific mathematical problem.\n    *   **Problem:** Find the roots of $(x - 3)^3 + (x -7)^3 = (2x - 10)^3$.\n    *   **Version:** `checkpoint_v2` (implies a need for careful, step-by-step reasoning, showing intermediate calculations).\n    *   **Constraint:** Begin with concrete calculations and intermediate results, proceed naturally.\n\n2.  **Analyze the Equation:**\n    *   Equation: $(x - 3)^3 + (x - 7)^3 = (2x - 10)^3$.\n    *   Observation: The terms look like a sum of cubes equal to another cube.\n    *   Let $a = x - 3$ and $b = x - 7$.\n    *   Then the LHS is $a^3 + b^3$.\n    *   Look at the RHS: $2x - 10 = 2(x - 5)$. This doesn't immediately match $a$ or $b$.\n    *   Let's check the relationship between $a, b$ and the RHS term.\n    *   $a = x - 3$\n    *   $b = x - 7$\n    *   $a + b = (x - 3) + (x - 7) = 2x - 10$.\n    *   Ah, the RHS is exactly $(a + b)^3$.\n    *   So the equation becomes $a^3 + b^3 = (a + b)^3$.\n\n3.  **Formulate the Algebraic Identity:**\n    *   We know the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$.\n    *   Therefore, $a^3 + b^3 = (a + b)^3 - 3ab(a + b)$.\n    *   The given equation is $a^3 + b^3 = (a + b)^3$.\n    *   Substituting the expansion: $(a + b)^3 - 3ab(a + b) = (a + b)^3$.\n    *   Subtract $(a + b)^3$ from both sides: $-3ab(a + b) = 0$.\n    *   This implies $3ab(a + b) = 0$.\n    *   So, $ab = 0$ or $a + b = 0$.\n\n4.  **Alternative Approach (Expansion):**\n    *   Expand LHS: $(x-3)^3 + (x-7)^3$.\n    *   Expand RHS: $(2x-10)^3$.\n    *   This will result in a cubic equation. Since it's a cubic, there should be up to 3 roots.\n    *   However, the substitution method ($a, b$) is much more elegant and less prone to arithmetic errors. I will use the substitution method as the primary path but verify with expansion if needed.\n    *   Let's stick to the substitution method. It's cleaner.\n\n5.  **Execute the Substitution:**\n    *   Let $a = x - 3$.\n    *   Let $b = x - 7$.\n    *   Then $a + b = (x - 3) + (x - 7) = 2x - 10$.\n    *   The equation is $a^3 + b^3 = (a + b)^3$.\n    *   Identity: $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$.\n    *   Substitute into equation: $a^3 + b^3 = a^3 + b^3 + 3ab(a + b)$.\n    *   Simplify: $0 = 3ab(a + b)$.\n    *   Divide by 3: $0 = ab(a + b)$.\n    *   This gives three cases:\n        1.  $a = 0$\n        2.  $b = 0$\n        3.  $a + b = 0$\n\n6.  **Solve for $x$ in each case:**\n    *   **Case 1:** $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n    *   **Case 2:** $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n    *   **Case 3:** $a + b = 0 \\implies 2x - 10 = 0 \\implies 2x = 10 \\implies x = 5$.\n\n7.  **Verify the Roots:**\n    *   It's always good practice to check the solutions in the original equation.\n    *   **Check $x = 3$:**\n        *   LHS: $(3 - 3)^3 + (3 - 7)^3 = 0^3 + (-4)^3 = -64$.\n        *   RHS: $(2(3) - 10)^3 = (6 - 10)^3 = (-4)^3 = -64$.\n        *   Match: $-64 = -64$. (Correct)\n    *   **Check $x = 7$:**\n        *   LHS: $(7 - 3)^3 + (7 - 7)^3 = 4^3 + 0^3 = 64$.\n        *   RHS: $(2(7) - 10)^3 = (14 - 10)^3 = 4^3 = 64$.\n        *   Match: $64 = 64$. (Correct)\n    *   **Check $x = 5$:**\n        *   LHS: $(5 - 3)^3 + (5 - 7)^3 = 2^3 + (-2)^3 = 8 - 8 = 0$.\n        *   RHS: $(2(5) - 10)^3 = (10 - 10)^3 = 0^3 = 0$.\n        *   Match: $0 = 0$. (Correct)\n\n8.  **Structure the Output:**\n    *   Start with the substitution strategy.\n    *   Show the identity used.\n    *   Derive the factors.\n    *   Solve for $x$.\n    *   Present the final set of roots clearly.\n    *   Ensure the tone is instructional and the steps are logical (\"Begin with concrete calculations and intermediate results\").\n\n9.  **Refine the Steps for the Prompt:**\n    *   The prompt asks to \"Begin with concrete calculations and intermediate results\".\n    *   I should explicitly show the substitution definitions.\n    *   I should explicitly show the algebraic simplification.\n    *   I should explicitly show the solving of the linear equations.\n\n10. **Final check of the math:**\n    *   Equation: $(x-3)^3 + (x-7)^3 = (2x-10)^3$.\n    *   $u = x-3, v = x-7$.\n    *   $u+v = 2x-10$.\n    *   $u^3 + v^3 = (u+v)^3$.\n    *   $u^3 + v^3 = u^3 + v^3 + 3uv(u+v)$.\n    *   $3uv(u+v) = 0$.\n    *   $u=0 \\to x=3$.\n    *   $v=0 \\to x=7$.\n    *   $u+v=0 \\to 2x-10=0 \\to x=5$.\n    *   Roots are $\\{3, 5, 7\\}$.\n    *   Looks solid.\n\n11. **Drafting the response:**\n    *   Step 1: Define variables to simplify the expression.\n    *   Step 2: Rewrite the equation in terms of these variables.\n    *   Step 3: Use the algebraic identity for the sum of cubes.\n    *   Step 4: Solve the resulting conditions.\n    *   Step 5: Verify the solutions.\n\n    (Self-Correction/Refinement): The prompt asks to \"Solve the mathematics problem carefully.\" I should ensure I don't skip logic steps. I will write it out clearly.\n\n    Wait, is there any other way?\n    Direct expansion:\n    $(x^3 - 9x^2 + 27x - 27) + (x^3 - 21x^2 + 147x - 343) = 8x^3 - 120x^2 + 800x - 1000$.\n    $2x^3 - 30x^2 + 174x - 370 = 8x^3 - 120x^2 + 800x - 1000$.\n    $6x^3 - 90x^2 + ",
+    "summary_text": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = 2x - 10$. The equation becomes $a^3 + b^3 = (a + b)^3$.\nUsing the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, we substitute:\n$a^3 + b^3 = a^3 + b^3 + 3ab(a + b) \\implies 3ab(a + b) = 0$.\nThis yields three cases:\n1. $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n2. $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n3. $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms $x = 3, 5, 7$ satisfy the original equation.\nThe roots are $\\{3, 5, 7\\}$.",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 244,
+    "initial_summary_token_count": 268,
+    "final_summary_token_count": 244,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": true,
+    "summary_budget_retry_succeeded": true,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 1,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": "Prompt version: summary_regeneration_v2_budget_and_policy\nRegenerate the draft below at no more than 256 model tokens. Correct every listed validation issue while following the original information policy. Do not add new error history. Return only the regenerated summary.\n\nValidation issues:\n- The draft exceeds the 256-token limit.\n\nOriginal summary instructions and source:\nPrompt version: correction_only_compression_v3_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established progress, important intermediate results, corrected conclusions listed below, and unresolved next steps. Do not quote, describe, or explicitly retain the rejected erroneous steps. Present corrections only as the current valid mathematical state. Do not include unverified candidate claims and do not invent failures. Return only the summary.\n\nVerified corrected conclusions:\nNone. Do not invent corrections or failures.\n\nOriginal problem:\nFind the roots of $(x - 3)^3 + (x -7)^3 = (2x - 10)^3.$\n\nShared reasoning checkpoint:\nHere's a thinking process that leads to the solution:\n\n1.  **Analyze the Request:**\n    *   **Task:** Solve a specific mathematical problem.\n    *   **Problem:** Find the roots of $(x - 3)^3 + (x -7)^3 = (2x - 10)^3$.\n    *   **Version:** `checkpoint_v2` (implies a need for careful, step-by-step reasoning, showing intermediate calculations).\n    *   **Constraint:** Begin with concrete calculations and intermediate results, proceed naturally.\n\n2.  **Analyze the Equation:**\n    *   Equation: $(x - 3)^3 + (x - 7)^3 = (2x - 10)^3$.\n    *   Observation: The terms look like a sum of cubes equal to another cube.\n    *   Let $a = x - 3$ and $b = x - 7$.\n    *   Then the LHS is $a^3 + b^3$.\n    *   Look at the RHS: $2x - 10 = 2(x - 5)$. This doesn't immediately match $a$ or $b$.\n    *   Let's check the relationship between $a, b$ and the RHS term.\n    *   $a = x - 3$\n    *   $b = x - 7$\n    *   $a + b = (x - 3) + (x - 7) = 2x - 10$.\n    *   Ah, the RHS is exactly $(a + b)^3$.\n    *   So the equation becomes $a^3 + b^3 = (a + b)^3$.\n\n3.  **Formulate the Algebraic Identity:**\n    *   We know the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$.\n    *   Therefore, $a^3 + b^3 = (a + b)^3 - 3ab(a + b)$.\n    *   The given equation is $a^3 + b^3 = (a + b)^3$.\n    *   Substituting the expansion: $(a + b)^3 - 3ab(a + b) = (a + b)^3$.\n    *   Subtract $(a + b)^3$ from both sides: $-3ab(a + b) = 0$.\n    *   This implies $3ab(a + b) = 0$.\n    *   So, $ab = 0$ or $a + b = 0$.\n\n4.  **Alternative Approach (Expansion):**\n    *   Expand LHS: $(x-3)^3 + (x-7)^3$.\n    *   Expand RHS: $(2x-10)^3$.\n    *   This will result in a cubic equation. Since it's a cubic, there should be up to 3 roots.\n    *   However, the substitution method ($a, b$) is much more elegant and less prone to arithmetic errors. I will use the substitution method as the primary path but verify with expansion if needed.\n    *   Let's stick to the substitution method. It's cleaner.\n\n5.  **Execute the Substitution:**\n    *   Let $a = x - 3$.\n    *   Let $b = x - 7$.\n    *   Then $a + b = (x - 3) + (x - 7) = 2x - 10$.\n    *   The equation is $a^3 + b^3 = (a + b)^3$.\n    *   Identity: $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$.\n    *   Substitute into equation: $a^3 + b^3 = a^3 + b^3 + 3ab(a + b)$.\n    *   Simplify: $0 = 3ab(a + b)$.\n    *   Divide by 3: $0 = ab(a + b)$.\n    *   This gives three cases:\n        1.  $a = 0$\n        2.  $b = 0$\n        3.  $a + b = 0$\n\n6.  **Solve for $x$ in each case:**\n    *   **Case 1:** $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n    *   **Case 2:** $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n    *   **Case 3:** $a + b = 0 \\implies 2x - 10 = 0 \\implies 2x = 10 \\implies x = 5$.\n\n7.  **Verify the Roots:**\n    *   It's always good practice to check the solutions in the original equation.\n    *   **Check $x = 3$:**\n        *   LHS: $(3 - 3)^3 + (3 - 7)^3 = 0^3 + (-4)^3 = -64$.\n        *   RHS: $(2(3) - 10)^3 = (6 - 10)^3 = (-4)^3 = -64$.\n        *   Match: $-64 = -64$. (Correct)\n    *   **Check $x = 7$:**\n        *   LHS: $(7 - 3)^3 + (7 - 7)^3 = 4^3 + 0^3 = 64$.\n        *   RHS: $(2(7) - 10)^3 = (14 - 10)^3 = 4^3 = 64$.\n        *   Match: $64 = 64$. (Correct)\n    *   **Check $x = 5$:**\n        *   LHS: $(5 - 3)^3 + (5 - 7)^3 = 2^3 + (-2)^3 = 8 - 8 = 0$.\n        *   RHS: $(2(5) - 10)^3 = (10 - 10)^3 = 0^3 = 0$.\n        *   Match: $0 = 0$. (Correct)\n\n8.  **Structure the Output:**\n    *   Start with the substitution strategy.\n    *   Show the identity used.\n    *   Derive the factors.\n    *   Solve for $x$.\n    *   Present the final set of roots clearly.\n    *   Ensure the tone is instructional and the steps are logical (\"Begin with concrete calculations and intermediate results\").\n\n9.  **Refine the Steps for the Prompt:**\n    *   The prompt asks to \"Begin with concrete calculations and intermediate results\".\n    *   I should explicitly show the substitution definitions.\n    *   I should explicitly show the algebraic simplification.\n    *   I should explicitly show the solving of the linear equations.\n\n10. **Final check of the math:**\n    *   Equation: $(x-3)^3 + (x-7)^3 = (2x-10)^3$.\n    *   $u = x-3, v = x-7$.\n    *   $u+v = 2x-10$.\n    *   $u^3 + v^3 = (u+v)^3$.\n    *   $u^3 + v^3 = u^3 + v^3 + 3uv(u+v)$.\n    *   $3uv(u+v) = 0$.\n    *   $u=0 \\to x=3$.\n    *   $v=0 \\to x=7$.\n    *   $u+v=0 \\to 2x-10=0 \\to x=5$.\n    *   Roots are $\\{3, 5, 7\\}$.\n    *   Looks solid.\n\n11. **Drafting the response:**\n    *   Step 1: Define variables to simplify the expression.\n    *   Step 2: Rewrite the equation in terms of these variables.\n    *   Step 3: Use the algebraic identity for the sum of cubes.\n    *   Step 4: Solve the resulting conditions.\n    *   Step 5: Verify the solutions.\n\n    (Self-Correction/Refinement): The prompt asks to \"Solve the mathematics problem carefully.\" I should ensure I don't skip logic steps. I will write it out clearly.\n\n    Wait, is there any other way?\n    Direct expansion:\n    $(x^3 - 9x^2 + 27x - 27) + (x^3 - 21x^2 + 147x - 343) = 8x^3 - 120x^2 + 800x - 1000$.\n    $2x^3 - 30x^2 + 174x - 370 = 8x^3 - 120x^2 + 800x - 1000$.\n    $6x^3 - 90x^2 + \n\nRejected draft (preserved for audit):\nLet $a = x - 3$ and $b = x - 7$. Then $a + b = (x - 3) + (x - 7) = 2x - 10$. The equation becomes $a^3 + b^3 = (a + b)^3$. Using the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, we substitute to get $a^3 + b^3 = a^3 + b^3 + 3ab(a + b)$. Subtracting $a^3 + b^3$ from both sides yields $3ab(a + b) = 0$. This implies $ab(a + b) = 0$, leading to three cases:\n1. $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n2. $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n3. $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms all roots satisfy the original equation. The roots are $x = 3, 5, 7$.",
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.004934300000968506,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 2572,
+    "completion_tokens": 1048,
+    "total_attempt_prompt_tokens": 9572,
+    "auxiliary_attempt_count": 4,
+    "summary_generation_round_count": 2,
+    "total_tokens": 2817,
+    "elapsed_seconds": 20.935724999999366,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 1,
+      "fallback_attempted": true,
+      "fallback_succeeded": true,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = 2x - 10$. The equation becomes $a^3 + b^3 = (a+b)^3$.\nUsing the identity $(a+b)^3 = a^3 + b^3 + 3ab(a+b)$, we substitute to get $a^3 + b^3 = a^3 + b^3 + 3ab(a+b)$.\nSubtracting $a^3 + b^3$ yields $3ab(a+b) = 0$, so $ab(a+b) = 0$.\nCase 1: $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\nCase 2: $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\nCase 3: $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms $x = 3, 5, 7$ satisfy the original equation. The roots are $\\{3, 5, 7\\}$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2572,
+            "completion_tokens": 262,
+            "total_tokens": 2834,
+            "elapsed_seconds": 8.128398799999559,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = 2x - 10$. The equation becomes $a^3 + b^3 = (a+b)^3$.\nUsing the identity $(a+b)^3 = a^3 + b^3 + 3ab(a+b)$, we substitute to get $a^3 + b^3 = a^3 + b^3 + 3ab(a+b)$.\nSubtracting $a^3 + b^3$ yields $3ab(a+b) = 0$, so $ab(a+b) = 0$.\nCase 1: $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\nCase 2: $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\nCase 3: $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms $x = 3, 5, 7$ satisfy the original equation. The roots are $\\{3, 5, 7\\}$."
+                  }
+                }
+              ],
+              "created": 1795498857,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 262,
+                "prompt_tokens": 2572,
+                "total_tokens": 2834,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-PY3LO3cog6E8J7xxpghOKWlWaKG24ric",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 2572,
+                "prompt_ms": 4220.887,
+                "prompt_per_token_ms": 1.6410913685847588,
+                "prompt_per_second": 609.3505938443744,
+                "predicted_n": 262,
+                "predicted_ms": 3848.712,
+                "predicted_per_token_ms": 14.746022988505747,
+                "predicted_per_second": 67.81489495706616
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = 2x - 10$. The equation becomes $a^3 + b^3 = (a+b)^3$.\nUsing the identity $(a+b)^3 = a^3 + b^3 + 3ab(a+b)$, we substitute to get $a^3 + b^3 = a^3 + b^3 + 3ab(a+b)$.\nSubtracting $a^3 + b^3$ yields $3ab(a+b) = 0$, so $ab(a+b) = 0$.\nCase 1: $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\nCase 2: $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\nCase 3: $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms $x = 3, 5, 7$ satisfy the original equation. The roots are $\\{3, 5, 7\\}$.",
+            "summary_token_count": 261,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.001202999999804888
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        },
+        {
+          "attempt_index": 1,
+          "thinking_mode": {
+            "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "reasoning_effort": "none"
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = 2x - 10$. The equation becomes $a^3 + b^3 = (a + b)^3$.\nUsing the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, we substitute:\n$a^3 + b^3 = a^3 + b^3 + 3ab(a + b) \\implies 3ab(a + b) = 0$.\nThis yields three cases:\n1. $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n2. $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n3. $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms $x = 3, 5, 7$ satisfy the original equation.\nThe roots are $\\{3, 5, 7\\}$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2572,
+            "completion_tokens": 245,
+            "total_tokens": 2817,
+            "elapsed_seconds": 3.576293899999655,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = 2x - 10$. The equation becomes $a^3 + b^3 = (a + b)^3$.\nUsing the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, we substitute:\n$a^3 + b^3 = a^3 + b^3 + 3ab(a + b) \\implies 3ab(a + b) = 0$.\nThis yields three cases:\n1. $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n2. $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n3. $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms $x = 3, 5, 7$ satisfy the original equation.\nThe roots are $\\{3, 5, 7\\}$."
+                  }
+                }
+              ],
+              "created": 1795498860,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 245,
+                "prompt_tokens": 2572,
+                "total_tokens": 2817,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2568
+                }
+              },
+              "id": "chatcmpl-N0KyamAH1gt5gbgHut4mWyhfSFmV81gJ",
+              "timings": {
+                "cache_n": 2568,
+                "prompt_n": 4,
+                "prompt_ms": 41.919,
+                "prompt_per_token_ms": 10.47975,
+                "prompt_per_second": 95.42212361936116,
+                "predicted_n": 245,
+                "predicted_ms": 3529.574,
+                "predicted_per_token_ms": 14.465467213114755,
+                "predicted_per_second": 69.13015565051192
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = 2x - 10$. The equation becomes $a^3 + b^3 = (a + b)^3$.\nUsing the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, we substitute:\n$a^3 + b^3 = a^3 + b^3 + 3ab(a + b) \\implies 3ab(a + b) = 0$.\nThis yields three cases:\n1. $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n2. $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n3. $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms $x = 3, 5, 7$ satisfy the original equation.\nThe roots are $\\{3, 5, 7\\}$.",
+            "summary_token_count": 244,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0012247000013303477
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "Substitute $a = x - 3$ and $b = x - 7$. Then $a + b = (x - 3) + (x - 7) = 2x - 10$.\nThe equation becomes $a^3 + b^3 = (a + b)^3$.\nUsing the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, substitute into the equation:\n$a^3 + b^3 = a^3 + b^3 + 3ab(a + b)$.\nSubtract $a^3 + b^3$ from both sides:\n$0 = 3ab(a + b)$.\nThis yields three cases:\n1. $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n2. $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n3. $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms all three roots satisfy the original equation.\nThe roots are $x = 3, 5, 7$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2214,
+              "completion_tokens": 269,
+              "total_tokens": 2483,
+              "elapsed_seconds": 5.206907300000239,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "Substitute $a = x - 3$ and $b = x - 7$. Then $a + b = (x - 3) + (x - 7) = 2x - 10$.\nThe equation becomes $a^3 + b^3 = (a + b)^3$.\nUsing the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, substitute into the equation:\n$a^3 + b^3 = a^3 + b^3 + 3ab(a + b)$.\nSubtract $a^3 + b^3$ from both sides:\n$0 = 3ab(a + b)$.\nThis yields three cases:\n1. $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n2. $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n3. $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms all three roots satisfy the original equation.\nThe roots are $x = 3, 5, 7$."
+                    }
+                  }
+                ],
+                "created": 1795498844,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 269,
+                  "prompt_tokens": 2214,
+                  "total_tokens": 2483,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-P0bCCqTSQD2UAD7Y0FJc94cHvqENwniv",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2214,
+                  "prompt_ms": 907.306,
+                  "prompt_per_token_ms": 0.4098039747064138,
+                  "prompt_per_second": 2440.191071149094,
+                  "predicted_n": 269,
+                  "predicted_ms": 4241.502,
+                  "predicted_per_token_ms": 15.826500000000001,
+                  "predicted_per_second": 63.18516412346381
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "Substitute $a = x - 3$ and $b = x - 7$. Then $a + b = (x - 3) + (x - 7) = 2x - 10$.\nThe equation becomes $a^3 + b^3 = (a + b)^3$.\nUsing the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, substitute into the equation:\n$a^3 + b^3 = a^3 + b^3 + 3ab(a + b)$.\nSubtract $a^3 + b^3$ from both sides:\n$0 = 3ab(a + b)$.\nThis yields three cases:\n1. $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n2. $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n3. $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms all three roots satisfy the original equation.\nThe roots are $x = 3, 5, 7$.",
+              "summary_token_count": 268,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0012621000005310634
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = (x - 3) + (x - 7) = 2x - 10$. The equation becomes $a^3 + b^3 = (a + b)^3$. Using the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, we substitute to get $a^3 + b^3 = a^3 + b^3 + 3ab(a + b)$. Subtracting $a^3 + b^3$ from both sides yields $3ab(a + b) = 0$. This implies $ab(a + b) = 0$, leading to three cases:\n1. $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n2. $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n3. $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms all roots satisfy the original equation. The roots are $x = 3, 5, 7$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2214,
+              "completion_tokens": 272,
+              "total_tokens": 2486,
+              "elapsed_seconds": 4.024124999999913,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = (x - 3) + (x - 7) = 2x - 10$. The equation becomes $a^3 + b^3 = (a + b)^3$. Using the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, we substitute to get $a^3 + b^3 = a^3 + b^3 + 3ab(a + b)$. Subtracting $a^3 + b^3$ from both sides yields $3ab(a + b) = 0$. This implies $ab(a + b) = 0$, leading to three cases:\n1. $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n2. $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n3. $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms all roots satisfy the original equation. The roots are $x = 3, 5, 7$."
+                    }
+                  }
+                ],
+                "created": 1795498848,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 272,
+                  "prompt_tokens": 2214,
+                  "total_tokens": 2486,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2210
+                  }
+                },
+                "id": "chatcmpl-ZZYMY1XiTPoHPR4MQbXMKfKuOm8eurYQ",
+                "timings": {
+                  "cache_n": 2210,
+                  "prompt_n": 4,
+                  "prompt_ms": 45.115,
+                  "prompt_per_token_ms": 11.27875,
+                  "prompt_per_second": 88.66230743655103,
+                  "predicted_n": 272,
+                  "predicted_ms": 3974.668,
+                  "predicted_per_token_ms": 14.666671586715868,
+                  "predicted_per_second": 68.1817953096963
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = (x - 3) + (x - 7) = 2x - 10$. The equation becomes $a^3 + b^3 = (a + b)^3$. Using the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, we substitute to get $a^3 + b^3 = a^3 + b^3 + 3ab(a + b)$. Subtracting $a^3 + b^3$ from both sides yields $3ab(a + b) = 0$. This implies $ab(a + b) = 0$, leading to three cases:\n1. $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n2. $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n3. $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms all roots satisfy the original equation. The roots are $x = 3, 5, 7$.",
+              "summary_token_count": 271,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0012444999993022066
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      },
+      {
+        "succeeded": true,
+        "selected_attempt_index": 1,
+        "fallback_attempted": true,
+        "fallback_succeeded": true,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = 2x - 10$. The equation becomes $a^3 + b^3 = (a+b)^3$.\nUsing the identity $(a+b)^3 = a^3 + b^3 + 3ab(a+b)$, we substitute to get $a^3 + b^3 = a^3 + b^3 + 3ab(a+b)$.\nSubtracting $a^3 + b^3$ yields $3ab(a+b) = 0$, so $ab(a+b) = 0$.\nCase 1: $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\nCase 2: $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\nCase 3: $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms $x = 3, 5, 7$ satisfy the original equation. The roots are $\\{3, 5, 7\\}$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2572,
+              "completion_tokens": 262,
+              "total_tokens": 2834,
+              "elapsed_seconds": 8.128398799999559,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = 2x - 10$. The equation becomes $a^3 + b^3 = (a+b)^3$.\nUsing the identity $(a+b)^3 = a^3 + b^3 + 3ab(a+b)$, we substitute to get $a^3 + b^3 = a^3 + b^3 + 3ab(a+b)$.\nSubtracting $a^3 + b^3$ yields $3ab(a+b) = 0$, so $ab(a+b) = 0$.\nCase 1: $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\nCase 2: $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\nCase 3: $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms $x = 3, 5, 7$ satisfy the original equation. The roots are $\\{3, 5, 7\\}$."
+                    }
+                  }
+                ],
+                "created": 1795498857,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 262,
+                  "prompt_tokens": 2572,
+                  "total_tokens": 2834,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-PY3LO3cog6E8J7xxpghOKWlWaKG24ric",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2572,
+                  "prompt_ms": 4220.887,
+                  "prompt_per_token_ms": 1.6410913685847588,
+                  "prompt_per_second": 609.3505938443744,
+                  "predicted_n": 262,
+                  "predicted_ms": 3848.712,
+                  "predicted_per_token_ms": 14.746022988505747,
+                  "predicted_per_second": 67.81489495706616
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = 2x - 10$. The equation becomes $a^3 + b^3 = (a+b)^3$.\nUsing the identity $(a+b)^3 = a^3 + b^3 + 3ab(a+b)$, we substitute to get $a^3 + b^3 = a^3 + b^3 + 3ab(a+b)$.\nSubtracting $a^3 + b^3$ yields $3ab(a+b) = 0$, so $ab(a+b) = 0$.\nCase 1: $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\nCase 2: $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\nCase 3: $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms $x = 3, 5, 7$ satisfy the original equation. The roots are $\\{3, 5, 7\\}$.",
+              "summary_token_count": 261,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.001202999999804888
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = 2x - 10$. The equation becomes $a^3 + b^3 = (a + b)^3$.\nUsing the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, we substitute:\n$a^3 + b^3 = a^3 + b^3 + 3ab(a + b) \\implies 3ab(a + b) = 0$.\nThis yields three cases:\n1. $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n2. $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n3. $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms $x = 3, 5, 7$ satisfy the original equation.\nThe roots are $\\{3, 5, 7\\}$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2572,
+              "completion_tokens": 245,
+              "total_tokens": 2817,
+              "elapsed_seconds": 3.576293899999655,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = 2x - 10$. The equation becomes $a^3 + b^3 = (a + b)^3$.\nUsing the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, we substitute:\n$a^3 + b^3 = a^3 + b^3 + 3ab(a + b) \\implies 3ab(a + b) = 0$.\nThis yields three cases:\n1. $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n2. $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n3. $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms $x = 3, 5, 7$ satisfy the original equation.\nThe roots are $\\{3, 5, 7\\}$."
+                    }
+                  }
+                ],
+                "created": 1795498860,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 245,
+                  "prompt_tokens": 2572,
+                  "total_tokens": 2817,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2568
+                  }
+                },
+                "id": "chatcmpl-N0KyamAH1gt5gbgHut4mWyhfSFmV81gJ",
+                "timings": {
+                  "cache_n": 2568,
+                  "prompt_n": 4,
+                  "prompt_ms": 41.919,
+                  "prompt_per_token_ms": 10.47975,
+                  "prompt_per_second": 95.42212361936116,
+                  "predicted_n": 245,
+                  "predicted_ms": 3529.574,
+                  "predicted_per_token_ms": 14.465467213114755,
+                  "predicted_per_second": 69.13015565051192
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = 2x - 10$. The equation becomes $a^3 + b^3 = (a + b)^3$.\nUsing the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, we substitute:\n$a^3 + b^3 = a^3 + b^3 + 3ab(a + b) \\implies 3ab(a + b) = 0$.\nThis yields three cases:\n1. $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n2. $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n3. $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms $x = 3, 5, 7$ satisfy the original equation.\nThe roots are $\\{3, 5, 7\\}$.",
+              "summary_token_count": 244,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0012247000013303477
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 245,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Let $a = x - 3$ and $b = x - 7$. Then $a + b = 2x - 10$. The equation becomes $a^3 + b^3 = (a + b)^3$.\nUsing the identity $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, we substitute:\n$a^3 + b^3 = a^3 + b^3 + 3ab(a + b) \\implies 3ab(a + b) = 0$.\nThis yields three cases:\n1. $a = 0 \\implies x - 3 = 0 \\implies x = 3$.\n2. $b = 0 \\implies x - 7 = 0 \\implies x = 7$.\n3. $a + b = 0 \\implies 2x - 10 = 0 \\implies x = 5$.\nVerification confirms $x = 3, 5, 7$ satisfy the original equation.\nThe roots are $\\{3, 5, 7\\}$."
+          }
+        }
+      ],
+      "created": 1795498860,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 245,
+        "prompt_tokens": 2572,
+        "total_tokens": 2817,
+        "prompt_tokens_details": {
+          "cached_tokens": 2568
+        }
+      },
+      "id": "chatcmpl-N0KyamAH1gt5gbgHut4mWyhfSFmV81gJ",
+      "timings": {
+        "cache_n": 2568,
+        "prompt_n": 4,
+        "prompt_ms": 41.919,
+        "prompt_per_token_ms": 10.47975,
+        "prompt_per_second": 95.42212361936116,
+        "predicted_n": 245,
+        "predicted_ms": 3529.574,
+        "predicted_per_token_ms": 14.465467213114755,
+        "predicted_per_second": 69.13015565051192
+      }
+    }
+  }
+}

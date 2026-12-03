@@ -1,0 +1,141 @@
+[
+  {
+    "id": "S01",
+    "text": "Total distance driven: $12,000$ miles.",
+    "dependencies": [],
+    "role": "progress",
+    "group": "G_FACTS",
+    "order": 0,
+    "token_cost": 14
+  },
+  {
+    "id": "S02",
+    "text": "Hybrid efficiency: $48$ miles per gallon.",
+    "dependencies": [],
+    "role": "progress",
+    "group": "G_FACTS",
+    "order": 1,
+    "token_cost": 12
+  },
+  {
+    "id": "S03",
+    "text": "SUV efficiency: $15$ miles per gallon.",
+    "dependencies": [],
+    "role": "progress",
+    "group": "G_FACTS",
+    "order": 2,
+    "token_cost": 12
+  },
+  {
+    "id": "S04",
+    "text": "Goal: find the difference in gallons used by the two vehicles.",
+    "dependencies": [
+      "S01",
+      "S02",
+      "S03"
+    ],
+    "role": "progress",
+    "group": "G_GOAL",
+    "order": 3,
+    "token_cost": 13
+  },
+  {
+    "id": "S05",
+    "text": "Use $\\text{Gallons}=\\frac{\\text{Miles}}{\\text{Miles per Gallon}}$.",
+    "dependencies": [],
+    "role": "progress",
+    "group": "G_FORMULA",
+    "order": 4,
+    "token_cost": 26
+  },
+  {
+    "id": "S06",
+    "text": "SUV fuel use is represented by $12,000/15$ gallons.",
+    "dependencies": [
+      "S01",
+      "S03",
+      "S05"
+    ],
+    "role": "progress",
+    "group": "G_SUV",
+    "order": 5,
+    "token_cost": 20
+  },
+  {
+    "id": "S07",
+    "text": "Hybrid fuel use is represented by $12,000/48$ gallons.",
+    "dependencies": [
+      "S01",
+      "S02",
+      "S05"
+    ],
+    "role": "progress",
+    "group": "G_HYBRID",
+    "order": 6,
+    "token_cost": 20
+  },
+  {
+    "id": "S08",
+    "text": "Savings is $\\text{Gallons}_{\\text{SUV}}-\\text{Gallons}_{\\text{Hybrid}}$.",
+    "dependencies": [
+      "S06",
+      "S07"
+    ],
+    "role": "progress",
+    "group": "G_SAVINGS",
+    "order": 7,
+    "token_cost": 30
+  },
+  {
+    "id": "S09",
+    "text": "REJECTED MISTAKE from the original reasoning:",
+    "dependencies": [],
+    "role": "error_label",
+    "group": "G_ERROR",
+    "order": 8,
+    "token_cost": 10
+  },
+  {
+    "id": "S10",
+    "text": "$48-15=33$ mpg; therefore gallons saved per mile is $1/33$, and total saved is $12,000\\times(1/33)$.",
+    "dependencies": [
+      "S09"
+    ],
+    "role": "rejected_error",
+    "group": "G_ERROR",
+    "order": 9,
+    "token_cost": 44
+  },
+  {
+    "id": "S11",
+    "text": "VERIFIED CORRECTION from the prompted mathematical review:",
+    "dependencies": [],
+    "role": "correction_label",
+    "group": "G_CORRECTION",
+    "order": 10,
+    "token_cost": 11
+  },
+  {
+    "id": "S12",
+    "text": "MPG is a rate; compare fuel volume per mile rather than subtracting MPG values.",
+    "dependencies": [
+      "S11"
+    ],
+    "role": "correction",
+    "group": "G_CORRECTION",
+    "order": 11,
+    "token_cost": 18
+  },
+  {
+    "id": "S13",
+    "text": "Use $\\frac{1}{15}-\\frac{1}{48}$ gallons per mile instead of $1/33$.",
+    "dependencies": [
+      "S11",
+      "S12"
+    ],
+    "role": "correction",
+    "group": "G_CORRECTION",
+    "order": 12,
+    "token_cost": 28
+  }
+]

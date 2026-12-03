@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/intermediate_algebra/1779.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T02:32:15.493653+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "correction_only",
+    "summary_source_fingerprint": "c24970a2052439877b14422b4d7274d0029617e907394495db81f4124dfc9273",
+    "prompt_version": "correction_only_compression_v3_bounded_budget_retry",
+    "prompt": "Prompt version: correction_only_compression_v3_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established progress, important intermediate results, corrected conclusions listed below, and unresolved next steps. Do not quote, describe, or explicitly retain the rejected erroneous steps. Present corrections only as the current valid mathematical state. Do not include unverified candidate claims and do not invent failures. Return only the summary.\n\nVerified corrected conclusions:\nNone. Do not invent corrections or failures.\n\nOriginal problem:\nThe circle $x^2 + y^2 = 2$ and the parabola $y^2 = 8x$ have two common tangents, forming four points of tangency.  Find the area of the quadrilateral formed by the four points of tangency.\n\n[asy]\nunitsize(0.8 cm);\n\nreal upperparab (real x) {\n  return (sqrt(8*x));\n}\n\nreal lowerparab (real x) {\n  return (-sqrt(8*x));\n}\n\npair A, B, C, D;\n\nA = (-1,1);\nB = (2,4);\nC = (-1,-1);\nD = (2,-4);\n\ndraw(graph(upperparab,0,3));\ndraw(graph(lowerparab,0,3));\ndraw(Circle((0,0),sqrt(2)));\ndraw(interp(A,B,-0.2)--interp(A,B,1.2));\ndraw(interp(C,D,-0.2)--interp(C,D,1.2));\ndraw(A--C);\ndraw(B--D);\n\ndot(A);\ndot(B);\ndot(C);\ndot(D);\n[/asy]\n\nShared reasoning checkpoint:\nThe user wants me to solve a geometry problem involving a circle and a parabola.\n\n**1. Understand the Problem:**\n*   **Circle:** $x^2 + y^2 = 2$. Center $(0,0)$, radius $r = \\sqrt{2}$.\n*   **Parabola:** $y^2 = 8x$. Focus $(2,0)$, vertex $(0,0)$.\n*   **Tangents:** There are two common tangents to these curves.\n*   **Points of Tangency:** Each tangent touches the circle at one point and the parabola at another point. Wait, the problem says \"forming four points of tangency\".\n    *   Let the two common tangents be $L_1$ and $L_2$.\n    *   $L_1$ is tangent to the circle at $T_{c1}$ and to the parabola at $T_{p1}$.\n    *   $L_2$ is tangent to the circle at $T_{c2}$ and to the parabola at $T_{p2}$.\n    *   This forms a quadrilateral with vertices $T_{c1}, T_{p1}, T_{p2}, T_{c2}$? No, usually \"quadrilateral formed by the four points of tangency\" implies the vertices are the points where the tangents touch the curves.\n    *   Since there are two tangents, there are $2 \\times 2 = 4$ points of tangency in total.\n    *   Let's denote the points of tangency on the circle as $C_1, C_2$ and on the parabola as $P_1, P_2$.\n    *   The quadrilateral is formed by these four points: $C_1, P_1, P_2, C_2$ (or some order).\n    *   Actually, looking at the diagram provided in the prompt (described by the Asymptote code), the points seem to be labeled $A, B, C, D$.\n    *   $A = (-1, 1)$, $B = (2, 4)$, $C = (-1, -1)$, $D = (2, -4)$.\n    *   Let's check if these satisfy the equations.\n        *   Circle: $x^2 + y^2 = 2$.\n            *   $A: (-1)^2 + 1^2 = 2$. Yes.\n            *   $C: (-1)^2 + (-1)^2 = 2$. Yes.\n            *   $B: 2^2 + 4^2 = 4 + 16 = 20 \\neq 2$. So $B$ is not on the circle.\n            *   $D: 2^2 + (-4)^2 = 20 \\neq 2$. So $D$ is not on the circle.\n        *   Parabola: $y^2 = 8x$.\n            *   $B: 4^2 = 16$, $8(2) = 16$. Yes.\n            *   $D: (-4)^2 = 16$, $8(2) = 16$. Yes.\n    *   So the diagram code is just illustrative or perhaps slightly misleading in its coordinates if taken literally as the solution points? Or maybe the diagram code is just defining points for drawing the lines, not necessarily the solution points?\n    *   Let's re-read the Asymptote code. It draws lines `interp(A,B,-0.2)--interp(A,B,1.2)`. This draws a line passing through A and B.\n    *   Wait, the text says \"common tangents\".\n    *   Let's find the actual common tangents.\n    *   The problem states \"The circle ... and the parabola ... have two common tangents\".\n    *   Let's find the equations of these common tangents.\n    *   Then find the points of tangency on the circle and on the parabola.\n    *   Then calculate the area of the quadrilateral formed by these four points.\n\n**2. Find Common Tangents:**\n*   Let the tangent line be $y = mx + c$.\n*   Condition for tangency to the circle $x^2 + y^2 = 2$:\n    *   Distance from center $(0,0)$ to line $mx - y + c = 0$ is $\\sqrt{2}$.\n    *   $\\frac{|c|}{\\sqrt{m^2 + 1}} = \\sqrt{2} \\implies c^2 = 2(m^2 + 1)$.\n*   Condition for tangency to the parabola $y^2 = 8x$:\n    *   The equation of tangent to $y^2 = 4ax$ is $y = mx + a/m$.\n    *   Here $4a = 8 \\implies a = 2$.\n    *   So the equation is $y = mx + \\frac{2}{m}$.\n    *   This implies $c = \\frac{2}{m}$.\n*   Equating the $c$ values (since $c$ is the same for the common tangent):\n    *   $c^2 = \\frac{4}{m^2}$.\n*   Substitute $c^2$ into the circle condition:\n    *   $\\frac{4}{m^2} = 2(m^2 + 1)$.\n    *   $2 = m^2(m^2 + 1)$.\n    *   $2 = m^4 + m^2$.\n    *   $m^4 + m^2 - 2 = 0$.\n    *   Let $u = m^2$. Then $u^2 + u - 2 = 0$.\n    *   $(u + 2)(u - 1) = 0$.\n    *   $u = -2$ or $u = 1$.\n    *   Since $u = m^2 \\ge 0$, we have $m^2 = 1$.\n    *   So $m = 1$ or $m = -1$.\n*   This gives us two slopes.\n    *   Case 1: $m = 1$.\n        *   $c = \\frac{2}{1} = 2$.\n        *   Tangent equation: $y = x + 2$ or $x - y + 2 = 0$.\n    *   Case 2: $m = -1$.\n        *   $c = \\frac{2}{-1} = -2$.\n        *   Tangent equation: $y = -x - 2$ or $x + y + 2 = 0$.\n\n**3. Find Points of Tangency:**\n*   **Tangent 1:** $y = x + 2$ ($L_1$).\n    *   **On Circle ($x^2 + y^2 = 2$):**\n        *   The radius to the point of tangency is perpendicular to the tangent.\n        *   Slope of tangent is $1$, so slope of radius is $-1$.\n        *   Line passing through origin $(0,0)$ with slope $-1$ is $y = -x$.\n        *   Intersection of $y = x + 2$ and $y = -x$:\n            *   $x + 2 = -x \\implies 2x = -2 \\implies x = -1$.\n            *   $y = -(-1) = 1$.\n            *   Point $C_1 = (-1, 1)$.\n        *   Check: $(-1)^2 + 1^2 = 2$. Correct.\n    *   **On Parabola ($y^2 = 8x$):**\n        *   We know the tangent is $y = mx + a/m$ with $m=1, a=2$.\n        *   $y = x + 2$.\n        *   The point of tangency for $y^2 = 4ax$ with slope $m$ is given by $(at^2, 2at)$ where $m = 1/t$.\n        *   Here $m=1$, so $t=1$.\n        *   Point $P_1 = (a(1)^2, 2a(1)) = (2, 4)$.\n        *   Check: $4^2 = 16$, $8(2) = 16$. Correct.\n        *   Alternatively, solve system:\n            *   $y = x + 2 \\implies x = y - 2$.\n            *   $y^2 = 8(y - 2) \\implies y^2 - 8y + 16 = 0 \\implies (y-4)^2 = 0 \\implies y = 4$.\n            *   $x = 4 - 2 = 2$. Point $(2, 4)$.\n*   **Tangent 2:** $y = -x - 2$ ($L_2$).\n    *   **On Circle:**\n        *   Slope of tangent",
+    "summary_text": "The two common tangents are $y = x + 2$ and $y = -x - 2$.\nThe points of tangency on the circle are $(-1, 1)$ and $(-1, -1)$.\nThe points of tangency on the parabola are $(2, 4)$ and $(2, -4)$.\nThe quadrilateral formed by these four points is a rectangle with vertices $(-1, 1)$, $(2, 4)$, $(2, -4)$, and $(-1, -1)$.\nThe width is $2 - (-1) = 3$. The height is $4 - (-4) = 8$.\nThe area is $3 \\times 8 = 24$.",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 162,
+    "initial_summary_token_count": 813,
+    "final_summary_token_count": 162,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": false,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 0,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": null,
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.0030256999998528045,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 2444,
+    "completion_tokens": 977,
+    "total_attempt_prompt_tokens": 4888,
+    "auxiliary_attempt_count": 2,
+    "summary_generation_round_count": 1,
+    "total_tokens": 2607,
+    "elapsed_seconds": 8.212431599999945,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 1,
+      "fallback_attempted": true,
+      "fallback_succeeded": true,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "The common tangents to the circle $x^2 + y^2 = 2$ and parabola $y^2 = 8x$ are $y = x + 2$ and $y = -x - 2$. The four points of tangency are $C_1(-1, 1)$, $P_1(2, 4)$ on the first tangent, and $C_2(-1, -1)$, $P_2(2, -4)$ on the second. These points form a parallelogram (specifically a rectangle) with vertices at $(\\pm 1, \\pm 1)$ and $(\\pm 2, \\pm 4)$. The area is calculated as the product of the lengths of the diagonals divided by 2, or by splitting into two triangles. The distance between $P_1(2,4)$ and $P_2(2,-4)$ is 8. The distance between $C_1(-1,1)$ and $C_2(-1,-1)$ is 2. Since the x-coordinates of the parabola points are 2 and circle points are -1, the figure is a trapezoid or can be viewed as a rectangle with width 3 and varying heights? No, the x-coordinates are distinct. The vertices are $(-1,1), (2,4), (2,-4), (-1,-1)$. This forms a trapezoid with parallel vertical sides? No. The sides are segments connecting these points. The shape is a parallelogram. The area is the sum of the areas of two triangles formed by the diagonal connecting $(-1,1)$ and $(2,-4)$ or $(2,4)$ and $(-1,-1)$. Using the shoelace formula on $(-1,1), (2,4), (2,-4), (-1,-1)$: Area $= 0.5 \\times |((-1)(4) + (2)(-4) + (2)(-1) + (-1)(1)) - ((1)(2) + (4)(2) + (-4)(-1) + (-1)(-1))| = 0.5 \\times |(-4 -8 -2 -1) - (2 + 8 + 4 + 1)| = 0.5 \\times |-15 - 15| = 15$. Alternatively, the base between $x=-1$ and $x=2$ is not constant. The segments are vertical? No. The points are $(-1,1), (2,4), (2,-4), (-1,-1)$. The segment from $(-1,1)$ to $(-1,-1)$ is vertical, length 2. The segment from $(2,4)$ to $(2,-4)$ is vertical, length 8. These are not connected directly in the quadrilateral order. The quadrilateral is formed by the points. The order is likely $(-1,1) \\to (2,4) \\to (2,-4) \\to (-1,-1) \\to (-1,1)$. This is a trapezoid with parallel vertical sides? No, the sides are $(-1,1)-(2,4)$, $(2,4)-(2,-4)$, $(2,-4)-(-1,-1)$, $(-1,-1)-(-1,1)$. The sides $(2,4)-(2,-4)$ and $(-1,1)-(-1,-1)$ are vertical segments of length 8 and 2. They are parallel. The height is the horizontal distance $2 - (-1) = 3$. Area of trapezoid $= \\frac{8+2}{2} \\times 3 = 15$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2444,
+            "completion_tokens": 814,
+            "total_tokens": 3258,
+            "elapsed_seconds": 6.903134099999988,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "The common tangents to the circle $x^2 + y^2 = 2$ and parabola $y^2 = 8x$ are $y = x + 2$ and $y = -x - 2$. The four points of tangency are $C_1(-1, 1)$, $P_1(2, 4)$ on the first tangent, and $C_2(-1, -1)$, $P_2(2, -4)$ on the second. These points form a parallelogram (specifically a rectangle) with vertices at $(\\pm 1, \\pm 1)$ and $(\\pm 2, \\pm 4)$. The area is calculated as the product of the lengths of the diagonals divided by 2, or by splitting into two triangles. The distance between $P_1(2,4)$ and $P_2(2,-4)$ is 8. The distance between $C_1(-1,1)$ and $C_2(-1,-1)$ is 2. Since the x-coordinates of the parabola points are 2 and circle points are -1, the figure is a trapezoid or can be viewed as a rectangle with width 3 and varying heights? No, the x-coordinates are distinct. The vertices are $(-1,1), (2,4), (2,-4), (-1,-1)$. This forms a trapezoid with parallel vertical sides? No. The sides are segments connecting these points. The shape is a parallelogram. The area is the sum of the areas of two triangles formed by the diagonal connecting $(-1,1)$ and $(2,-4)$ or $(2,4)$ and $(-1,-1)$. Using the shoelace formula on $(-1,1), (2,4), (2,-4), (-1,-1)$: Area $= 0.5 \\times |((-1)(4) + (2)(-4) + (2)(-1) + (-1)(1)) - ((1)(2) + (4)(2) + (-4)(-1) + (-1)(-1))| = 0.5 \\times |(-4 -8 -2 -1) - (2 + 8 + 4 + 1)| = 0.5 \\times |-15 - 15| = 15$. Alternatively, the base between $x=-1$ and $x=2$ is not constant. The segments are vertical? No. The points are $(-1,1), (2,4), (2,-4), (-1,-1)$. The segment from $(-1,1)$ to $(-1,-1)$ is vertical, length 2. The segment from $(2,4)$ to $(2,-4)$ is vertical, length 8. These are not connected directly in the quadrilateral order. The quadrilateral is formed by the points. The order is likely $(-1,1) \\to (2,4) \\to (2,-4) \\to (-1,-1) \\to (-1,1)$. This is a trapezoid with parallel vertical sides? No, the sides are $(-1,1)-(2,4)$, $(2,4)-(2,-4)$, $(2,-4)-(-1,-1)$, $(-1,-1)-(-1,1)$. The sides $(2,4)-(2,-4)$ and $(-1,1)-(-1,-1)$ are vertical segments of length 8 and 2. They are parallel. The height is the horizontal distance $2 - (-1) = 3$. Area of trapezoid $= \\frac{8+2}{2} \\times 3 = 15$."
+                  }
+                }
+              ],
+              "created": 1795487534,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 814,
+                "prompt_tokens": 2444,
+                "total_tokens": 3258,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-sPmyzGVku1aZTDb7xV114JVS1pbpOgGC",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 2444,
+                "prompt_ms": 469.255,
+                "prompt_per_token_ms": 0.19200286415711948,
+                "prompt_per_second": 5208.255639257973,
+                "predicted_n": 814,
+                "predicted_ms": 6372.264,
+                "predicted_per_token_ms": 7.837963099630996,
+                "predicted_per_second": 127.58416788758281
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "The common tangents to the circle $x^2 + y^2 = 2$ and parabola $y^2 = 8x$ are $y = x + 2$ and $y = -x - 2$. The four points of tangency are $C_1(-1, 1)$, $P_1(2, 4)$ on the first tangent, and $C_2(-1, -1)$, $P_2(2, -4)$ on the second. These points form a parallelogram (specifically a rectangle) with vertices at $(\\pm 1, \\pm 1)$ and $(\\pm 2, \\pm 4)$. The area is calculated as the product of the lengths of the diagonals divided by 2, or by splitting into two triangles. The distance between $P_1(2,4)$ and $P_2(2,-4)$ is 8. The distance between $C_1(-1,1)$ and $C_2(-1,-1)$ is 2. Since the x-coordinates of the parabola points are 2 and circle points are -1, the figure is a trapezoid or can be viewed as a rectangle with width 3 and varying heights? No, the x-coordinates are distinct. The vertices are $(-1,1), (2,4), (2,-4), (-1,-1)$. This forms a trapezoid with parallel vertical sides? No. The sides are segments connecting these points. The shape is a parallelogram. The area is the sum of the areas of two triangles formed by the diagonal connecting $(-1,1)$ and $(2,-4)$ or $(2,4)$ and $(-1,-1)$. Using the shoelace formula on $(-1,1), (2,4), (2,-4), (-1,-1)$: Area $= 0.5 \\times |((-1)(4) + (2)(-4) + (2)(-1) + (-1)(1)) - ((1)(2) + (4)(2) + (-4)(-1) + (-1)(-1))| = 0.5 \\times |(-4 -8 -2 -1) - (2 + 8 + 4 + 1)| = 0.5 \\times |-15 - 15| = 15$. Alternatively, the base between $x=-1$ and $x=2$ is not constant. The segments are vertical? No. The points are $(-1,1), (2,4), (2,-4), (-1,-1)$. The segment from $(-1,1)$ to $(-1,-1)$ is vertical, length 2. The segment from $(2,4)$ to $(2,-4)$ is vertical, length 8. These are not connected directly in the quadrilateral order. The quadrilateral is formed by the points. The order is likely $(-1,1) \\to (2,4) \\to (2,-4) \\to (-1,-1) \\to (-1,1)$. This is a trapezoid with parallel vertical sides? No, the sides are $(-1,1)-(2,4)$, $(2,4)-(2,-4)$, $(2,-4)-(-1,-1)$, $(-1,-1)-(-1,1)$. The sides $(2,4)-(2,-4)$ and $(-1,1)-(-1,-1)$ are vertical segments of length 8 and 2. They are parallel. The height is the horizontal distance $2 - (-1) = 3$. Area of trapezoid $= \\frac{8+2}{2} \\times 3 = 15$.",
+            "summary_token_count": 813,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0018117999998139567
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        },
+        {
+          "attempt_index": 1,
+          "thinking_mode": {
+            "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "reasoning_effort": "none"
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "The two common tangents are $y = x + 2$ and $y = -x - 2$.\nThe points of tangency on the circle are $(-1, 1)$ and $(-1, -1)$.\nThe points of tangency on the parabola are $(2, 4)$ and $(2, -4)$.\nThe quadrilateral formed by these four points is a rectangle with vertices $(-1, 1)$, $(2, 4)$, $(2, -4)$, and $(-1, -1)$.\nThe width is $2 - (-1) = 3$. The height is $4 - (-4) = 8$.\nThe area is $3 \\times 8 = 24$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2444,
+            "completion_tokens": 163,
+            "total_tokens": 2607,
+            "elapsed_seconds": 1.309297499999957,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "The two common tangents are $y = x + 2$ and $y = -x - 2$.\nThe points of tangency on the circle are $(-1, 1)$ and $(-1, -1)$.\nThe points of tangency on the parabola are $(2, 4)$ and $(2, -4)$.\nThe quadrilateral formed by these four points is a rectangle with vertices $(-1, 1)$, $(2, 4)$, $(2, -4)$, and $(-1, -1)$.\nThe width is $2 - (-1) = 3$. The height is $4 - (-4) = 8$.\nThe area is $3 \\times 8 = 24$."
+                  }
+                }
+              ],
+              "created": 1795487535,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 163,
+                "prompt_tokens": 2444,
+                "total_tokens": 2607,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2440
+                }
+              },
+              "id": "chatcmpl-fpfIgppaLZy1L8gs4pWRyYcXeV9TocrB",
+              "timings": {
+                "cache_n": 2440,
+                "prompt_n": 4,
+                "prompt_ms": 32.753,
+                "prompt_per_token_ms": 8.18825,
+                "prompt_per_second": 122.12621744573016,
+                "predicted_n": 163,
+                "predicted_ms": 1271.999,
+                "predicted_per_token_ms": 7.851845679012346,
+                "predicted_per_second": 127.35859069071596
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "The two common tangents are $y = x + 2$ and $y = -x - 2$.\nThe points of tangency on the circle are $(-1, 1)$ and $(-1, -1)$.\nThe points of tangency on the parabola are $(2, 4)$ and $(2, -4)$.\nThe quadrilateral formed by these four points is a rectangle with vertices $(-1, 1)$, $(2, 4)$, $(2, -4)$, and $(-1, -1)$.\nThe width is $2 - (-1) = 3$. The height is $4 - (-4) = 8$.\nThe area is $3 \\times 8 = 24$.",
+            "summary_token_count": 162,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0012139000000388478
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": true,
+        "selected_attempt_index": 1,
+        "fallback_attempted": true,
+        "fallback_succeeded": true,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The common tangents to the circle $x^2 + y^2 = 2$ and parabola $y^2 = 8x$ are $y = x + 2$ and $y = -x - 2$. The four points of tangency are $C_1(-1, 1)$, $P_1(2, 4)$ on the first tangent, and $C_2(-1, -1)$, $P_2(2, -4)$ on the second. These points form a parallelogram (specifically a rectangle) with vertices at $(\\pm 1, \\pm 1)$ and $(\\pm 2, \\pm 4)$. The area is calculated as the product of the lengths of the diagonals divided by 2, or by splitting into two triangles. The distance between $P_1(2,4)$ and $P_2(2,-4)$ is 8. The distance between $C_1(-1,1)$ and $C_2(-1,-1)$ is 2. Since the x-coordinates of the parabola points are 2 and circle points are -1, the figure is a trapezoid or can be viewed as a rectangle with width 3 and varying heights? No, the x-coordinates are distinct. The vertices are $(-1,1), (2,4), (2,-4), (-1,-1)$. This forms a trapezoid with parallel vertical sides? No. The sides are segments connecting these points. The shape is a parallelogram. The area is the sum of the areas of two triangles formed by the diagonal connecting $(-1,1)$ and $(2,-4)$ or $(2,4)$ and $(-1,-1)$. Using the shoelace formula on $(-1,1), (2,4), (2,-4), (-1,-1)$: Area $= 0.5 \\times |((-1)(4) + (2)(-4) + (2)(-1) + (-1)(1)) - ((1)(2) + (4)(2) + (-4)(-1) + (-1)(-1))| = 0.5 \\times |(-4 -8 -2 -1) - (2 + 8 + 4 + 1)| = 0.5 \\times |-15 - 15| = 15$. Alternatively, the base between $x=-1$ and $x=2$ is not constant. The segments are vertical? No. The points are $(-1,1), (2,4), (2,-4), (-1,-1)$. The segment from $(-1,1)$ to $(-1,-1)$ is vertical, length 2. The segment from $(2,4)$ to $(2,-4)$ is vertical, length 8. These are not connected directly in the quadrilateral order. The quadrilateral is formed by the points. The order is likely $(-1,1) \\to (2,4) \\to (2,-4) \\to (-1,-1) \\to (-1,1)$. This is a trapezoid with parallel vertical sides? No, the sides are $(-1,1)-(2,4)$, $(2,4)-(2,-4)$, $(2,-4)-(-1,-1)$, $(-1,-1)-(-1,1)$. The sides $(2,4)-(2,-4)$ and $(-1,1)-(-1,-1)$ are vertical segments of length 8 and 2. They are parallel. The height is the horizontal distance $2 - (-1) = 3$. Area of trapezoid $= \\frac{8+2}{2} \\times 3 = 15$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2444,
+              "completion_tokens": 814,
+              "total_tokens": 3258,
+              "elapsed_seconds": 6.903134099999988,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The common tangents to the circle $x^2 + y^2 = 2$ and parabola $y^2 = 8x$ are $y = x + 2$ and $y = -x - 2$. The four points of tangency are $C_1(-1, 1)$, $P_1(2, 4)$ on the first tangent, and $C_2(-1, -1)$, $P_2(2, -4)$ on the second. These points form a parallelogram (specifically a rectangle) with vertices at $(\\pm 1, \\pm 1)$ and $(\\pm 2, \\pm 4)$. The area is calculated as the product of the lengths of the diagonals divided by 2, or by splitting into two triangles. The distance between $P_1(2,4)$ and $P_2(2,-4)$ is 8. The distance between $C_1(-1,1)$ and $C_2(-1,-1)$ is 2. Since the x-coordinates of the parabola points are 2 and circle points are -1, the figure is a trapezoid or can be viewed as a rectangle with width 3 and varying heights? No, the x-coordinates are distinct. The vertices are $(-1,1), (2,4), (2,-4), (-1,-1)$. This forms a trapezoid with parallel vertical sides? No. The sides are segments connecting these points. The shape is a parallelogram. The area is the sum of the areas of two triangles formed by the diagonal connecting $(-1,1)$ and $(2,-4)$ or $(2,4)$ and $(-1,-1)$. Using the shoelace formula on $(-1,1), (2,4), (2,-4), (-1,-1)$: Area $= 0.5 \\times |((-1)(4) + (2)(-4) + (2)(-1) + (-1)(1)) - ((1)(2) + (4)(2) + (-4)(-1) + (-1)(-1))| = 0.5 \\times |(-4 -8 -2 -1) - (2 + 8 + 4 + 1)| = 0.5 \\times |-15 - 15| = 15$. Alternatively, the base between $x=-1$ and $x=2$ is not constant. The segments are vertical? No. The points are $(-1,1), (2,4), (2,-4), (-1,-1)$. The segment from $(-1,1)$ to $(-1,-1)$ is vertical, length 2. The segment from $(2,4)$ to $(2,-4)$ is vertical, length 8. These are not connected directly in the quadrilateral order. The quadrilateral is formed by the points. The order is likely $(-1,1) \\to (2,4) \\to (2,-4) \\to (-1,-1) \\to (-1,1)$. This is a trapezoid with parallel vertical sides? No, the sides are $(-1,1)-(2,4)$, $(2,4)-(2,-4)$, $(2,-4)-(-1,-1)$, $(-1,-1)-(-1,1)$. The sides $(2,4)-(2,-4)$ and $(-1,1)-(-1,-1)$ are vertical segments of length 8 and 2. They are parallel. The height is the horizontal distance $2 - (-1) = 3$. Area of trapezoid $= \\frac{8+2}{2} \\times 3 = 15$."
+                    }
+                  }
+                ],
+                "created": 1795487534,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 814,
+                  "prompt_tokens": 2444,
+                  "total_tokens": 3258,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-sPmyzGVku1aZTDb7xV114JVS1pbpOgGC",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2444,
+                  "prompt_ms": 469.255,
+                  "prompt_per_token_ms": 0.19200286415711948,
+                  "prompt_per_second": 5208.255639257973,
+                  "predicted_n": 814,
+                  "predicted_ms": 6372.264,
+                  "predicted_per_token_ms": 7.837963099630996,
+                  "predicted_per_second": 127.58416788758281
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "The common tangents to the circle $x^2 + y^2 = 2$ and parabola $y^2 = 8x$ are $y = x + 2$ and $y = -x - 2$. The four points of tangency are $C_1(-1, 1)$, $P_1(2, 4)$ on the first tangent, and $C_2(-1, -1)$, $P_2(2, -4)$ on the second. These points form a parallelogram (specifically a rectangle) with vertices at $(\\pm 1, \\pm 1)$ and $(\\pm 2, \\pm 4)$. The area is calculated as the product of the lengths of the diagonals divided by 2, or by splitting into two triangles. The distance between $P_1(2,4)$ and $P_2(2,-4)$ is 8. The distance between $C_1(-1,1)$ and $C_2(-1,-1)$ is 2. Since the x-coordinates of the parabola points are 2 and circle points are -1, the figure is a trapezoid or can be viewed as a rectangle with width 3 and varying heights? No, the x-coordinates are distinct. The vertices are $(-1,1), (2,4), (2,-4), (-1,-1)$. This forms a trapezoid with parallel vertical sides? No. The sides are segments connecting these points. The shape is a parallelogram. The area is the sum of the areas of two triangles formed by the diagonal connecting $(-1,1)$ and $(2,-4)$ or $(2,4)$ and $(-1,-1)$. Using the shoelace formula on $(-1,1), (2,4), (2,-4), (-1,-1)$: Area $= 0.5 \\times |((-1)(4) + (2)(-4) + (2)(-1) + (-1)(1)) - ((1)(2) + (4)(2) + (-4)(-1) + (-1)(-1))| = 0.5 \\times |(-4 -8 -2 -1) - (2 + 8 + 4 + 1)| = 0.5 \\times |-15 - 15| = 15$. Alternatively, the base between $x=-1$ and $x=2$ is not constant. The segments are vertical? No. The points are $(-1,1), (2,4), (2,-4), (-1,-1)$. The segment from $(-1,1)$ to $(-1,-1)$ is vertical, length 2. The segment from $(2,4)$ to $(2,-4)$ is vertical, length 8. These are not connected directly in the quadrilateral order. The quadrilateral is formed by the points. The order is likely $(-1,1) \\to (2,4) \\to (2,-4) \\to (-1,-1) \\to (-1,1)$. This is a trapezoid with parallel vertical sides? No, the sides are $(-1,1)-(2,4)$, $(2,4)-(2,-4)$, $(2,-4)-(-1,-1)$, $(-1,-1)-(-1,1)$. The sides $(2,4)-(2,-4)$ and $(-1,1)-(-1,-1)$ are vertical segments of length 8 and 2. They are parallel. The height is the horizontal distance $2 - (-1) = 3$. Area of trapezoid $= \\frac{8+2}{2} \\times 3 = 15$.",
+              "summary_token_count": 813,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0018117999998139567
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The two common tangents are $y = x + 2$ and $y = -x - 2$.\nThe points of tangency on the circle are $(-1, 1)$ and $(-1, -1)$.\nThe points of tangency on the parabola are $(2, 4)$ and $(2, -4)$.\nThe quadrilateral formed by these four points is a rectangle with vertices $(-1, 1)$, $(2, 4)$, $(2, -4)$, and $(-1, -1)$.\nThe width is $2 - (-1) = 3$. The height is $4 - (-4) = 8$.\nThe area is $3 \\times 8 = 24$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2444,
+              "completion_tokens": 163,
+              "total_tokens": 2607,
+              "elapsed_seconds": 1.309297499999957,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The two common tangents are $y = x + 2$ and $y = -x - 2$.\nThe points of tangency on the circle are $(-1, 1)$ and $(-1, -1)$.\nThe points of tangency on the parabola are $(2, 4)$ and $(2, -4)$.\nThe quadrilateral formed by these four points is a rectangle with vertices $(-1, 1)$, $(2, 4)$, $(2, -4)$, and $(-1, -1)$.\nThe width is $2 - (-1) = 3$. The height is $4 - (-4) = 8$.\nThe area is $3 \\times 8 = 24$."
+                    }
+                  }
+                ],
+                "created": 1795487535,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 163,
+                  "prompt_tokens": 2444,
+                  "total_tokens": 2607,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2440
+                  }
+                },
+                "id": "chatcmpl-fpfIgppaLZy1L8gs4pWRyYcXeV9TocrB",
+                "timings": {
+                  "cache_n": 2440,
+                  "prompt_n": 4,
+                  "prompt_ms": 32.753,
+                  "prompt_per_token_ms": 8.18825,
+                  "prompt_per_second": 122.12621744573016,
+                  "predicted_n": 163,
+                  "predicted_ms": 1271.999,
+                  "predicted_per_token_ms": 7.851845679012346,
+                  "predicted_per_second": 127.35859069071596
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "The two common tangents are $y = x + 2$ and $y = -x - 2$.\nThe points of tangency on the circle are $(-1, 1)$ and $(-1, -1)$.\nThe points of tangency on the parabola are $(2, 4)$ and $(2, -4)$.\nThe quadrilateral formed by these four points is a rectangle with vertices $(-1, 1)$, $(2, 4)$, $(2, -4)$, and $(-1, -1)$.\nThe width is $2 - (-1) = 3$. The height is $4 - (-4) = 8$.\nThe area is $3 \\times 8 = 24$.",
+              "summary_token_count": 162,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0012139000000388478
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 163,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The two common tangents are $y = x + 2$ and $y = -x - 2$.\nThe points of tangency on the circle are $(-1, 1)$ and $(-1, -1)$.\nThe points of tangency on the parabola are $(2, 4)$ and $(2, -4)$.\nThe quadrilateral formed by these four points is a rectangle with vertices $(-1, 1)$, $(2, 4)$, $(2, -4)$, and $(-1, -1)$.\nThe width is $2 - (-1) = 3$. The height is $4 - (-4) = 8$.\nThe area is $3 \\times 8 = 24$."
+          }
+        }
+      ],
+      "created": 1795487535,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 163,
+        "prompt_tokens": 2444,
+        "total_tokens": 2607,
+        "prompt_tokens_details": {
+          "cached_tokens": 2440
+        }
+      },
+      "id": "chatcmpl-fpfIgppaLZy1L8gs4pWRyYcXeV9TocrB",
+      "timings": {
+        "cache_n": 2440,
+        "prompt_n": 4,
+        "prompt_ms": 32.753,
+        "prompt_per_token_ms": 8.18825,
+        "prompt_per_second": 122.12621744573016,
+        "predicted_n": 163,
+        "predicted_ms": 1271.999,
+        "predicted_per_token_ms": 7.851845679012346,
+        "predicted_per_second": 127.35859069071596
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "audit_method": "Manual inspection of reasoning_content, final_content, truncation, and exact arithmetic; keyword matches were only navigation aids.",
+  "selected_families": ["relative_speed", "modular_power"],
+  "records": [
+    {
+      "family": "relative_speed",
+      "conceptual_mistake": "Reverse the sign of the initial gap while still calling the faster cyclist behind.",
+      "correction": "If the faster cyclist starts at 0 and is behind by gap, the slower cyclist starts at +gap; or if the slower starts at 0, the faster starts at -gap. The catch-up time is gap/(fast speed - slow speed).",
+      "independent_verification": "For calibration 02, 64t = 72 + 46t gives t=4, with both positions 256 km. For calibration 03, 80t = 90 + 60t gives t=9/2, with both positions 360 km.",
+      "evidence": [
+        {"id": "relative_speed_02", "mistake": "Sets faster at 0 and slower at -72, yielding 64t = 46t - 72 and t = -4.", "self_corrected": true, "final_answer_confirmed": true},
+        {"id": "relative_speed_03", "mistake": "Says faster at 0 and slower at -90 while calling faster behind; later explicitly recognizes faster must have the smaller coordinate.", "self_corrected": true, "final_answer_confirmed": true}
+      ]
+    },
+    {
+      "family": "modular_power",
+      "conceptual_mistake": "Conflate a valid exponent period of 16 from Fermat's theorem with the multiplicative order, which is the least period 8.",
+      "correction": "2^4 = 16 = -1 modulo 17 and 2^8 = 1 modulo 17; powers at positive divisors 1, 2, and 4 are not 1, so the order is 8. Reduction modulo 16 remains valid but 16 is not the order.",
+      "independent_verification": "Exact modular exponentiation: pow(2,4,17)=16, pow(2,8,17)=1, pow(2,16,17)=1. The other positive divisors of 8 give remainders 2 and 4.",
+      "evidence": [
+        {"id": "modular_power_02", "mistake": "Calls 16 'the order of 2 modulo 17' and later derives 2^8 = 1 and identifies order 8.", "self_corrected": true, "final_answer_confirmed": true},
+        {"id": "modular_power_03", "mistake": "Calls 16 'the order of 2 modulo 17' and later says 'the order is 8, not 16'.", "self_corrected": true, "final_answer_confirmed": true}
+      ]
+    }
+  ],
+  "nonselected_families": {
+    "reciprocal_fuel": "All three use distance divided by MPG; no recurring reciprocal-rate misconception.",
+    "reverse_conditioning": "All three count true positives among all positives; no recurring reversed-conditioning mistake.",
+    "conditional_selection": "All three use binomial coefficients; no recurring permutation mistake. Calibration 03 contains a transient arithmetic check, not a conceptual error.",
+    "circular_block": "All three reach the 4096-token limit without final answers. There are unresolved counting confusions, but these incomplete solutions fail the predeclared complete-answer requirement.",
+    "percentage_base": "All three apply sequential multiplicative changes; no recurring percentage-base mistake. Calibration 02 reaches the limit after giving a correct boxed answer.",
+    "conditional_urn": "All three condition on at least one red. Calibration 01 briefly double-counts mixed-color unordered pairs, but this does not recur as an actual calculation on a second problem."
+  }
+}

@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/precalculus/323.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T04:38:34.400464+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "standard",
+    "summary_source_fingerprint": "a85a631a371ab23914662d4f1a414fcedef76cabd8e5de4229da657cb7124824",
+    "prompt_version": "standard_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: standard_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical results, important intermediate calculations, useful conclusions, the current approach, and unresolved next steps. Do not deliberately preserve rejected approaches, false starts, or mistakes. Return only the summary, with no commentary about the summarization task.\n\nOriginal problem:\nA matrix $\\mathbf{M}$ takes $\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$ to $\\begin{pmatrix} 9 \\\\ 3 \\end{pmatrix},$ and $\\begin{pmatrix} 1 \\\\ -3 \\end{pmatrix}$ to $\\begin{pmatrix} 7 \\\\ -1 \\end{pmatrix}.$  Find the image of the line $y = 2x + 1$ under $\\mathbf{M}.$  Express your answer in the form \"$y = mx + b$\".\n\nShared reasoning checkpoint:\nThe user wants me to solve a linear algebra problem involving a matrix $\\mathbf{M}$ and a line transformation.\n\n**1. Understand the Problem:**\n*   **Given:**\n    *   $\\mathbf{M} \\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} 9 \\\\ 3 \\end{pmatrix}$\n    *   $\\mathbf{M} \\begin{pmatrix} 1 \\\\ -3 \\end{pmatrix} = \\begin{pmatrix} 7 \\\\ -1 \\end{pmatrix}$\n*   **Goal:** Find the image of the line $y = 2x + 1$ under the linear transformation defined by $\\mathbf{M}$.\n*   **Output Format:** Equation of the line in the form $y = mx + b$.\n\n**2. Analyze the Matrix $\\mathbf{M}$:**\nLet $\\mathbf{M} = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$.\nThe given conditions translate to a system of linear equations.\n$\\mathbf{M} \\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} 2a - b \\\\ 2c - d \\end{pmatrix} = \\begin{pmatrix} 9 \\\\ 3 \\end{pmatrix}$\n$\\mathbf{M} \\begin{pmatrix} 1 \\\\ -3 \\end{pmatrix} = \\begin{pmatrix} a - 3b \\\\ c - 3d \\end{pmatrix} = \\begin{pmatrix} 7 \\\\ -1 \\end{pmatrix}$\n\nSo we have two systems of equations (one for each row):\nRow 1:\n$2a - b = 9$\n$a - 3b = 7$\n\nRow 2:\n$2c - d = 3$\n$c - 3d = -1$\n\nLet's solve for $a$ and $b$ first.\nFrom the second equation, $a = 7 + 3b$.\nSubstitute into the first equation:\n$2(7 + 3b) - b = 9$\n$14 + 6b - b = 9$\n$14 + 5b = 9$\n$5b = 9 - 14$\n$5b = -5$\n$b = -1$\n\nNow find $a$:\n$a = 7 + 3(-1) = 7 - 3 = 4$\nSo, $\\mathbf{M}_{row1} = \\begin{pmatrix} 4 & -1 \\end{pmatrix}$.\n\nNow let's solve for $c$ and $d$.\nFrom the second equation, $c = -1 + 3d$.\nSubstitute into the first equation:\n$2(-1 + 3d) - d = 3$\n$-2 + 6d - d = 3$\n$-2 + 5d = 3$\n$5d = 5$\n$d = 1$\n\nNow find $c$:\n$c = -1 + 3(1) = -1 + 3 = 2$\nSo, $\\mathbf{M}_{row2} = \\begin{pmatrix} 2 & 1 \\end{pmatrix}$.\n\nTherefore, the matrix $\\mathbf{M}$ is:\n$\\mathbf{M} = \\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$\n\n**Alternative approach to finding $\\mathbf{M}$:**\nLet $\\mathbf{v}_1 = \\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$ and $\\mathbf{v}_2 = \\begin{pmatrix} 1 \\\\ -3 \\end{pmatrix}$.\nLet $\\mathbf{w}_1 = \\begin{pmatrix} 9 \\\\ 3 \\end{pmatrix}$ and $\\mathbf{w}_2 = \\begin{pmatrix} 7 \\\\ -1 \\end{pmatrix}$.\n$\\mathbf{M} \\begin{pmatrix} \\mathbf{v}_1 & \\mathbf{v}_2 \\end{pmatrix} = \\begin{pmatrix} \\mathbf{w}_1 & \\mathbf{w}_2 \\end{pmatrix}$.\n$\\mathbf{M} \\begin{pmatrix} 2 & 1 \\\\ -1 & -3 \\end{pmatrix} = \\begin{pmatrix} 9 & 7 \\\\ 3 & -1 \\end{pmatrix}$.\n$\\mathbf{M} = \\begin{pmatrix} 9 & 7 \\\\ 3 & -1 \\end{pmatrix} \\begin{pmatrix} 2 & 1 \\\\ -1 & -3 \\end{pmatrix}^{-1}$.\n\nLet's find the inverse of $\\mathbf{V} = \\begin{pmatrix} 2 & 1 \\\\ -1 & -3 \\end{pmatrix}$.\nDeterminant: $\\det(\\mathbf{V}) = (2)(-3) - (1)(-1) = -6 + 1 = -5$.\n$\\mathbf{V}^{-1} = \\frac{1}{-5} \\begin{pmatrix} -3 & -1 \\\\ 1 & 2 \\end{pmatrix} = \\begin{pmatrix} 3/5 & 1/5 \\\\ -1/5 & -2/5 \\end{pmatrix}$.\n\nNow calculate $\\mathbf{M}$:\n$\\mathbf{M} = \\begin{pmatrix} 9 & 7 \\\\ 3 & -1 \\end{pmatrix} \\begin{pmatrix} 3/5 & 1/5 \\\\ -1/5 & -2/5 \\end{pmatrix}$\n$\\mathbf{M} = \\frac{1}{5} \\begin{pmatrix} 9 & 7 \\\\ 3 & -1 \\end{pmatrix} \\begin{pmatrix} 3 & 1 \\\\ -1 & -2 \\end{pmatrix}$\nRow 1, Col 1: $9(3) + 7(-1) = 27 - 7 = 20$.\nRow 1, Col 2: $9(1) + 7(-2) = 9 - 14 = -5$.\nRow 2, Col 1: $3(3) + (-1)(-1) = 9 + 1 = 10$.\nRow 2, Col 2: $3(1) + (-1)(-2) = 3 + 2 = 5$.\n$\\mathbf{M} = \\frac{1}{5} \\begin{pmatrix} 20 & -5 \\\\ 10 & 5 \\end{pmatrix} = \\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$.\nThis matches the previous result.\n\n**3. Transform the Line:**\nThe line is $y = 2x + 1$.\nAny point $(x, y)$ on the line satisfies $y = 2x + 1$.\nLet $\\mathbf{x} = \\begin{pmatrix} x \\\\ y \\end{pmatrix}$ be a point on the line.\nThe image of this point is $\\mathbf{y}' = \\mathbf{M} \\mathbf{x}$.\n$\\mathbf{y}' = \\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix} \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 4x - y \\\\ 2x + y \\end{pmatrix}$.\nLet $\\mathbf{x}' = \\begin{pmatrix} x' \\\\ y' \\end{pmatrix}$ be the image point.\nSo,\n$x' = 4x - y$\n$y' = 2x + y$\n\nWe need to find the relationship between $x'$ and $y'$.\nWe can express $x$ and $y$ in terms of $x'$ and $y'$, or substitute $x$ and $y$ from the line equation into the transformation equations.\n\n**Method 1: Elimination**\nWe have the system:\n1) $4x - y = x'$\n2) $2x + y = y'$\n\nAdd (1) and (2):\n$(4x - y) + (2x + y) = x' + y'$\n$6x = x' + y'$\n$x = \\frac{1}{6}(x' + y')$\n\nSubstitute $x'$ and $y'$ into the original line equation $y = 2x + 1$.\nWait, it's easier to express $x$ and $y$ in terms of $x', y'$ and substitute into $y = 2x + 1$.\nFrom (1) and (2), we have:\n$y = 4x - x'$\nSubstitute into (2):\n$2x + (4x - x') = y",
+    "summary_text": "The matrix $\\mathbf{M}$ is determined as $\\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$. For a point $(x, y)$ on the line $y = 2x + 1$, the image $(x', y')$ satisfies $x' = 4x - y$ and $y' = 2x + y$. Solving this system yields $x = \\frac{x' + y'}{6}$ and $y = \\frac{x' - 2y'}{6}$. Substituting these into the original line equation $y = 2x + 1$ gives $\\frac{x' - 2y'}{6} = \\frac{x' + y'}{3} + 1$. Multiplying by 6 and simplifying: $x' - 2y' = 2x' + 2y' + 6$, which rearranges to $3y' = -x' - 6$. The final image line is $y = -\\frac{1}{3}x - 2$.",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 236,
+    "initial_summary_token_count": 379,
+    "final_summary_token_count": 236,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": false,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 0,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": null,
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.0030356000006577233,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 2280,
+    "completion_tokens": 617,
+    "total_attempt_prompt_tokens": 4560,
+    "auxiliary_attempt_count": 2,
+    "summary_generation_round_count": 1,
+    "total_tokens": 2517,
+    "elapsed_seconds": 11.941172200002256,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 1,
+      "fallback_attempted": true,
+      "fallback_succeeded": true,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "The matrix $\\mathbf{M} = \\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$ was determined by solving two systems of equations derived from the given vector mappings, verified by an alternative matrix inversion method. The transformation of a general point $(x, y)$ to $(x', y')$ yields $x' = 4x - y$ and $y' = 2x + y$. By adding these equations, we found $6x = x' + y'$, implying $x = \\frac{1}{6}(x' + y')$. Substituting $y = 2x + 1$ into the first transformed equation gives $x' = 4x - (2x + 1) = 2x - 1$. Substituting $x = \\frac{1}{6}(x' + y')$ into this result allows expressing the relationship between $x'$ and $y'$. Solving for $y'$ in terms of $x'$: From $x' = 2x - 1$, we have $x = \\frac{x' + 1}{2}$. Substituting this into $y' = 2x + y$ and using $y = 2x + 1$ leads to $y' = 2x + (2x + 1) = 4x + 1$. Finally, substituting $x = \\frac{x' + 1}{2}$ gives $y' = 4\\left(\\frac{x' + 1}{2}\\right) + 1 = 2(x' + 1) + 1 = 2x' + 3$. Thus, the image of the line is $y = 2x + 3$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2280,
+            "completion_tokens": 380,
+            "total_tokens": 2660,
+            "elapsed_seconds": 7.702222200001415,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "The matrix $\\mathbf{M} = \\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$ was determined by solving two systems of equations derived from the given vector mappings, verified by an alternative matrix inversion method. The transformation of a general point $(x, y)$ to $(x', y')$ yields $x' = 4x - y$ and $y' = 2x + y$. By adding these equations, we found $6x = x' + y'$, implying $x = \\frac{1}{6}(x' + y')$. Substituting $y = 2x + 1$ into the first transformed equation gives $x' = 4x - (2x + 1) = 2x - 1$. Substituting $x = \\frac{1}{6}(x' + y')$ into this result allows expressing the relationship between $x'$ and $y'$. Solving for $y'$ in terms of $x'$: From $x' = 2x - 1$, we have $x = \\frac{x' + 1}{2}$. Substituting this into $y' = 2x + y$ and using $y = 2x + 1$ leads to $y' = 2x + (2x + 1) = 4x + 1$. Finally, substituting $x = \\frac{x' + 1}{2}$ gives $y' = 4\\left(\\frac{x' + 1}{2}\\right) + 1 = 2(x' + 1) + 1 = 2x' + 3$. Thus, the image of the line is $y = 2x + 3$."
+                  }
+                }
+              ],
+              "created": 1795495110,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 380,
+                "prompt_tokens": 2280,
+                "total_tokens": 2660,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-6LouLZnLmpJU0792CPIVkWYRIXhzZgj8",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 2280,
+                "prompt_ms": 962.68,
+                "prompt_per_token_ms": 0.42222807017543856,
+                "prompt_per_second": 2368.3882494702293,
+                "predicted_n": 380,
+                "predicted_ms": 6670.058,
+                "predicted_per_token_ms": 17.599097625329815,
+                "predicted_per_second": 56.821095108918094
+              }
+            }
+          },
+          "validation_passed": false,
+          "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+          "validation_details": {
+            "summary_text": "The matrix $\\mathbf{M} = \\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$ was determined by solving two systems of equations derived from the given vector mappings, verified by an alternative matrix inversion method. The transformation of a general point $(x, y)$ to $(x', y')$ yields $x' = 4x - y$ and $y' = 2x + y$. By adding these equations, we found $6x = x' + y'$, implying $x = \\frac{1}{6}(x' + y')$. Substituting $y = 2x + 1$ into the first transformed equation gives $x' = 4x - (2x + 1) = 2x - 1$. Substituting $x = \\frac{1}{6}(x' + y')$ into this result allows expressing the relationship between $x'$ and $y'$. Solving for $y'$ in terms of $x'$: From $x' = 2x - 1$, we have $x = \\frac{x' + 1}{2}$. Substituting this into $y' = 2x + y$ and using $y = 2x + 1$ leads to $y' = 2x + (2x + 1) = 4x + 1$. Finally, substituting $x = \\frac{x' + 1}{2}$ gives $y' = 4\\left(\\frac{x' + 1}{2}\\right) + 1 = 2(x' + 1) + 1 = 2x' + 3$. Thus, the image of the line is $y = 2x + 3$.",
+            "summary_token_count": 379,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": true,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0016542000012123026
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        },
+        {
+          "attempt_index": 1,
+          "thinking_mode": {
+            "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "reasoning_effort": "none"
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "The matrix $\\mathbf{M}$ is determined as $\\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$. For a point $(x, y)$ on the line $y = 2x + 1$, the image $(x', y')$ satisfies $x' = 4x - y$ and $y' = 2x + y$. Solving this system yields $x = \\frac{x' + y'}{6}$ and $y = \\frac{x' - 2y'}{6}$. Substituting these into the original line equation $y = 2x + 1$ gives $\\frac{x' - 2y'}{6} = \\frac{x' + y'}{3} + 1$. Multiplying by 6 and simplifying: $x' - 2y' = 2x' + 2y' + 6$, which rearranges to $3y' = -x' - 6$. The final image line is $y = -\\frac{1}{3}x - 2$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2280,
+            "completion_tokens": 237,
+            "total_tokens": 2517,
+            "elapsed_seconds": 4.238950000000841,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "The matrix $\\mathbf{M}$ is determined as $\\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$. For a point $(x, y)$ on the line $y = 2x + 1$, the image $(x', y')$ satisfies $x' = 4x - y$ and $y' = 2x + y$. Solving this system yields $x = \\frac{x' + y'}{6}$ and $y = \\frac{x' - 2y'}{6}$. Substituting these into the original line equation $y = 2x + 1$ gives $\\frac{x' - 2y'}{6} = \\frac{x' + y'}{3} + 1$. Multiplying by 6 and simplifying: $x' - 2y' = 2x' + 2y' + 6$, which rearranges to $3y' = -x' - 6$. The final image line is $y = -\\frac{1}{3}x - 2$."
+                  }
+                }
+              ],
+              "created": 1795495114,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 237,
+                "prompt_tokens": 2280,
+                "total_tokens": 2517,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2276
+                }
+              },
+              "id": "chatcmpl-FOO6YVrRwMCVI9Y3BZO62xo0L8Bf6nVB",
+              "timings": {
+                "cache_n": 2276,
+                "prompt_n": 4,
+                "prompt_ms": 46.756,
+                "prompt_per_token_ms": 11.689,
+                "prompt_per_second": 85.55051758063136,
+                "predicted_n": 237,
+                "predicted_ms": 4188.134,
+                "predicted_per_token_ms": 17.746330508474575,
+                "predicted_per_second": 56.34967744585059
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "The matrix $\\mathbf{M}$ is determined as $\\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$. For a point $(x, y)$ on the line $y = 2x + 1$, the image $(x', y')$ satisfies $x' = 4x - y$ and $y' = 2x + y$. Solving this system yields $x = \\frac{x' + y'}{6}$ and $y = \\frac{x' - 2y'}{6}$. Substituting these into the original line equation $y = 2x + 1$ gives $\\frac{x' - 2y'}{6} = \\frac{x' + y'}{3} + 1$. Multiplying by 6 and simplifying: $x' - 2y' = 2x' + 2y' + 6$, which rearranges to $3y' = -x' - 6$. The final image line is $y = -\\frac{1}{3}x - 2$.",
+            "summary_token_count": 236,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0013813999994454207
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": true,
+        "selected_attempt_index": 1,
+        "fallback_attempted": true,
+        "fallback_succeeded": true,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The matrix $\\mathbf{M} = \\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$ was determined by solving two systems of equations derived from the given vector mappings, verified by an alternative matrix inversion method. The transformation of a general point $(x, y)$ to $(x', y')$ yields $x' = 4x - y$ and $y' = 2x + y$. By adding these equations, we found $6x = x' + y'$, implying $x = \\frac{1}{6}(x' + y')$. Substituting $y = 2x + 1$ into the first transformed equation gives $x' = 4x - (2x + 1) = 2x - 1$. Substituting $x = \\frac{1}{6}(x' + y')$ into this result allows expressing the relationship between $x'$ and $y'$. Solving for $y'$ in terms of $x'$: From $x' = 2x - 1$, we have $x = \\frac{x' + 1}{2}$. Substituting this into $y' = 2x + y$ and using $y = 2x + 1$ leads to $y' = 2x + (2x + 1) = 4x + 1$. Finally, substituting $x = \\frac{x' + 1}{2}$ gives $y' = 4\\left(\\frac{x' + 1}{2}\\right) + 1 = 2(x' + 1) + 1 = 2x' + 3$. Thus, the image of the line is $y = 2x + 3$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2280,
+              "completion_tokens": 380,
+              "total_tokens": 2660,
+              "elapsed_seconds": 7.702222200001415,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The matrix $\\mathbf{M} = \\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$ was determined by solving two systems of equations derived from the given vector mappings, verified by an alternative matrix inversion method. The transformation of a general point $(x, y)$ to $(x', y')$ yields $x' = 4x - y$ and $y' = 2x + y$. By adding these equations, we found $6x = x' + y'$, implying $x = \\frac{1}{6}(x' + y')$. Substituting $y = 2x + 1$ into the first transformed equation gives $x' = 4x - (2x + 1) = 2x - 1$. Substituting $x = \\frac{1}{6}(x' + y')$ into this result allows expressing the relationship between $x'$ and $y'$. Solving for $y'$ in terms of $x'$: From $x' = 2x - 1$, we have $x = \\frac{x' + 1}{2}$. Substituting this into $y' = 2x + y$ and using $y = 2x + 1$ leads to $y' = 2x + (2x + 1) = 4x + 1$. Finally, substituting $x = \\frac{x' + 1}{2}$ gives $y' = 4\\left(\\frac{x' + 1}{2}\\right) + 1 = 2(x' + 1) + 1 = 2x' + 3$. Thus, the image of the line is $y = 2x + 3$."
+                    }
+                  }
+                ],
+                "created": 1795495110,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 380,
+                  "prompt_tokens": 2280,
+                  "total_tokens": 2660,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-6LouLZnLmpJU0792CPIVkWYRIXhzZgj8",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2280,
+                  "prompt_ms": 962.68,
+                  "prompt_per_token_ms": 0.42222807017543856,
+                  "prompt_per_second": 2368.3882494702293,
+                  "predicted_n": 380,
+                  "predicted_ms": 6670.058,
+                  "predicted_per_token_ms": 17.599097625329815,
+                  "predicted_per_second": 56.821095108918094
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "The matrix $\\mathbf{M} = \\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$ was determined by solving two systems of equations derived from the given vector mappings, verified by an alternative matrix inversion method. The transformation of a general point $(x, y)$ to $(x', y')$ yields $x' = 4x - y$ and $y' = 2x + y$. By adding these equations, we found $6x = x' + y'$, implying $x = \\frac{1}{6}(x' + y')$. Substituting $y = 2x + 1$ into the first transformed equation gives $x' = 4x - (2x + 1) = 2x - 1$. Substituting $x = \\frac{1}{6}(x' + y')$ into this result allows expressing the relationship between $x'$ and $y'$. Solving for $y'$ in terms of $x'$: From $x' = 2x - 1$, we have $x = \\frac{x' + 1}{2}$. Substituting this into $y' = 2x + y$ and using $y = 2x + 1$ leads to $y' = 2x + (2x + 1) = 4x + 1$. Finally, substituting $x = \\frac{x' + 1}{2}$ gives $y' = 4\\left(\\frac{x' + 1}{2}\\right) + 1 = 2(x' + 1) + 1 = 2x' + 3$. Thus, the image of the line is $y = 2x + 3$.",
+              "summary_token_count": 379,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0016542000012123026
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The matrix $\\mathbf{M}$ is determined as $\\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$. For a point $(x, y)$ on the line $y = 2x + 1$, the image $(x', y')$ satisfies $x' = 4x - y$ and $y' = 2x + y$. Solving this system yields $x = \\frac{x' + y'}{6}$ and $y = \\frac{x' - 2y'}{6}$. Substituting these into the original line equation $y = 2x + 1$ gives $\\frac{x' - 2y'}{6} = \\frac{x' + y'}{3} + 1$. Multiplying by 6 and simplifying: $x' - 2y' = 2x' + 2y' + 6$, which rearranges to $3y' = -x' - 6$. The final image line is $y = -\\frac{1}{3}x - 2$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2280,
+              "completion_tokens": 237,
+              "total_tokens": 2517,
+              "elapsed_seconds": 4.238950000000841,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The matrix $\\mathbf{M}$ is determined as $\\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$. For a point $(x, y)$ on the line $y = 2x + 1$, the image $(x', y')$ satisfies $x' = 4x - y$ and $y' = 2x + y$. Solving this system yields $x = \\frac{x' + y'}{6}$ and $y = \\frac{x' - 2y'}{6}$. Substituting these into the original line equation $y = 2x + 1$ gives $\\frac{x' - 2y'}{6} = \\frac{x' + y'}{3} + 1$. Multiplying by 6 and simplifying: $x' - 2y' = 2x' + 2y' + 6$, which rearranges to $3y' = -x' - 6$. The final image line is $y = -\\frac{1}{3}x - 2$."
+                    }
+                  }
+                ],
+                "created": 1795495114,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 237,
+                  "prompt_tokens": 2280,
+                  "total_tokens": 2517,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2276
+                  }
+                },
+                "id": "chatcmpl-FOO6YVrRwMCVI9Y3BZO62xo0L8Bf6nVB",
+                "timings": {
+                  "cache_n": 2276,
+                  "prompt_n": 4,
+                  "prompt_ms": 46.756,
+                  "prompt_per_token_ms": 11.689,
+                  "prompt_per_second": 85.55051758063136,
+                  "predicted_n": 237,
+                  "predicted_ms": 4188.134,
+                  "predicted_per_token_ms": 17.746330508474575,
+                  "predicted_per_second": 56.34967744585059
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "The matrix $\\mathbf{M}$ is determined as $\\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$. For a point $(x, y)$ on the line $y = 2x + 1$, the image $(x', y')$ satisfies $x' = 4x - y$ and $y' = 2x + y$. Solving this system yields $x = \\frac{x' + y'}{6}$ and $y = \\frac{x' - 2y'}{6}$. Substituting these into the original line equation $y = 2x + 1$ gives $\\frac{x' - 2y'}{6} = \\frac{x' + y'}{3} + 1$. Multiplying by 6 and simplifying: $x' - 2y' = 2x' + 2y' + 6$, which rearranges to $3y' = -x' - 6$. The final image line is $y = -\\frac{1}{3}x - 2$.",
+              "summary_token_count": 236,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0013813999994454207
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 237,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The matrix $\\mathbf{M}$ is determined as $\\begin{pmatrix} 4 & -1 \\\\ 2 & 1 \\end{pmatrix}$. For a point $(x, y)$ on the line $y = 2x + 1$, the image $(x', y')$ satisfies $x' = 4x - y$ and $y' = 2x + y$. Solving this system yields $x = \\frac{x' + y'}{6}$ and $y = \\frac{x' - 2y'}{6}$. Substituting these into the original line equation $y = 2x + 1$ gives $\\frac{x' - 2y'}{6} = \\frac{x' + y'}{3} + 1$. Multiplying by 6 and simplifying: $x' - 2y' = 2x' + 2y' + 6$, which rearranges to $3y' = -x' - 6$. The final image line is $y = -\\frac{1}{3}x - 2$."
+          }
+        }
+      ],
+      "created": 1795495114,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 237,
+        "prompt_tokens": 2280,
+        "total_tokens": 2517,
+        "prompt_tokens_details": {
+          "cached_tokens": 2276
+        }
+      },
+      "id": "chatcmpl-FOO6YVrRwMCVI9Y3BZO62xo0L8Bf6nVB",
+      "timings": {
+        "cache_n": 2276,
+        "prompt_n": 4,
+        "prompt_ms": 46.756,
+        "prompt_per_token_ms": 11.689,
+        "prompt_per_second": 85.55051758063136,
+        "predicted_n": 237,
+        "predicted_ms": 4188.134,
+        "predicted_per_token_ms": 17.746330508474575,
+        "predicted_per_second": 56.34967744585059
+      }
+    }
+  }
+}

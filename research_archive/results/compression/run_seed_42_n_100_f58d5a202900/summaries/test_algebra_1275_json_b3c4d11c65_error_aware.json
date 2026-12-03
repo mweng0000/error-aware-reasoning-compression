@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/algebra/1275.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T05:10:01.387820+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "error_aware",
+    "summary_source_fingerprint": "197e6ffd76df4cf286440d6dce3f9501583eac9e460df1cd5122992dd0fea5f2",
+    "prompt_version": "error_aware_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: error_aware_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical progress, important intermediate results, unresolved next steps, and the verified failures and corrections listed below. Only items in the verified list may be labeled as mistakes. Do not include unverified candidates and do not invent failures. Allocate space within the fixed budget rather than making the summary longer. Use compact headings such as Established, Rejected, Correction, and Next when helpful. Return only the summary.\n\nVerified failures:\nNone. Do not invent or imply any reasoning failure.\n\nOriginal problem:\nSimplify and write the result with a rational denominator: $$\\sqrt{\\sqrt[3]{\\sqrt{\\frac{1}{729}}}}$$\n\nShared reasoning checkpoint:\nHere's a thinking process that leads to the solution:\n\n1.  **Analyze the Request:**\n    *   **Task:** Solve a specific mathematics problem (simplification of a nested radical).\n    *   **Constraint:** Write the result with a rational denominator.\n    *   **Constraint:** Begin with concrete calculations and intermediate results.\n    *   **Prompt Version:** `checkpoint_v2` (implies a need for high precision, clarity, and step-by-step logic).\n    *   **Input Expression:** $\\sqrt{\\sqrt[3]{\\sqrt{\\frac{1}{729}}}}$\n\n2.  **Break Down the Expression:**\n    The expression is a nested radical. Let's denote it as:\n    $$ E = \\sqrt{\\sqrt[3]{\\sqrt{\\frac{1}{729}}}} $$\n    I need to evaluate this from the innermost part outwards.\n\n3.  **Step 1: Evaluate the Innermost Radical.**\n    *   Expression: $\\sqrt{\\frac{1}{729}}$\n    *   This is $\\left(\\frac{1}{729}\\right)^{1/2}$.\n    *   I need to find $\\sqrt{729}$.\n    *   Calculation: $20^2 = 400$, $30^2 = 900$. It ends in 9, so the root ends in 3 or 7.\n    *   $23^2 = 529$, $27^2 = (30-3)^2 = 900 - 180 + 9 = 729$.\n    *   So, $\\sqrt{729} = 27$.\n    *   Therefore, $\\sqrt{\\frac{1}{729}} = \\frac{1}{27}$.\n    *   Let's check if $27$ is a power of something nice. $27 = 3^3$.\n    *   So, $\\frac{1}{27} = \\frac{1}{3^3}$.\n\n4.  **Step 2: Evaluate the Next Level Radical.**\n    *   Expression: $\\sqrt[3]{\\frac{1}{27}}$ (from Step 1 result).\n    *   This is $\\left(\\frac{1}{27}\\right)^{1/3}$.\n    *   I need to find $\\sqrt[3]{27}$.\n    *   Calculation: $3^3 = 27$.\n    *   So, $\\sqrt[3]{27} = 3$.\n    *   Therefore, $\\sqrt[3]{\\frac{1}{27}} = \\frac{1}{3}$.\n    *   In exponent form: $\\left(3^{-3}\\right)^{1/3} = 3^{-3 \\cdot \\frac{1}{3}} = 3^{-1} = \\frac{1}{3}$.\n\n5.  **Step 3: Evaluate the Outermost Radical.**\n    *   Expression: $\\sqrt{\\frac{1}{3}}$ (from Step 2 result).\n    *   This is $\\left(\\frac{1}{3}\\right)^{1/2}$.\n    *   Result: $\\frac{1}{\\sqrt{3}}$.\n\n6.  **Step 4: Rationalize the Denominator.**\n    *   The prompt asks for a \"rational denominator\".\n    *   Current denominator is $\\sqrt{3}$.\n    *   To rationalize $\\frac{1}{\\sqrt{3}}$, multiply numerator and denominator by $\\sqrt{3}$.\n    *   Calculation: $\\frac{1 \\cdot \\sqrt{3}}{\\sqrt{3} \\cdot \\sqrt{3}} = \\frac{\\sqrt{3}}{3}$.\n\n7.  **Alternative Method: Exponents.**\n    *   Let's verify using exponent rules.\n    *   $E = \\left( \\left( \\left( \\frac{1}{729} \\right)^{1/2} \\right)^{1/3} \\right)^{1/2}$\n    *   Order of operations (inner to outer):\n        *   $\\sqrt{\\frac{1}{729}} = (\\frac{1}{729})^{1/2}$\n        *   $\\sqrt[3]{\\dots} = ((\\frac{1}{729})^{1/2})^{1/3} = (\\frac{1}{729})^{1/6}$\n        *   $\\sqrt{\\dots} = ((\\frac{1}{729",
+    "summary_text": "Established: $\\sqrt{\\frac{1}{729}} = \\frac{1}{27} = 3^{-3}$. Next layer: $\\sqrt[3]{3^{-3}} = 3^{-1} = \\frac{1}{3}$. Outermost: $\\sqrt{\\frac{1}{3}} = \\frac{1}{\\sqrt{3}}$. Rationalized form: $\\frac{\\sqrt{3}}{3}$. Rejected: None. Correction: None. Next: Solution is $\\frac{\\sqrt{3}}{3}$.",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 120,
+    "initial_summary_token_count": 120,
+    "final_summary_token_count": 120,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": false,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": false,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 0,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": null,
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.0011204000002180692,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 1217,
+    "completion_tokens": 121,
+    "total_attempt_prompt_tokens": 1217,
+    "auxiliary_attempt_count": 1,
+    "summary_generation_round_count": 1,
+    "total_tokens": 1338,
+    "elapsed_seconds": 2.1984525000007125,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 0,
+      "fallback_attempted": false,
+      "fallback_succeeded": false,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "Established: $\\sqrt{\\frac{1}{729}} = \\frac{1}{27} = 3^{-3}$. Next layer: $\\sqrt[3]{3^{-3}} = 3^{-1} = \\frac{1}{3}$. Outermost: $\\sqrt{\\frac{1}{3}} = \\frac{1}{\\sqrt{3}}$. Rationalized form: $\\frac{\\sqrt{3}}{3}$. Rejected: None. Correction: None. Next: Solution is $\\frac{\\sqrt{3}}{3}$.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 1217,
+            "completion_tokens": 121,
+            "total_tokens": 1338,
+            "elapsed_seconds": 2.1984525000007125,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "Established: $\\sqrt{\\frac{1}{729}} = \\frac{1}{27} = 3^{-3}$. Next layer: $\\sqrt[3]{3^{-3}} = 3^{-1} = \\frac{1}{3}$. Outermost: $\\sqrt{\\frac{1}{3}} = \\frac{1}{\\sqrt{3}}$. Rationalized form: $\\frac{\\sqrt{3}}{3}$. Rejected: None. Correction: None. Next: Solution is $\\frac{\\sqrt{3}}{3}$."
+                  }
+                }
+              ],
+              "created": 1795497001,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 121,
+                "prompt_tokens": 1217,
+                "total_tokens": 1338,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-dnairki5ILp4jbYpsrIpWjS5d7ZuJaG0",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 1217,
+                "prompt_ms": 468.971,
+                "prompt_per_token_ms": 0.38535004108463433,
+                "prompt_per_second": 2595.043190303878,
+                "predicted_n": 121,
+                "predicted_ms": 1677.863,
+                "predicted_per_token_ms": 13.982191666666667,
+                "predicted_per_second": 71.51954599392202
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "Established: $\\sqrt{\\frac{1}{729}} = \\frac{1}{27} = 3^{-3}$. Next layer: $\\sqrt[3]{3^{-3}} = 3^{-1} = \\frac{1}{3}$. Outermost: $\\sqrt{\\frac{1}{3}} = \\frac{1}{\\sqrt{3}}$. Rationalized form: $\\frac{\\sqrt{3}}{3}$. Rejected: None. Correction: None. Next: Solution is $\\frac{\\sqrt{3}}{3}$.",
+            "summary_token_count": 120,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0011204000002180692
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": true,
+        "selected_attempt_index": 0,
+        "fallback_attempted": false,
+        "fallback_succeeded": false,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "Established: $\\sqrt{\\frac{1}{729}} = \\frac{1}{27} = 3^{-3}$. Next layer: $\\sqrt[3]{3^{-3}} = 3^{-1} = \\frac{1}{3}$. Outermost: $\\sqrt{\\frac{1}{3}} = \\frac{1}{\\sqrt{3}}$. Rationalized form: $\\frac{\\sqrt{3}}{3}$. Rejected: None. Correction: None. Next: Solution is $\\frac{\\sqrt{3}}{3}$.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 1217,
+              "completion_tokens": 121,
+              "total_tokens": 1338,
+              "elapsed_seconds": 2.1984525000007125,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "Established: $\\sqrt{\\frac{1}{729}} = \\frac{1}{27} = 3^{-3}$. Next layer: $\\sqrt[3]{3^{-3}} = 3^{-1} = \\frac{1}{3}$. Outermost: $\\sqrt{\\frac{1}{3}} = \\frac{1}{\\sqrt{3}}$. Rationalized form: $\\frac{\\sqrt{3}}{3}$. Rejected: None. Correction: None. Next: Solution is $\\frac{\\sqrt{3}}{3}$."
+                    }
+                  }
+                ],
+                "created": 1795497001,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 121,
+                  "prompt_tokens": 1217,
+                  "total_tokens": 1338,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-dnairki5ILp4jbYpsrIpWjS5d7ZuJaG0",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 1217,
+                  "prompt_ms": 468.971,
+                  "prompt_per_token_ms": 0.38535004108463433,
+                  "prompt_per_second": 2595.043190303878,
+                  "predicted_n": 121,
+                  "predicted_ms": 1677.863,
+                  "predicted_per_token_ms": 13.982191666666667,
+                  "predicted_per_second": 71.51954599392202
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "Established: $\\sqrt{\\frac{1}{729}} = \\frac{1}{27} = 3^{-3}$. Next layer: $\\sqrt[3]{3^{-3}} = 3^{-1} = \\frac{1}{3}$. Outermost: $\\sqrt{\\frac{1}{3}} = \\frac{1}{\\sqrt{3}}$. Rationalized form: $\\frac{\\sqrt{3}}{3}$. Rejected: None. Correction: None. Next: Solution is $\\frac{\\sqrt{3}}{3}$.",
+              "summary_token_count": 120,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0011204000002180692
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 121,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Established: $\\sqrt{\\frac{1}{729}} = \\frac{1}{27} = 3^{-3}$. Next layer: $\\sqrt[3]{3^{-3}} = 3^{-1} = \\frac{1}{3}$. Outermost: $\\sqrt{\\frac{1}{3}} = \\frac{1}{\\sqrt{3}}$. Rationalized form: $\\frac{\\sqrt{3}}{3}$. Rejected: None. Correction: None. Next: Solution is $\\frac{\\sqrt{3}}{3}$."
+          }
+        }
+      ],
+      "created": 1795497001,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 121,
+        "prompt_tokens": 1217,
+        "total_tokens": 1338,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-dnairki5ILp4jbYpsrIpWjS5d7ZuJaG0",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1217,
+        "prompt_ms": 468.971,
+        "prompt_per_token_ms": 0.38535004108463433,
+        "prompt_per_second": 2595.043190303878,
+        "predicted_n": 121,
+        "predicted_ms": 1677.863,
+        "predicted_per_token_ms": 13.982191666666667,
+        "predicted_per_second": 71.51954599392202
+      }
+    }
+  }
+}

@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/number_theory/978.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T04:54:41.305806+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "standard",
+    "summary_source_fingerprint": "56906fb980d546dad9e55e69da805c210e24dbd4b7f3d94abc5f861790fe9631",
+    "prompt_version": "standard_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: standard_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical results, important intermediate calculations, useful conclusions, the current approach, and unresolved next steps. Do not deliberately preserve rejected approaches, false starts, or mistakes. Return only the summary, with no commentary about the summarization task.\n\nOriginal problem:\nFor how many positive integers $n>1$ is it true that $2^{24}$ is a perfect $n^{\\text{th}}$ power?\n\nShared reasoning checkpoint:\nThe user wants me to solve a mathematics problem.\n\n**Problem Statement:**\nFor how many positive integers $n > 1$ is it true that $2^{24}$ is a perfect $n^{\\text{th}}$ power?\n\n**Definitions:**\n1.  A positive integer $x$ is a perfect $n^{\\text{th}}$ power if there exists a positive integer $k$ such that $x = k^n$.\n2.  We are given $x = 2^{24}$.\n3.  We need to find the number of integers $n > 1$ such that $2^{24} = k^n$ for some integer $k$.\n\n**Analysis:**\nLet $2^{24} = k^n$.\nSince $2^{24}$ is a power of 2, $k$ must also be a power of 2. Let $k = 2^m$ for some non-negative integer $m$.\nSince $n > 1$, $k$ must be an integer, so $m \\ge 0$.\nSubstituting $k = 2^m$ into the equation:\n$2^{24} = (2^m)^n$\n$2^{24} = 2^{m \\cdot n}$\n\nFor the powers of 2 to be equal, the exponents must be equal:\n$24 = m \\cdot n$\n\nWe are looking for the number of positive integers $n > 1$ such that there exists an integer $m \\ge 0$ satisfying $mn = 24$.\nAlso, $k = 2^m$ must be an integer.\nIf $m=0$, $k=1$, then $k^n = 1^n = 1 \\ne 2^{24}$. So $m$ cannot be 0.\nThus $m$ must be a positive integer.\nSo, we are looking for pairs of positive integers $(m, n)$ such that $mn = 24$.\nHowever, the problem asks for the number of values of $n$.\nSo, $n$ must be a divisor of 24.\nAdditionally, we have the condition $n > 1$.\n\nLet's list the divisors of 24.\n$24 = 2^3 \\cdot 3^1$.\nThe number of divisors is $(3+1)(1+1) = 4 \\cdot 2 = 8$.\nThe divisors are:\n1, 2, 3, 4, 6, 8, 12, 24.\n\nThe condition is $n > 1$.\nSo we exclude $n=1$.\nThe possible values for $n$ are $\\{2, 3, 4, 6, 8, 12, 24\\}$.\n\nLet's verify each case to ensure $k$ is an integer.\nIf $n$ divides 24, then $m = 24/n$ is an integer.\nSince $n > 1$, $m = 24/n < 24$.\nSince $n \\ge 2$, $m \\le 12$.\nSince $n$ is a divisor, $m$ is a positive integer.\nSo $k = 2^m$ is an integer.\nSpecifically:\n- $n=2 \\implies m=12 \\implies k=2^{12}$. $k^n = (2^{12})^2 = 2^{24}$. Correct.\n- $n=3 \\implies m=8 \\implies k=2^8$. $k^n = (2^8)^3 = 2^{24}$. Correct.\n- $n=4 \\implies m=6 \\implies k=2^6$. $k^n = (2^6)^4 = 2^{24}$. Correct.\n- $n=6 \\implies m=4 \\implies k=2^4$. $k^n = (2^4)^6 = 2^{24}$. Correct.\n- $n=8 \\implies m=3 \\implies k=2^3$. $k^n = (2^3)^8 = 2^{24}$. Correct.\n- $n=12 \\implies m=2 \\implies k=2^2$. $k^n = (2^2)^{12} = 2^{24}$. Correct.\n- $n=24 \\implies m=1 \\implies k=2^1$. $k^n = (2^1)^{24} = 2^{24}$. Correct.\n\nSo the values of $n$ are the divisors of 24 excluding 1.\nThe total number of divisors is 8.\nWe exclude $n=1$.\nSo there are $8 - 1 = 7$ values.\n\n**Wait, is there any other interpretation?**\n\"Perfect $n^{\\text{th}}$ power\" usually means $k^n$ where $k$ is an integer.\nSometimes, \"perfect power\" allows rational bases, but usually \"perfect $n$-th power\" in number theory context implies integer base. The problem asks for positive integers $n$. The base $2^{24}$ is an integer. If $k$ were not an integer, say $k = 2^{24/n}$, then $k$ would be an integer iff $24/n$ is an integer (since 2 is prime).\nActually, if $2^{24} = k^n$, then $k = (2^{24})^{1/n} = 2^{24/n}$.\nFor $k$ to be an integer, $24/n$ must be an integer?\nLet $24/n = x$. Then $k = 2^x$.\nSince $k$ is an integer, $2^x$ is an integer.\nSince 2 is a prime number, $2^x$ is an integer if and only if $x$ is a non-negative integer.\nIf $x$ is not an integer, say $x = 1.5$, then $2^{1.5} = 2\\sqrt{2}$, which is irrational, not an integer.\nIf $x$ is negative, $k$ is not an integer.\nSo yes, $24/n$ must be a non-negative integer.\nSince $n > 1$ and $24 > 0$, $24/n$ is positive.\nSo $24/n$ must be a positive integer.\nThis means $n$ must be a divisor of 24.\nSo the logic holds.\n\n**Let's double check the constraints.**\n$n$ is a positive integer.\n$n > 1$.\n$k$ is an integer (implied by \"perfect power\" in this context).\nUsually \"perfect $n$-th power\" means $x = y^n$ where $y$ is an integer.\nExample: $8$ is a perfect cube ($2^3$).\nIs $2^{24}$ a perfect 4th power? Yes, $(2^6)^4$.\nIs $2^{24}$ a perfect 5th power? No.\nIs $2^{24}$ a perfect 24th power? Yes, $(2^1)^{24}$.\n\nSo the set of $n$ corresponds exactly to the set of divisors of 24 greater than 1.\nDivisors of 24:\n1, 2, 3, 4, 6, 8, 12, 24.\nCount: 8.\nExclude 1: 7.\n\n**Let's write down the steps clearly.**\n1.  Understand the condition: $2^{24} = k^n$ for some integer $k$.\n2.  Express $k$ in terms of 2. Since $2^{24}$ is a power of a prime, $k$ must be a power of that prime. Let $k = 2^m$.\n3.  Substitute back: $2^{24} = (2^m)^n = 2^{mn}$.\n4.  Equate exponents: $24 = mn$.\n5.  Analyze constraints on $m$ and $n$:\n    - $n$ is a positive integer, $n > 1$.\n    - $m$ must be an integer such that $k = 2^m$ is an integer. Since $24 > 0$ and $n > 1$, $m = 24/n$ must be positive. For $2^m$ to be an integer, $m$ must be a non-negative integer. Since $m = 24/n > 0$, $m$ must be a positive integer.\n6.  Thus, $n$ must be a divisor of 24.\n7.  Find all divisors of 24.\n    - Prime factorization of 24: $24 = 2^3 \\cdot 3^1$.\n    - Number of divisors $d(24) = (3+1)(1+1) = 8$.\n    - List of divisors: 1, 2,",
+    "summary_text": "To find the number of positive integers $n > 1$ such that $2^{24}$ is a perfect $n^{\\text{th}}$ power, we require $2^{24} = k^n$ for some integer $k$. Since $2^{24}$ is a power of the prime 2, $k$ must be of the form $2^m$ ($m \\ge 1$). Substituting gives $2^{24} = 2^{mn}$, so $mn = 24$. Thus, $n$ must be a positive divisor of 24. The prime factorization $24 = 2^3 \\cdot 3^1$ yields 8 total divisors: $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. Excluding $n=1$ (since $n > 1$), the valid values are $\\{2, 3, 4, 6, 8, 12, 24\\}$. There are exactly 7 such integers.",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 239,
+    "initial_summary_token_count": 319,
+    "final_summary_token_count": 239,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": true,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": true,
+    "summary_budget_retry_succeeded": true,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 1,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": "Prompt version: summary_regeneration_v2_budget_and_policy\nRegenerate the draft below at no more than 256 model tokens. Correct every listed validation issue while following the original information policy. Do not add new error history. Return only the regenerated summary.\n\nValidation issues:\n- The draft exceeds the 256-token limit.\n\nOriginal summary instructions and source:\nPrompt version: standard_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical results, important intermediate calculations, useful conclusions, the current approach, and unresolved next steps. Do not deliberately preserve rejected approaches, false starts, or mistakes. Return only the summary, with no commentary about the summarization task.\n\nOriginal problem:\nFor how many positive integers $n>1$ is it true that $2^{24}$ is a perfect $n^{\\text{th}}$ power?\n\nShared reasoning checkpoint:\nThe user wants me to solve a mathematics problem.\n\n**Problem Statement:**\nFor how many positive integers $n > 1$ is it true that $2^{24}$ is a perfect $n^{\\text{th}}$ power?\n\n**Definitions:**\n1.  A positive integer $x$ is a perfect $n^{\\text{th}}$ power if there exists a positive integer $k$ such that $x = k^n$.\n2.  We are given $x = 2^{24}$.\n3.  We need to find the number of integers $n > 1$ such that $2^{24} = k^n$ for some integer $k$.\n\n**Analysis:**\nLet $2^{24} = k^n$.\nSince $2^{24}$ is a power of 2, $k$ must also be a power of 2. Let $k = 2^m$ for some non-negative integer $m$.\nSince $n > 1$, $k$ must be an integer, so $m \\ge 0$.\nSubstituting $k = 2^m$ into the equation:\n$2^{24} = (2^m)^n$\n$2^{24} = 2^{m \\cdot n}$\n\nFor the powers of 2 to be equal, the exponents must be equal:\n$24 = m \\cdot n$\n\nWe are looking for the number of positive integers $n > 1$ such that there exists an integer $m \\ge 0$ satisfying $mn = 24$.\nAlso, $k = 2^m$ must be an integer.\nIf $m=0$, $k=1$, then $k^n = 1^n = 1 \\ne 2^{24}$. So $m$ cannot be 0.\nThus $m$ must be a positive integer.\nSo, we are looking for pairs of positive integers $(m, n)$ such that $mn = 24$.\nHowever, the problem asks for the number of values of $n$.\nSo, $n$ must be a divisor of 24.\nAdditionally, we have the condition $n > 1$.\n\nLet's list the divisors of 24.\n$24 = 2^3 \\cdot 3^1$.\nThe number of divisors is $(3+1)(1+1) = 4 \\cdot 2 = 8$.\nThe divisors are:\n1, 2, 3, 4, 6, 8, 12, 24.\n\nThe condition is $n > 1$.\nSo we exclude $n=1$.\nThe possible values for $n$ are $\\{2, 3, 4, 6, 8, 12, 24\\}$.\n\nLet's verify each case to ensure $k$ is an integer.\nIf $n$ divides 24, then $m = 24/n$ is an integer.\nSince $n > 1$, $m = 24/n < 24$.\nSince $n \\ge 2$, $m \\le 12$.\nSince $n$ is a divisor, $m$ is a positive integer.\nSo $k = 2^m$ is an integer.\nSpecifically:\n- $n=2 \\implies m=12 \\implies k=2^{12}$. $k^n = (2^{12})^2 = 2^{24}$. Correct.\n- $n=3 \\implies m=8 \\implies k=2^8$. $k^n = (2^8)^3 = 2^{24}$. Correct.\n- $n=4 \\implies m=6 \\implies k=2^6$. $k^n = (2^6)^4 = 2^{24}$. Correct.\n- $n=6 \\implies m=4 \\implies k=2^4$. $k^n = (2^4)^6 = 2^{24}$. Correct.\n- $n=8 \\implies m=3 \\implies k=2^3$. $k^n = (2^3)^8 = 2^{24}$. Correct.\n- $n=12 \\implies m=2 \\implies k=2^2$. $k^n = (2^2)^{12} = 2^{24}$. Correct.\n- $n=24 \\implies m=1 \\implies k=2^1$. $k^n = (2^1)^{24} = 2^{24}$. Correct.\n\nSo the values of $n$ are the divisors of 24 excluding 1.\nThe total number of divisors is 8.\nWe exclude $n=1$.\nSo there are $8 - 1 = 7$ values.\n\n**Wait, is there any other interpretation?**\n\"Perfect $n^{\\text{th}}$ power\" usually means $k^n$ where $k$ is an integer.\nSometimes, \"perfect power\" allows rational bases, but usually \"perfect $n$-th power\" in number theory context implies integer base. The problem asks for positive integers $n$. The base $2^{24}$ is an integer. If $k$ were not an integer, say $k = 2^{24/n}$, then $k$ would be an integer iff $24/n$ is an integer (since 2 is prime).\nActually, if $2^{24} = k^n$, then $k = (2^{24})^{1/n} = 2^{24/n}$.\nFor $k$ to be an integer, $24/n$ must be an integer?\nLet $24/n = x$. Then $k = 2^x$.\nSince $k$ is an integer, $2^x$ is an integer.\nSince 2 is a prime number, $2^x$ is an integer if and only if $x$ is a non-negative integer.\nIf $x$ is not an integer, say $x = 1.5$, then $2^{1.5} = 2\\sqrt{2}$, which is irrational, not an integer.\nIf $x$ is negative, $k$ is not an integer.\nSo yes, $24/n$ must be a non-negative integer.\nSince $n > 1$ and $24 > 0$, $24/n$ is positive.\nSo $24/n$ must be a positive integer.\nThis means $n$ must be a divisor of 24.\nSo the logic holds.\n\n**Let's double check the constraints.**\n$n$ is a positive integer.\n$n > 1$.\n$k$ is an integer (implied by \"perfect power\" in this context).\nUsually \"perfect $n$-th power\" means $x = y^n$ where $y$ is an integer.\nExample: $8$ is a perfect cube ($2^3$).\nIs $2^{24}$ a perfect 4th power? Yes, $(2^6)^4$.\nIs $2^{24}$ a perfect 5th power? No.\nIs $2^{24}$ a perfect 24th power? Yes, $(2^1)^{24}$.\n\nSo the set of $n$ corresponds exactly to the set of divisors of 24 greater than 1.\nDivisors of 24:\n1, 2, 3, 4, 6, 8, 12, 24.\nCount: 8.\nExclude 1: 7.\n\n**Let's write down the steps clearly.**\n1.  Understand the condition: $2^{24} = k^n$ for some integer $k$.\n2.  Express $k$ in terms of 2. Since $2^{24}$ is a power of a prime, $k$ must be a power of that prime. Let $k = 2^m$.\n3.  Substitute back: $2^{24} = (2^m)^n = 2^{mn}$.\n4.  Equate exponents: $24 = mn$.\n5.  Analyze constraints on $m$ and $n$:\n    - $n$ is a positive integer, $n > 1$.\n    - $m$ must be an integer such that $k = 2^m$ is an integer. Since $24 > 0$ and $n > 1$, $m = 24/n$ must be positive. For $2^m$ to be an integer, $m$ must be a non-negative integer. Since $m = 24/n > 0$, $m$ must be a positive integer.\n6.  Thus, $n$ must be a divisor of 24.\n7.  Find all divisors of 24.\n    - Prime factorization of 24: $24 = 2^3 \\cdot 3^1$.\n    - Number of divisors $d(24) = (3+1)(1+1) = 8$.\n    - List of divisors: 1, 2,\n\nRejected draft (preserved for audit):\nTo find the number of positive integers $n > 1$ such that $2^{24}$ is a perfect $n^{\\text{th}}$ power, we set $2^{24} = k^n$ for some integer $k$. Since $2^{24}$ is a power of the prime 2, $k$ must also be a power of 2, say $k = 2^m$ for some integer $m \\ge 1$. Substituting this gives $2^{24} = (2^m)^n = 2^{mn}$. Equating exponents yields $mn = 24$.\n\nThus, $n$ must be a positive divisor of 24. The prime factorization of 24 is $2^3 \\cdot 3^1$, giving a total of $(3+1)(1+1) = 8$ positive divisors: $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. The condition $n > 1$ excludes $n=1$. Therefore, the valid values for $n$ are $\\{2, 3, 4, 6, 8, 12, 24\\}$. There are exactly 7 such integers.",
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.004041100000904407,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 2560,
+    "completion_tokens": 842,
+    "total_attempt_prompt_tokens": 6944,
+    "auxiliary_attempt_count": 3,
+    "summary_generation_round_count": 2,
+    "total_tokens": 2800,
+    "elapsed_seconds": 15.64131929999894,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 0,
+      "fallback_attempted": false,
+      "fallback_succeeded": false,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "To find the number of positive integers $n > 1$ such that $2^{24}$ is a perfect $n^{\\text{th}}$ power, we require $2^{24} = k^n$ for some integer $k$. Since $2^{24}$ is a power of the prime 2, $k$ must be of the form $2^m$ ($m \\ge 1$). Substituting gives $2^{24} = 2^{mn}$, so $mn = 24$. Thus, $n$ must be a positive divisor of 24. The prime factorization $24 = 2^3 \\cdot 3^1$ yields 8 total divisors: $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. Excluding $n=1$ (since $n > 1$), the valid values are $\\{2, 3, 4, 6, 8, 12, 24\\}$. There are exactly 7 such integers.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2560,
+            "completion_tokens": 240,
+            "total_tokens": 2800,
+            "elapsed_seconds": 4.671139699999912,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "To find the number of positive integers $n > 1$ such that $2^{24}$ is a perfect $n^{\\text{th}}$ power, we require $2^{24} = k^n$ for some integer $k$. Since $2^{24}$ is a power of the prime 2, $k$ must be of the form $2^m$ ($m \\ge 1$). Substituting gives $2^{24} = 2^{mn}$, so $mn = 24$. Thus, $n$ must be a positive divisor of 24. The prime factorization $24 = 2^3 \\cdot 3^1$ yields 8 total divisors: $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. Excluding $n=1$ (since $n > 1$), the valid values are $\\{2, 3, 4, 6, 8, 12, 24\\}$. There are exactly 7 such integers."
+                  }
+                }
+              ],
+              "created": 1795496081,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 240,
+                "prompt_tokens": 2560,
+                "total_tokens": 2800,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-JJtsQXjIfFOHgl63hUy9FYdaX9dryuMr",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 2560,
+                "prompt_ms": 908.091,
+                "prompt_per_token_ms": 0.354723046875,
+                "prompt_per_second": 2819.100728891708,
+                "predicted_n": 240,
+                "predicted_ms": 3705.183,
+                "predicted_per_token_ms": 15.502857740585775,
+                "predicted_per_second": 64.50423636295427
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "To find the number of positive integers $n > 1$ such that $2^{24}$ is a perfect $n^{\\text{th}}$ power, we require $2^{24} = k^n$ for some integer $k$. Since $2^{24}$ is a power of the prime 2, $k$ must be of the form $2^m$ ($m \\ge 1$). Substituting gives $2^{24} = 2^{mn}$, so $mn = 24$. Thus, $n$ must be a positive divisor of 24. The prime factorization $24 = 2^3 \\cdot 3^1$ yields 8 total divisors: $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. Excluding $n=1$ (since $n > 1$), the valid values are $\\{2, 3, 4, 6, 8, 12, 24\\}$. There are exactly 7 such integers.",
+            "summary_token_count": 239,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0013127000001986744
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": false,
+        "selected_attempt_index": null,
+        "fallback_attempted": true,
+        "fallback_succeeded": false,
+        "failure_reason": "Measured summary text exceeds the requested token budget | Measured summary text exceeds the requested token budget",
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "To find the number of positive integers $n > 1$ such that $2^{24}$ is a perfect $n^{\\text{th}}$ power, we express the condition as $2^{24} = k^n$ for some integer $k$. Since $2^{24}$ is a power of the prime 2, $k$ must also be a power of 2, i.e., $k = 2^m$ for some integer $m \\ge 0$. Substituting this yields $2^{24} = (2^m)^n = 2^{mn}$, implying $mn = 24$. For $k$ to be an integer, $m$ must be non-negative; since $n > 1$ and $24 > 0$, $m$ must be a positive integer. Thus, $n$ must be a divisor of 24. The prime factorization of 24 is $2^3 \\cdot 3^1$, giving $(3+1)(1+1) = 8$ total divisors: $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. Excluding the case $n=1$ (since $n>1$), the valid values for $n$ are $\\{2, 3, 4, 6, 8, 12, 24\\}$. There are exactly 7 such integers.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2192,
+              "completion_tokens": 320,
+              "total_tokens": 2512,
+              "elapsed_seconds": 6.678395400000227,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "To find the number of positive integers $n > 1$ such that $2^{24}$ is a perfect $n^{\\text{th}}$ power, we express the condition as $2^{24} = k^n$ for some integer $k$. Since $2^{24}$ is a power of the prime 2, $k$ must also be a power of 2, i.e., $k = 2^m$ for some integer $m \\ge 0$. Substituting this yields $2^{24} = (2^m)^n = 2^{mn}$, implying $mn = 24$. For $k$ to be an integer, $m$ must be non-negative; since $n > 1$ and $24 > 0$, $m$ must be a positive integer. Thus, $n$ must be a divisor of 24. The prime factorization of 24 is $2^3 \\cdot 3^1$, giving $(3+1)(1+1) = 8$ total divisors: $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. Excluding the case $n=1$ (since $n>1$), the valid values for $n$ are $\\{2, 3, 4, 6, 8, 12, 24\\}$. There are exactly 7 such integers."
+                    }
+                  }
+                ],
+                "created": 1795496072,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 320,
+                  "prompt_tokens": 2192,
+                  "total_tokens": 2512,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-o3N9ptSgkcqkK2eyRSosOq8zpFI5v0Ku",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2192,
+                  "prompt_ms": 850.284,
+                  "prompt_per_token_ms": 0.38790328467153284,
+                  "prompt_per_second": 2577.9621867517203,
+                  "predicted_n": 320,
+                  "predicted_ms": 5742.359,
+                  "predicted_per_token_ms": 18.00112539184953,
+                  "predicted_per_second": 55.55208234107272
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "To find the number of positive integers $n > 1$ such that $2^{24}$ is a perfect $n^{\\text{th}}$ power, we express the condition as $2^{24} = k^n$ for some integer $k$. Since $2^{24}$ is a power of the prime 2, $k$ must also be a power of 2, i.e., $k = 2^m$ for some integer $m \\ge 0$. Substituting this yields $2^{24} = (2^m)^n = 2^{mn}$, implying $mn = 24$. For $k$ to be an integer, $m$ must be non-negative; since $n > 1$ and $24 > 0$, $m$ must be a positive integer. Thus, $n$ must be a divisor of 24. The prime factorization of 24 is $2^3 \\cdot 3^1$, giving $(3+1)(1+1) = 8$ total divisors: $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. Excluding the case $n=1$ (since $n>1$), the valid values for $n$ are $\\{2, 3, 4, 6, 8, 12, 24\\}$. There are exactly 7 such integers.",
+              "summary_token_count": 319,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0013668999999936204
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          },
+          {
+            "attempt_index": 1,
+            "thinking_mode": {
+              "name": "qwen_disable_thinking_plus_llama_reasoning_none",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "reasoning_effort": "none"
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              },
+              "reasoning_effort": "none"
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "To find the number of positive integers $n > 1$ such that $2^{24}$ is a perfect $n^{\\text{th}}$ power, we set $2^{24} = k^n$ for some integer $k$. Since $2^{24}$ is a power of the prime 2, $k$ must also be a power of 2, say $k = 2^m$ for some integer $m \\ge 1$. Substituting this gives $2^{24} = (2^m)^n = 2^{mn}$. Equating exponents yields $mn = 24$.\n\nThus, $n$ must be a positive divisor of 24. The prime factorization of 24 is $2^3 \\cdot 3^1$, giving a total of $(3+1)(1+1) = 8$ positive divisors: $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. The condition $n > 1$ excludes $n=1$. Therefore, the valid values for $n$ are $\\{2, 3, 4, 6, 8, 12, 24\\}$. There are exactly 7 such integers.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2192,
+              "completion_tokens": 282,
+              "total_tokens": 2474,
+              "elapsed_seconds": 4.291784199998801,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "To find the number of positive integers $n > 1$ such that $2^{24}$ is a perfect $n^{\\text{th}}$ power, we set $2^{24} = k^n$ for some integer $k$. Since $2^{24}$ is a power of the prime 2, $k$ must also be a power of 2, say $k = 2^m$ for some integer $m \\ge 1$. Substituting this gives $2^{24} = (2^m)^n = 2^{mn}$. Equating exponents yields $mn = 24$.\n\nThus, $n$ must be a positive divisor of 24. The prime factorization of 24 is $2^3 \\cdot 3^1$, giving a total of $(3+1)(1+1) = 8$ positive divisors: $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. The condition $n > 1$ excludes $n=1$. Therefore, the valid values for $n$ are $\\{2, 3, 4, 6, 8, 12, 24\\}$. There are exactly 7 such integers."
+                    }
+                  }
+                ],
+                "created": 1795496076,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 282,
+                  "prompt_tokens": 2192,
+                  "total_tokens": 2474,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 2188
+                  }
+                },
+                "id": "chatcmpl-YgmzuGO1Oo13nXBJCVxu750aS1cLUnAo",
+                "timings": {
+                  "cache_n": 2188,
+                  "prompt_n": 4,
+                  "prompt_ms": 45.393,
+                  "prompt_per_token_ms": 11.34825,
+                  "prompt_per_second": 88.11931355054745,
+                  "predicted_n": 282,
+                  "predicted_ms": 4242.031,
+                  "predicted_per_token_ms": 15.096195729537367,
+                  "predicted_per_second": 66.24185443246407
+                }
+              }
+            },
+            "validation_passed": false,
+            "validation_failure_reason": "Measured summary text exceeds the requested token budget",
+            "validation_details": {
+              "summary_text": "To find the number of positive integers $n > 1$ such that $2^{24}$ is a perfect $n^{\\text{th}}$ power, we set $2^{24} = k^n$ for some integer $k$. Since $2^{24}$ is a power of the prime 2, $k$ must also be a power of 2, say $k = 2^m$ for some integer $m \\ge 1$. Substituting this gives $2^{24} = (2^m)^n = 2^{mn}$. Equating exponents yields $mn = 24$.\n\nThus, $n$ must be a positive divisor of 24. The prime factorization of 24 is $2^3 \\cdot 3^1$, giving a total of $(3+1)(1+1) = 8$ positive divisors: $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. The condition $n > 1$ excludes $n=1$. Therefore, the valid values for $n$ are $\\{2, 3, 4, 6, 8, 12, 24\\}$. There are exactly 7 such integers.",
+              "summary_token_count": 281,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": true,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0013615000007121125
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      },
+      {
+        "succeeded": true,
+        "selected_attempt_index": 0,
+        "fallback_attempted": false,
+        "fallback_succeeded": false,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "To find the number of positive integers $n > 1$ such that $2^{24}$ is a perfect $n^{\\text{th}}$ power, we require $2^{24} = k^n$ for some integer $k$. Since $2^{24}$ is a power of the prime 2, $k$ must be of the form $2^m$ ($m \\ge 1$). Substituting gives $2^{24} = 2^{mn}$, so $mn = 24$. Thus, $n$ must be a positive divisor of 24. The prime factorization $24 = 2^3 \\cdot 3^1$ yields 8 total divisors: $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. Excluding $n=1$ (since $n > 1$), the valid values are $\\{2, 3, 4, 6, 8, 12, 24\\}$. There are exactly 7 such integers.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2560,
+              "completion_tokens": 240,
+              "total_tokens": 2800,
+              "elapsed_seconds": 4.671139699999912,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "To find the number of positive integers $n > 1$ such that $2^{24}$ is a perfect $n^{\\text{th}}$ power, we require $2^{24} = k^n$ for some integer $k$. Since $2^{24}$ is a power of the prime 2, $k$ must be of the form $2^m$ ($m \\ge 1$). Substituting gives $2^{24} = 2^{mn}$, so $mn = 24$. Thus, $n$ must be a positive divisor of 24. The prime factorization $24 = 2^3 \\cdot 3^1$ yields 8 total divisors: $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. Excluding $n=1$ (since $n > 1$), the valid values are $\\{2, 3, 4, 6, 8, 12, 24\\}$. There are exactly 7 such integers."
+                    }
+                  }
+                ],
+                "created": 1795496081,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 240,
+                  "prompt_tokens": 2560,
+                  "total_tokens": 2800,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-JJtsQXjIfFOHgl63hUy9FYdaX9dryuMr",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2560,
+                  "prompt_ms": 908.091,
+                  "prompt_per_token_ms": 0.354723046875,
+                  "prompt_per_second": 2819.100728891708,
+                  "predicted_n": 240,
+                  "predicted_ms": 3705.183,
+                  "predicted_per_token_ms": 15.502857740585775,
+                  "predicted_per_second": 64.50423636295427
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "To find the number of positive integers $n > 1$ such that $2^{24}$ is a perfect $n^{\\text{th}}$ power, we require $2^{24} = k^n$ for some integer $k$. Since $2^{24}$ is a power of the prime 2, $k$ must be of the form $2^m$ ($m \\ge 1$). Substituting gives $2^{24} = 2^{mn}$, so $mn = 24$. Thus, $n$ must be a positive divisor of 24. The prime factorization $24 = 2^3 \\cdot 3^1$ yields 8 total divisors: $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. Excluding $n=1$ (since $n > 1$), the valid values are $\\{2, 3, 4, 6, 8, 12, 24\\}$. There are exactly 7 such integers.",
+              "summary_token_count": 239,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0013127000001986744
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 240,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "To find the number of positive integers $n > 1$ such that $2^{24}$ is a perfect $n^{\\text{th}}$ power, we require $2^{24} = k^n$ for some integer $k$. Since $2^{24}$ is a power of the prime 2, $k$ must be of the form $2^m$ ($m \\ge 1$). Substituting gives $2^{24} = 2^{mn}$, so $mn = 24$. Thus, $n$ must be a positive divisor of 24. The prime factorization $24 = 2^3 \\cdot 3^1$ yields 8 total divisors: $\\{1, 2, 3, 4, 6, 8, 12, 24\\}$. Excluding $n=1$ (since $n > 1$), the valid values are $\\{2, 3, 4, 6, 8, 12, 24\\}$. There are exactly 7 such integers."
+          }
+        }
+      ],
+      "created": 1795496081,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 240,
+        "prompt_tokens": 2560,
+        "total_tokens": 2800,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-JJtsQXjIfFOHgl63hUy9FYdaX9dryuMr",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2560,
+        "prompt_ms": 908.091,
+        "prompt_per_token_ms": 0.354723046875,
+        "prompt_per_second": 2819.100728891708,
+        "predicted_n": 240,
+        "predicted_ms": 3705.183,
+        "predicted_per_token_ms": 15.502857740585775,
+        "predicted_per_second": 64.50423636295427
+      }
+    }
+  }
+}

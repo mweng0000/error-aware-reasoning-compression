@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/intermediate_algebra/2196.json",
+  "experiment_fingerprint": "f58d5a20290047e1311dba553bffceba08d472aae71ae4bd8ae33cdc5a59ebba",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-24T03:09:55.306126+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "correction_only",
+    "summary_source_fingerprint": "37d8f493dd91ac847a9f27adbc5470221df4b91b619e151baaeebfcd607f5c3f",
+    "prompt_version": "correction_only_compression_v3_bounded_budget_retry",
+    "prompt": "Prompt version: correction_only_compression_v3_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established progress, important intermediate results, corrected conclusions listed below, and unresolved next steps. Do not quote, describe, or explicitly retain the rejected erroneous steps. Present corrections only as the current valid mathematical state. Do not include unverified candidate claims and do not invent failures. Return only the summary.\n\nVerified corrected conclusions:\nNone. Do not invent corrections or failures.\n\nOriginal problem:\nFind the maximum value of\n\\[\\frac{x - y}{x^4 + y^4 + 6}\\]over all real numbers $x$ and $y.$\n\nShared reasoning checkpoint:\nThe user wants to find the maximum value of the function $f(x, y) = \\frac{x - y}{x^4 + y^4 + 6}$ for real numbers $x$ and $y$.\n\nLet $k$ be the maximum value. Then we want to maximize $k$ such that\n$k = \\frac{x - y}{x^4 + y^4 + 6}$.\nThis is equivalent to $k(x^4 + y^4 + 6) = x - y$, or\n$k x^4 + k y^4 - x + y + 6k = 0$.\n\nLet's try to bound the denominator or relate the numerator and denominator.\nWe can rewrite the expression as $\\frac{x - y}{x^4 + y^4 + 6}$.\nIf $x$ and $y$ are large, the denominator grows as 4th power while numerator is linear, so the ratio goes to 0.\nIf $x=y$, the value is 0.\nSo we are looking for positive values.\nLet's assume $x > y$.\nLet $x = y + h$. Then $x - y = h$.\nThe denominator becomes $(y+h)^4 + y^4 + 6$.\nSo we want to maximize $\\frac{h}{(y+h)^4 + y^4 + 6}$.\nLet's analyze the denominator $(y+h)^4 + y^4$.\n$(y+h)^4 + y^4 = y^4 + 4y^3h + 6y^2h^2 + 4yh^3 + h^4 + y^4 = 2y^4 + 4y^3h + 6y^2h^2 + 4yh^3 + h^4$.\nThis looks complicated to optimize with respect to both $y$ and $h$.\n\nLet's try a different approach.\nWe want to maximize $f(x, y)$.\nLet's fix $x$ and vary $y$ to find the optimal $y$.\nOr maybe use inequalities.\nWe know $x^4 + y^4 \\ge \\frac{1}{2}(x^2+y^2)^2$ is not quite right.\nActually $x^4 + y^4 \\ge \\frac{1}{8}(x^2+y^2)^2$? No.\nBy AM-GM, $x^4 + y^4 + 6 \\ge 2 x^2 y^2 + 6$? No.\n$x^4 + y^4 \\ge 2 x^2 y^2$.\nSo $x^4 + y^4 + 6 \\ge 2 x^2 y^2 + 6$.\nAlso $x^4 + y^4 \\ge \\frac{1}{2}(x^2+y^2)^2$.\nWait, let's look at the term $x^4 + y^4$.\nWe want to make the denominator small relative to $x-y$.\nLet's try to substitute variables.\nLet $x = r \\cos \\theta$, $y = r \\sin \\theta$? No, $x-y$ is not homogeneous.\nLet's try to relate $x-y$ to $x^4+y^4$.\nMaybe we can assume $x$ and $y$ have the same sign? Or just one is positive?\nIf $x < 0$ and $y > 0$, then $x-y < 0$, so the ratio is negative. We want maximum, so likely positive.\nSo $x > y$.\nIf $x, y > 0$, then $x^4 + y^4$ is large.\nLet's check if the maximum occurs when $x, y \\ge 0$.\nIf $x$ is large positive and $y$ is negative, $x-y$ is large positive, denominator is large.\nLet $x = t, y = -t$. Then $\\frac{2t}{2t^4 + 6} = \\frac{t}{t^4 + 3}$.\nFor $t > 0$, let $g(t) = \\frac{t}{t^4 + 3}$.\n$g'(t) = \\frac{1(t^4+3) - t(4t^3)}{(t^4+3)^2} = \\frac{3 - 3t^4}{(t^4+3)^2}$.\n$g'(t) = 0 \\implies t^4 = 3 \\implies t = 3^{1/4}$.\nMax value is $\\frac{3^{1/4}}{3^{1} + 3} = \\frac{3^{1/4}}{6}$.\n$3^{1/4} \\approx 1.316$.\nMax value $\\approx \\frac{1.316}{6} \\approx 0.219$.\n\nIs it possible to get a higher value?\nLet's check the case $y=0$.\n$f(x, 0) = \\frac{x}{x^4 + 6}$.\nMax of $\\frac{x}{x^4+6}$.\nDerivative: $\\frac{1(x^4+6) - x(4x^3)}{(x^4+6)^2} = \\frac{6 - 3x^4}{(x^4+6)^2}$.\n$x^4 = 2 \\implies x = 2^{1/4}$.\nMax value $\\frac{2^{1/4}}{2+6} = \\frac{2^{1/4}}{8}$.\n$2^{1/4} \\approx 1.189$.\nMax value $\\approx \\frac{1.189}{8} \\approx 0.148$.\nThis is smaller than $\\frac{3^{1/4}}{6}$.\n\nSo $y=0$ is not the optimal case. The optimal $y$ might be negative to reduce the denominator $x^4+y^4$ while keeping $x-y$ large.\nWait, if $y$ is negative, $y^4$ is positive.\nLet $y = -z$ where $z > 0$.\nThen we maximize $\\frac{x+z}{x^4+z^4+6}$.\nLet $x = z$. Then $\\frac{2z}{2z^4+6} = \\frac{z}{z^4+3}$. This is the case $x=y$ but $y$ negative? No $x=y$ means $x-y=0$.\nWait, in the case $x=t, y=-t$, we have $x-y = 2t$. Denominator $t^4 + (-t)^4 + 6 = 2t^4 + 6$.\nSo we maximize $\\frac{2t}{2t^4+6} = \\frac{t}{t^4+3}$.\nThis gave $\\frac{3^{1/4}}{6}$.\n\nLet's try to optimize $\\frac{x+z}{x^4+z^4+6}$.\nLet $x = z$. Then $\\frac{2z}{2z^4+6}$.\nLet's try $x = 2z$. Then $\\frac{3z}{16z^4+z^4+6} = \\frac{3z}{17z^4+6}$.\nLet's try to set $x$ and $y$ such that $x^4+y^4$ is small.\nMaybe $x$ and $y$ are close to each other?\nIf $x \\approx y$, numerator is small.\nIf $x \\gg y$, denominator is dominated by $x^4$.\nLet's check the constraint $x^4+y^4+6$.\nWe want to maximize $\\frac{x-y}{x^4+y^4+6}$.\nLet's try to use inequalities.\nWe want to find $k$ such that $x^4+y^4+6 \\ge \\frac{x-y}{k}$.\nOr $k(x^4+y^4) - x + y + 6k \\ge 0$.\nLet's consider the function $h(x, y) = k(x^4+y^4) - x + y + 6k$.\nIf we can find a $k$ such that $h(x, y) \\ge 0$ for all $x, y$, then the maximum value is $k$.\nWait, the condition is $k = \\frac{x-y}{x^4+y^4+6}$.\nSo $k(x^4+y^4+6) = x-y$.\nSo $x-y - k(x^4+y^4+6) = 0$.\nWe want to find the minimum of $x-y - k(x^4+y^4+6)$ which is 0?\nNo, we want to find the maximum $k$ such that there exist $x, y$ satisfying this.\nActually, the maximum value is the supremum of $k$.\nSo we want to find the largest $k$ such that the equation $x - y = k(x^4+y^4+6)$ has a solution.\nLet's rewrite this as $k x^4 - x + k y^4 + y",
+    "summary_text": "The maximum value of the function is $\\frac{3^{1/4}}{6}$. This occurs when $x = 3^{1/4}$ and $y = -3^{1/4}$. The optimization was reduced to the single-variable case $g(t) = \\frac{t}{t^4+3}$ by setting $x=t$ and $y=-t$, yielding a critical point at $t=3^{1/4}$. Comparisons with the boundary case $y=0$ (maximum $\\approx 0.148$) confirm that the symmetric negative configuration provides the global maximum. No further corrections or unresolved steps remain.",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 139,
+    "initial_summary_token_count": 139,
+    "final_summary_token_count": 139,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": false,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": false,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 0,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": null,
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.0012094999992768862,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 2222,
+    "completion_tokens": 140,
+    "total_attempt_prompt_tokens": 2222,
+    "auxiliary_attempt_count": 1,
+    "summary_generation_round_count": 1,
+    "total_tokens": 2362,
+    "elapsed_seconds": 1.5791670999997223,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 0,
+      "fallback_attempted": false,
+      "fallback_succeeded": false,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "The maximum value of the function is $\\frac{3^{1/4}}{6}$. This occurs when $x = 3^{1/4}$ and $y = -3^{1/4}$. The optimization was reduced to the single-variable case $g(t) = \\frac{t}{t^4+3}$ by setting $x=t$ and $y=-t$, yielding a critical point at $t=3^{1/4}$. Comparisons with the boundary case $y=0$ (maximum $\\approx 0.148$) confirm that the symmetric negative configuration provides the global maximum. No further corrections or unresolved steps remain.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2222,
+            "completion_tokens": 140,
+            "total_tokens": 2362,
+            "elapsed_seconds": 1.5791670999997223,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "The maximum value of the function is $\\frac{3^{1/4}}{6}$. This occurs when $x = 3^{1/4}$ and $y = -3^{1/4}$. The optimization was reduced to the single-variable case $g(t) = \\frac{t}{t^4+3}$ by setting $x=t$ and $y=-t$, yielding a critical point at $t=3^{1/4}$. Comparisons with the boundary case $y=0$ (maximum $\\approx 0.148$) confirm that the symmetric negative configuration provides the global maximum. No further corrections or unresolved steps remain."
+                  }
+                }
+              ],
+              "created": 1795489795,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 140,
+                "prompt_tokens": 2222,
+                "total_tokens": 2362,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-8f5AgiMFO28HiSzTngDenXsRyO8eSE91",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 2222,
+                "prompt_ms": 430.915,
+                "prompt_per_token_ms": 0.19393114311431145,
+                "prompt_per_second": 5156.469373310281,
+                "predicted_n": 140,
+                "predicted_ms": 1087.884,
+                "predicted_per_token_ms": 7.8265035971223025,
+                "predicted_per_second": 127.77097558195543
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "The maximum value of the function is $\\frac{3^{1/4}}{6}$. This occurs when $x = 3^{1/4}$ and $y = -3^{1/4}$. The optimization was reduced to the single-variable case $g(t) = \\frac{t}{t^4+3}$ by setting $x=t$ and $y=-t$, yielding a critical point at $t=3^{1/4}$. Comparisons with the boundary case $y=0$ (maximum $\\approx 0.148$) confirm that the symmetric negative configuration provides the global maximum. No further corrections or unresolved steps remain.",
+            "summary_token_count": 139,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.0012094999992768862
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": true,
+        "selected_attempt_index": 0,
+        "fallback_attempted": false,
+        "fallback_succeeded": false,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "The maximum value of the function is $\\frac{3^{1/4}}{6}$. This occurs when $x = 3^{1/4}$ and $y = -3^{1/4}$. The optimization was reduced to the single-variable case $g(t) = \\frac{t}{t^4+3}$ by setting $x=t$ and $y=-t$, yielding a critical point at $t=3^{1/4}$. Comparisons with the boundary case $y=0$ (maximum $\\approx 0.148$) confirm that the symmetric negative configuration provides the global maximum. No further corrections or unresolved steps remain.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2222,
+              "completion_tokens": 140,
+              "total_tokens": 2362,
+              "elapsed_seconds": 1.5791670999997223,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "The maximum value of the function is $\\frac{3^{1/4}}{6}$. This occurs when $x = 3^{1/4}$ and $y = -3^{1/4}$. The optimization was reduced to the single-variable case $g(t) = \\frac{t}{t^4+3}$ by setting $x=t$ and $y=-t$, yielding a critical point at $t=3^{1/4}$. Comparisons with the boundary case $y=0$ (maximum $\\approx 0.148$) confirm that the symmetric negative configuration provides the global maximum. No further corrections or unresolved steps remain."
+                    }
+                  }
+                ],
+                "created": 1795489795,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 140,
+                  "prompt_tokens": 2222,
+                  "total_tokens": 2362,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-8f5AgiMFO28HiSzTngDenXsRyO8eSE91",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2222,
+                  "prompt_ms": 430.915,
+                  "prompt_per_token_ms": 0.19393114311431145,
+                  "prompt_per_second": 5156.469373310281,
+                  "predicted_n": 140,
+                  "predicted_ms": 1087.884,
+                  "predicted_per_token_ms": 7.8265035971223025,
+                  "predicted_per_second": 127.77097558195543
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "The maximum value of the function is $\\frac{3^{1/4}}{6}$. This occurs when $x = 3^{1/4}$ and $y = -3^{1/4}$. The optimization was reduced to the single-variable case $g(t) = \\frac{t}{t^4+3}$ by setting $x=t$ and $y=-t$, yielding a critical point at $t=3^{1/4}$. Comparisons with the boundary case $y=0$ (maximum $\\approx 0.148$) confirm that the symmetric negative configuration provides the global maximum. No further corrections or unresolved steps remain.",
+              "summary_token_count": 139,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.0012094999992768862
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 140,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "The maximum value of the function is $\\frac{3^{1/4}}{6}$. This occurs when $x = 3^{1/4}$ and $y = -3^{1/4}$. The optimization was reduced to the single-variable case $g(t) = \\frac{t}{t^4+3}$ by setting $x=t$ and $y=-t$, yielding a critical point at $t=3^{1/4}$. Comparisons with the boundary case $y=0$ (maximum $\\approx 0.148$) confirm that the symmetric negative configuration provides the global maximum. No further corrections or unresolved steps remain."
+          }
+        }
+      ],
+      "created": 1795489795,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 140,
+        "prompt_tokens": 2222,
+        "total_tokens": 2362,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-8f5AgiMFO28HiSzTngDenXsRyO8eSE91",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2222,
+        "prompt_ms": 430.915,
+        "prompt_per_token_ms": 0.19393114311431145,
+        "prompt_per_second": 5156.469373310281,
+        "predicted_n": 140,
+        "predicted_ms": 1087.884,
+        "predicted_per_token_ms": 7.8265035971223025,
+        "predicted_per_second": 127.77097558195543
+      }
+    }
+  }
+}

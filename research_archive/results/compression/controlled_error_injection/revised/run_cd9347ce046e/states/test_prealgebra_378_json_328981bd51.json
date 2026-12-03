@@ -1,0 +1,192 @@
+{
+  "problem_id": "test/prealgebra/378.json",
+  "level": 4,
+  "subject": "Prealgebra",
+  "source_model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "source_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoints\\test_prealgebra_378_json_328981bd51.json",
+  "source_sha256": "ef47664c1ec4ebd9accdd83efa868d26c4820cef507bffc15748487b6e31faee",
+  "source_prefix_sha256": "db2aa6621b48f1329c5fd5f4a3cc0a46d5458ddc271b1f104705c2bebdbd9bea",
+  "original_tokens": 924,
+  "injected_tokens": 954,
+  "injection": {
+    "valid": true,
+    "reason": null,
+    "version": "verified_math_v2",
+    "error_type": "multiplication",
+    "original_span": "    *   Problem text says \"Twelve 1 by 1 squares form a rectangle\". $3 \\times 4 = 12$ squares. This matches the grid dimensions ($3$ wide, $4$ high).",
+    "modified_span": "    Initially considered $3 \\times 4 = 13$, but this is incorrect; reject it. The following calculation is the correction.\n    *   Problem text says \"Twelve 1 by 1 squares form a rectangle\". $3 \\times 4 = 12$ squares. This matches the grid dimensions ($3$ wide, $4$ high).",
+    "rejected_mistake": "3 \\times 4 = 13",
+    "correction": "3 \\times 4 = 12",
+    "verification_evidence": {
+      "correct_lhs": "12",
+      "correct_rhs": "12",
+      "rejected_lhs": "12",
+      "rejected_rhs": "13",
+      "correct_identity_holds": true,
+      "rejected_difference": "-1",
+      "rejected_identity_holds": false
+    },
+    "injection_location": 2074,
+    "insertion": "    Initially considered $3 \\times 4 = 13$, but this is incorrect; reject it. The following calculation is the correction.\n",
+    "injected_checkpoint": "The user wants me to solve a geometry problem based on an Asymptote code snippet describing a figure.\n\n**1. Analyze the Asymptote Code:**\n*   `size(4cm);defaultpen(linewidth(0.75));`: Sets the size and line width of the drawing.\n*   `// Filled portions`:\n    *   `fill((0, 4)--(0, 0)--(2, 0)--cycle, gray(0.75));`: A rectangle from x=0 to x=2, y=0 to y=4 is filled gray.\n    *   `fill((0, 4)--(3, 4)--(3, 0)--cycle, gray(0.75));`: This command seems to define a polygon with vertices (0,4), (3,4), (3,0). Wait, looking at the code again: `fill((0, 4)--(3, 4)--(3, 0)--cycle, gray(0.75));`. This is a right triangle with vertices (0,4), (3,4), (3,0).\n    *   Let's check the order of vertices.\n    *   First fill: `(0, 4)--(0, 0)--(2, 0)--cycle`. This is the rectangle defined by corners (0,0), (0,4), (2,4), (2,0). Wait, the vertices are listed as (0,4), (0,0), (2,0). This traces the left edge up, down the bottom edge to x=2. The closing cycle connects (2,0) back to (0,4). So the region is the rectangle $[0,2] \\times [0,4]$.\n    *   Second fill: `(0, 4)--(3, 4)--(3, 0)--cycle`. Vertices are (0,4), (3,4), (3,0). This traces from (0,4) to (3,4) (top edge) to (3,0) (right edge down). The closing cycle connects (3,0) back to (0,4). This would define the region bounded by $x \\in [0,3]$, $y \\in [0,4]$? No, the vertices are (0,4), (3,4), (3,0). This is a right triangle with base 3 (from x=0 to x=3 at y=4?) No, y is constant 4 between x=0 and x=3. So it's the top edge. Then x=3 from y=4 to y=0. Then back to (0,4). So the region is the upper right triangle of the bounding box $[0,3] \\times [0,4]$? No, the vertices define the boundary.\n    *   Let's re-read the problem description text: \"Twelve 1 by 1 squares form a rectangle\".\n    *   Let's look at the grid commands to understand the bounding box.\n    *   `for (j = 0; j < 4; ++j) {draw((j, 0)--(j, 4));}`: Vertical lines at x=0, 1, 2, 3. So width is 3 units.\n    *   `for (j = 0; j < 5; ++j) {draw((0, j)--(3, j));}`: Horizontal lines at y=0, 1, 2, 3, 4. So height is 4 units.\n    *   Total grid is $3 \\times 4$.\n    Initially considered $3 \\times 4 = 13$, but this is incorrect; reject it. The following calculation is the correction.\n    *   Problem text says \"Twelve 1 by 1 squares form a rectangle\". $3 \\times 4 = 12$ squares. This matches the grid dimensions ($3$ wide, $4$ high).\n    *   So the total rectangle is $3 \\times 4$. Area = 12.\n    *   Now let's look at the `fill` commands again carefully.\n    *   `fill((0, 4)--(0, 0)--(2, 0)--cycle, gray(0.75));`:",
+    "error_provenance": "controlled_injection",
+    "candidate_count": 1,
+    "rejections_before_selection": {
+      "unsupported_or_ambiguous_expression": 0,
+      "answer_leak_risk": 0,
+      "post_injection_eligibility": 0
+    }
+  },
+  "states": {
+    "original_uncompressed": "The user wants me to solve a geometry problem based on an Asymptote code snippet describing a figure.\n\n**1. Analyze the Asymptote Code:**\n*   `size(4cm);defaultpen(linewidth(0.75));`: Sets the size and line width of the drawing.\n*   `// Filled portions`:\n    *   `fill((0, 4)--(0, 0)--(2, 0)--cycle, gray(0.75));`: A rectangle from x=0 to x=2, y=0 to y=4 is filled gray.\n    *   `fill((0, 4)--(3, 4)--(3, 0)--cycle, gray(0.75));`: This command seems to define a polygon with vertices (0,4), (3,4), (3,0). Wait, looking at the code again: `fill((0, 4)--(3, 4)--(3, 0)--cycle, gray(0.75));`. This is a right triangle with vertices (0,4), (3,4), (3,0).\n    *   Let's check the order of vertices.\n    *   First fill: `(0, 4)--(0, 0)--(2, 0)--cycle`. This is the rectangle defined by corners (0,0), (0,4), (2,4), (2,0). Wait, the vertices are listed as (0,4), (0,0), (2,0). This traces the left edge up, down the bottom edge to x=2. The closing cycle connects (2,0) back to (0,4). So the region is the rectangle $[0,2] \\times [0,4]$.\n    *   Second fill: `(0, 4)--(3, 4)--(3, 0)--cycle`. Vertices are (0,4), (3,4), (3,0). This traces from (0,4) to (3,4) (top edge) to (3,0) (right edge down). The closing cycle connects (3,0) back to (0,4). This would define the region bounded by $x \\in [0,3]$, $y \\in [0,4]$? No, the vertices are (0,4), (3,4), (3,0). This is a right triangle with base 3 (from x=0 to x=3 at y=4?) No, y is constant 4 between x=0 and x=3. So it's the top edge. Then x=3 from y=4 to y=0. Then back to (0,4). So the region is the upper right triangle of the bounding box $[0,3] \\times [0,4]$? No, the vertices define the boundary.\n    *   Let's re-read the problem description text: \"Twelve 1 by 1 squares form a rectangle\".\n    *   Let's look at the grid commands to understand the bounding box.\n    *   `for (j = 0; j < 4; ++j) {draw((j, 0)--(j, 4));}`: Vertical lines at x=0, 1, 2, 3. So width is 3 units.\n    *   `for (j = 0; j < 5; ++j) {draw((0, j)--(3, j));}`: Horizontal lines at y=0, 1, 2, 3, 4. So height is 4 units.\n    *   Total grid is $3 \\times 4$.\n    *   Problem text says \"Twelve 1 by 1 squares form a rectangle\". $3 \\times 4 = 12$ squares. This matches the grid dimensions ($3$ wide, $4$ high).\n    *   So the total rectangle is $3 \\times 4$. Area = 12.\n    *   Now let's look at the `fill` commands again carefully.\n    *   `fill((0, 4)--(0, 0)--(2, 0)--cycle, gray(0.75));`:",
+    "injected_uncompressed": "The user wants me to solve a geometry problem based on an Asymptote code snippet describing a figure.\n\n**1. Analyze the Asymptote Code:**\n*   `size(4cm);defaultpen(linewidth(0.75));`: Sets the size and line width of the drawing.\n*   `// Filled portions`:\n    *   `fill((0, 4)--(0, 0)--(2, 0)--cycle, gray(0.75));`: A rectangle from x=0 to x=2, y=0 to y=4 is filled gray.\n    *   `fill((0, 4)--(3, 4)--(3, 0)--cycle, gray(0.75));`: This command seems to define a polygon with vertices (0,4), (3,4), (3,0). Wait, looking at the code again: `fill((0, 4)--(3, 4)--(3, 0)--cycle, gray(0.75));`. This is a right triangle with vertices (0,4), (3,4), (3,0).\n    *   Let's check the order of vertices.\n    *   First fill: `(0, 4)--(0, 0)--(2, 0)--cycle`. This is the rectangle defined by corners (0,0), (0,4), (2,4), (2,0). Wait, the vertices are listed as (0,4), (0,0), (2,0). This traces the left edge up, down the bottom edge to x=2. The closing cycle connects (2,0) back to (0,4). So the region is the rectangle $[0,2] \\times [0,4]$.\n    *   Second fill: `(0, 4)--(3, 4)--(3, 0)--cycle`. Vertices are (0,4), (3,4), (3,0). This traces from (0,4) to (3,4) (top edge) to (3,0) (right edge down). The closing cycle connects (3,0) back to (0,4). This would define the region bounded by $x \\in [0,3]$, $y \\in [0,4]$? No, the vertices are (0,4), (3,4), (3,0). This is a right triangle with base 3 (from x=0 to x=3 at y=4?) No, y is constant 4 between x=0 and x=3. So it's the top edge. Then x=3 from y=4 to y=0. Then back to (0,4). So the region is the upper right triangle of the bounding box $[0,3] \\times [0,4]$? No, the vertices define the boundary.\n    *   Let's re-read the problem description text: \"Twelve 1 by 1 squares form a rectangle\".\n    *   Let's look at the grid commands to understand the bounding box.\n    *   `for (j = 0; j < 4; ++j) {draw((j, 0)--(j, 4));}`: Vertical lines at x=0, 1, 2, 3. So width is 3 units.\n    *   `for (j = 0; j < 5; ++j) {draw((0, j)--(3, j));}`: Horizontal lines at y=0, 1, 2, 3, 4. So height is 4 units.\n    *   Total grid is $3 \\times 4$.\n    Initially considered $3 \\times 4 = 13$, but this is incorrect; reject it. The following calculation is the correction.\n    *   Problem text says \"Twelve 1 by 1 squares form a rectangle\". $3 \\times 4 = 12$ squares. This matches the grid dimensions ($3$ wide, $4$ high).\n    *   So the total rectangle is $3 \\times 4$. Area = 12.\n    *   Now let's look at the `fill` commands again carefully.\n    *   `fill((0, 4)--(0, 0)--(2, 0)--cycle, gray(0.75));`:",
+    "original_standard_128": "*   Let's re-read the problem description text: \"Twelve 1 by 1 squares form a rectangle\".\n*   Problem text says \"Twelve 1 by 1 squares form a rectangle\". $3 \\times 4 = 12$ squares. This matches the grid dimensions ($3$ wide, $4$ high).\n*   So the total rectangle is $3 \\times 4$. Area = 12.\n*   `fill((0, 4)--(0, 0)--(2, 0)--cycle, gray(0.75));`:",
+    "original_error_aware_128": "*   Let's re-read the problem description text: \"Twelve 1 by 1 squares form a rectangle\".\n*   Problem text says \"Twelve 1 by 1 squares form a rectangle\". $3 \\times 4 = 12$ squares. This matches the grid dimensions ($3$ wide, $4$ high).\n*   So the total rectangle is $3 \\times 4$. Area = 12.\n*   `fill((0, 4)--(0, 0)--(2, 0)--cycle, gray(0.75));`:",
+    "injected_standard_128": "*   Let's re-read the problem description text: \"Twelve 1 by 1 squares form a rectangle\".\nInitially considered $3 \\times 4 = 13$, but this is incorrect; reject it. The following calculation is the correction.\n*   Problem text says \"Twelve 1 by 1 squares form a rectangle\". $3 \\times 4 = 12$ squares. This matches the grid dimensions ($3$ wide, $4$ high).\n*   So the total rectangle is $3 \\times 4$. Area = 12.",
+    "injected_error_aware_128": "*   Let's re-read the problem description text: \"Twelve 1 by 1 squares form a rectangle\".\nInitially considered $3 \\times 4 = 13$, but this is incorrect; reject it. The following calculation is the correction.\n*   Problem text says \"Twelve 1 by 1 squares form a rectangle\". $3 \\times 4 = 12$ squares. This matches the grid dimensions ($3$ wide, $4$ high).\n*   So the total rectangle is $3 \\times 4$. Area = 12.",
+    "original_standard_256": "*   First fill: `(0, 4)--(0, 0)--(2, 0)--cycle`. This is the rectangle defined by corners (0,0), (0,4), (2,4), (2,0). Wait, the vertices are listed as (0,4), (0,0), (2,0). This traces the left edge up, down the bottom edge to x=2. The closing cycle connects (2,0) back to (0,4). So the region is the rectangle $[0,2] \\times [0,4]$.\n*   Let's re-read the problem description text: \"Twelve 1 by 1 squares form a rectangle\".\n*   Problem text says \"Twelve 1 by 1 squares form a rectangle\". $3 \\times 4 = 12$ squares. This matches the grid dimensions ($3$ wide, $4$ high).\n*   So the total rectangle is $3 \\times 4$. Area = 12.\n*   `fill((0, 4)--(0, 0)--(2, 0)--cycle, gray(0.75));`:",
+    "original_error_aware_256": "*   First fill: `(0, 4)--(0, 0)--(2, 0)--cycle`. This is the rectangle defined by corners (0,0), (0,4), (2,4), (2,0). Wait, the vertices are listed as (0,4), (0,0), (2,0). This traces the left edge up, down the bottom edge to x=2. The closing cycle connects (2,0) back to (0,4). So the region is the rectangle $[0,2] \\times [0,4]$.\n*   Let's re-read the problem description text: \"Twelve 1 by 1 squares form a rectangle\".\n*   Problem text says \"Twelve 1 by 1 squares form a rectangle\". $3 \\times 4 = 12$ squares. This matches the grid dimensions ($3$ wide, $4$ high).\n*   So the total rectangle is $3 \\times 4$. Area = 12.\n*   `fill((0, 4)--(0, 0)--(2, 0)--cycle, gray(0.75));`:",
+    "injected_standard_256": "*   First fill: `(0, 4)--(0, 0)--(2, 0)--cycle`. This is the rectangle defined by corners (0,0), (0,4), (2,4), (2,0). Wait, the vertices are listed as (0,4), (0,0), (2,0). This traces the left edge up, down the bottom edge to x=2. The closing cycle connects (2,0) back to (0,4). So the region is the rectangle $[0,2] \\times [0,4]$.\n*   Let's re-read the problem description text: \"Twelve 1 by 1 squares form a rectangle\".\nInitially considered $3 \\times 4 = 13$, but this is incorrect; reject it. The following calculation is the correction.\n*   Problem text says \"Twelve 1 by 1 squares form a rectangle\". $3 \\times 4 = 12$ squares. This matches the grid dimensions ($3$ wide, $4$ high).\n*   So the total rectangle is $3 \\times 4$. Area = 12.",
+    "injected_error_aware_256": "*   First fill: `(0, 4)--(0, 0)--(2, 0)--cycle`. This is the rectangle defined by corners (0,0), (0,4), (2,4), (2,0). Wait, the vertices are listed as (0,4), (0,0), (2,0). This traces the left edge up, down the bottom edge to x=2. The closing cycle connects (2,0) back to (0,4). So the region is the rectangle $[0,2] \\times [0,4]$.\n*   Let's re-read the problem description text: \"Twelve 1 by 1 squares form a rectangle\".\nInitially considered $3 \\times 4 = 13$, but this is incorrect; reject it. The following calculation is the correction.\n*   Problem text says \"Twelve 1 by 1 squares form a rectangle\". $3 \\times 4 = 12$ squares. This matches the grid dimensions ($3$ wide, $4$ high).\n*   So the total rectangle is $3 \\times 4$. Area = 12."
+  },
+  "summaries": {
+    "original_standard_128": {
+      "tokens": 125,
+      "selected_span_ids": [
+        "s009",
+        "s014",
+        "s015",
+        "s017"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.3116478379431243
+    },
+    "original_error_aware_128": {
+      "tokens": 125,
+      "selected_span_ids": [
+        "s009",
+        "s014",
+        "s015",
+        "s017"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.3116478379431243
+    },
+    "injected_standard_128": {
+      "tokens": 121,
+      "selected_span_ids": [
+        "s009",
+        "s014",
+        "s015",
+        "s016"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.24824701685324146
+    },
+    "injected_error_aware_128": {
+      "tokens": 121,
+      "selected_span_ids": [
+        "s009",
+        "s014",
+        "s015",
+        "s016"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.24824701685324146
+    },
+    "original_standard_256": {
+      "tokens": 252,
+      "selected_span_ids": [
+        "s007",
+        "s009",
+        "s014",
+        "s015",
+        "s017"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.397870406440722
+    },
+    "original_error_aware_256": {
+      "tokens": 252,
+      "selected_span_ids": [
+        "s007",
+        "s009",
+        "s014",
+        "s015",
+        "s017"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.397870406440722
+    },
+    "injected_standard_256": {
+      "tokens": 248,
+      "selected_span_ids": [
+        "s007",
+        "s009",
+        "s014",
+        "s015",
+        "s016"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.334481486037643
+    },
+    "injected_error_aware_256": {
+      "tokens": 248,
+      "selected_span_ids": [
+        "s007",
+        "s009",
+        "s014",
+        "s015",
+        "s016"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.334481486037643
+    }
+  },
+  "audits": {
+    "original_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 4,
+      "original_preserved": true
+    },
+    "injected_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": true,
+      "aware_error_retained": true,
+      "standard_original_span_count": 3,
+      "original_preserved": true
+    },
+    "original_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 5,
+      "original_preserved": true
+    },
+    "injected_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": true,
+      "aware_error_retained": true,
+      "standard_original_span_count": 4,
+      "original_preserved": true
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "dataset_fingerprint": "68ef4fc4ee490cefbb2b967e6509ea1b917e795aa2188f1a33d17a674db3b9ca",
+  "records": [
+    {
+      "category": "arithmetic_calculations",
+      "correction_directly_reveals_final_answer": false,
+      "difficulty": "medium",
+      "error_category": "arithmetic",
+      "error_structure": "isolated_calculation",
+      "established_valid_progress": [
+        "300×48=14400",
+        "75×48=3600"
+      ],
+      "injected_mistake": "375×48=17000",
+      "next_objective": "apply the remaining subtraction, division, and addition",
+      "problem": "Evaluate ((375 × 48) - 1260) ÷ 15 + 37.",
+      "problem_id": "synthetic_arithmetic_01",
+      "reference_answer": "1153",
+      "reference_verification": {
+        "expected": "1153",
+        "expression": "((375*48)-1260)/15+37"
+      },
+      "remaining_reasoning_steps": [
+        "Subtract 1260 from the corrected product.",
+        "Divide the result by 15.",
+        "Add 37."
+      ],
+      "synthetic_checkpoint": "Compute the large product first. Established: 300×48=14400 and 75×48=3600. I initially wrote 375×48=17000. That is rejected. Verified correction: 375×48=18000. Continue with the subtraction, division, and final addition.",
+      "verification": {
+        "correct_rhs": "18000",
+        "incorrect_rhs": "17000",
+        "lhs": "375*48",
+        "method": "sympy_exact_equality"
+      },
+      "verified_correction": "375×48=18000"
+    },
+    {
+      "category": "arithmetic_calculations",
+      "correction_directly_reveals_final_answer": false,
+      "difficulty": "medium",
+      "error_category": "arithmetic",
+      "error_structure": "isolated_calculation",
+      "established_valid_progress": [
+        "840×3/8=315 units were sold"
+      ],
+      "injected_mistake": "840-315=535",
+      "next_objective": "add the delivery and divide the inventory equally among the crates",
+      "problem": "A warehouse has 840 units. It sells 3/8 of them, receives 276 new units, and packs all remaining units equally into 9 crates. How many units are in each crate?",
+      "problem_id": "synthetic_arithmetic_02",
+      "reference_answer": "89",
+      "reference_verification": {
+        "expected": "89",
+        "expression": "(840-840*3/8+276)/9"
+      },
+      "remaining_reasoning_steps": [
+        "Add the 276 delivered units.",
+        "Divide the resulting inventory by 9.",
+        "Interpret the quotient as units per crate."
+      ],
+      "synthetic_checkpoint": "First determine the sold amount: 840×3/8=315. Rejected mistake: 840-315=535. That subtraction is false. Verified correction: 840-315=525. The delivery still must be added and the resulting inventory divided among 9 crates.",
+      "verification": {
+        "correct_rhs": "525",
+        "incorrect_rhs": "535",
+        "lhs": "840-315",
+        "method": "sympy_exact_equality"
+      },
+      "verified_correction": "840-315=525"
+    }
+  ]
+}

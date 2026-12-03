@@ -1,0 +1,206 @@
+{
+  "problem_id": "test/number_theory/820.json",
+  "level": 5,
+  "subject": "Number Theory",
+  "source_model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "source_path": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\checkpoints\\math500_full\\checkpoints\\test_number_theory_820_json_cdb24f8d1d.json",
+  "source_sha256": "c069e24c305cb7a0e42434b96d036de0a41840fdff721882683806a3f598be04",
+  "source_prefix_sha256": "eb23e21c2fd26474403864117374ba32c1a16c421c380146cb6f9490175e1870",
+  "original_tokens": 905,
+  "injected_tokens": 952,
+  "injection": {
+    "valid": true,
+    "reason": null,
+    "version": "verified_math_v5_answer_guard",
+    "error_type": "integer_exponent",
+    "original_span": "    *   So, $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^1$.",
+    "modified_span": "    Initially considered $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^2$, but this is incorrect; reject it. The following calculation is the correction.\n    *   So, $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^1$.",
+    "rejected_mistake": "210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^2",
+    "correction": "210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^1",
+    "verification_evidence": {
+      "correct_lhs": "210",
+      "correct_rhs": "210",
+      "rejected_lhs": "210",
+      "rejected_rhs": "1470",
+      "correct_identity_holds": true,
+      "rejected_difference": "-1260",
+      "rejected_identity_holds": false
+    },
+    "injection_location": 2104,
+    "insertion": "    Initially considered $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^2$, but this is incorrect; reject it. The following calculation is the correction.\n",
+    "injected_checkpoint": "Here's a thinking process that leads to the solution:\n\n1.  **Understand the Goal:** The objective is to find the number of possible values for $a$ given specific conditions involving two positive integers $a$ and $b$.\n\n2.  **Analyze the Conditions:**\n    *   $a, b \\in \\mathbb{Z}^+$ (positive integers).\n    *   $\\gcd(a, b) = 210$.\n    *   $\\text{lcm}(a, b) = 210^3$.\n    *   $a < b$.\n\n3.  **Recall Relevant Properties:**\n    *   For any two positive integers $a$ and $b$, $\\gcd(a, b) \\times \\text{lcm}(a, b) = a \\times b$.\n    *   The prime factorization of $a$ and $b$ is determined by the prime factorization of $\\gcd(a, b)$ and $\\text{lcm}(a, b)$.\n    *   Let $n = \\gcd(a, b)$ and $L = \\text{lcm}(a, b)$.\n    *   If $n = p_1^{e_1} p_2^{e_2} \\dots p_k^{e_k}$ and $L = p_1^{f_1} p_2^{f_2} \\dots p_k^{f_k}$, then for each prime factor $p_i$, the exponent in $a$ (say $x_i$) and in $b$ (say $y_i$) must satisfy:\n        *   $\\min(x_i, y_i) = e_i$\n        *   $\\max(x_i, y_i) = f_i$\n        *   Since $a$ and $b$ are positive integers, $x_i, y_i \\ge 0$.\n        *   Since $e_i \\le x_i \\le f_i$ and $e_i \\le y_i \\le f_i$, and specifically $\\min(x_i, y_i) = e_i$, one of the exponents must be exactly $e_i$ and the other must be between $e_i$ and $f_i$ (inclusive). Actually, since $\\max(x_i, y_i) = f_i$, one is $e_i$ and the other is $f_i$, or both are $e_i$ (if $e_i=f_i$).\n        *   Wait, let's refine this.\n        *   Let $x_i$ be the exponent of $p_i$ in $a$.\n        *   Let $y_i$ be the exponent of $p_i$ in $b$.\n        *   $\\gcd(a,b)$ has exponent $\\min(x_i, y_i) = e_i$.\n        *   $\\text{lcm}(a,b)$ has exponent $\\max(x_i, y_i) = f_i$.\n        *   This implies one of $x_i, y_i$ is $e_i$ and the other is $f_i$, *unless* $e_i = f_i$. If $e_i = f_i$, then $x_i = y_i = e_i$. If $e_i < f_i$, then $\\{x_i, y_i\\} = \\{e_i, f_i\\}$.\n        *   There are $2^k$ pairs of exponents $(x_i, y_i)$ for $k$ distinct primes where $e_i < f_i$.\n        *   However, we have the constraint $a < b$. This breaks the symmetry.\n\n4.  **Prime Factorization of 210:**\n    *   $210 = 2 \\times 3 \\times 5 \\times 7$.\n    Initially considered $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^2$, but this is incorrect; reject it. The following calculation is the correction.\n    *   So, $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^1$.\n\n5.  **Prime Factorization of $210^3$:**\n    *   $210^3 = (2 \\cdot 3 \\cdot 5 \\cdot 7)^3 = 2^3 \\cdot 3^3 \\cdot 5^3 \\cdot 7^3$.",
+    "error_provenance": "controlled_injection",
+    "candidate_count": 2,
+    "rejections_before_selection": {
+      "unsupported_or_ambiguous_expression": 0,
+      "answer_leak_risk": 1,
+      "post_injection_eligibility": 0
+    }
+  },
+  "states": {
+    "original_uncompressed": "Here's a thinking process that leads to the solution:\n\n1.  **Understand the Goal:** The objective is to find the number of possible values for $a$ given specific conditions involving two positive integers $a$ and $b$.\n\n2.  **Analyze the Conditions:**\n    *   $a, b \\in \\mathbb{Z}^+$ (positive integers).\n    *   $\\gcd(a, b) = 210$.\n    *   $\\text{lcm}(a, b) = 210^3$.\n    *   $a < b$.\n\n3.  **Recall Relevant Properties:**\n    *   For any two positive integers $a$ and $b$, $\\gcd(a, b) \\times \\text{lcm}(a, b) = a \\times b$.\n    *   The prime factorization of $a$ and $b$ is determined by the prime factorization of $\\gcd(a, b)$ and $\\text{lcm}(a, b)$.\n    *   Let $n = \\gcd(a, b)$ and $L = \\text{lcm}(a, b)$.\n    *   If $n = p_1^{e_1} p_2^{e_2} \\dots p_k^{e_k}$ and $L = p_1^{f_1} p_2^{f_2} \\dots p_k^{f_k}$, then for each prime factor $p_i$, the exponent in $a$ (say $x_i$) and in $b$ (say $y_i$) must satisfy:\n        *   $\\min(x_i, y_i) = e_i$\n        *   $\\max(x_i, y_i) = f_i$\n        *   Since $a$ and $b$ are positive integers, $x_i, y_i \\ge 0$.\n        *   Since $e_i \\le x_i \\le f_i$ and $e_i \\le y_i \\le f_i$, and specifically $\\min(x_i, y_i) = e_i$, one of the exponents must be exactly $e_i$ and the other must be between $e_i$ and $f_i$ (inclusive). Actually, since $\\max(x_i, y_i) = f_i$, one is $e_i$ and the other is $f_i$, or both are $e_i$ (if $e_i=f_i$).\n        *   Wait, let's refine this.\n        *   Let $x_i$ be the exponent of $p_i$ in $a$.\n        *   Let $y_i$ be the exponent of $p_i$ in $b$.\n        *   $\\gcd(a,b)$ has exponent $\\min(x_i, y_i) = e_i$.\n        *   $\\text{lcm}(a,b)$ has exponent $\\max(x_i, y_i) = f_i$.\n        *   This implies one of $x_i, y_i$ is $e_i$ and the other is $f_i$, *unless* $e_i = f_i$. If $e_i = f_i$, then $x_i = y_i = e_i$. If $e_i < f_i$, then $\\{x_i, y_i\\} = \\{e_i, f_i\\}$.\n        *   There are $2^k$ pairs of exponents $(x_i, y_i)$ for $k$ distinct primes where $e_i < f_i$.\n        *   However, we have the constraint $a < b$. This breaks the symmetry.\n\n4.  **Prime Factorization of 210:**\n    *   $210 = 2 \\times 3 \\times 5 \\times 7$.\n    *   So, $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^1$.\n\n5.  **Prime Factorization of $210^3$:**\n    *   $210^3 = (2 \\cdot 3 \\cdot 5 \\cdot 7)^3 = 2^3 \\cdot 3^3 \\cdot 5^3 \\cdot 7^3$.",
+    "injected_uncompressed": "Here's a thinking process that leads to the solution:\n\n1.  **Understand the Goal:** The objective is to find the number of possible values for $a$ given specific conditions involving two positive integers $a$ and $b$.\n\n2.  **Analyze the Conditions:**\n    *   $a, b \\in \\mathbb{Z}^+$ (positive integers).\n    *   $\\gcd(a, b) = 210$.\n    *   $\\text{lcm}(a, b) = 210^3$.\n    *   $a < b$.\n\n3.  **Recall Relevant Properties:**\n    *   For any two positive integers $a$ and $b$, $\\gcd(a, b) \\times \\text{lcm}(a, b) = a \\times b$.\n    *   The prime factorization of $a$ and $b$ is determined by the prime factorization of $\\gcd(a, b)$ and $\\text{lcm}(a, b)$.\n    *   Let $n = \\gcd(a, b)$ and $L = \\text{lcm}(a, b)$.\n    *   If $n = p_1^{e_1} p_2^{e_2} \\dots p_k^{e_k}$ and $L = p_1^{f_1} p_2^{f_2} \\dots p_k^{f_k}$, then for each prime factor $p_i$, the exponent in $a$ (say $x_i$) and in $b$ (say $y_i$) must satisfy:\n        *   $\\min(x_i, y_i) = e_i$\n        *   $\\max(x_i, y_i) = f_i$\n        *   Since $a$ and $b$ are positive integers, $x_i, y_i \\ge 0$.\n        *   Since $e_i \\le x_i \\le f_i$ and $e_i \\le y_i \\le f_i$, and specifically $\\min(x_i, y_i) = e_i$, one of the exponents must be exactly $e_i$ and the other must be between $e_i$ and $f_i$ (inclusive). Actually, since $\\max(x_i, y_i) = f_i$, one is $e_i$ and the other is $f_i$, or both are $e_i$ (if $e_i=f_i$).\n        *   Wait, let's refine this.\n        *   Let $x_i$ be the exponent of $p_i$ in $a$.\n        *   Let $y_i$ be the exponent of $p_i$ in $b$.\n        *   $\\gcd(a,b)$ has exponent $\\min(x_i, y_i) = e_i$.\n        *   $\\text{lcm}(a,b)$ has exponent $\\max(x_i, y_i) = f_i$.\n        *   This implies one of $x_i, y_i$ is $e_i$ and the other is $f_i$, *unless* $e_i = f_i$. If $e_i = f_i$, then $x_i = y_i = e_i$. If $e_i < f_i$, then $\\{x_i, y_i\\} = \\{e_i, f_i\\}$.\n        *   There are $2^k$ pairs of exponents $(x_i, y_i)$ for $k$ distinct primes where $e_i < f_i$.\n        *   However, we have the constraint $a < b$. This breaks the symmetry.\n\n4.  **Prime Factorization of 210:**\n    *   $210 = 2 \\times 3 \\times 5 \\times 7$.\n    Initially considered $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^2$, but this is incorrect; reject it. The following calculation is the correction.\n    *   So, $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^1$.\n\n5.  **Prime Factorization of $210^3$:**\n    *   $210^3 = (2 \\cdot 3 \\cdot 5 \\cdot 7)^3 = 2^3 \\cdot 3^3 \\cdot 5^3 \\cdot 7^3$.",
+    "original_standard_128": "3.  **Recall Relevant Properties:**\n*   For any two positive integers $a$ and $b$, $\\gcd(a, b) \\times \\text{lcm}(a, b) = a \\times b$.\n*   Let $n = \\gcd(a, b)$ and $L = \\text{lcm}(a, b)$.\n*   However, we have the constraint $a < b$. This breaks the symmetry.\n*   So, $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^1$.",
+    "original_error_aware_128": "3.  **Recall Relevant Properties:**\n*   For any two positive integers $a$ and $b$, $\\gcd(a, b) \\times \\text{lcm}(a, b) = a \\times b$.\n*   Let $n = \\gcd(a, b)$ and $L = \\text{lcm}(a, b)$.\n*   However, we have the constraint $a < b$. This breaks the symmetry.\n*   So, $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^1$.",
+    "injected_standard_128": "*   For any two positive integers $a$ and $b$, $\\gcd(a, b) \\times \\text{lcm}(a, b) = a \\times b$.\n*   The prime factorization of $a$ and $b$ is determined by the prime factorization of $\\gcd(a, b)$ and $\\text{lcm}(a, b)$.\n*   Let $n = \\gcd(a, b)$ and $L = \\text{lcm}(a, b)$.\n*   However, we have the constraint $a < b$. This breaks the symmetry.",
+    "injected_error_aware_128": "3.  **Recall Relevant Properties:**\n*   For any two positive integers $a$ and $b$, $\\gcd(a, b) \\times \\text{lcm}(a, b) = a \\times b$.\nInitially considered $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^2$, but this is incorrect; reject it. The following calculation is the correction.\n*   So, $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^1$.",
+    "original_standard_256": "*   $\\gcd(a, b) = 210$.\n*   For any two positive integers $a$ and $b$, $\\gcd(a, b) \\times \\text{lcm}(a, b) = a \\times b$.\n*   The prime factorization of $a$ and $b$ is determined by the prime factorization of $\\gcd(a, b)$ and $\\text{lcm}(a, b)$.\n*   Let $n = \\gcd(a, b)$ and $L = \\text{lcm}(a, b)$.\n*   This implies one of $x_i, y_i$ is $e_i$ and the other is $f_i$, *unless* $e_i = f_i$. If $e_i = f_i$, then $x_i = y_i = e_i$. If $e_i < f_i$, then $\\{x_i, y_i\\} = \\{e_i, f_i\\}$.\n*   However, we have the constraint $a < b$. This breaks the symmetry.\n*   So, $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^1$.",
+    "original_error_aware_256": "*   $\\gcd(a, b) = 210$.\n*   For any two positive integers $a$ and $b$, $\\gcd(a, b) \\times \\text{lcm}(a, b) = a \\times b$.\n*   The prime factorization of $a$ and $b$ is determined by the prime factorization of $\\gcd(a, b)$ and $\\text{lcm}(a, b)$.\n*   Let $n = \\gcd(a, b)$ and $L = \\text{lcm}(a, b)$.\n*   This implies one of $x_i, y_i$ is $e_i$ and the other is $f_i$, *unless* $e_i = f_i$. If $e_i = f_i$, then $x_i = y_i = e_i$. If $e_i < f_i$, then $\\{x_i, y_i\\} = \\{e_i, f_i\\}$.\n*   However, we have the constraint $a < b$. This breaks the symmetry.\n*   So, $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^1$.",
+    "injected_standard_256": "3.  **Recall Relevant Properties:**\n*   For any two positive integers $a$ and $b$, $\\gcd(a, b) \\times \\text{lcm}(a, b) = a \\times b$.\n*   The prime factorization of $a$ and $b$ is determined by the prime factorization of $\\gcd(a, b)$ and $\\text{lcm}(a, b)$.\n*   Let $n = \\gcd(a, b)$ and $L = \\text{lcm}(a, b)$.\n*   Let $y_i$ be the exponent of $p_i$ in $b$.\n*   $\\gcd(a,b)$ has exponent $\\min(x_i, y_i) = e_i$.\n*   However, we have the constraint $a < b$. This breaks the symmetry.\nInitially considered $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^2$, but this is incorrect; reject it. The following calculation is the correction.\n*   So, $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^1$.",
+    "injected_error_aware_256": "3.  **Recall Relevant Properties:**\n*   For any two positive integers $a$ and $b$, $\\gcd(a, b) \\times \\text{lcm}(a, b) = a \\times b$.\n*   The prime factorization of $a$ and $b$ is determined by the prime factorization of $\\gcd(a, b)$ and $\\text{lcm}(a, b)$.\n*   Let $n = \\gcd(a, b)$ and $L = \\text{lcm}(a, b)$.\n*   Let $y_i$ be the exponent of $p_i$ in $b$.\n*   $\\gcd(a,b)$ has exponent $\\min(x_i, y_i) = e_i$.\n*   However, we have the constraint $a < b$. This breaks the symmetry.\nInitially considered $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^2$, but this is incorrect; reject it. The following calculation is the correction.\n*   So, $210 = 2^1 \\cdot 3^1 \\cdot 5^1 \\cdot 7^1$."
+  },
+  "summaries": {
+    "original_standard_128": {
+      "tokens": 126,
+      "selected_span_ids": [
+        "s007",
+        "s008",
+        "s010",
+        "s023",
+        "s026"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.21721810335288258
+    },
+    "original_error_aware_128": {
+      "tokens": 126,
+      "selected_span_ids": [
+        "s007",
+        "s008",
+        "s010",
+        "s023",
+        "s026"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.21721810335288258
+    },
+    "injected_standard_128": {
+      "tokens": 123,
+      "selected_span_ids": [
+        "s008",
+        "s009",
+        "s010",
+        "s023"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.1921015968277784
+    },
+    "injected_error_aware_128": {
+      "tokens": 126,
+      "selected_span_ids": [
+        "s007",
+        "s008",
+        "s026",
+        "s027"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.12624584717607973
+    },
+    "original_standard_256": {
+      "tokens": 256,
+      "selected_span_ids": [
+        "s004",
+        "s008",
+        "s009",
+        "s010",
+        "s021",
+        "s023",
+        "s026"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.3222861569104791
+    },
+    "original_error_aware_256": {
+      "tokens": 256,
+      "selected_span_ids": [
+        "s004",
+        "s008",
+        "s009",
+        "s010",
+        "s021",
+        "s023",
+        "s026"
+      ],
+      "error_spans_retained": 0,
+      "progress_retention_proxy": 0.3222861569104791
+    },
+    "injected_standard_256": {
+      "tokens": 254,
+      "selected_span_ids": [
+        "s007",
+        "s008",
+        "s009",
+        "s010",
+        "s018",
+        "s019",
+        "s023",
+        "s026",
+        "s027"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.3509806022934305
+    },
+    "injected_error_aware_256": {
+      "tokens": 254,
+      "selected_span_ids": [
+        "s007",
+        "s008",
+        "s009",
+        "s010",
+        "s018",
+        "s019",
+        "s023",
+        "s026",
+        "s027"
+      ],
+      "error_spans_retained": 1,
+      "progress_retention_proxy": 0.3509806022934305
+    }
+  },
+  "audits": {
+    "original_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 5,
+      "original_preserved": true
+    },
+    "injected_128": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": true,
+      "standard_error_retained": false,
+      "aware_error_retained": true,
+      "standard_original_span_count": 4,
+      "original_preserved": true
+    },
+    "original_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": false,
+      "aware_error_retained": false,
+      "standard_original_span_count": 7,
+      "original_preserved": true
+    },
+    "injected_256": {
+      "source_faithful": true,
+      "budget_enforced": true,
+      "identical_segmentation": true,
+      "identical_ranking_parameters": true,
+      "different_spans": false,
+      "standard_error_retained": true,
+      "aware_error_retained": true,
+      "standard_original_span_count": 8,
+      "original_preserved": true
+    }
+  }
+}

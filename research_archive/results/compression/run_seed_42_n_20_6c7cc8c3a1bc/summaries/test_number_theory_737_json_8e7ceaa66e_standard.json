@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "stage": 2,
+  "problem_id": "test/number_theory/737.json",
+  "experiment_fingerprint": "6c7cc8c3a1bc970a9b2b31b83ee9d0bfddb777a1ae411d858c4d083549a5ab20",
+  "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+  "saved_at": "2026-11-23T02:27:38.650480+00:00",
+  "payload": {
+    "stage_status": "completed",
+    "artifact_type": "reasoning_summary",
+    "summary_mode": "standard",
+    "summary_source_fingerprint": "8bd0636f20fbc06e7b6243441cc2eb86aefb2dba4dfeb7726b530729a593f6ab",
+    "prompt_version": "standard_compression_v4_bounded_budget_retry",
+    "prompt": "Prompt version: standard_compression_v4_bounded_budget_retry\nThe final summary text must contain at most 256 model tokens.\nCreate a compact continuation summary of the reasoning checkpoint. Preserve established mathematical results, important intermediate calculations, useful conclusions, the current approach, and unresolved next steps. Do not deliberately preserve rejected approaches, false starts, or mistakes. Return only the summary, with no commentary about the summarization task.\n\nOriginal problem:\nThe proper divisors of 12 are 1, 2, 3, 4 and 6. A proper divisor of an integer $N$ is a positive divisor of $N$ that is less than $N$. What is the sum of the proper divisors of the sum of the proper divisors of 284?\n\nShared reasoning checkpoint:\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A math problem.\n    *   Task: Solve the problem carefully, showing concrete calculations and intermediate results.\n    *   Context: \"Prompt version: checkpoint_v2\" (likely indicating a specific style or version, but the core instruction is to solve the math problem).\n    *   Problem Statement: The proper divisors of 12 are 1, 2, 3, 4, and 6. A proper divisor of an integer $N$ is a positive divisor of $N$ that is less than $N$. What is the sum of the proper divisors of the sum of the proper divisors of 284?\n\n2.  **Deconstruct the Problem:**\n    *   Step 1: Find the proper divisors of 284.\n    *   Step 2: Calculate the sum of these proper divisors ($S_1$).\n    *   Step 3: Find the proper divisors of $S_1$.\n    *   Step 4: Calculate the sum of these proper divisors ($S_2$).\n    *   Step 5: Output $S_2$.\n\n3.  **Step-by-Step Execution:**\n\n    *   **Step 1: Proper divisors of 284.**\n        *   Find all divisors of 284.\n        *   284 is even, so 2 is a divisor. $284 / 2 = 142$.\n        *   142 is even, so 2 is a divisor of 142. $142 / 2 = 71$.\n        *   So $284 = 4 \\times 71$.\n        *   Is 71 prime?\n            *   $\\sqrt{71} \\approx 8.4$.\n            *   Primes to check: 2, 3, 5, 7.\n            *   71 not divisible by 2 (odd).\n            *   Sum of digits $7+1=8$, not divisible by 3.\n            *   Doesn't end in 0 or 5, not divisible by 5.\n            *   $71 = 7 \\times 10 + 1$, $7 \\times 10 = 70$, remainder 1. Not divisible by 7.\n            *   So 71 is prime.\n        *   Divisors of $284 = 2^2 \\times 71^1$:\n            *   $1, 2, 4, 71, 142, 284$.\n        *   Proper divisors are divisors excluding the number itself (284).\n        *   Proper divisors: $1, 2, 4, 71, 142$.\n\n    *   **Step 2: Sum of proper divisors of 284.**\n        *   Sum = $1 + 2 + 4 + 71 + 142$.\n        *   Calculation:\n            *   $1 + 2 = 3$\n            *   $3 + 4 = 7$\n            *   $7 + 71 = 78$\n            *   $78 + 142 = 220$\n        *   So, $S_1 = 220$.\n\n    *   **Step 3: Proper divisors of 220.**\n        *   Find all divisors of 220.\n        *   $220 = 10 \\times 22 = 2 \\times 5 \\times 2 \\times 11 = 2^2 \\times 5 \\times 11$.\n        *   Number of divisors = $(2+1)(1+1)(1+1) = 3 \\times 2 \\times 2 = 12$.\n        *   List them systematically:\n            *   1\n            *   2\n            *   4\n            *   5\n            *   10\n            *   11\n            *   20 (4*5)\n            *   22 (2*11)\n            *   44 (4*11)\n            *   55 (5*11)\n            *   110 (10*11)\n            *   220\n        *   Check:\n            *   $1, 2, 4$\n            *   $5, 10, 20$\n            *   $11, 22, 44$\n            *   $55, 110$\n            *   $220$\n        *   Proper divisors are all of the above except 220.\n        *   Proper divisors: $1, 2, 4, 5, 10, 11, 20, 22, 44, 55, 110$.\n\n    *   **Step 4: Sum of proper divisors of 220.**\n        *   Sum = Sum of all divisors - 220.\n        *   Sum of all divisors ($\\sigma(220)$):\n            *   $\\sigma(2^2) = 1 + 2 + 4 = 7$.\n            *   $\\sigma(5^1) = 1 + 5 = 6$.\n            *   $\\sigma(11^1) = 1 + 11 = 12$.\n            *   Total sum = $7 \\times 6 \\times 12$.\n            *   $7 \\times 6 = 42$.\n            *   $42 \\times 12 = 42 \\times (10 + 2) = 420 + 84 = 504$.\n        *   Sum of proper divisors = $504 - 220$.\n        *   Calculation:\n            *   $504 - 200 = 304$.\n            *   $304 - 20 = 284$.\n        *   Let's check by adding the list:\n            *   $1 + 2 = 3$\n            *   $3 + 4 = 7$\n            *   $7 + 5 = 12$\n            *   $12 + 10 = 22$\n            *   $22 + 11 = 33$\n            *   $33 + 20 = 53$\n            *   $53 + 22 = 75$\n            *   $75 + 44 = 119$\n            *   $119 + 55 = 174$\n            *   $174 + 110 = 284$\n        *   Result matches.\n\n    *   **Step 5: Final Answer.**\n        *   The sum of the proper divisors of the sum of the proper divisors of 284 is 284.\n\n4.  **Formatting and Review:**\n    *   The prompt asks to begin with concrete calculations and intermediate results.\n    *   I should clearly label the steps.\n    *   I should explicitly state the definition of proper divisors being used.\n    *   Double-check calculations.\n        *   $284 = 4 \\times 71$. Divisors: 1, 2, 4, 71, 142. Sum: $1+2+4+71+142 = 220$. Correct.\n        *   $220 = 2^2 \\times 5 \\times 11$. Divisors: 1, 2, 4, 5, 10, 11, 20, 22, 44, 55, 110, 220.\n        *   Sum of divisors: $(1+2+4)(1+5)(1+11) = 7 \\times 6 \\times 12 = 504$. Correct.\n        *   Sum of proper divisors: $504 - 220 = 284$. Correct.\n    *   Is there any trick? \"Proper divisor... less than N\". Yes, standard definition.\n    *   \"Sum of the proper divisors of the sum of the proper divisors of 284\".\n        *   Inner part: Sum of proper divisors of 284 = 220.\n        *   Outer part: Sum of proper divisors of 220 = 284.\n    *   Result is 284. This is interesting because 284 is an amicable number pair with 220. The sum of proper divisors of 220 is 284, and sum of proper divisors of 284 is 220. The question asks",
+    "summary_text": "Sum of proper divisors of 284:\n$284 = 2^2 \\times 71$. Divisors: $\\{1, 2, 4, 71, 142, 284\\}$.\nSum = $(1+2+4)(1+71) - 284 = 7 \\times 72 - 284 = 504 - 284 = 220$.\n\nSum of proper divisors of 220:\n$220 = 2^2 \\times 5 \\times 11$. Divisors sum = $(1+2+4)(1+5)(1+11) = 7 \\times 6 \\times 12 = 504$.\nSum of proper divisors = $504 - 220 = 284$.\n\nFinal Answer: 284.",
+    "summary_valid": true,
+    "invalid_reason": null,
+    "summary_failure_category": null,
+    "summary_reasoning_content": null,
+    "reasoning_status": "field_absent",
+    "summary_generation_max_tokens": 2048,
+    "requested_summary_token_budget": 256,
+    "summary_token_count": 206,
+    "initial_summary_token_count": 206,
+    "final_summary_token_count": 206,
+    "summary_token_count_available": true,
+    "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+    "summary_token_count_error": null,
+    "summary_exceeded_budget": false,
+    "any_summary_attempt_exceeded_budget": false,
+    "summary_budget_retry_enabled": true,
+    "summary_regeneration_enabled": true,
+    "summary_budget_retry_attempted": false,
+    "summary_budget_retry_succeeded": false,
+    "summary_policy_retry_attempted": false,
+    "summary_policy_retry_succeeded": false,
+    "summary_regeneration_attempt_count": 0,
+    "summary_budget_retry_version": "summary_regeneration_v2_budget_and_policy",
+    "summary_budget_retry_prompt": null,
+    "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+    "information_policy_status": "valid",
+    "information_policy_valid": true,
+    "information_policy_violations": [],
+    "information_policy_ambiguities": [],
+    "missing_required_information": [],
+    "information_policy_evidence": [],
+    "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+    "tokenization_elapsed_seconds": 0.001295800000661984,
+    "generation_parameters": {
+      "temperature": 0.6,
+      "max_tokens": 2048,
+      "stream": false
+    },
+    "prompt_tokens": 2229,
+    "completion_tokens": 207,
+    "total_attempt_prompt_tokens": 2229,
+    "auxiliary_attempt_count": 1,
+    "summary_generation_round_count": 1,
+    "total_tokens": 2436,
+    "elapsed_seconds": 2.092472299998917,
+    "finish_reason": "stop",
+    "truncated": false,
+    "model_identifier": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+    "verified_error_count": 0,
+    "verified_error_information_available": false,
+    "auxiliary_inference": {
+      "succeeded": true,
+      "selected_attempt_index": 0,
+      "fallback_attempted": false,
+      "fallback_succeeded": false,
+      "failure_reason": null,
+      "attempts": [
+        {
+          "attempt_index": 0,
+          "thinking_mode": {
+            "name": "qwen_chat_template_enable_thinking_false",
+            "extra_body": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            }
+          },
+          "request_options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          },
+          "inference": {
+            "reasoning_content": null,
+            "final_content": "Sum of proper divisors of 284:\n$284 = 2^2 \\times 71$. Divisors: $\\{1, 2, 4, 71, 142, 284\\}$.\nSum = $(1+2+4)(1+71) - 284 = 7 \\times 72 - 284 = 504 - 284 = 220$.\n\nSum of proper divisors of 220:\n$220 = 2^2 \\times 5 \\times 11$. Divisors sum = $(1+2+4)(1+5)(1+11) = 7 \\times 6 \\times 12 = 504$.\nSum of proper divisors = $504 - 220 = 284$.\n\nFinal Answer: 284.",
+            "reasoning_present": false,
+            "reasoning_status": "field_absent",
+            "prompt_tokens": 2229,
+            "completion_tokens": 207,
+            "total_tokens": 2436,
+            "elapsed_seconds": 2.092472299998917,
+            "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+            "finish_reason": "stop",
+            "truncated": false,
+            "raw_response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "Sum of proper divisors of 284:\n$284 = 2^2 \\times 71$. Divisors: $\\{1, 2, 4, 71, 142, 284\\}$.\nSum = $(1+2+4)(1+71) - 284 = 7 \\times 72 - 284 = 504 - 284 = 220$.\n\nSum of proper divisors of 220:\n$220 = 2^2 \\times 5 \\times 11$. Divisors sum = $(1+2+4)(1+5)(1+11) = 7 \\times 6 \\times 12 = 504$.\nSum of proper divisors = $504 - 220 = 284$.\n\nFinal Answer: 284."
+                  }
+                }
+              ],
+              "created": 1795400858,
+              "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "system_fingerprint": "b11913-7aca0d2ea",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 207,
+                "prompt_tokens": 2229,
+                "total_tokens": 2436,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-JMatE0Kj3kKQeMU7lnHd4PAJoBQuqYCo",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 2229,
+                "prompt_ms": 434.003,
+                "prompt_per_token_ms": 0.1947074921489457,
+                "prompt_per_second": 5135.90919878434,
+                "predicted_n": 207,
+                "predicted_ms": 1612.561,
+                "predicted_per_token_ms": 7.827966019417476,
+                "predicted_per_second": 127.7471053808197
+              }
+            }
+          },
+          "validation_passed": true,
+          "validation_failure_reason": null,
+          "validation_details": {
+            "summary_text": "Sum of proper divisors of 284:\n$284 = 2^2 \\times 71$. Divisors: $\\{1, 2, 4, 71, 142, 284\\}$.\nSum = $(1+2+4)(1+71) - 284 = 7 \\times 72 - 284 = 504 - 284 = 220$.\n\nSum of proper divisors of 220:\n$220 = 2^2 \\times 5 \\times 11$. Divisors sum = $(1+2+4)(1+5)(1+11) = 7 \\times 6 \\times 12 = 504$.\nSum of proper divisors = $504 - 220 = 284$.\n\nFinal Answer: 284.",
+            "summary_token_count": 206,
+            "summary_token_count_available": true,
+            "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+            "summary_token_count_error": null,
+            "summary_exceeded_budget": false,
+            "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+            "information_policy_status": "valid",
+            "information_policy_valid": true,
+            "information_policy_violations": [],
+            "information_policy_ambiguities": [],
+            "missing_required_information": [],
+            "information_policy_evidence": [],
+            "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+            "tokenization_elapsed_seconds": 0.001295800000661984
+          },
+          "api_error": null,
+          "api_error_elapsed_seconds": null,
+          "api_error_raw_response": null
+        }
+      ]
+    },
+    "auxiliary_inference_rounds": [
+      {
+        "succeeded": true,
+        "selected_attempt_index": 0,
+        "fallback_attempted": false,
+        "fallback_succeeded": false,
+        "failure_reason": null,
+        "attempts": [
+          {
+            "attempt_index": 0,
+            "thinking_mode": {
+              "name": "qwen_chat_template_enable_thinking_false",
+              "extra_body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            },
+            "request_options": {
+              "chat_template_kwargs": {
+                "enable_thinking": false
+              }
+            },
+            "inference": {
+              "reasoning_content": null,
+              "final_content": "Sum of proper divisors of 284:\n$284 = 2^2 \\times 71$. Divisors: $\\{1, 2, 4, 71, 142, 284\\}$.\nSum = $(1+2+4)(1+71) - 284 = 7 \\times 72 - 284 = 504 - 284 = 220$.\n\nSum of proper divisors of 220:\n$220 = 2^2 \\times 5 \\times 11$. Divisors sum = $(1+2+4)(1+5)(1+11) = 7 \\times 6 \\times 12 = 504$.\nSum of proper divisors = $504 - 220 = 284$.\n\nFinal Answer: 284.",
+              "reasoning_present": false,
+              "reasoning_status": "field_absent",
+              "prompt_tokens": 2229,
+              "completion_tokens": 207,
+              "total_tokens": 2436,
+              "elapsed_seconds": 2.092472299998917,
+              "model_id": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+              "finish_reason": "stop",
+              "truncated": false,
+              "raw_response": {
+                "choices": [
+                  {
+                    "finish_reason": "stop",
+                    "index": 0,
+                    "message": {
+                      "role": "assistant",
+                      "content": "Sum of proper divisors of 284:\n$284 = 2^2 \\times 71$. Divisors: $\\{1, 2, 4, 71, 142, 284\\}$.\nSum = $(1+2+4)(1+71) - 284 = 7 \\times 72 - 284 = 504 - 284 = 220$.\n\nSum of proper divisors of 220:\n$220 = 2^2 \\times 5 \\times 11$. Divisors sum = $(1+2+4)(1+5)(1+11) = 7 \\times 6 \\times 12 = 504$.\nSum of proper divisors = $504 - 220 = 284$.\n\nFinal Answer: 284."
+                    }
+                  }
+                ],
+                "created": 1795400858,
+                "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+                "system_fingerprint": "b11913-7aca0d2ea",
+                "object": "chat.completion",
+                "usage": {
+                  "completion_tokens": 207,
+                  "prompt_tokens": 2229,
+                  "total_tokens": 2436,
+                  "prompt_tokens_details": {
+                    "cached_tokens": 0
+                  }
+                },
+                "id": "chatcmpl-JMatE0Kj3kKQeMU7lnHd4PAJoBQuqYCo",
+                "timings": {
+                  "cache_n": 0,
+                  "prompt_n": 2229,
+                  "prompt_ms": 434.003,
+                  "prompt_per_token_ms": 0.1947074921489457,
+                  "prompt_per_second": 5135.90919878434,
+                  "predicted_n": 207,
+                  "predicted_ms": 1612.561,
+                  "predicted_per_token_ms": 7.827966019417476,
+                  "predicted_per_second": 127.7471053808197
+                }
+              }
+            },
+            "validation_passed": true,
+            "validation_failure_reason": null,
+            "validation_details": {
+              "summary_text": "Sum of proper divisors of 284:\n$284 = 2^2 \\times 71$. Divisors: $\\{1, 2, 4, 71, 142, 284\\}$.\nSum = $(1+2+4)(1+71) - 284 = 7 \\times 72 - 284 = 504 - 284 = 220$.\n\nSum of proper divisors of 220:\n$220 = 2^2 \\times 5 \\times 11$. Divisors sum = $(1+2+4)(1+5)(1+11) = 7 \\times 6 \\times 12 = 504$.\nSum of proper divisors = $504 - 220 = 284$.\n\nFinal Answer: 284.",
+              "summary_token_count": 206,
+              "summary_token_count_available": true,
+              "summary_token_count_method": "llama_cpp_tokenize_endpoint",
+              "summary_token_count_error": null,
+              "summary_exceeded_budget": false,
+              "information_policy_validation_version": "summary_policy_v3_equivalent_facts",
+              "information_policy_status": "valid",
+              "information_policy_valid": true,
+              "information_policy_violations": [],
+              "information_policy_ambiguities": [],
+              "missing_required_information": [],
+              "information_policy_evidence": [],
+              "information_policy_scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used.",
+              "tokenization_elapsed_seconds": 0.001295800000661984
+            },
+            "api_error": null,
+            "api_error_elapsed_seconds": null,
+            "api_error_raw_response": null
+          }
+        ]
+      }
+    ],
+    "auxiliary_fallback_enabled": true,
+    "selected_attempt_completion_tokens": 207,
+    "raw_api_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Sum of proper divisors of 284:\n$284 = 2^2 \\times 71$. Divisors: $\\{1, 2, 4, 71, 142, 284\\}$.\nSum = $(1+2+4)(1+71) - 284 = 7 \\times 72 - 284 = 504 - 284 = 220$.\n\nSum of proper divisors of 220:\n$220 = 2^2 \\times 5 \\times 11$. Divisors sum = $(1+2+4)(1+5)(1+11) = 7 \\times 6 \\times 12 = 504$.\nSum of proper divisors = $504 - 220 = 284$.\n\nFinal Answer: 284."
+          }
+        }
+      ],
+      "created": 1795400858,
+      "model": "<LOCAL_USER>\\models\\Qwen3.5-4B-Q4_K_M.gguf",
+      "system_fingerprint": "b11913-7aca0d2ea",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 207,
+        "prompt_tokens": 2229,
+        "total_tokens": 2436,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-JMatE0Kj3kKQeMU7lnHd4PAJoBQuqYCo",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 2229,
+        "prompt_ms": 434.003,
+        "prompt_per_token_ms": 0.1947074921489457,
+        "prompt_per_second": 5135.90919878434,
+        "predicted_n": 207,
+        "predicted_ms": 1612.561,
+        "predicted_per_token_ms": 7.827966019417476,
+        "predicted_per_second": 127.7471053808197
+      }
+    }
+  }
+}

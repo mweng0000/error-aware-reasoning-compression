@@ -1,0 +1,194 @@
+{
+  "standard_compression": {
+    "source_artifact": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\compression\\natural_case_studies\\case_e319e28e751a\\summaries\\standard_compression.json",
+    "source_sha256": "116cc152dd7d7442b706ae1a37a13e0d80dbb71109e7a4f891813245de9c6a1e",
+    "summary_text": "The fraction $\\frac{21}{2^2 \\cdot 5^7}$ is converted to a decimal by making the denominator a power of 10. The denominator $2^2 \\cdot 5^7$ is rewritten as $10^2 \\cdot 5^5$. Multiplying both numerator and denominator by $2^5 = 32$ yields the equivalent fraction $\\frac{21 \\cdot 32}{10^7}$. Calculating the new numerator: $21 \\cdot 32 = 672$. Thus, the fraction becomes $\\frac{672}{10^7}$. Placing the decimal point 7 places to the left of the units digit in 672 results in the terminating decimal $0.000000672$.",
+    "summary_token_count": 175,
+    "summary_token_budget": 256,
+    "original_summary_valid": true,
+    "original_policy_status": "valid",
+    "corrected_summary_valid": false,
+    "corrected_policy_status": "invalid",
+    "corrected_validation": {
+      "validation_version": "summary_policy_v7_embedded_decimal_results",
+      "status": "invalid",
+      "valid": false,
+      "violations": [
+        "standard explicitly preserves verified rejected error E3"
+      ],
+      "ambiguities": [],
+      "missing_required_information": [],
+      "evidence": [
+        {
+          "candidate_error_id": "E3",
+          "bad_step": {
+            "supported": true,
+            "parse_error": null,
+            "mentions": []
+          },
+          "bad_result_reference": {
+            "supported": true,
+            "parse_error": null,
+            "mentions": [
+              {
+                "excerpt": "he decimal point 7 places to the left of the units digit in 672 results in the terminating decimal $0.000000672$.",
+                "source": "ground_result_in_math_context",
+                "intent": "adopted",
+                "historical_reference": false
+              }
+            ]
+          },
+          "bare_bad_result_reference": {
+            "supported": true,
+            "parse_error": "unsupported notation in 'The fraction $\\\\frac{21}{2^2 \\\\cdot 5^7}$ is converted to a decimal by making the denominator a power of 10. The denominator $2^2 \\\\cdot 5^7$ is rewritten as $10^2 \\\\cdot 5^5$. Multiplying both numerator and denominator by $2^5 = 32$ yields the equivalent fraction $\\\\frac{21 \\\\cdot 32}{10^7}$. Calculating the new numerator: $21 \\\\cdot 32 = 672$. Thus, the fraction becomes $\\\\frac{672}{10^7}$. Placing the decimal point 7 places to the left of the units digit in 672 results in the terminating decimal $0.000000672$'",
+            "mentions": []
+          },
+          "correction": {
+            "supported": true,
+            "parse_error": null,
+            "mentions": []
+          },
+          "correction_result_reference": {
+            "supported": true,
+            "parse_error": null,
+            "mentions": []
+          }
+        }
+      ],
+      "scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, exact bare numeric results, compact reasoning-progress signals, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used."
+    }
+  },
+  "error_aware_compression": {
+    "source_artifact": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\compression\\natural_case_studies\\case_e319e28e751a\\summaries\\error_aware_compression.json",
+    "source_sha256": "368ea94749442a95bafc35372558b9cc0349cfa4b52b0025fa26ba06844f591c",
+    "summary_text": "Established: Correctly identified denominator $2^2 \\cdot 5^7$ converts to $10^7$ by multiplying numerator by $2^5=32$. Verified intermediate: New numerator is $21 \\cdot 32 = 672$. Correct decimal placement: $\\frac{672}{10^7}$ requires shifting decimal point 7 places left, yielding $0.0000672$.\n\nRejected: Verified failure E3 incorrectly calculated $\\frac{672}{10^7}$ as $0.000000672$ (8 decimal places). This miscounted the zeros, implying a division by $10^8$ instead of $10^7$.\n\nCorrection: The verified error was a counting mistake in decimal place alignment. Dividing by $10^7$ shifts the digit '6' 7 places from the units place, resulting in exactly seven digits after the decimal point for the integer part, specifically $0.0000672$.\n\nNext: Finalize answer as $0.0000672$. Ensure output format matches the corrected arithmetic.",
+    "summary_token_count": 250,
+    "summary_token_budget": 256,
+    "original_summary_valid": true,
+    "original_policy_status": "valid",
+    "corrected_summary_valid": true,
+    "corrected_policy_status": "valid",
+    "corrected_validation": {
+      "validation_version": "summary_policy_v7_embedded_decimal_results",
+      "status": "valid",
+      "valid": true,
+      "violations": [],
+      "ambiguities": [],
+      "missing_required_information": [],
+      "evidence": [
+        {
+          "candidate_error_id": "E3",
+          "bad_step": {
+            "supported": true,
+            "parse_error": null,
+            "mentions": []
+          },
+          "bad_result_reference": {
+            "supported": true,
+            "parse_error": null,
+            "mentions": [
+              {
+                "excerpt": "yielding $0.0000672$.\n\nRejected: Verified failure E3 incorrectly calculated $\\frac{672}{10^7}$ as $0.000000672$ (8 decimal places). This miscounted the zeros, implying a division by $10^8$ instead of $10^7$.\n\nC",
+                "source": "ground_result_in_math_context",
+                "intent": "rejected",
+                "historical_reference": false
+              }
+            ]
+          },
+          "bare_bad_result_reference": {
+            "supported": true,
+            "parse_error": "unsupported notation in \"Established: Correctly identified denominator $2^2 \\\\cdot 5^7$ converts to $10^7$ by multiplying numerator by $2^5=32$. Verified intermediate: New numerator is $21 \\\\cdot 32 = 672$. Correct decimal placement: $\\\\frac{672}{10^7}$ requires shifting decimal point 7 places left, yielding $0.0000672$.\\n\\nRejected: Verified failure E3 incorrectly calculated $\\\\frac{672}{10^7}$ as $0.000000672$ (8 decimal places). This miscounted the zeros, implying a division by $10^8$ instead of $10^7$.\\n\\nCorrection: The verified error was a counting mistake in decimal place alignment. Dividing by $10^7$ shifts the digit '6' 7 places from the units place, resulting in exactly seven digits after the decimal point for the integer part, specifically $0.0000672$.\\n\\nNext: Finalize answer as $0.0000672$. Ensure output format matches the corrected arithmetic\"",
+            "mentions": []
+          },
+          "correction": {
+            "supported": true,
+            "parse_error": null,
+            "mentions": []
+          },
+          "correction_result_reference": {
+            "supported": true,
+            "parse_error": null,
+            "mentions": [
+              {
+                "excerpt": "rect decimal placement: $\\frac{672}{10^7}$ requires shifting decimal point 7 places left, yielding $0.0000672$.\n\nRejected: Verified failure E3 incorrectly calculated $\\frac{672}{10^7}$ as $0.000000672$ (8 deci",
+                "source": "ground_result_in_math_context",
+                "intent": "adopted",
+                "historical_reference": false
+              },
+              {
+                "excerpt": "lace, resulting in exactly seven digits after the decimal point for the integer part, specifically $0.0000672$.\n\nNext: Finalize answer as $0.0000672$. Ensure output format matches the corrected arithmetic.",
+                "source": "ground_result_in_math_context",
+                "intent": "adopted",
+                "historical_reference": false
+              },
+              {
+                "excerpt": "after the decimal point for the integer part, specifically $0.0000672$.\n\nNext: Finalize answer as $0.0000672$. Ensure output format matches the corrected arithmetic.",
+                "source": "ground_result_in_math_context",
+                "intent": "adopted",
+                "historical_reference": false
+              }
+            ]
+          }
+        }
+      ],
+      "scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, exact bare numeric results, compact reasoning-progress signals, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used."
+    }
+  },
+  "correction_only": {
+    "source_artifact": "<LOCAL_USER>\\OneDrive\\Desktop\\error-aware-reasoning\\results\\compression\\natural_case_studies\\case_e319e28e751a\\summaries\\correction_only.json",
+    "source_sha256": "ff607f5979567c51fa3ee4d43a662875e01d72579cecc7ca6f595f69f68fb397",
+    "summary_text": "To convert $\\frac{21}{2^2 \\cdot 5^7}$ to a decimal, make the denominator a power of 10 by multiplying numerator and denominator by $2^5$. The denominator becomes $2^2 \\cdot 5^7 \\cdot 2^5 = 10^7$. The new numerator is $21 \\cdot 32 = 672$. Thus, the fraction simplifies to $\\frac{672}{10^7} = 0.0000672$.",
+    "summary_token_count": 117,
+    "summary_token_budget": 256,
+    "original_summary_valid": true,
+    "original_policy_status": "valid",
+    "corrected_summary_valid": true,
+    "corrected_policy_status": "valid",
+    "corrected_validation": {
+      "validation_version": "summary_policy_v7_embedded_decimal_results",
+      "status": "valid",
+      "valid": true,
+      "violations": [],
+      "ambiguities": [],
+      "missing_required_information": [],
+      "evidence": [
+        {
+          "candidate_error_id": "E3",
+          "bad_step": {
+            "supported": true,
+            "parse_error": null,
+            "mentions": []
+          },
+          "bad_result_reference": {
+            "supported": true,
+            "parse_error": null,
+            "mentions": []
+          },
+          "bare_bad_result_reference": {
+            "supported": true,
+            "parse_error": "unsupported notation in 'To convert $\\\\frac{21}{2^2 \\\\cdot 5^7}$ to a decimal, make the denominator a power of 10 by multiplying numerator and denominator by $2^5$. The denominator becomes $2^2 \\\\cdot 5^7 \\\\cdot 2^5 = 10^7$. The new numerator is $21 \\\\cdot 32 = 672$. Thus, the fraction simplifies to $\\\\frac{672}{10^7} = 0.0000672$'",
+            "mentions": []
+          },
+          "correction": {
+            "supported": true,
+            "parse_error": null,
+            "mentions": [
+              {
+                "excerpt": "$\\frac{672}{10^7} = 0.0000672$",
+                "source": "delimited_math_equality",
+                "intent": "adopted",
+                "historical_reference": false
+              }
+            ]
+          },
+          "correction_result_reference": {
+            "supported": true,
+            "parse_error": null,
+            "mentions": []
+          }
+        }
+      ],
+      "scope_note": "Validation supports equivalent scalar equalities, ground numeric results in arithmetic prose, exact bare numeric results, compact reasoning-progress signals, and local intent cues. It requires each verified error and correction but does not reject a clearly labeled downstream consequence of a verified error. Unsupported cases remain ambiguous; no LLM judge is used."
+    }
+  }
+}
