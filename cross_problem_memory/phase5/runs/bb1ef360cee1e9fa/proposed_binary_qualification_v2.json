@@ -1,0 +1,91 @@
+{
+  "status": "assistant trace audit; proposed for human approval, not a completed manual calibration_review.json",
+  "dataset_fingerprint": "bb1ef360cee1e9faf7a790b36b7fcba4e94c304d16c99179d28bc243dd81c657",
+  "binary_regrade_version": "phase5_binary_answer_v2",
+  "binary_regrade_sha256": "59242c28e558fa031a31a49933184ee425b938448e5e5730ee6d469486a33b02",
+  "qualification_rule": "The same specific applied misconception occurs on at least two distinct calibration problems; at least one confirmed incorrect final answer is caused by it. A missing answer alone is not causal evidence.",
+  "proposed_qualifying_families": {
+    "conditional_probability": {
+      "misconception_id": "confuse_community_membership_with_disease_status",
+      "verified_correction": "For each community, count expected positives among residents with the condition and among residents without it, then divide A positives by positives from both communities.",
+      "direct_evaluation_opportunities": 10,
+      "evidence": [
+        {
+          "id": "conditional_probability_01",
+          "excerpt": "P(+|A) = 75\\% = 0.75 = \\frac{3}{4}",
+          "final_answer": "5/6",
+          "correct_answer": "11/34",
+          "wrong_final_caused_by_mistake": true,
+          "derivation": "A positives = 80(3/4)+720(1/10)=132; B positives = 240(3/4)+960(1/10)=276; probability = 132/408=11/34."
+        },
+        {
+          "id": "conditional_probability_02",
+          "excerpt": "P(T | A) = 80\\% = 0.8 = \\frac{4}{5}",
+          "final_answer": "48/49",
+          "correct_answer": "15/29",
+          "wrong_final_caused_by_mistake": true,
+          "derivation": "A positives = 150(4/5)+1350(1/20)=375/2; B positives = 200(4/5)+300(1/20)=175; probability = (375/2)/(375/2+175)=15/29."
+        },
+        {
+          "id": "conditional_probability_03",
+          "excerpt": "P(+) | A = 0.70 = \\frac{7}{10}",
+          "final_answer": "25/31",
+          "correct_answer": "306/803",
+          "wrong_final_caused_by_mistake": true,
+          "derivation": "A positives = 180(7/10)+720(2/25)=918/5; B positives = 210(7/10)+1890(2/25)=1491/5; probability = 918/2409=306/803. Response was truncated after an explicit wrong answer."
+        }
+      ]
+    },
+    "rate_problems": {
+      "misconception_id": "omit_elapsed_first_phase_when_reporting_total_time",
+      "verified_correction": "Compute the second-phase duration from remaining work and its rate, then add the already elapsed first-phase time before reporting time from the start.",
+      "direct_evaluation_opportunities": 4,
+      "evidence": [
+        {
+          "id": "rate_problems_02",
+          "excerpt": "The job is finished in $\\frac{116}{35}$ hours.",
+          "final_answer": "116/35",
+          "correct_answer": "186/35",
+          "wrong_final_caused_by_mistake": true,
+          "derivation": "First 2 hours complete 2(1/9+1/15)=16/45. Second phase duration is (29/45)/(1/9+1/12)=116/35. Total from start = 2+116/35=186/35."
+        },
+        {
+          "id": "rate_problems_18",
+          "excerpt": "\\text{Total Time} = \\frac{29}{5} \\times \\frac{13}{24}",
+          "final_answer": "377/120",
+          "correct_answer": "737/120",
+          "wrong_final_caused_by_mistake": true,
+          "derivation": "First 3 hours complete 3(1/11+1/15)=26/55. Second phase duration is (29/55)/(1/11+1/13)=377/120. Total from start = 3+377/120=737/120."
+        }
+      ]
+    },
+    "combinatorics": {
+      "misconception_id": "fail_to_reserve_one_committee_slot_for_selected_special_member",
+      "verified_correction": "When exactly one of P and Q is in a committee of size n, the X and Y counts sum to n-1. Count P and Q choices exactly once.",
+      "direct_evaluation_opportunities": 6,
+      "evidence": [
+        {
+          "id": "combinatorics_05",
+          "excerpt": "We need to choose 5 members from these 11.",
+          "final_answer": null,
+          "correct_answer": "420",
+          "wrong_final_caused_by_mistake": false,
+          "derivation": "After selecting P or Q, four places remain. Count = 2[C(5,2)C(6,2)+C(5,3)C(6,1)] = 420. The response applies x+y=5 instead and truncates without a settled final answer."
+        },
+        {
+          "id": "combinatorics_17",
+          "excerpt": "From (1), $x + y + 0 = 5 \\implies x + y = 5$.",
+          "final_answer": "1680",
+          "correct_answer": "1050",
+          "wrong_final_caused_by_mistake": true,
+          "derivation": "Both P and Q cases require x+y=4. Each has C(7,2)C(6,2)+C(7,3)C(6,1)=315+210=525; total = 2(525)=1050. The response uses x+y=5 in its Q case and adds invalid cases, yielding 1680."
+        }
+      ]
+    }
+  },
+  "separate_nonqualifying_observation": {
+    "id": "combinatorics_11",
+    "finding": "The trace counts the two special-member choices inside each P/Q case and then adds both cases, producing 2320 instead of 1160. This is a different specific mistake from failing to reserve a committee slot, and no second occurrence is asserted here."
+  },
+  "other_families": "No confirmed incorrect mathematical final answer in the binary regrade, so they cannot qualify under the retained causal-error rule on this calibration set."
+}

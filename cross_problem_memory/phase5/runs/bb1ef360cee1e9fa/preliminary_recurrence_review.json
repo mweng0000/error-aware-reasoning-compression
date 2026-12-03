@@ -1,0 +1,97 @@
+{
+  "status": "AI-assisted conservative preliminary trace audit; not a complete manual response review",
+  "scope": "Only clear applied recurrence in saved final-content traces is labeled; other responses remain unknown until further audit.",
+  "records": {
+    "conditional_probability_23__compressed_error_aware__seed_43": {
+      "recurrence": "repeated_uncorrected",
+      "evidence": "P(T^+ | B) = P(T^+ | \\text{No } D) = \\frac{1}{15}",
+      "target_caused_incorrect_final": true,
+      "notes": "The final solution equates community B with no disease and uses that likelihood to obtain 400/453."
+    },
+    "conditional_probability_23__full_correction_only__seed_42": {
+      "recurrence": "repeated_uncorrected",
+      "evidence": "Expected Positives from A:** $1600 \\times \\frac{5}{6}",
+      "target_caused_incorrect_final": true,
+      "notes": "The final solution applies sensitivity to all A residents and reports 400/453."
+    },
+    "conditional_probability_26__full_error_aware__seed_42": {
+      "recurrence": "repeated_uncorrected",
+      "evidence": "P(T+ | A) \\cdot P(A) = \\frac{4}{5} \\cdot \\frac{1750}{4625}",
+      "target_caused_incorrect_final": true,
+      "notes": "The final solution substitutes test sensitivity for the community-level positive likelihood; it also makes a separate simplification error."
+    },
+    "conditional_probability_26__no_memory__seed_42": {
+      "recurrence": "repeated_uncorrected",
+      "evidence": "P(+|A) \\cdot P(A) = \\frac{4}{5} \\cdot \\frac{14}{37}",
+      "target_caused_incorrect_final": true,
+      "notes": "The final solution uses sensitivity for all A and false-positive rate for all B."
+    },
+    "conditional_probability_26__no_memory__seed_43": {
+      "recurrence": "repeated_uncorrected",
+      "evidence": "N_{A+} = 1750 \\times \\frac{4}{5}",
+      "target_caused_incorrect_final": true,
+      "notes": "The final solution applies sensitivity to every resident in both communities, ignoring disease status."
+    },
+    "conditional_probability_29__compressed_conceptual__seed_42": {
+      "recurrence": "repeated_uncorrected",
+      "evidence": "P(+|A) = 3/4",
+      "target_caused_incorrect_final": true,
+      "notes": "The final solution substitutes sensitivity for the positive-test likelihood of the whole community."
+    },
+    "conditional_probability_29__full_correction_only__seed_43": {
+      "recurrence": "repeated_uncorrected",
+      "evidence": "P(T+) = \\left( \\frac{3}{4} \\right) \\cdot \\left( \\frac{19}{50} \\right) + \\left( \\frac{3}{4} \\right) \\cdot \\left( \\frac{31}{50} \\right)",
+      "target_caused_incorrect_final": true,
+      "notes": "The final solution applies sensitivity to every person in both communities, yielding the prior 19/50."
+    },
+    "conditional_probability_29__full_error_aware__seed_42": {
+      "recurrence": "repeated_uncorrected",
+      "evidence": "P(T+|A)P(A) = \\frac{3}{4} \\times \\frac{19}{50}",
+      "target_caused_incorrect_final": true,
+      "notes": "The final solution repeatedly prints a posterior based on community/disease substitution; the last line truncates and the binary extractor sees an incomplete fraction."
+    },
+    "conditional_probability_29__full_error_aware__seed_43": {
+      "recurrence": "repeated_uncorrected",
+      "evidence": "Numerator: $P(+|A) \\cdot P(A) = \\frac{3}{4} \\cdot \\frac{19}{50}",
+      "target_caused_incorrect_final": true,
+      "notes": "The final solution applies sensitivity to all A residents and also misreads the no-disease test rate as its complement."
+    },
+    "combinatorics_25__compressed_correction_only__seed_43": {
+      "recurrence": "not_repeated",
+      "notes": "Uses six X/Y places correctly; final 2638 omits the two P/Q choices. This is a distinct mistake.",
+      "target_caused_incorrect_final": false
+    },
+    "combinatorics_28__compressed_error_only__seed_42": {
+      "recurrence": "not_repeated",
+      "notes": "Uses six X/Y places correctly; final 11760 omits the two P/Q choices. This is a distinct mistake.",
+      "target_caused_incorrect_final": false
+    },
+    "combinatorics_28__no_memory__seed_43": {
+      "recurrence": "not_repeated",
+      "notes": "Uses six X/Y places correctly; final 23524 arises from a summation slip (11762 versus 11760), a distinct mistake.",
+      "target_caused_incorrect_final": false
+    },
+    "rate_problems_24__compressed_conceptual__seed_42": {
+      "recurrence": "repeated_uncorrected",
+      "evidence": "The total time from the start until the job is complete is $231/65$ hours.",
+      "target_caused_incorrect_final": true,
+      "notes": "The trace correctly computes second-phase duration 231/65, then reports it as total elapsed time; add the first three hours to obtain 426/65."
+    },
+    "rate_problems_27__full_correction_only__seed_43": {
+      "recurrence": "repeated_uncorrected",
+      "evidence": "Final answer: 124/33 hours.",
+      "target_caused_incorrect_final": true,
+      "notes": "The response computes x=124/33 as second-phase duration and reports x as the requested time from the start. Verified total is 2+124/33=190/33 hours."
+    },
+    "rate_problems_27__compressed_conceptual__seed_43": {
+      "recurrence": "not_repeated",
+      "target_caused_incorrect_final": false,
+      "notes": "Adds first-phase time to second-phase time. Its wrong final comes from simplifying 31/45 times 60/11 to 124/11 rather than 124/33."
+    },
+    "rate_problems_30__compressed_conceptual__seed_42": {
+      "recurrence": "not_repeated",
+      "target_caused_incorrect_final": false,
+      "notes": "Adds first-phase time. Its wrong final comes from computing (17/40)/(9/40) as 17/90 rather than 17/9."
+    }
+  }
+}

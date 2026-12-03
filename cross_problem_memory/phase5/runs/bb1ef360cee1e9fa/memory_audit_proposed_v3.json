@@ -1,0 +1,269 @@
+{
+  "status": "proposed; no human approval",
+  "model": "Qwen3.5-2B-Q4_K_M.gguf",
+  "dataset_fingerprint": "bb1ef360cee1e9faf7a790b36b7fcba4e94c304d16c99179d28bc243dd81c657",
+  "proposed_qualification_sha256": "ecfddc0dcddc4f9b89cb4dd9de963a3fb38efc74951acce16abfb008bdbaf63e",
+  "binary_regrade_sha256": "59242c28e558fa031a31a49933184ee425b938448e5e5730ee6d469486a33b02",
+  "math_checks": {
+    "method": "Fraction exact arithmetic and exhaustive committee enumeration",
+    "calibration_answers_checked": 8
+  },
+  "calibration_only_sources": true,
+  "semantic_review_required": true,
+  "family_memories": {
+    "conditional_probability": {
+      "texts": {
+        "no_memory": "",
+        "full_correction_only": "Verbatim calibration reasoning (verified excerpt):\n2.  **Identify the Given Information:**\n    *   **Community A:**\n        *   Total population ($N_A$) = 2000\n        *   Number of people with condition ($C_A$) = 100\n        *   Number of people without condition ($N_A - C_A$) = 1900\n    *   **Community B:**\n        *   Total population ($N_B$) = 1000\n        *   Number of people with condition ($C_B$) = 300\n        *   Number of people without condition ($N_B - C_B$) = 700\n    *   **Test Characteristics (Sensitivity and Specificity):**\n        *   Probability of a positive result given the person *has* the condition (True Positive Rate, $P(T+|C)$) = 0.90\n        *   Probability of a positive result given the person *does not* have the condition (False Positive Rate, $P(T+|C^c)$) = 0.10\n    *   **Sampling Method:**\n        *   A person is chosen uniformly from the combined communities.\nReconstructed correction (independently verified; not verbatim model reasoning):\nFor this calibration problem, A has 100(9/10) + 1900(1/10) = 90 + 190 = 280 expected positive tests. B has 300(9/10) + 700(1/10) = 270 + 70 = 340. Among all 620 expected positives, 280 are from A, so P(A | positive) = 280/620 = 14/31. The 9/10 sensitivity and 1/10 false-positive rate apply within each community according to disease status; neither rate is P(positive | community).\nVerified transferable correction:\nFor each community, count expected positives among residents with the condition and among residents without it, then divide A positives by positives from both communities.",
+        "full_error_aware": "Verbatim calibration reasoning (verified excerpt):\n2.  **Identify the Given Information:**\n    *   **Community A:**\n        *   Total population ($N_A$) = 2000\n        *   Number of people with condition ($C_A$) = 100\n        *   Number of people without condition ($N_A - C_A$) = 1900\n    *   **Community B:**\n        *   Total population ($N_B$) = 1000\n        *   Number of people with condition ($C_B$) = 300\n        *   Number of people without condition ($N_B - C_B$) = 700\n    *   **Test Characteristics (Sensitivity and Specificity):**\n        *   Probability of a positive result given the person *has* the condition (True Positive Rate, $P(T+|C)$) = 0.90\n        *   Probability of a positive result given the person *does not* have the condition (False Positive Rate, $P(T+|C^c)$) = 0.10\n    *   **Sampling Method:**\n        *   A person is chosen uniformly from the combined communities.\nReconstructed correction (independently verified; not verbatim model reasoning):\nFor this calibration problem, A has 100(9/10) + 1900(1/10) = 90 + 190 = 280 expected positive tests. B has 300(9/10) + 700(1/10) = 270 + 70 = 340. Among all 620 expected positives, 280 are from A, so P(A | positive) = 280/620 = 14/31. The 9/10 sensitivity and 1/10 false-positive rate apply within each community according to disease status; neither rate is P(positive | community).\nVerified transferable correction:\nFor each community, count expected positives among residents with the condition and among residents without it, then divide A positives by positives from both communities.\nRejected previous reasoning:\nP(+|A) = 75\\% = 0.75 = \\frac{3}{4}\nP(T | A) = 80\\% = 0.8 = \\frac{4}{5}\nWhy rejected:\nThe sensitivity and false-positive rate condition on disease status, not community membership. Neither rate alone describes all members of one community.",
+        "compressed_correction_only": "Community and disease status are distinct. Within each community, count positives among residents with the disease and among residents without it. To find the probability of A given a positive test, divide A's positive count by the positive counts from A and B combined.",
+        "compressed_error_aware": "Community and disease status are distinct. Within each community, count positives among residents with the disease and among residents without it. To find the probability of A given a positive test, divide A's positive count by the positive counts from A and B combined.\nRejected previous mistake: treating test sensitivity as the positive-test probability for all of A, and the false-positive rate as that probability for all of B. Both communities contain people with and without the disease.",
+        "compressed_error_only": "Previous mistake: test probabilities conditional on disease status were used as though they were conditional on community membership. That identification is invalid.",
+        "compressed_conceptual": "Keep community membership and disease status as separate attributes. A positive result can occur for people with or without the disease in either community."
+      },
+      "token_counts": {
+        "no_memory": 0,
+        "full_correction_only": 475,
+        "full_error_aware": 561,
+        "compressed_correction_only": 50,
+        "compressed_error_aware": 91,
+        "compressed_error_only": 25,
+        "compressed_conceptual": 26
+      },
+      "compression": {
+        "correction_only": {
+          "original_tokens": 475,
+          "compressed_tokens": 50,
+          "saved_tokens": 425,
+          "saved_percent": 89.47
+        },
+        "error_aware": {
+          "original_tokens": 561,
+          "compressed_tokens": 91,
+          "saved_tokens": 470,
+          "saved_percent": 83.78
+        }
+      },
+      "feedback_levels": {
+        "no_memory": 0,
+        "full_correction_only": 3,
+        "full_error_aware": 3,
+        "compressed_correction_only": 3,
+        "compressed_error_aware": 3,
+        "compressed_error_only": 1,
+        "compressed_conceptual": 2
+      },
+      "source_spans": [
+        {
+          "calibration_id": "conditional_probability_04",
+          "excerpt": "2.  **Identify the Given Information:**\n    *   **Community A:**\n        *   Total population ($N_A$) = 2000\n        *   Number of people with condition ($C_A$) = 100\n        *   Number of people without condition ($N_A - C_A$) = 1900\n    *   **Community B:**\n        *   Total population ($N_B$) = 1000\n        *   Number of people with condition ($C_B$) = 300\n        *   Number of people without condition ($N_B - C_B$) = 700\n    *   **Test Characteristics (Sensitivity and Specificity):**\n        *   Probability of a positive result given the person *has* the condition (True Positive Rate, $P(T+|C)$) = 0.90\n        *   Probability of a positive result given the person *does not* have the condition (False Positive Rate, $P(T+|C^c)$) = 0.10\n    *   **Sampling Method:**\n        *   A person is chosen uniformly from the combined communities."
+        }
+      ],
+      "rejected_source": [
+        {
+          "calibration_id": "conditional_probability_01",
+          "excerpt": "P(+|A) = 75\\% = 0.75 = \\frac{3}{4}"
+        },
+        {
+          "calibration_id": "conditional_probability_02",
+          "excerpt": "P(T | A) = 80\\% = 0.8 = \\frac{4}{5}"
+        }
+      ],
+      "removed_information": {
+        "correction_only": "Calibration-specific population and test-rate numbers, the reconstructed 280/620 solution, event labels, and step-by-step setup were removed; the two-status decomposition and positive-count denominator remain.",
+        "error_aware": "Calibration-specific population and test-rate numbers, the reconstructed 280/620 solution, and exact erroneous numerical substitutions were removed; the rejected conditioning swap remains."
+      },
+      "trivial_substitution_risk": "All ten held-out questions share a two-community diagnostic-test structure. The level-3 memory gives the general counting method, but each question still requires two disease-status counts per community and normalization. Review solution assistance carefully.",
+      "held_out_opportunities": [
+        "conditional_probability_21",
+        "conditional_probability_22",
+        "conditional_probability_23",
+        "conditional_probability_24",
+        "conditional_probability_25",
+        "conditional_probability_26",
+        "conditional_probability_27",
+        "conditional_probability_28",
+        "conditional_probability_29",
+        "conditional_probability_30"
+      ],
+      "direct_opportunities": [
+        "conditional_probability_21",
+        "conditional_probability_22",
+        "conditional_probability_23",
+        "conditional_probability_24",
+        "conditional_probability_25",
+        "conditional_probability_26",
+        "conditional_probability_27",
+        "conditional_probability_28",
+        "conditional_probability_29",
+        "conditional_probability_30"
+      ]
+    },
+    "rate_problems": {
+      "texts": {
+        "no_memory": "",
+        "full_correction_only": "Verbatim calibration reasoning (verified excerpt):\n4.  **Analyze Phase 1 (A and B working together):**\n    *   Workers: A and B.\n    *   Duration: 2 hours.\n    *   Work done = $(W_A + W_B) \\times 2$.\n\n5.  **Analyze Phase 2 (A and C working together):**\n    *   Workers: A and C.\n    *   Duration: $x$ hours (this is what we need to find).\n    *   Work done = $(W_A + W_C) \\times x$.\n\n6.  **Formulate the Equation:**\n    *   Total Work = Work done in Phase 1 + Work done in Phase 2 = 1.\n    *   $\\text{Work}_{AB} + \\text{Work}_{AC} = 1$\n    *   $2(W_A + W_B) + x(W_A + W_C) = 1$\n\n7.  **Substitute Values and Solve:**\n\n    *   $W_A = 1/9$\n    *   $W_B = 1/15$\n    *   $W_C = 1/12$\n\n    *   $2(\\frac{1}{9} + \\frac{1}{15}) + x(\\frac{1}{9} + \\frac{1}{12}) = 1$\n\n    *   *Step 7a: Calculate the rate of A and B.*\n        *   $\\frac{1}{9} + \\frac{1}{15} = \\frac{5}{45} + \\frac{3}{45} = \\frac{8}{45}$\n        *   $2 \\times \\frac{8}{45} = \\frac{16}{45}$\n\n    *   *Step 7b: Calculate the rate of A and C.*\n        *   $\\frac{1}{9} + \\frac{1}{12} = \\frac{4}{36} + \\frac{3}{36} = \\frac{7}{36}$\n\n    *   *Step 7c: Substitute back into the equation.*\n        *   $\\frac{16}{45} + x(\\frac{7}{36}) = 1$\n\n    *   *Step 7d: Isolate $x$.*\n        *   $x(\\frac{7}{36}) = 1 - \\frac{16}{45}$\n        *   $1 - \\frac{16}{45} = \\frac{45}{45} - \\frac{16}{45} = \\frac{29}{45}$\n        *   $x(\\frac{7}{36}) = \\frac{29}{45}$\n        *   $x = \\frac{29}{45} \\times \\frac{36}{7}$\n\n    *   *Step 7e: Perform the multiplication.*\n        *   $x = \\frac{29 \\times 36}{45 \\times 7}$\n        *   Simplify the fraction $\\frac{36}{45}$. Both are divisible by 9.\n        *   $36 / 9 = 4$\n        *   $45 / 9 = 5$\n        *   $x = \\frac{29 \\times 4}{5 \\times 7}$\n        *   $x = \\frac{116}{35}$\nReconstructed correction (independently verified; not verbatim model reasoning):\nIn this calibration problem, x in the quoted equation is the time worked by A and C after the initial 2 hours, not time from the start. The trace correctly finds x = (29/45)/(7/36) = 116/35 hours for that second phase. Total elapsed time is 2 + x = 186/35 hours.\nVerified transferable correction:\nCompute the second-phase duration from remaining work and its rate, then add the already elapsed first-phase time before reporting time from the start.",
+        "full_error_aware": "Verbatim calibration reasoning (verified excerpt):\n4.  **Analyze Phase 1 (A and B working together):**\n    *   Workers: A and B.\n    *   Duration: 2 hours.\n    *   Work done = $(W_A + W_B) \\times 2$.\n\n5.  **Analyze Phase 2 (A and C working together):**\n    *   Workers: A and C.\n    *   Duration: $x$ hours (this is what we need to find).\n    *   Work done = $(W_A + W_C) \\times x$.\n\n6.  **Formulate the Equation:**\n    *   Total Work = Work done in Phase 1 + Work done in Phase 2 = 1.\n    *   $\\text{Work}_{AB} + \\text{Work}_{AC} = 1$\n    *   $2(W_A + W_B) + x(W_A + W_C) = 1$\n\n7.  **Substitute Values and Solve:**\n\n    *   $W_A = 1/9$\n    *   $W_B = 1/15$\n    *   $W_C = 1/12$\n\n    *   $2(\\frac{1}{9} + \\frac{1}{15}) + x(\\frac{1}{9} + \\frac{1}{12}) = 1$\n\n    *   *Step 7a: Calculate the rate of A and B.*\n        *   $\\frac{1}{9} + \\frac{1}{15} = \\frac{5}{45} + \\frac{3}{45} = \\frac{8}{45}$\n        *   $2 \\times \\frac{8}{45} = \\frac{16}{45}$\n\n    *   *Step 7b: Calculate the rate of A and C.*\n        *   $\\frac{1}{9} + \\frac{1}{12} = \\frac{4}{36} + \\frac{3}{36} = \\frac{7}{36}$\n\n    *   *Step 7c: Substitute back into the equation.*\n        *   $\\frac{16}{45} + x(\\frac{7}{36}) = 1$\n\n    *   *Step 7d: Isolate $x$.*\n        *   $x(\\frac{7}{36}) = 1 - \\frac{16}{45}$\n        *   $1 - \\frac{16}{45} = \\frac{45}{45} - \\frac{16}{45} = \\frac{29}{45}$\n        *   $x(\\frac{7}{36}) = \\frac{29}{45}$\n        *   $x = \\frac{29}{45} \\times \\frac{36}{7}$\n\n    *   *Step 7e: Perform the multiplication.*\n        *   $x = \\frac{29 \\times 36}{45 \\times 7}$\n        *   Simplify the fraction $\\frac{36}{45}$. Both are divisible by 9.\n        *   $36 / 9 = 4$\n        *   $45 / 9 = 5$\n        *   $x = \\frac{29 \\times 4}{5 \\times 7}$\n        *   $x = \\frac{116}{35}$\nReconstructed correction (independently verified; not verbatim model reasoning):\nIn this calibration problem, x in the quoted equation is the time worked by A and C after the initial 2 hours, not time from the start. The trace correctly finds x = (29/45)/(7/36) = 116/35 hours for that second phase. Total elapsed time is 2 + x = 186/35 hours.\nVerified transferable correction:\nCompute the second-phase duration from remaining work and its rate, then add the already elapsed first-phase time before reporting time from the start.\nRejected previous reasoning:\nThe job is finished in $\\frac{116}{35}$ hours.\n\\text{Total Time} = \\frac{29}{5} \\times \\frac{13}{24}\nWhy rejected:\nThe remaining-work quotient measures only the later phase; labeling it total time discards an already elapsed phase.",
+        "compressed_correction_only": "For consecutive work phases, compute work completed in the first phase, then remaining work divided by the second-phase rate. That quotient is only the second-phase duration. Add the already elapsed first-phase duration to obtain total time from the start.",
+        "compressed_error_aware": "For consecutive work phases, compute work completed in the first phase, then remaining work divided by the second-phase rate. That quotient is only the second-phase duration. Add the already elapsed first-phase duration to obtain total time from the start.\nRejected previous mistake: reporting the remaining-work quotient as total elapsed time, thereby omitting the first phase.",
+        "compressed_error_only": "Previous mistake: a duration computed for the later stage was reported as total time from the start. The earlier elapsed stage was omitted.",
+        "compressed_conceptual": "A timeline has successive segments. Distinguish a duration measured within one segment from elapsed time measured from the beginning."
+      },
+      "token_counts": {
+        "no_memory": 0,
+        "full_correction_only": 907,
+        "full_error_aware": 983,
+        "compressed_correction_only": 47,
+        "compressed_error_aware": 69,
+        "compressed_error_only": 26,
+        "compressed_conceptual": 22
+      },
+      "compression": {
+        "correction_only": {
+          "original_tokens": 907,
+          "compressed_tokens": 47,
+          "saved_tokens": 860,
+          "saved_percent": 94.82
+        },
+        "error_aware": {
+          "original_tokens": 983,
+          "compressed_tokens": 69,
+          "saved_tokens": 914,
+          "saved_percent": 92.98
+        }
+      },
+      "feedback_levels": {
+        "no_memory": 0,
+        "full_correction_only": 3,
+        "full_error_aware": 3,
+        "compressed_correction_only": 3,
+        "compressed_error_aware": 3,
+        "compressed_error_only": 1,
+        "compressed_conceptual": 2
+      },
+      "source_spans": [
+        {
+          "calibration_id": "rate_problems_02",
+          "excerpt": "4.  **Analyze Phase 1 (A and B working together):**\n    *   Workers: A and B.\n    *   Duration: 2 hours.\n    *   Work done = $(W_A + W_B) \\times 2$.\n\n5.  **Analyze Phase 2 (A and C working together):**\n    *   Workers: A and C.\n    *   Duration: $x$ hours (this is what we need to find).\n    *   Work done = $(W_A + W_C) \\times x$.\n\n6.  **Formulate the Equation:**\n    *   Total Work = Work done in Phase 1 + Work done in Phase 2 = 1.\n    *   $\\text{Work}_{AB} + \\text{Work}_{AC} = 1$\n    *   $2(W_A + W_B) + x(W_A + W_C) = 1$\n\n7.  **Substitute Values and Solve:**\n\n    *   $W_A = 1/9$\n    *   $W_B = 1/15$\n    *   $W_C = 1/12$\n\n    *   $2(\\frac{1}{9} + \\frac{1}{15}) + x(\\frac{1}{9} + \\frac{1}{12}) = 1$\n\n    *   *Step 7a: Calculate the rate of A and B.*\n        *   $\\frac{1}{9} + \\frac{1}{15} = \\frac{5}{45} + \\frac{3}{45} = \\frac{8}{45}$\n        *   $2 \\times \\frac{8}{45} = \\frac{16}{45}$\n\n    *   *Step 7b: Calculate the rate of A and C.*\n        *   $\\frac{1}{9} + \\frac{1}{12} = \\frac{4}{36} + \\frac{3}{36} = \\frac{7}{36}$\n\n    *   *Step 7c: Substitute back into the equation.*\n        *   $\\frac{16}{45} + x(\\frac{7}{36}) = 1$\n\n    *   *Step 7d: Isolate $x$.*\n        *   $x(\\frac{7}{36}) = 1 - \\frac{16}{45}$\n        *   $1 - \\frac{16}{45} = \\frac{45}{45} - \\frac{16}{45} = \\frac{29}{45}$\n        *   $x(\\frac{7}{36}) = \\frac{29}{45}$\n        *   $x = \\frac{29}{45} \\times \\frac{36}{7}$\n\n    *   *Step 7e: Perform the multiplication.*\n        *   $x = \\frac{29 \\times 36}{45 \\times 7}$\n        *   Simplify the fraction $\\frac{36}{45}$. Both are divisible by 9.\n        *   $36 / 9 = 4$\n        *   $45 / 9 = 5$\n        *   $x = \\frac{29 \\times 4}{5 \\times 7}$\n        *   $x = \\frac{116}{35}$"
+        }
+      ],
+      "rejected_source": [
+        {
+          "calibration_id": "rate_problems_02",
+          "excerpt": "The job is finished in $\\frac{116}{35}$ hours."
+        },
+        {
+          "calibration_id": "rate_problems_18",
+          "excerpt": "\\text{Total Time} = \\frac{29}{5} \\times \\frac{13}{24}"
+        }
+      ],
+      "removed_information": {
+        "correction_only": "The calibration workers' individual rates, exact work fractions, algebraic substitutions, and reconstructed 186/35 total were removed; the phase distinction and final addition remain.",
+        "error_aware": "The calibration-specific arithmetic, reconstructed 186/35 total, and verbatim incorrect final durations were removed; the rejected omitted-phase interpretation remains."
+      },
+      "trivial_substitution_risk": "Four of ten held-out questions are directly analogous changing-worker problems, and six are travel or relative-speed timelines. The level-3 memory substantially guides the four work problems; evaluate those separately.",
+      "held_out_opportunities": [
+        "rate_problems_21",
+        "rate_problems_22",
+        "rate_problems_23",
+        "rate_problems_24",
+        "rate_problems_25",
+        "rate_problems_26",
+        "rate_problems_27",
+        "rate_problems_28",
+        "rate_problems_29",
+        "rate_problems_30"
+      ],
+      "direct_opportunities": [
+        "rate_problems_21",
+        "rate_problems_24",
+        "rate_problems_27",
+        "rate_problems_30"
+      ]
+    },
+    "combinatorics": {
+      "texts": {
+        "no_memory": "",
+        "full_correction_only": "Verbatim calibration reasoning (verified excerpt):\nLet's analyze the case where **P is in** and **Q is out**.\n    Number of X members ($c$) $\\ge 2$.\n    Number of Y members ($y$) $\\ge 1$.\n    Number of P members ($p$) = 1.\n    Number of Q members ($q$) = 0.\n    Total size = $c + y + 1 + 0 = 5 \\implies c + y = 4$.\n\n    Let's analyze the case where **Q is in** and **P is out**.\n    Number of X members ($c$) $\\ge 2$.\n    Number of Y members ($y$) $\\ge 1$.\n    Number of P members ($p$) = 0.\n    Number of Q members ($q$) = 1.\n    Total size = $c + y + 0 + 1 = 5 \\implies c + y = 4$.\nReconstructed correction (independently verified; not verbatim model reasoning):\nThe quoted size-five calculation assumes exactly one of P and Q is selected: either choice occupies one slot, so the X and Y counts sum to four. This exactly-one argument does not cover an at-least-one constraint, which also permits both P and Q. This is a scope distinction, not a new counting method.\nVerified transferable correction:\nWhen exactly one of P and Q is in a committee of size n, the X and Y counts sum to n-1. Count P and Q choices exactly once.",
+        "full_error_aware": "Verbatim calibration reasoning (verified excerpt):\nLet's analyze the case where **P is in** and **Q is out**.\n    Number of X members ($c$) $\\ge 2$.\n    Number of Y members ($y$) $\\ge 1$.\n    Number of P members ($p$) = 1.\n    Number of Q members ($q$) = 0.\n    Total size = $c + y + 1 + 0 = 5 \\implies c + y = 4$.\n\n    Let's analyze the case where **Q is in** and **P is out**.\n    Number of X members ($c$) $\\ge 2$.\n    Number of Y members ($y$) $\\ge 1$.\n    Number of P members ($p$) = 0.\n    Number of Q members ($q$) = 1.\n    Total size = $c + y + 0 + 1 = 5 \\implies c + y = 4$.\nReconstructed correction (independently verified; not verbatim model reasoning):\nThe quoted size-five calculation assumes exactly one of P and Q is selected: either choice occupies one slot, so the X and Y counts sum to four. This exactly-one argument does not cover an at-least-one constraint, which also permits both P and Q. This is a scope distinction, not a new counting method.\nVerified transferable correction:\nWhen exactly one of P and Q is in a committee of size n, the X and Y counts sum to n-1. Count P and Q choices exactly once.\nRejected previous reasoning:\nWe need to choose 5 members from these 11.\nFrom (1), $x + y + 0 = 5 \\implies x + y = 5$.\nWhy rejected:\nAfter selecting exactly one of P and Q in a size-n committee, only n-1 places remain for X and Y. The x+y=n branch counts an extra member.",
+        "compressed_correction_only": "For a committee of size n containing exactly one of P and Q, the selected special member occupies one place: X-count plus Y-count equals n-1. Count the two distinct P/Q choices once, then count valid X/Y selections subject to their restrictions.",
+        "compressed_error_aware": "For a committee of size n containing exactly one of P and Q, the selected special member occupies one place: X-count plus Y-count equals n-1. Count the two distinct P/Q choices once, then count valid X/Y selections subject to their restrictions.\nRejected previous mistake: using X-count plus Y-count equal to n after a P/Q member had already been selected; this creates oversized committees.",
+        "compressed_error_only": "Previous mistake: a selected special member was treated as outside the stated committee size, so some counted committees were too large.",
+        "compressed_conceptual": "When counting a restricted committee, each selected person contributes to its stated size. Check that each case represents a committee with exactly that many people."
+      },
+      "token_counts": {
+        "no_memory": 0,
+        "full_correction_only": 340,
+        "full_error_aware": 424,
+        "compressed_correction_only": 52,
+        "compressed_error_aware": 81,
+        "compressed_error_only": 24,
+        "compressed_conceptual": 28
+      },
+      "compression": {
+        "correction_only": {
+          "original_tokens": 340,
+          "compressed_tokens": 52,
+          "saved_tokens": 288,
+          "saved_percent": 84.71
+        },
+        "error_aware": {
+          "original_tokens": 424,
+          "compressed_tokens": 81,
+          "saved_tokens": 343,
+          "saved_percent": 80.9
+        }
+      },
+      "feedback_levels": {
+        "no_memory": 0,
+        "full_correction_only": 3,
+        "full_error_aware": 3,
+        "compressed_correction_only": 3,
+        "compressed_error_aware": 3,
+        "compressed_error_only": 1,
+        "compressed_conceptual": 2
+      },
+      "source_spans": [
+        {
+          "calibration_id": "combinatorics_11",
+          "excerpt": "Let's analyze the case where **P is in** and **Q is out**.\n    Number of X members ($c$) $\\ge 2$.\n    Number of Y members ($y$) $\\ge 1$.\n    Number of P members ($p$) = 1.\n    Number of Q members ($q$) = 0.\n    Total size = $c + y + 1 + 0 = 5 \\implies c + y = 4$.\n\n    Let's analyze the case where **Q is in** and **P is out**.\n    Number of X members ($c$) $\\ge 2$.\n    Number of Y members ($y$) $\\ge 1$.\n    Number of P members ($p$) = 0.\n    Number of Q members ($q$) = 1.\n    Total size = $c + y + 0 + 1 = 5 \\implies c + y = 4$."
+        }
+      ],
+      "rejected_source": [
+        {
+          "calibration_id": "combinatorics_05",
+          "excerpt": "We need to choose 5 members from these 11."
+        },
+        {
+          "calibration_id": "combinatorics_17",
+          "excerpt": "From (1), $x + y + 0 = 5 \\implies x + y = 5$."
+        }
+      ],
+      "removed_information": {
+        "correction_only": "The calibration case narrative, specific group sizes, and committee-size-five equations were removed; the general exactly-one slot constraint and one-time special-member choice remain. The at-least-one scope warning is not in the compact text.",
+        "error_aware": "The calibration-specific erroneous committee counts and exact bad branch were removed; the rejected extra-slot rule remains. The at-least-one scope warning is not in the compact text."
+      },
+      "trivial_substitution_risk": "Six of ten held-out questions require exactly one of P/Q; four ask for at least one and require extra case handling. The level-3 memory directly supplies the size constraint for the six exact-one cases, so report them separately.",
+      "held_out_opportunities": [
+        "combinatorics_21",
+        "combinatorics_22",
+        "combinatorics_23",
+        "combinatorics_24",
+        "combinatorics_25",
+        "combinatorics_26",
+        "combinatorics_27",
+        "combinatorics_28",
+        "combinatorics_29",
+        "combinatorics_30"
+      ],
+      "direct_opportunities": [
+        "combinatorics_22",
+        "combinatorics_23",
+        "combinatorics_25",
+        "combinatorics_26",
+        "combinatorics_28",
+        "combinatorics_29"
+      ]
+    }
+  }
+}

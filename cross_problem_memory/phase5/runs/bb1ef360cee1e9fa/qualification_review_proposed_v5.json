@@ -1,0 +1,154 @@
+{
+  "status": "proposed; no human approval",
+  "model": "Qwen3.5-2B-Q4_K_M.gguf",
+  "dataset_fingerprint": "bb1ef360cee1e9faf7a790b36b7fcba4e94c304d16c99179d28bc243dd81c657",
+  "proposed_qualification_sha256": "ecfddc0dcddc4f9b89cb4dd9de963a3fb38efc74951acce16abfb008bdbaf63e",
+  "binary_regrade_sha256": "59242c28e558fa031a31a49933184ee425b938448e5e5730ee6d469486a33b02",
+  "math_checks": {
+    "method": "Fraction exact arithmetic and exhaustive committee enumeration",
+    "calibration_answers_checked": 8
+  },
+  "calibration_only_sources": true,
+  "semantic_review_required": true,
+  "families": {
+    "conditional_probability": {
+      "misconception_id": "confuse_community_membership_with_disease_status",
+      "evidence": [
+        {
+          "id": "conditional_probability_01",
+          "excerpt": "P(+|A) = 75\\% = 0.75 = \\frac{3}{4}",
+          "final_answer": "5/6",
+          "correct_answer": "11/34",
+          "wrong_final_caused_by_mistake": true,
+          "derivation": "A positives = 80(3/4)+720(1/10)=132; B positives = 240(3/4)+960(1/10)=276; probability = 132/408=11/34."
+        },
+        {
+          "id": "conditional_probability_02",
+          "excerpt": "P(T | A) = 80\\% = 0.8 = \\frac{4}{5}",
+          "final_answer": "48/49",
+          "correct_answer": "15/29",
+          "wrong_final_caused_by_mistake": true,
+          "derivation": "A positives = 150(4/5)+1350(1/20)=375/2; B positives = 200(4/5)+300(1/20)=175; probability = (375/2)/(375/2+175)=15/29."
+        },
+        {
+          "id": "conditional_probability_03",
+          "excerpt": "P(+) | A = 0.70 = \\frac{7}{10}",
+          "final_answer": "25/31",
+          "correct_answer": "306/803",
+          "wrong_final_caused_by_mistake": true,
+          "derivation": "A positives = 180(7/10)+720(2/25)=918/5; B positives = 210(7/10)+1890(2/25)=1491/5; probability = 918/2409=306/803. Response was truncated after an explicit wrong answer."
+        }
+      ],
+      "verified_correction": "For each community, count expected positives among residents with the condition and among residents without it, then divide A positives by positives from both communities.",
+      "held_out_opportunities": [
+        "conditional_probability_21",
+        "conditional_probability_22",
+        "conditional_probability_23",
+        "conditional_probability_24",
+        "conditional_probability_25",
+        "conditional_probability_26",
+        "conditional_probability_27",
+        "conditional_probability_28",
+        "conditional_probability_29",
+        "conditional_probability_30"
+      ],
+      "direct_opportunities": [
+        "conditional_probability_21",
+        "conditional_probability_22",
+        "conditional_probability_23",
+        "conditional_probability_24",
+        "conditional_probability_25",
+        "conditional_probability_26",
+        "conditional_probability_27",
+        "conditional_probability_28",
+        "conditional_probability_29",
+        "conditional_probability_30"
+      ],
+      "status": "proposed; requires human review"
+    },
+    "rate_problems": {
+      "misconception_id": "omit_elapsed_first_phase_when_reporting_total_time",
+      "evidence": [
+        {
+          "id": "rate_problems_02",
+          "excerpt": "The job is finished in $\\frac{116}{35}$ hours.",
+          "final_answer": "116/35",
+          "correct_answer": "186/35",
+          "wrong_final_caused_by_mistake": true,
+          "derivation": "First 2 hours complete 2(1/9+1/15)=16/45. Second phase duration is (29/45)/(1/9+1/12)=116/35. Total from start = 2+116/35=186/35."
+        },
+        {
+          "id": "rate_problems_18",
+          "excerpt": "\\text{Total Time} = \\frac{29}{5} \\times \\frac{13}{24}",
+          "final_answer": "377/120",
+          "correct_answer": "737/120",
+          "wrong_final_caused_by_mistake": true,
+          "derivation": "First 3 hours complete 3(1/11+1/15)=26/55. Second phase duration is (29/55)/(1/11+1/13)=377/120. Total from start = 3+377/120=737/120."
+        }
+      ],
+      "verified_correction": "Compute the second-phase duration from remaining work and its rate, then add the already elapsed first-phase time before reporting time from the start.",
+      "held_out_opportunities": [
+        "rate_problems_21",
+        "rate_problems_22",
+        "rate_problems_23",
+        "rate_problems_24",
+        "rate_problems_25",
+        "rate_problems_26",
+        "rate_problems_27",
+        "rate_problems_28",
+        "rate_problems_29",
+        "rate_problems_30"
+      ],
+      "direct_opportunities": [
+        "rate_problems_21",
+        "rate_problems_24",
+        "rate_problems_27",
+        "rate_problems_30"
+      ],
+      "status": "proposed; requires human review"
+    },
+    "combinatorics": {
+      "misconception_id": "fail_to_reserve_one_committee_slot_for_selected_special_member",
+      "evidence": [
+        {
+          "id": "combinatorics_05",
+          "excerpt": "We need to choose 5 members from these 11.",
+          "final_answer": null,
+          "correct_answer": "420",
+          "wrong_final_caused_by_mistake": false,
+          "derivation": "After selecting P or Q, four places remain. Count = 2[C(5,2)C(6,2)+C(5,3)C(6,1)] = 420. The response applies x+y=5 instead and truncates without a settled final answer."
+        },
+        {
+          "id": "combinatorics_17",
+          "excerpt": "From (1), $x + y + 0 = 5 \\implies x + y = 5$.",
+          "final_answer": "1680",
+          "correct_answer": "1050",
+          "wrong_final_caused_by_mistake": true,
+          "derivation": "Both P and Q cases require x+y=4. Each has C(7,2)C(6,2)+C(7,3)C(6,1)=315+210=525; total = 2(525)=1050. The response uses x+y=5 in its Q case and adds invalid cases, yielding 1680."
+        }
+      ],
+      "verified_correction": "When exactly one of P and Q is in a committee of size n, the X and Y counts sum to n-1. Count P and Q choices exactly once.",
+      "held_out_opportunities": [
+        "combinatorics_21",
+        "combinatorics_22",
+        "combinatorics_23",
+        "combinatorics_24",
+        "combinatorics_25",
+        "combinatorics_26",
+        "combinatorics_27",
+        "combinatorics_28",
+        "combinatorics_29",
+        "combinatorics_30"
+      ],
+      "direct_opportunities": [
+        "combinatorics_22",
+        "combinatorics_23",
+        "combinatorics_25",
+        "combinatorics_26",
+        "combinatorics_28",
+        "combinatorics_29"
+      ],
+      "status": "proposed; requires human review"
+    }
+  }
+}
